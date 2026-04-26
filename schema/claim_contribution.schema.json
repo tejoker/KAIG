@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kaig.local/schema/claim_contribution.schema.json",
+  "title": "KAIG claim contribution",
+  "type": "object",
+  "required": ["model", "claim"],
+  "additionalProperties": false,
+  "properties": {
+    "model": { "type": "string", "minLength": 1 },
+    "note": { "type": "string" },
+    "claim": {
+      "type": "object",
+      "required": ["uid", "rel", "component_uid", "arxiv_id", "section", "quote", "verified_at", "verified_by"],
+      "additionalProperties": false,
+      "properties": {
+        "uid": { "type": "string", "minLength": 1 },
+        "rel": { "type": "string", "enum": ["INTRODUCES", "REUSES", "MODIFIES", "REMOVES"] },
+        "component_uid": { "type": "string", "minLength": 1 },
+        "arxiv_id": { "type": "string", "minLength": 1 },
+        "section": { "type": "string", "minLength": 1 },
+        "table": { "type": "string", "minLength": 1 },
+        "quote": { "type": "string", "minLength": 1 },
+        "verified_at": { "type": "string", "format": "date" },
+        "verified_by": { "type": "string", "minLength": 1 },
+        "lineage_justification": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
+

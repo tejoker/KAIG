@@ -1,0 +1,243 @@
+{
+  "model": "Qwen1.5",
+  "org": "Alibaba",
+  "generated_at": "2026-04-25T22:44:46Z",
+  "mode": "tavily_search",
+  "source_hierarchy": [
+    "primary_paper_or_technical_report",
+    "official_huggingface_model_card",
+    "official_huggingface_config",
+    "official_github_repository",
+    "discovery_only"
+  ],
+  "search_config": {
+    "search_depth": "advanced",
+    "max_results": 5,
+    "include_raw_content": false,
+    "include_domains": [
+      "arxiv.org",
+      "ar5iv.labs.arxiv.org",
+      "huggingface.co",
+      "github.com"
+    ]
+  },
+  "queries": [
+    "Qwen1.5 Alibaba architecture paper arxiv technical report",
+    "Qwen1.5 Alibaba model card HuggingFace config architecture",
+    "Qwen1.5 Alibaba official GitHub repository config",
+    "Qwen1.5 Alibaba benchmark MMLU HumanEval GSM8K table"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/Qwen/Qwen1.5-MoE-A2.7B",
+      "title": "Qwen/Qwen1.5-MoE-A2.7B · Hugging Face",
+      "snippet": "Hugging Face's logo\n\n# Qwen / Qwen1.5-MoE-A2.7B like 223 Follow Qwen 79.2k\n\n# Qwen1.5-MoE-A2.7B\n\n## Introduction\n\nQwen1.5-MoE is a transformer-based MoE decoder-only language model pretrained on a large amount of data.\n\nFor more details, please refer to our blog post and GitHub repo.\n\n## Model Details\n\nQwen1.5-MoE employs Mixture of Experts (MoE) architecture, where the models are upcycled from dense language models. For instance, `Qwen1.5-MoE-A2.7B` is upcycled from `Qwen-1.8B`. It has 14.3B parameters in total and 2.7B activated parameters during runtime, while achieving comparable performance to `Qwen1.5-7B`, it only requires 25% of the training resources. We also observed that the inference speed is 1.74 times that of `Qwen1.5-7B`. [...] `Qwen1.5-MoE-A2.7B`\n`Qwen-1.8B`\n`Qwen1.5-7B`\n`Qwen1.5-7B`\n\n## Requirements\n\nThe code of Qwen1.5-MoE has been in the latest Hugging face transformers and we advise you to build from source with command `pip install git+ or you might encounter the following error:\n\n`pip install git+\n`KeyError: 'qwen2_moe'.`\n\n## Usage\n\nWe do not advise you to use base language models for text generation. Instead, you can apply post-training, e.g., SFT, RLHF, continued pretraining, etc., on this model.\n\nChat template\n\nFiles info\n\n## Model tree for Qwen/Qwen1.5-MoE-A2.7B\n\n## Spaces using Qwen/Qwen1.5-MoE-A2.7B 5\n\n## Collection including Qwen/Qwen1.5-MoE-A2.7B\n\n#### Qwen1.5",
+      "tavily_score": 0.72629017,
+      "found_by_query": "Qwen1.5 Alibaba model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen1.5-0.5B-Chat",
+      "title": "Qwen/Qwen1.5-0.5B-Chat · Hugging Face",
+      "snippet": "## Model Details\n\nQwen1.5 is a language model series including decoder language models of different model sizes. For each size, we release the base language model and the aligned chat model. It is based on the Transformer architecture with SwiGLU activation, attention QKV bias, group query attention, mixture of sliding window attention and full attention, etc. Additionally, we have an improved tokenizer adaptive to multiple natural languages and codes. For the beta version, temporarily we did not include GQA (except for 32B) and the mixture of SWA and full attention.\n\n## Training details\n\nWe pretrained the models with a large amount of data, and we post-trained the models with both supervised finetuning and direct preference optimization.\n\n## Requirements [...] For quantized models, we advise you to use the GPTQ, AWQ, and GGUF correspondents, namely `Qwen1.5-0.5B-Chat-GPTQ-Int4`, `Qwen1.5-0.5B-Chat-GPTQ-Int8`, `Qwen1.5-0.5B-Chat-AWQ`, and `Qwen1.5-0.5B-Chat-GGUF`.\n\n`Qwen1.5-0.5B-Chat-GPTQ-Int4`\n`Qwen1.5-0.5B-Chat-GPTQ-Int8`\n`Qwen1.5-0.5B-Chat-AWQ`\n`Qwen1.5-0.5B-Chat-GGUF`\n\n## Tips\n\n`generation_config.json`\n\n## Citation\n\nIf you find our work helpful, feel free to give us a cite. [...] journal={arXiv preprint arXiv:2309.16609},\nyear={2023}\n}`",
+      "tavily_score": 0.72278196,
+      "found_by_query": "Qwen1.5 Alibaba model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen2-1.5B-Instruct",
+      "title": "Qwen/Qwen2-1.5B-Instruct · Hugging Face",
+      "snippet": "## Evaluation\n\nWe briefly compare Qwen2-1.5B-Instruct with Qwen1.5-1.8B-Chat. The results are as follows:\n\n| Datasets | Qwen1.5-0.5B-Chat | Qwen2-0.5B-Instruct | Qwen1.5-1.8B-Chat | Qwen2-1.5B-Instruct |\n ---  --- \n| MMLU | 35.0 | 37.9 | 43.7 | 52.4 |\n| HumanEval | 9.1 | 17.1 | 25.0 | 37.8 |\n| GSM8K | 11.3 | 40.1 | 35.3 | 61.6 |\n| C-Eval | 37.2 | 45.2 | 55.3 | 63.8 |\n| IFEval (Prompt Strict-Acc.) | 14.6 | 20.0 | 16.8 | 29.0 |\n\n## Citation\n\nIf you find our work helpful, feel free to give us a cite.\n\n`@article{qwen2,\ntitle={Qwen2 Technical Report},\nyear={2024}\n}`\n\nChat template\n\nFiles info\n\n## Model tree for Qwen/Qwen2-1.5B-Instruct\n\n## Spaces using Qwen/Qwen2-1.5B-Instruct 100\n\n## Collection including Qwen/Qwen2-1.5B-Instruct\n\n#### Qwen2",
+      "tavily_score": 0.6937432,
+      "found_by_query": "Qwen1.5 Alibaba benchmark MMLU HumanEval GSM8K table",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen2-1.5B",
+      "title": "Qwen/Qwen2-1.5B · Hugging Face",
+      "snippet": "| Datasets | Phi-2 | Gemma-2B | MiniCPM | Qwen1.5-1.8B | Qwen2-0.5B | Qwen2-1.5B |\n ---  ---  --- \n| #Non-Emb Params | 2.5B | 2.0B | 2.4B | 1.3B | 0.35B | 1.3B |\n| MMLU | 52.7 | 42.3 | 53.5 | 46.8 | 45.4 | 56.5 |\n| MMLU-Pro  15.9  - | 14.7 | 21.8 |\n| Theorem QA  -  - | 8.9 | 15.0 |\n| HumanEval | 47.6 | 22.0 | 50.0 | 20.1 | 22.0 | 31.1 |\n| MBPP | 55.0 | 29.2 | 47.3 | 18.0 | 22.0 | 37.4 |\n| GSM8K | 57.2 | 17.7 | 53.8 | 38.4 | 36.5 | 58.5 |\n| MATH | 3.5 | 11.8 | 10.2 | 10.1 | 10.7 | 21.7 |\n| BBH | 43.4 | 35.2 | 36.9 | 24.2 | 28.4 | 37.2 |\n| HellaSwag | 73.1 | 71.4 | 68.3 | 61.4 | 49.3 | 66.6 |\n| Winogrande | 74.4 | 66.8  60.3 | 56.8 | 66.2 |\n| ARC-C | 61.1 | 48.5  37.9 | 31.5 | 43.9 |\n| TruthfulQA | 44.5 | 33.1  39.4 | 39.7 | 45.9 |\n| C-Eval | 23.4 | 28.0 | 51.1 | 59.7 | 58.2 | 70.6 | [...] | C-Eval | 23.4 | 28.0 | 51.1 | 59.7 | 58.2 | 70.6 |\n| CMMLU | 24.2  51.1 | 57.8 | 55.1 | 70.3 | [...] Coding Tasks: EvalPlus (0-shot) (HumanEval, MBPP, HumanEval+, MBPP+), MultiPL-E (0-shot) (Python, C++, JAVA, PHP, TypeScript, C#, Bash, JavaScript)\n\nMath Tasks: GSM8K (4-shot), MATH (4-shot)\n\nChinese Tasks: C-Eval(5-shot), CMMLU (5-shot)\n\nMultilingual Tasks: Multi-Exam (M3Exam 5-shot, IndoMMLU 3-shot, ruMMLU 5-shot, mMMLU 5-shot), Multi-Understanding (BELEBELE 5-shot, XCOPA 5-shot, XWinograd 5-shot, XStoryCloze 0-shot, PAWS-X 5-shot), Multi-Mathematics (MGSM 8-shot), Multi-Translation (Flores-101 5-shot)\n\n#### Qwen2-0.5B & Qwen2-1.5B performances",
+      "tavily_score": 0.6844544,
+      "found_by_query": "Qwen1.5 Alibaba benchmark MMLU HumanEval GSM8K table",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/Alibaba-NLP/gte-base-en-v1.5",
+      "title": "Alibaba-NLP/gte-base-en-v1.5 · Hugging Face",
+      "snippet": "`gte-Qwen1.5-7B-instruct`\n\n### Model list\n\n| Models | Language | Model Size | Max Seq. Length | Dimension | MTEB-en | LoCo |\n ---  ---  --- \n| `gte-Qwen1.5-7B-instruct` | Multiple | 7720 | 32768 | 4096 | 67.34 | 87.57 |\n| `gte-large-en-v1.5` | English | 434 | 8192 | 1024 | 65.39 | 86.71 |\n| `gte-base-en-v1.5` | English | 137 | 8192 | 768 | 64.11 | 87.44 |\n\n`gte-Qwen1.5-7B-instruct`\n`gte-large-en-v1.5`\n`gte-base-en-v1.5`\n\n## How to Get Started with the Model\n\nUse the code below to get started with the model. [...] ### LoCo\n\n| Model Name | Dimension | Sequence Length | Average (5) | QsmsumRetrieval | SummScreenRetrieval | QasperAbastractRetrieval | QasperTitleRetrieval | GovReportRetrieval |\n ---  ---  ---  --- \n| gte-qwen1.5-7b | 4096 | 32768 | 87.57 | 49.37 | 93.10 | 99.67 | 97.54 | 98.21 |\n| gte-large-v1.5 | 1024 | 8192 | 86.71 | 44.55 | 92.61 | 99.82 | 97.81 | 98.74 |\n| gte-base-v1.5 | 768 | 8192 | 87.44 | 49.91 | 91.78 | 99.82 | 97.13 | 98.58 |\n\n## Citation\n\nIf you find our paper or models helpful, please consider citing them as follows: [...] | Model Name | Param Size (M) | Dimension | Sequence Length | Average (56) | Class. (12) | Clust. (11) | Pair Class. (3) | Reran. (4) | Retr. (15) | STS (10) | Summ. (1) |\n ---  ---  ---  ---  ---  --- |\n| gte-large-en-v1.5 | 434 | 1024 | 8192 | 65.39 | 77.75 | 47.95 | 84.63 | 58.50 | 57.91 | 81.43 | 30.91 |\n| mxbai-embed-large-v1 | 335 | 1024 | 512 | 64.68 | 75.64 | 46.71 | 87.2 | 60.11 | 54.39 | 85 | 32.71 |\n| multilingual-e5-large-instruct | 560 | 1024 | 514 | 64.41 | 77.56 | 47.1 | 86.19 | 58.58 | 52.47 | 84.78 | 30.39 |\n| bge-large-en-v1.5 | 335 | 1024 | 512 | 64.23 | 75.97 | 46.08 | 87.12 | 60.03 | 54.29 | 83.11 | 31.61 |\n| gte-base-en-v1.5 | 137 | 768 | 8192 | 64.11 | 77.17 | 46.82 | 85.33 | 57.66 | 54.09 | 81.97 | 31.17 |",
+      "tavily_score": 0.6780931,
+      "found_by_query": "Qwen1.5 Alibaba model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen1.5-7B",
+      "title": "Qwen/Qwen1.5-7B · Hugging Face",
+      "snippet": "`@article{qwen,\ntitle={Qwen Technical Report},\nauthor={Jinze Bai and Shuai Bai and Yunfei Chu and Zeyu Cui and Kai Dang and Xiaodong Deng and Yang Fan and Wenbin Ge and Yu Han and Fei Huang and Binyuan Hui and Luo Ji and Mei Li and Junyang Lin and Runji Lin and Dayiheng Liu and Gao Liu and Chengqiang Lu and Keming Lu and Jianxin Ma and Rui Men and Xingzhang Ren and Xuancheng Ren and Chuanqi Tan and Sinan Tan and Jianhong Tu and Peng Wang and Shijie Wang and Wei Wang and Shengguang Wu and Benfeng Xu and Jin Xu and An Yang and Hao Yang and Jian Yang and Shusheng Yang and Yang Yao and Bowen Yu and Hongyi Yuan and Zheng Yuan and Jianwei Zhang and Xingxuan Zhang and Yichang Zhang and Zhenru Zhang and Chang Zhou and Jingren Zhou and Xiaohuan Zhou and Tianhang Zhu}, [...] journal={arXiv preprint arXiv:2309.16609},\nyear={2023}\n}` [...] Chat template\n\nFiles info\n\n## Model tree for Qwen/Qwen1.5-7B\n\n## Spaces using Qwen/Qwen1.5-7B 35\n\n## Collection including Qwen/Qwen1.5-7B\n\n#### Qwen1.5\n\n## Paper for Qwen/Qwen1.5-7B\n\n#### Qwen Technical Report",
+      "tavily_score": 0.6342494,
+      "found_by_query": "Qwen1.5 Alibaba architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen1.5-14B-Chat-GGUF",
+      "title": "Qwen/Qwen1.5-14B-Chat-GGUF · Hugging Face",
+      "snippet": "`@article{qwen,\ntitle={Qwen Technical Report},\nauthor={Jinze Bai and Shuai Bai and Yunfei Chu and Zeyu Cui and Kai Dang and Xiaodong Deng and Yang Fan and Wenbin Ge and Yu Han and Fei Huang and Binyuan Hui and Luo Ji and Mei Li and Junyang Lin and Runji Lin and Dayiheng Liu and Gao Liu and Chengqiang Lu and Keming Lu and Jianxin Ma and Rui Men and Xingzhang Ren and Xuancheng Ren and Chuanqi Tan and Sinan Tan and Jianhong Tu and Peng Wang and Shijie Wang and Wei Wang and Shengguang Wu and Benfeng Xu and Jin Xu and An Yang and Hao Yang and Jian Yang and Shusheng Yang and Yang Yao and Bowen Yu and Hongyi Yuan and Zheng Yuan and Jianwei Zhang and Xingxuan Zhang and Yichang Zhang and Zhenru Zhang and Chang Zhou and Jingren Zhou and Xiaohuan Zhou and Tianhang Zhu}, [...] Chat template\n\n2-bit\n\n3-bit\n\n4-bit\n\n5-bit\n\n6-bit\n\n8-bit\n\n## Collection including Qwen/Qwen1.5-14B-Chat-GGUF\n\n#### Qwen1.5\n\n## Paper for Qwen/Qwen1.5-14B-Chat-GGUF\n\n#### Qwen Technical Report [...] journal={arXiv preprint arXiv:2309.16609},\nyear={2023}\n}`",
+      "tavily_score": 0.60077465,
+      "found_by_query": "Qwen1.5 Alibaba architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2406.08587?",
+      "title": "[PDF] arXiv:2406.08587v2 [cs.CL] 28 Feb 2025",
+      "snippet": "Qwen1.5 0.5B Qwen1.5 1.8B Llama2 7B Qwen1.5 4B Llama2 13B Qwen1.5 7B Llama2 70B Qwen1.5 14B Mixtral 8×7B Qwen1.5 32B Qwen1.5 72B GPT-4 0 25 50 75 100 Score (%) (a) GSM8K (p=0.93) GSM8K CS-Bench Qwen1.5 0.5B Qwen1.5 1.8B Llama2 7B Qwen1.5 4B Llama2 13B Qwen1.5 7B Llama2 70B Qwen1.5 14B Mixtral 8×7B Qwen1.5 32B Qwen1.5 72B GPT-4 0 25 50 75 Score (%) (b) MATH (p=0.94) MATH CS-Bench Qwen1.5 0.5B Qwen1.5 1.8B Llama2 7B Qwen1.5 4B Llama2 13B Qwen1.5 7B Llama2 70B Qwen1.5 14B Mixtral 8×7B Qwen1.5 32B Qwen1.5 72B GPT-4 0 25 50 75 Score (%) (c) HumanEval (p=0.91) HumanEval CS-Bench Qwen1.5 0.5B Qwen1.5 1.8B Llama2 7B Qwen1.5 4B Llama2 13B Qwen1.5 7B Llama2 70B Qwen1.5 14B Mixtral 8×7B Qwen1.5 32B Qwen1.5 72B GPT-4 0 25 50 75 Score (%) (d) MBPP (p=0.96) MBPP CS-Bench Figure 8: The score changes on [...] Next, we examine models with inconsistent patterns between CS and Math/Code. In the Math domain, Qwen1.5-7B outperforms Llama2-70B in both GSM8K and MATH, yet in CS-Bench, Llama2-70B surpasses Qwen1.5-7B. In the Code domain, Mixtral-8×7B performs better than Qwen1.5-32B on HumanEval and MBPP, whereas the opposite is observed on CS-Bench. Given the NLP community’s sustained focus on the Code and Math domains, some recently released models have been trained on a large amount data in these domains, leading to smaller-scale models outperforming much larger-scale ones (e.g., Qwen1.5-7B surpassing Llama2-70B). However, in the CS domain, due to insufficient attention and training data, even excellent small-scale models struggle to surpass much larger-scale models. This also indicates that [...] 2.2 DATA COLLECTION Table 1: Comparison of perplexity (PPL) across evaluation datasets. The PPL of En-glish and Chinese datasets is calculated on Llama2-7B and Qwen1.5-7B. “MC” denotes multiple-choice, and “ALL” denotes all tasks.\nEnglish Dataset PPL Chinese Dataset PPL TruthfulQA (MC) 7.73 C-Eval 11.47 MMLU 9.54 CMMLU 13.62 CS-Bench (MC) 11.86 CS-Bench (MC) 13.31 CS-Bench (ALL) 13.3 CS-Bench (ALL) 16.95 Data Sources.",
+      "tavily_score": 0.7500592,
+      "found_by_query": "Qwen1.5 Alibaba benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2407.10671v1",
+      "title": "Qwen2 Technical Report - arXiv",
+      "snippet": "|  |  |  |  |  |\n ---  --- \n| Datasets | Qwen1.5-0.5B | Qwen2-0.5B | Qwen1.5-1.8B | Qwen2-1.5B |\n| MMLU | 35.0 | 37.9 | 43.7 | 52.4 |\n| HumanEval | 10.4 | 29.9 | 27.4 | 47.0 |\n| MBPP | 14.5 | 37.8 | 28.6 | 51.9 |\n| GSM8K | 11.3 | 40.1 | 35.3 | 61.6 |\n| IFEval strict-prompt | 14.6 | 20.0 | 16.8 | 29.0 |\n\n##### Qwen2-1.5B-Instruct & Qwen2-0.5B-Instruct [...] |  |  |  |  |  |  |\n ---  ---  --- |\n| Datasets | Llama-3-8B | Yi-1.5-9B | GLM-4-9B | Qwen1.5-7B | Qwen2-7B |\n| English | | | | | |\n| MMLU | 68.4 | 69.5 | 72.4 | 59.5 | 70.5 |\n| MMLU-Pro | 41.0  - | 29.1 | 44.1 |\n| GPQA | 34.2  - | 27.8 | 25.3 |\n| Theorem QA | 23.0  - | 14.1 | 25.3 |\n| Coding | | | | | |\n| HumanEval | 62.2 | 66.5 | 71.8 | 46.3 | 79.9 |\n| MBPP | 67.9  - | 48.9 | 67.2 |\n| MultiPL-E | 48.5  - | 27.2 | 59.1 |\n| LiveCodeBench v1 | 17.3  - | 6.0 | 26.6 |\n| Mathematics | | | | | |\n| GSM8K | 79.6 | 84.8 | 79.6 | 60.3 | 85.7 |\n| MATH | 30.0 | 47.7 | 50.6 | 23.2 | 52.9 |\n| Alignment | | | | | |\n| MT-Bench | 8.05 | 8.20 | 8.35 | 7.60 | 8.41 |\n| MixEval | 75.0 | 74.2  71.4 | 76.5 |\n| IFEval strict-prompt | 72.1  69.0 | 38.3 | 54.7 |\n| AlignBench | 6.20 | 6.90 | 7.01 | 6.20 | 7.21 | [...] |  |  |  |  |  |  |\n ---  ---  --- |\n| Datasets | Mixtral-8x22B | Llama-3-70B | Qwen1.5-72B | Qwen1.5-110B | Qwen2-72B |\n| English | | | | | |\n| MMLU | 74.0 | 82.0 | 75.6 | 76.5 | 82.3 |\n| MMLU-Pro | 56.1 | 56.2 | 51.7 | 50.5 | 64.4 |\n| GPQA | 49.7 | 41.9 | 39.4 | 32.8 | 42.4 |\n| Theorem QA | 40.8 | 42.5 | 28.8 | 18.8 | 44.4 |\n| Coding | | | | | |\n| HumanEval | 73.8 | 81.7 | 71.3 | 74.4 | 86.0 |\n| MBPP | 75.9 | 82.3 | 71.9 | 76.4 | 80.2 |\n| MultiPL-E | 61.1 | 63.4 | 48.1 | 55.4 | 69.2 |\n| LiveCodeBench v1 | 21.8 | 29.3 | 17.9 | 25.3 | 35.7 |\n| Mathematics | | | | | |\n| GSM8K | 89.1 | 93.0 | 82.7 | 84.5 | 93.2 |\n| MATH | 47.4 | 50.4 | 42.5 | 42.0 | 69.0 |\n| Alignment | | | | | |\n| MT-Bench | 8.66 | 8.95 | 8.61 | 8.88 | 9.12 |\n| MixEval | 82.3 | 84.0 | 84.1 | 85.7 | 86.7 |",
+      "tavily_score": 0.7309246,
+      "found_by_query": "Qwen1.5 Alibaba benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "title": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B · Hugging Face",
+      "snippet": "##  | Claude-3.5-Sonnet-1022 | GPT-4o 0513 | DeepSeek V3 | OpenAI o1-mini | OpenAI o1-1217 | DeepSeek R1 |\n ---  ---  ---  --- |\n|  | Architecture  - | MoE  - | MoE |\n|  | # Activated Params  - | 37B  - | 37B |\n|  | # Total Params  - | 671B  - | 671B |\n| English | MMLU (Pass@1) | 88.3 | 87.2 | 88.5 | 85.2 | 91.8 | 90.8 |\n|  | MMLU-Redux (EM) | 88.9 | 88.0 | 89.1 | 86.7  92.9 |\n|  | MMLU-Pro (EM) | 78.0 | 72.6 | 75.9 | 80.3  84.0 |\n|  | DROP (3-shot F1) | 88.3 | 83.7 | 91.6 | 83.9 | 90.2 | 92.2 |\n|  | IF-Eval (Prompt Strict) | 86.5 | 84.3 | 86.1 | 84.8  83.3 |\n|  | GPQA-Diamond (Pass@1) | 65.0 | 49.9 | 59.1 | 60.0 | 75.7 | 71.5 |\n|  | SimpleQA (Correct) | 28.4 | 38.2 | 24.9 | 7.0 | 47.0 | 30.1 |\n|  | FRAMES (Acc.) | 72.5 | 80.5 | 73.3 | 76.9  82.5 | [...] # deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B · Hugging Face\n\nImage 1: Hugging Face's logoHugging Face\n\n   Models\n   Datasets\n   Spaces\n   Buckets new\n   Docs\n   Enterprise\n   Pricing\n    \n   \n  \n\n   Log In\n   Sign Up\n\n# Image 2\n\ndeepseek-ai\n\n/\n\nDeepSeek-R1-Distill-Qwen-1.5B\n\nlike 1.49k\n\nFollow\n\nImage 3DeepSeek 127k\n\nText GenerationTransformersSafetensorsqwen2conversationaltext-generation-inference\n\narxiv:2501.12948\n\nLicense:mit\n\nModel cardFiles Files and versions xetCommunity 46\n\n Deploy\n\n Use this model\n\n   DeepSeek-R1\n       1. Introduction\n\n       2. Model Summary\n\n       3. Model Downloads\n           DeepSeek-R1 Models\n           DeepSeek-R1-Distill Models\n\n       4. Evaluation Results\n           DeepSeek-R1-Evaluation\n           Distilled Model Evaluation [...] |  | FRAMES (Acc.) | 72.5 | 80.5 | 73.3 | 76.9  82.5 |\n|  | AlpacaEval2.0 (LC-winrate) | 52.0 | 51.1 | 70.0 | 57.8  87.6 |\n|  | ArenaHard (GPT-4-1106) | 85.2 | 80.4 | 85.5 | 92.0  92.3 |\n| Code | LiveCodeBench (Pass@1-COT) | 33.8 | 34.2  53.8 | 63.4 | 65.9 |\n|  | Codeforces (Percentile) | 20.3 | 23.6 | 58.7 | 93.4 | 96.6 | 96.3 |\n|  | Codeforces (Rating) | 717 | 759 | 1134 | 1820 | 2061 | 2029 |\n|  | SWE Verified (Resolved) | 50.8 | 38.8 | 42.0 | 41.6 | 48.9 | 49.2 |\n|  | Aider-Polyglot (Acc.) | 45.3 | 16.0 | 49.6 | 32.9 | 61.7 | 53.3 |\n| Math | AIME 2024 (Pass@1) | 16.0 | 9.3 | 39.2 | 63.6 | 79.2 | 79.8 |\n|  | MATH-500 (Pass@1) | 78.3 | 74.6 | 90.2 | 90.0 | 96.4 | 97.3 |\n|  | CNMO 2024 (Pass@1) | 13.1 | 10.8 | 43.2 | 67.6  78.8 |",
+      "tavily_score": 0.7050753,
+      "found_by_query": "Qwen1.5 Alibaba model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2412.15115",
+      "title": "[PDF] arXiv:2412.15115v2 [cs.CL] 3 Jan 2025",
+      "snippet": "12 Table 10: Performance comparison of 0.5B-1.5B instruction-tuned models.\nDatasets Qwen2-0.5B Qwen2.5-0.5B Qwen2-1.5B Qwen2.5-1.5B General Tasks MMLU-Pro 14.4 15.0 22.9 32.4 MMLU-redux 12.9 24.1 41.2 50.7 LiveBench 7.4 12.6 12.4 18.8 Mathematics & Science Tasks GPQA 23.7 29.8 21.2 29.8 MATH 13.9 34.4 25.3 55.2 GSM8K 40.1 49.6 61.6 73.2 Coding Tasks HumanEval 31.1 35.4 42.1 61.6 MBPP 39.7 49.6 44.2 63.2 MultiPL-E 20.8 28.5 38.5 50.4 LiveCodeBench 1.6 5.1 4.5 14.8 Alignment Tasks IFEval 14.6 27.9 29.0 42.5 Table 11: Performance Comparison on our in-house English automatic evaluation benchmark. [...] Datasets Qwen1.5-32B Gemma2-27B Yi-1.5-34B Qwen2.5-Turbo Qwen2.5-14B Qwen2.5-32B General Tasks MMLU 74.3 75.2 77.2 79.5 79.7 83.3 MMLU-pro 44.1 49.1 48.3 55.6 51.2 55.1 MMLU-redux 69.0 -74.1 77.1 76.6 82.0 BBH 66.8 74.9 76.4 76.1 78.2 84.5 ARC-C 63.6 71.4 65.6 67.8 67.3 70.4 TruthfulQA 57.4 40.1 53.9 56.3 58.4 57.8 Winogrande 81.5 59.7 84.9 81.1 81.0 82.0 Hellaswag 85.0 86.4 85.9 85.0 84.3 85.2 Mathematics & Science Tasks GPQA 30.8 34.9 37.4 41.4 32.8 48.0 Theoremqa 28.8 35.8 40.0 42.1 43.0 44.1 MATH 36.1 42.7 41.7 55.6 55.6 57.7 MMLU-stem 66.5 71.0 72.6 77.0 76.4 80.9 GSM8K 78.5 81.1 81.7 88.3 90.2 92.9 Coding Tasks HumanEval 43.3 54.9 46.3 57.3 56.7 58.5 HumanEval+ 40.2 46.3 40.2 51.2 51.2 52.4 MBPP 64.2 75.7 65.5 76.2 76.7 84.5 MBPP+ 53.9 60.2 55.4 63.0 63.2 67.2 MultiPL-E 38.5 48.0 [...] MBPP+ 27.6 33.8 37.6 49.6 33.6 49.4 MultiPL-E 16.3 18.9 27.9 33.1 17.6 41.2 Multilingual Tasks Multi-Exam 29.4 30.8 43.1 47.9 38.1 54.6 Multi-Understanding 40.4 41.0 50.7 65.1 46.8 76.6 Multi-Mathematics 7.8 13.5 21.3 37.5 18.2 48.9 Multi-Translation 14.1 15.3 23.8 25.0 26.9 29.3 2024), Gemma2-27B (Gemma Team et al., 2024), and Qwen1.5-32B (Qwen Team, 2024b). The results are shown in Table 3. The Qwen2.5-14B model demonstrates a solid performance across various tasks, particularly excelling in general tasks like MMLU and BBH, where it achieves scores of 79.7 and 78.2, outcompeting competitors of larger sizes. Meanwhile, Qwen2.5-32B, in particular, showcases exceptional capabilities, often surpassing larger models of similar model sizes. Notably, it outperforms its predecessor Qwen1.5-32B",
+      "tavily_score": 0.6607204,
+      "found_by_query": "Qwen1.5 Alibaba benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/QwenLM/Qwen",
+      "title": "GitHub - QwenLM/Qwen: The official repo of Qwen (通义千问) chat & pretrained large language model proposed by Alibaba Cloud. · GitHub",
+      "snippet": "@article{qwen, title={Qwen Technical Report}, author={Jinze Bai and Shuai Bai and Yunfei Chu and Zeyu Cui and Kai Dang and Xiaodong Deng and Yang Fan and Wenbin Ge and Yu Han and Fei Huang and Binyuan Hui and Luo Ji and Mei Li and Junyang Lin and Runji Lin and Dayiheng Liu and Gao Liu and Chengqiang Lu and Keming Lu and Jianxin Ma and Rui Men and Xingzhang Ren and Xuancheng Ren and Chuanqi Tan and Sinan Tan and Jianhong Tu and Peng Wang and Shijie Wang and Wei Wang and Shengguang Wu and Benfeng Xu and Jin Xu and An Yang and Hao Yang and Jian Yang and Shusheng Yang and Yang Yao and Bowen Yu and Hongyi Yuan and Zheng Yuan and Jianwei Zhang and Xingxuan Zhang and Yichang Zhang and Zhenru Zhang and Chang Zhou and Jingren Zhou and Xiaohuan Zhou and Tianhang Zhu}, journal={arXiv preprint",
+      "tavily_score": 0.65940565,
+      "found_by_query": "Qwen1.5 Alibaba architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "title": "Qwen/Qwen2.5-1.5B-Instruct-GGUF · Hugging Face",
+      "snippet": "`./llama-cli -m <gguf-file-path> \\\n-co -cnv -p \"You are Qwen, created by Alibaba Cloud. You are a helpful assistant.\" \\\n-fa -ngl 80 -n 512`\n\n## Evaluation & Performance\n\nDetailed evaluation results are reported in this 📑 blog.\n\nFor quantized models, the benchmark results against the original bfloat16 models can be found here\n\nFor requirements on GPU memory and the respective throughput, see results here.\n\n## Citation\n\nIf you find our work helpful, feel free to give us a cite. [...] journal={arXiv preprint arXiv:2407.10671},\nyear={2024}\n}` [...] Xuancheng Ren and Yang Fan and Yang Yao and Yichang Zhang and Yu Wan and Yunfei Chu and Yuqiong Liu and Zeyu Cui and Zhenru Zhang and Zhihao Fan},",
+      "tavily_score": 0.6429039,
+      "found_by_query": "Qwen1.5 Alibaba model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2309.16609",
+      "title": "[PDF] arXiv:2309.16609v1 [cs.CL] 28 Sep 2023",
+      "snippet": "The structure of this report is as follows: Section 2 describes our approach to pretraining and results of QWEN. Section 3 covers our methodology for alignment and reports the results of both automatic evaluation and human evaluation. Additionally, this section describes details about our efforts in building chat models capable of tool use, code interpreter, and agent. In Sections 4 and 5, we delve into specialized models of coding and math and their performance. Section 6 provides an overview of relevant related work, and Section 7 concludes this paper and points out our future work. [...] 2.3 ARCHITECTURE QWEN is designed using a modified version of the Transformer architecture. Specifically, we have adopted the recent open-source approach of training large language models, LLaMA (Touvron et al., 2023a), which is widely regarded as the top open-source LLM. Our modifications to the architecture include: 6 Table 1: Model sizes, architectures, and optimization hyper-parameters. [...] model. Despite the increase in vocabulary size, our experiments have shown that QWEN maintains its performance levels in downstream evaluation.",
+      "tavily_score": 0.6420965,
+      "found_by_query": "Qwen1.5 Alibaba architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/alibaba/Pai-Megatron-Patch/issues/147",
+      "title": "Minimum training example for Qwen 1.5 72B · Issue #147 · alibaba/Pai-Megatron-Patch · GitHub",
+      "snippet": "I see that Qwen 1 72B requires 4 A100 as described in #95\n\nThanks and 谢谢!\n\n## Metadata\n\n## Metadata\n\n### Assignees\n\n### Labels\n\n### Type\n\n### Projects\n\n### Milestone\n\n### Relationships\n\n### Development\n\n## Issue actions\n\n## Footer\n\n### Footer navigation [...] ## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# Minimum training example for Qwen 1.5 72B #147\n\n@Peter-Devine\n\n## Description\n\n@Peter-Devine\n\nHi, would you be able to share an example training script for Qwen 1.5 72B? Is it significantly different to Qwen 1?\n\nIdeally, I'd like both a script for full fine-tuning and for LoRA/QLoRA.\n\nAlso, what are the minimum requirements for training a model of this size? I.e. how many A100/A800s would we need to fine-tune Qwen 1.5 72B?\n\nI see that Qwen 1 72B requires 4 A100 as described in #95",
+      "tavily_score": 0.6407488,
+      "found_by_query": "Qwen1.5 Alibaba official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2505.09388",
+      "title": "[PDF] arXiv:2505.09388v1 [cs.CL] 14 May 2025",
+      "snippet": "In the following sections, we describe the design of the model architecture, provide details on its training procedures, present the experimental results of pre-trained and post-trained models, and finally, conclude this technical report by summarizing the key findings and outlining potential directions for future research.\n2 Architecture The Qwen3 series includes 6 dense models, namely Qwen3-0.6B, Qwen3-1.7B, Qwen3-4B, Qwen3-8B, Qwen3-14B, and Qwen3-32B, and 2 MoE models, Qwen3-30B-A3B and Qwen3-235B-A22B. The flagship model, Qwen3-235B-A22B, has a total of 235B parameters with 22B activated ones. Below, we elaborate on the architecture of the Qwen3 models.",
+      "tavily_score": 0.6102915,
+      "found_by_query": "Qwen1.5 Alibaba architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/QwenLM/qwen-code",
+      "title": "GitHub - QwenLM/qwen-code: An open-source AI agent that lives in ...",
+      "snippet": "| eslint.config.js | eslint.config.js | Merge branch 'main' into feature/arena-agent-collaboration | Feb 28, 2026 |\n| package-lock.json | package-lock.json | chore: bump version to v0.13.1 ( Co-authored-by: Qwen-Coder <qwen-coder@alibabacloud.com>\")#2716) Co-authored-by: Qwen-Coder <qwen-coder@alibabacloud.com>\") | Mar 27, 2026 |\n| package.json | package.json | chore: bump version to v0.13.1 ( Co-authored-by: Qwen-Coder <qwen-coder@alibabacloud.com>\")#2716) Co-authored-by: Qwen-Coder <qwen-coder@alibabacloud.com>\") | Mar 27, 2026 |\n| tsconfig.json | tsconfig.json | Explict imports & exports with `type` modifier (#3774)\") | Aug 25, 2025 |\n| vitest.config.ts | vitest.config.ts | feat: create draft framework for cli & sdk | Dec 4, 2025 |\n| View all files | [...] ## Configuration\n\n | Applies to all your Qwen Code sessions. Recommended for `modelProviders` and `env`. |\n| `.qwen/settings.json` | Project | Applies only when running Qwen Code in this project. Overrides user settings. |\n\nThe most commonly used top-level fields in `settings.json`:\n\n| Field | Description |\n --- |\n| `modelProviders` | Define available models per protocol (`openai`, `anthropic`, `gemini`, `vertex-ai`). |\n| `env` | Fallback environment variables (e.g. API keys). Lower priority than shell `export` and `.env` files. |\n| `security.auth.selectedType` | The protocol to use on startup (e.g. `openai`). |\n| `model.name` | The default model to use when Qwen Code starts. | [...] Open commit details failure Mar 27, 2026 070ec5b·Mar 27, 2026 ## History 4,925 Commits Open commit details  Co-authored-by: Jacob Richman <jacob314@gmail.com>\") | Aug 26, 2025 |\n| .aoneci/workflows | .aoneci/workflows | chore: fix lint errors for shell scripts and yaml files | Aug 22, 2025 |\n| .gcp | .gcp | refactor: unify sandbox configuration naming and improve telemetry co… | Feb 11, 2026 |\n| .github | .github | docs(pr-template): reorder sections for better flow: reorder sections for better flow Move \\\"Dive Deeper\\\" section after \\\"Screenshots / Video Demo\\\" to improve readability. Screenshots section is more actionable and should appear earlier in the template. Co-authored-by: Qwen-Coder <qwen-coder@alibabacloud.com>\") | Mar 20, 2026 |",
+      "tavily_score": 0.6100127,
+      "found_by_query": "Qwen1.5 Alibaba official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://github.com/QwenLM/Qwen-Agent",
+      "title": "GitHub - QwenLM/Qwen-Agent: Agent framework and applications built upon Qwen>=3.0, featuring Function Calling, MCP, Code Interpreter, RAG, Chrome extension, etc.",
+      "snippet": "function_list=tools,\n                files=files) [...] undefinedpython\nimport pprint\nimport urllib.parse\nimport json5\nfrom qwen_agent.agents import Assistant\nfrom qwen_agent.tools.base import BaseTool, register_tool\nfrom qwen_agent.utils.output_beautify import typewriter_print [...] ## Contributors 31\n\n   Image 13: @tuhahaha\n   Image 14: @JianxinMa\n   Image 15: @zhangyingerjelly\n   Image 16: @zhenruzhang\n   Image 17: @gewenbin0992\n   Image 18: @JialinWangPKU\n   Image 19: @openvino-dev-samples\n   Image 20: @eltociear\n   Image 21: @ye7love7\n   Image 22: @zhicwu\n   Image 23: @183954573\n   Image 24: @LouieYang\n   Image 25: @fyabc\n   Image 26: @lmjhh\n\n+ 17 contributors\n\n## Languages\n\n   Python 91.4%\n   TypeScript 3.1%\n   Shell 2.4%\n   CSS 1.1%\n   JavaScript 1.1%\n   MDX 0.7%\n   Other 0.2%\n\n## Footer\n\n[]( © 2026 GitHub,Inc. \n\n### Footer navigation\n\n   Terms\n   Privacy\n   Security\n   Status\n   Community\n   Docs\n   Contact\n    Manage cookies \n    Do not share my personal information \n\n You can’t perform that action at this time.",
+      "tavily_score": 0.35864556,
+      "found_by_query": "Qwen1.5 Alibaba official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    }
+  ],
+  "curation_guardrails": [
+    "Tavily results are discovery leads, not evidence.",
+    "Use DERIVES_FROM only when a primary/official source explicitly states lineage.",
+    "Use paper/report evidence for architecture, training, and benchmark claims when available.",
+    "Use official HuggingFace/GitHub only for official fallback or config evidence.",
+    "Extract exact section plus verbatim quote or exact config snippet before editing seed.json."
+  ],
+  "next_steps": [
+    "Review rank 1-4 sources and reject unofficial HuggingFace/GitHub results.",
+    "Fetch/read approved sources directly.",
+    "Extract claims into KAIG JSON only with exact source evidence.",
+    "Run python scripts/validate.py, python scripts/validate_arxiv.py, and tests."
+  ]
+}

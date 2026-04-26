@@ -1,0 +1,254 @@
+{
+  "model": "Mistral-Nemo-12B",
+  "org": "Mistral AI",
+  "generated_at": "2026-04-25T22:44:19Z",
+  "mode": "tavily_search",
+  "source_hierarchy": [
+    "primary_paper_or_technical_report",
+    "official_huggingface_model_card",
+    "official_huggingface_config",
+    "official_github_repository",
+    "discovery_only"
+  ],
+  "search_config": {
+    "search_depth": "advanced",
+    "max_results": 5,
+    "include_raw_content": false,
+    "include_domains": [
+      "arxiv.org",
+      "ar5iv.labs.arxiv.org",
+      "huggingface.co",
+      "github.com"
+    ]
+  },
+  "queries": [
+    "Mistral-Nemo-12B Mistral AI architecture paper arxiv technical report",
+    "Mistral-Nemo-12B Mistral AI model card HuggingFace config architecture",
+    "Mistral-Nemo-12B Mistral AI official GitHub repository config",
+    "Mistral-Nemo-12B Mistral AI benchmark MMLU HumanEval GSM8K table"
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/mistralai/mistral-inference/releases",
+      "title": "Releases · mistralai/mistral-inference · GitHub",
+      "snippet": "There was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n## No results found\n\n# Welcome Mistral-Nemo from Mistral 🤝 NVIDIA\n\nRead more about Mistral-Nemo here.\n\nInstall\n\n`pip install mistral-inference>=1.3.0`\n\nDownload\n\n`export NEMO_MODEL=$HOME/12B_NEMO_MODEL\nwget \nmkdir -p $NEMO_MODEL\ntar -xf mistral-nemo-instruct-v0.1.tar -C $NEMO_MODEL`\n\nChat\n\n`mistral-chat $HOME/NEMO_MODEL --instruct --max_tokens 1024`\n\nor directly in Python:\n\nFunction calling:\n\n## Summary\n\nThe Mistral-Nemo-Instruct-2407 Large Language Model (LLM) is an instruct fine-tuned version of the Mistral-Nemo-Base-2407. Trained jointly by Mistral AI and NVIDIA, it significantly outperforms existing models smaller or similar in size. [...] For more details about this model please refer to our release blog post.\n\n## Key features\n\n## Model Architecture\n\nMistral Nemo is a transformer model, with the following architecture choices:\n\n## Metrics\n\n### Main Benchmarks\n\n| Benchmark | Score |\n --- |\n| HellaSwag (0-shot) | 83.5% |\n| Winogrande (0-shot) | 76.8% |\n| OpenBookQA (0-shot) | 60.6% |\n| CommonSenseQA (0-shot) | 70.4% |\n| TruthfulQA (0-shot) | 50.3% |\n| MMLU (5-shot) | 68.0% |\n| TriviaQA (5-shot) | 73.8% |\n| NaturalQuestions (5-shot) | 31.2% |\n\n### Multilingual Benchmarks (MMLU)\n\n| Language | Score |\n --- |\n| French | 62.3% |\n| German | 62.7% |\n| Spanish | 64.6% |\n| Italian | 61.3% |\n| Portuguese | 63.3% |\n| Russian | 59.2% |\n| Chinese | 59.0% |\n| Japanese | 59.0% |\n\n## What's Changed\n\nFull Changelog: v1.2.0...v1.3.0 [...] E.g. Try out something like:\n\n`Text prompt: What can you see on the following picture?\n[You can input zero, one or more images now.]\nImage path or url [Leave empty and press enter to finish image input]: \nImage path or url [Leave empty and press enter to finish image input]:\nI see a black dog lying on a wooden surface. The dog appears to be looking up, and its eyes are clearly visible.`\n\nPython:\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n## v1.3.0 Mistral-Nemo\n\n@patrickvonplaten\n`21790d6`\n\n# Choose a tag to compare\n\n## Sorry, something went wrong.\n\n## Sorry, something went wrong.\n\n## Sorry, something went wrong.\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.",
+      "tavily_score": 0.6811549,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/mistralai/mistral-inference",
+      "title": "GitHub - mistralai/mistral-inference: Official inference library for Mistral models · GitHub",
+      "snippet": "## Usage\n\nThe following sections give an overview of how to run the model from the Command-line interface (CLI) or directly within Python.\n\n### CLI\n\nTo test that a model works in your setup, you can run the `mistral-demo` command.\nE.g. the 12B Mistral-Nemo model can be tested on a single GPU as follows:\n\n`mistral-demo`\n\nLarge models, such 8x7B and 8x22B have to be run in a multi-GPU setup.\nFor these models, you can use the following command:\n\nNote: Change `--nproc-per-node` to more GPUs if available.\n\n`--nproc-per-node`\n\nTo interactively chat with the models, you can make use of the `mistral-chat` command.\n\n`mistral-chat`\n\nFor large models, you can make use of `torchrun`.\n\n`torchrun`\n\nNote: Change `--nproc-per-node` to more GPUs if necessary (e.g. for 8x22B).\n\n`--nproc-per-node` [...] ## Model download\n\n### Direct links\n\n| Name | Download | md5sum |\n --- \n| 7B Instruct |  | `80b71fcb6416085bcb4efad86dfb4d52` |\n| 8x7B Instruct |  (Updated model coming soon!) | `8e2d3930145dc43d3084396f49d38a3f` |\n| 8x22 Instruct |  | `471a02a6902706a2f1e44a693813855b` |\n| 7B Base |  | `0663b293810d7571dad25dae2f2a5806` |\n| 8x7B | Updated model coming soon! \n| 8x22B |  | `a2fa75117174f87d1197e3a4eb50371a` |\n| Codestral 22B |  | `1ea95d474a1d374b1d1b20a8e0159de3` |\n| Mathstral 7B |  | `5f05443e94489c261462794b1016f10b` |\n| Codestral-Mamba 7B |  | `d3993e4024d1395910c55db0d11db163` |\n| Nemo Base |  | `c5d079ac4b55fc1ae35f51f0a3c0eb83` |\n| Nemo Instruct |  | `296fbdf911cb88e6f0be74cd04827fe7` |\n| Mistral Large 2 |  | `fc602155f9e39151fba81fcaab2fa7c4` | [...] Blog 7B:   \nBlog 8x7B:   \nBlog 8x22B:   \nBlog Codestral 22B:    \nBlog Codestral Mamba 7B:    \nBlog Mathstral 7B:    \nBlog Nemo:    \nBlog Mistral Large 2:    \nBlog Pixtral 12B: \nBlog Mistral Small 3.1: \n\nDiscord:   \nDocumentation:   \nGuardrailing: \n\n## Installation\n\nNote: You will use a GPU to install `mistral-inference`, as it currently requires `xformers` to be installed and `xformers` itself needs a GPU for installation.\n\n`mistral-inference`\n`xformers`\n`xformers`\n\n### PyPI\n\n`pip install mistral-inference`\n\n### Local\n\n`cd $HOME && git clone \ncd $HOME/mistral-inference && poetry install .`\n\n## Model download\n\n### Direct links",
+      "tavily_score": 0.6745014,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2406.12644?",
+      "title": "[PDF] arXiv:2406.12644v4 [cs.CL] 12 Dec 2024",
+      "snippet": "baseline performance. Mistral-Nemo 12B demonstrated the most substantial MMLU enhancement (+21.8%), while Claude 3.5 Son-net achieved a consistent improvement of 3.5%. In mathematical reasoning, assessed through GSM8k, the results revealed a corre-lation with the model scale. Larger models like GPT-4 and Claude 3.5 Sonnet showed modest gains (+4.4% and +1.3% respectively), while smaller models exhibited more variable performance. The HumanEval benchmark, which assesses code generation capabilities, revealed the most dramatic improvements across all models. Mis-tral 7B achieved an exception 62.5% improvement in HumanEval scores, followed by Mistral-Nemo 12B with an impressive 51.4% improvement, and Gemma-2 9B with a 50.8% enhancement. The results suggest that HPF enhances performance on [...] 4.2 Results on Standard Benchmarks: MMLU, GSM8K, and Humaneval The evaluation of HPF effectiveness as shown in Figure 4 spans three standard benchmarks: MMLU, GSM8k, and HumanEval. On the MMLU benchmark, which tests general knowledge across mul-tiple domains, all models showed notable improvements over their MMLU GSM8k HumanEval Benchmarks GPT-4o Claude 3.5 Sonnet Mistral Nemo 12B Gemma 2 9B Llama 3 8B Gemma 7B Mistral 7B Models 2.9 4.4 4.8 3.5 1.3 8.0 21.8 -1.7 51.4 16.0 22.7 50.8 15.9 5.6 39.6 19.0 -18.5 46.7 19.0 -5.2 62.5 Performance Improvement with HPT (%) 10 0 10 20 30 40 50 60 Difference (%) Figure 4: Performance Comparison of HPT-based Evaluation vs. [...] DATASETS MMLU GSM8k BoolQ CSQA Models HPI Accuracy HPI Accuracy HPI Accuracy HPI Accuracy GPT-4o 1.81 91.61 1.71 96.43 1.32 96.82 1.65 92.54 Claude 3.5 Sonnet 1.84 92.16 1.35 97.72 1.20 99.81 2.01 86.15 Mistral-Nemo 12B 2.45 89.75 3.01 86.80 1.75 99.87 2.06 90.17 Gemma-2 9B 2.34 87.28 2.17 91.28 1.30 98.28 1.94 88.86 Llama-3 8B 2.84 82.63 2.34 86.20 1.37 99.30 2.43 84.76 Gemma 7B 2.93 83.31 6.70 27.88 1.45 99.42 2.50 83.78 Mistral 7B 2.89 81.45 5.11 46.93 1.41 98.07 2.49 82.06 7B and Gemma 7B. The high HPI values for Gemma 7B and Mistral 7B indicate that none of the five prompting strategies in HPF posed significant cognitive challenges for these LLMs, i.e more cognitively demanding prompting strategies are needed, highlighting a limitation of the HPF. As shown in Table 2, Claude 3.5",
+      "tavily_score": 0.8861155,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2406.12644v5",
+      "title": "Hierarchical Prompting Taxonomy: A Universal Evaluation Framework for Large Language Models Aligned with Human Cognitive Principles",
+      "snippet": "The evaluation of HPF effectiveness as shown in Figure 4 spans three standard benchmarks: MMLU, GSM8k, and HumanEval. On the MMLU benchmark, which tests general knowledge across multiple domains, all models showed notable improvements over their baseline performance. Mistral-Nemo 12B demonstrated the most substantial MMLU enhancement (+21.8%), while Claude 3.5 Sonnet achieved a consistent improvement of 3.5%. In mathematical reasoning, assessed through GSM8k, the results revealed a correlation with the model scale. Larger models like GPT-4 and Claude 3.5 Sonnet showed modest gains (+4.4% and +1.3% respectively), while smaller models exhibited more variable performance. The HumanEval benchmark, which assesses code generation capabilities, revealed the most dramatic improvements across all [...] | DATASETS | MMLU | | GSM8k | | BoolQ | | CSQA | |\n ---  ---  ---  --- \n| Models | HPI | Accuracy | HPI | Accuracy | HPI | Accuracy | HPI | Accuracy |\n| GPT-4o | 1.81 | 91.61 | 1.71 | 96.43 | 1.32 | 96.82 | 1.65 | 92.54 |\n| Claude 3.5 Sonnet | 1.84 | 92.16 | 1.35 | 97.72 | 1.20 | 99.81 | 2.01 | 86.15 |\n| Mistral-Nemo 12B | 2.45 | 89.75 | 3.01 | 86.80 | 1.75 | 99.87 | 2.06 | 90.17 |\n| Gemma-2 9B | 2.34 | 87.28 | 2.17 | 91.28 | 1.30 | 98.28 | 1.94 | 88.86 |\n| Llama-3 8B | 2.84 | 82.63 | 2.34 | 86.20 | 1.37 | 99.30 | 2.43 | 84.76 |\n| Gemma 7B | 2.93 | 83.31 | 6.70 | 27.88 | 1.45 | 99.42 | 2.50 | 83.78 |\n| Mistral 7B | 2.89 | 81.45 | 5.11 | 46.93 | 1.41 | 98.07 | 2.49 | 82.06 | [...] revealed the most dramatic improvements across all models. Mistral 7B achieved an exception 62.5% improvement in HumanEval scores, followed by Mistral-Nemo 12B with an impressive 51.4% improvement, and Gemma-2 9B with a 50.8% enhancement. The results suggest that HPF enhances performance on all benchmarks for the majority of SLMs and achieves similar performance to LLMs such as GPT-4o and Claude 3.5 Sonnet, thereby addressing RQ1, its impact is particularly pronounced in programming tasks, suggesting that the technique may be especially valuable for enhancing code-related capabilities.",
+      "tavily_score": 0.82425016,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Mistral-Nemo-12B-Instruct-ONNX-INT4",
+      "title": "nvidia/Mistral-Nemo-12B-Instruct-ONNX-INT4 · Hugging Face",
+      "snippet": "Mistral NeMo 12B Blogpost\n\n### Model Architecture:\n\nMistral NeMo, a 12B model built in collaboration with NVIDIA. Mistral NeMo offers a large context window of up to 128k tokens. Its reasoning, world knowledge, and coding accuracy are state-of-the-art in its size category. As it relies on standard architecture, Mistral NeMo is easy to use as a drop-in replacement in any system using Mistral 7B.\n\nArchitecture Type: Transformer\n\nNetwork Architecture: Mistral\n\nInput\n\nInput Type: Text\n\nInput Format: String\n\nInput Parameters: 1D\n\nOther Properties Related to Input: max\\_tokens, temperature, top\\_p, stop, frequency\\_penalty, presence\\_penalty, seed\n\nOutput\n\nOutput Type: Text\n\nOutput Format: String\n\nOutput Parameters: 1D\n\n## Software Integration: [...] ### Third-Party Community Consideration\n\nThis model is not owned or developed by NVIDIA. This model has been developed and built to a third-party’s requirements for this application and use case; See link to Non-NVIDIA Mistral-Nemo-12B-Instruct Model Card\n\n### License/Terms of Use:\n\nGOVERNING TERMS: Use of this model is governed by the NVIDIA Open Model License Agreement (found at  ). ADDITIONAL INFORMATION: Apache License, Version 2.0 (found at  ).\n\n### Reference(s):\n\nMistral NeMo 12B Blogpost\n\n### Model Architecture: [...] Output Parameters: 1D\n\n## Software Integration:\n\nSupported Hardware Platform(s):  Nvidia Ampere and newer GPUs. 6GB or higher VRAM GPUs are recommended. Higher VRAM may be required for larger context length use cases.\n\nSupported Operating System(s):  Windows\n\n## Model Version(s):  1.0\n\n## Training, Testing, and Evaluation Datasets:\n\nRefer to Mistral-Nemo-12B-Instruct Model Card for the details.\n\n### Evaluation Dataset:\n\nLink: \n\nData Collection Method by dataset  - Unknown\n\nLabeling Method by dataset  - Not Applicable\n\n## Evaluation Results:\n\nMMLU (5# shots):\n\nWith GenAI ORT->DML backend, we got below accuracy numbers on a desktop RTX 4090 GPU system.\n\n\"overall\\_accuracy\": 66.74\n\nTest configuration:\n\nGPU: RTX 4090.\n\nWindows 11: 23H2\n\nNVIDIA Graphics driver: R565 or higher\n\n## Inference:",
+      "tavily_score": 0.8190992,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://huggingface.co/dphn/dolphin-2.9.3-mistral-nemo-12b-gguf",
+      "title": "dphn/dolphin-2.9.3-mistral-nemo-12b-gguf - Hugging Face",
+      "snippet": "- model.layers.31.self_attn.k_proj\n- model.layers.35.self_attn.k_proj\n- model.layers.39.self_attn.k_proj\n- model.layers.22.self_attn.k_proj\n- model.layers.24.self_attn.k_proj\n- model.layers.21.self_attn.k_proj\n- model.layers.28.self_attn.k_proj\n- model.layers.23.self_attn.k_proj\n- model.layers.36.self_attn.k_proj\n- model.layers.20.self_attn.k_proj\n- model.layers.37.self_attn.k_proj\n- model.layers.29.self_attn.k_proj\n- model.layers.32.self_attn.k_proj\n- model.layers.16.self_attn.k_proj\n- model.layers.18.self_attn.k_proj\n# self_attn.o_proj layers\n- model.layers.7.self_attn.o_proj\n- model.layers.6.self_attn.o_proj\n- model.layers.9.self_attn.o_proj\n- model.layers.5.self_attn.o_proj\n- model.layers.27.self_attn.o_proj\n- model.layers.26.self_attn.o_proj\n- model.layers.4.self_attn.o_proj [...] - model.layers.6.mlp.up_proj\n- model.layers.2.mlp.up_proj\n- model.layers.5.mlp.up_proj\n- model.layers.8.mlp.up_proj\n- model.layers.10.mlp.up_proj\n- model.layers.9.mlp.up_proj\n- model.layers.7.mlp.up_proj\n- model.layers.0.mlp.up_proj\n- model.layers.17.mlp.up_proj\n- model.layers.15.mlp.up_proj\n- model.layers.22.mlp.up_proj\n- model.layers.18.mlp.up_proj\n- model.layers.16.mlp.up_proj\n- model.layers.11.mlp.up_proj\n- model.layers.21.mlp.up_proj\n- model.layers.23.mlp.up_proj\n- model.layers.20.mlp.up_proj\n- model.layers.27.mlp.up_proj\n# self_attn.k_proj layers\n- model.layers.30.self_attn.k_proj\n- model.layers.27.self_attn.k_proj\n- model.layers.25.self_attn.k_proj\n- model.layers.33.self_attn.k_proj\n- model.layers.26.self_attn.k_proj\n- model.layers.31.self_attn.k_proj [...] - model.layers.4.self_attn.o_proj\n- model.layers.31.self_attn.o_proj\n- model.layers.8.self_attn.o_proj\n- model.layers.16.self_attn.o_proj\n- model.layers.3.self_attn.o_proj\n- model.layers.10.self_attn.o_proj\n- model.layers.18.self_attn.o_proj\n- model.layers.33.self_attn.o_proj\n- model.layers.17.self_attn.o_proj\n- model.layers.32.self_attn.o_proj\n- model.layers.30.self_attn.o_proj\n- model.layers.2.self_attn.o_proj\n- model.layers.15.self_attn.o_proj\n- model.layers.11.self_attn.o_proj\n# self_attn.q_proj layers\n- model.layers.14.self_attn.q_proj\n- model.layers.11.self_attn.q_proj\n- model.layers.15.self_attn.q_proj\n- model.layers.9.self_attn.q_proj\n- model.layers.8.self_attn.q_proj\n- model.layers.18.self_attn.q_proj\n- model.layers.12.self_attn.q_proj\n- model.layers.13.self_attn.q_proj",
+      "tavily_score": 0.7420672,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://huggingface.co/EasierAI/Mistral-NeMo-12B",
+      "title": "EasierAI/Mistral-NeMo-12B · Hugging Face",
+      "snippet": "| Mistral-Nemo-Instruct-2407-Q4\\_0.gguf | Q4\\_0 | 7.09GB | false | Legacy format, generally not worth using over similarly sized formats |\n| Mistral-Nemo-Instruct-2407-Q4\\_0\\_8\\_8.gguf | Q4\\_0\\_8\\_8 | 7.07GB | false | Optimized for ARM inference. Requires 'sve' support (see link below). Don't use on Mac or Windows. |\n| Mistral-Nemo-Instruct-2407-Q4\\_0\\_4\\_8.gguf | Q4\\_0\\_4\\_8 | 7.07GB | false | Optimized for ARM inference. Requires 'i8mm' support (see link below). Don't use on Mac or Windows. |\n| Mistral-Nemo-Instruct-2407-Q4\\_0\\_4\\_4.gguf | Q4\\_0\\_4\\_4 | 7.07GB | false | Optimized for ARM inference. Should work well on all ARM chips, pick this if you're unsure. Don't use on Mac or Windows. | [...] | Mistral-Nemo-Instruct-2407-IQ4\\_XS.gguf | IQ4\\_XS | 6.74GB | false | Decent quality, smaller than Q4\\_K\\_S with similar performance, recommended. |\n| Mistral-Nemo-Instruct-2407-Q3\\_K\\_L.gguf | Q3\\_K\\_L | 6.56GB | false | Lower quality but usable, good for low RAM availability. |\n| Mistral-Nemo-Instruct-2407-Q3\\_K\\_M.gguf | Q3\\_K\\_M | 6.08GB | false | Low quality. |\n| Mistral-Nemo-Instruct-2407-IQ3\\_M.gguf | IQ3\\_M | 5.72GB | false | Medium-low quality, new method with decent performance comparable to Q3\\_K\\_M. |\n| Mistral-Nemo-Instruct-2407-Q3\\_K\\_S.gguf | Q3\\_K\\_S | 5.53GB | false | Low quality, not recommended. |\n| Mistral-Nemo-Instruct-2407-Q2\\_K\\_L.gguf | Q2\\_K\\_L | 5.45GB | false | Uses Q8\\_0 for embed and output weights. Very low quality but surprisingly usable. | [...] | Mistral-Nemo-Instruct-2407-Q5\\_K\\_M.gguf | Q5\\_K\\_M | 8.73GB | false | High quality, recommended. |\n| Mistral-Nemo-Instruct-2407-Q5\\_K\\_S.gguf | Q5\\_K\\_S | 8.52GB | false | High quality, recommended. |\n| Mistral-Nemo-Instruct-2407-Q4\\_K\\_L.gguf | Q4\\_K\\_L | 7.98GB | false | Uses Q8\\_0 for embed and output weights. Good quality, recommended. |\n| Mistral-Nemo-Instruct-2407-Q4\\_K\\_M.gguf | Q4\\_K\\_M | 7.48GB | false | Good quality, default size for must use cases, recommended. |\n| Mistral-Nemo-Instruct-2407-Q3\\_K\\_XL.gguf | Q3\\_K\\_XL | 7.15GB | false | Uses Q8\\_0 for embed and output weights. Lower quality but usable, good for low RAM availability. |\n| Mistral-Nemo-Instruct-2407-Q4\\_K\\_S.gguf | Q4\\_K\\_S | 7.12GB | false | Slightly lower quality with more space savings, recommended. |",
+      "tavily_score": 0.74161834,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://huggingface.co/mradermacher/mistral-nemo-storywriter-12b-241015-i1-GGUF",
+      "title": "mradermacher/mistral-nemo-storywriter-12b-241015-i1-GGUF · Hugging Face",
+      "snippet": "| GGUF | i1-IQ4\\_NL | 7.2 | prefer IQ4\\_XS |\n| GGUF | i1-Q4\\_K\\_S | 7.2 | optimal size/speed/quality |\n| GGUF | i1-Q4\\_K\\_M | 7.6 | fast, recommended |\n| GGUF | i1-Q4\\_1 | 7.9 |  |\n| GGUF | i1-Q5\\_K\\_S | 8.6 |  |\n| GGUF | i1-Q5\\_K\\_M | 8.8 |  |\n| GGUF | i1-Q6\\_K | 10.2 | practically like static Q6\\_K | [...] | Link | Type | Size/GB | Notes |\n ---  --- |\n| GGUF | i1-IQ1\\_S | 3.1 | for the desperate |\n| GGUF | i1-IQ1\\_M | 3.3 | mostly desperate |\n| GGUF | i1-IQ2\\_XXS | 3.7 |  |\n| GGUF | i1-IQ2\\_XS | 4.0 |  |\n| GGUF | i1-IQ2\\_S | 4.2 |  |\n| GGUF | i1-IQ2\\_M | 4.5 |  |\n| GGUF | i1-Q2\\_K\\_S | 4.6 | very low quality |\n| GGUF | i1-Q2\\_K | 4.9 | IQ3\\_XXS probably better |\n| GGUF | i1-IQ3\\_XXS | 5.0 | lower quality |\n| GGUF | i1-IQ3\\_XS | 5.4 |  |\n| GGUF | i1-Q3\\_K\\_S | 5.6 | IQ3\\_XS probably better |\n| GGUF | i1-IQ3\\_S | 5.7 | beats Q3\\_K\\ |\n| GGUF | i1-IQ3\\_M | 5.8 |  |\n| GGUF | i1-Q3\\_K\\_M | 6.2 | IQ3\\_S probably better |\n| GGUF | i1-Q3\\_K\\_L | 6.7 | IQ3\\_M probably better |\n| GGUF | i1-IQ4\\_XS | 6.8 |  |\n| GGUF | i1-Q4\\_0 | 7.2 | fast, low quality |\n| GGUF | i1-IQ4\\_NL | 7.2 | prefer IQ4\\_XS |",
+      "tavily_score": 0.72042775,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm/issues/33684",
+      "title": "[Usage]: Mistral-Nemo-12B function calls returned in content instead of tool_calls · Issue #33684 · vllm-project/vllm · GitHub",
+      "snippet": "NCCL\\_VERSION=2.21.5-1  \nNVIDIA\\_DRIVER\\_CAPABILITIES=compute,display,graphics,utility,video  \nNVIDIA\\_PRODUCT\\_NAME=CUDA  \nCUDA\\_VERSION=12.4.1  \nLD\\_LIBRARY\\_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64  \nNCCL\\_CUMEM\\_ENABLE=0  \nPYTORCH\\_NVML\\_BASED\\_CUDA\\_CHECK=1  \nTORCHINDUCTOR\\_COMPILE\\_THREADS=1  \nTORCHINDUCTOR\\_CACHE\\_DIR=/tmp/torchinductor\\_root  \nVLLM\\_WORKER\\_MULTIPROC\\_METHOD=spawn  \nCUDA\\_MODULE\\_LOADING=LAZY [...] # ============================== CUDA / GPU Info\n\nIs CUDA available : True  \nCUDA runtime version : 12.4.131  \nCUDA\\_MODULE\\_LOADING set to : LAZY  \nGPU models and configuration : GPU 0: NVIDIA A100-SXM4-80GB  \nNvidia driver version : 565.57.01  \ncuDNN version : Could not collect  \nHIP runtime version : N/A  \nMIOpen runtime version : N/A  \nIs XNNPACK available : True\n\n# ============================== CPU Info [...] Architecture: x86\\_64  \nCPU op-mode(s): 32-bit, 64-bit  \nAddress sizes: 43 bits physical, 48 bits virtual  \nByte Order: Little Endian  \nCPU(s): 128  \nOn-line CPU(s) list: 0-127  \nVendor ID: AuthenticAMD  \nModel name: AMD EPYC 7742 64-Core Processor  \nCPU family: 23  \nModel: 49  \nThread(s) per core: 1  \nCore(s) per socket: 64  \nSocket(s): 2  \nStepping: 0  \nFrequency boost: enabled  \nCPU max MHz: 2250.0000  \nCPU min MHz: 1500.0000  \nBogoMIPS: 4491.66",
+      "tavily_score": 0.69573146,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://github.com/SkkJodhpur/Mistral-Nemo-12b-Unsloth-2x-faster-finetuning-by-skk",
+      "title": "GitHub - SkkJodhpur/Mistral-Nemo-12b-Unsloth-2x-faster-finetuning-by-skk: The Mistral-Nemo-12b model has been fine-tuned for text generation tasks. This fine-tuning was performed using the Unsloth optimization framework, which significantly accelerates the training process, achieving a 2x faster fine-tuning time compared to conventional methods. · GitHub",
+      "snippet": "## History\n\n## Repository files navigation\n\n|  |  |\n --- |\n| base\\_model | unsloth/mistral-nemo-base-2407-bnb-4bit |\n| language | |  |  | en | |\n| license | apache-2.0 |\n| tags | |  |  |  |  |  |  ---  ---  | text-generation-inference | transformers | unsloth | mistral | trl | |\n\n|  |\n\n| en |\n\n|  |  |  |  |  |\n ---  --- \n| text-generation-inference | transformers | unsloth | mistral | trl |\n\n# Mistral-Nemo-12b-Unsloth-2x-Faster-Finetuning\n\n# Model Overview: [...] # Model Overview:\n\nModel Description\nThe Mistral-Nemo-12b model has been fine-tuned for text generation tasks. This fine-tuning was performed using the Unsloth optimization framework, which significantly accelerates the training process, achieving a 2x faster fine-tuning time compared to conventional methods. The model leverages the robust capabilities of Huggingface's TRL library, enhancing its performance in generating high-quality text.\n\nFeatures\nLanguage: English\nCapabilities: Text generation, transformers-based inference\nFine-tuning Details: The fine-tuning process was focused on improving inference speed and maintaining or enhancing the quality of the generated text.\n\nThis mistral model was trained 2x faster with Unsloth and Huggingface's TRL library.\n\n[](\n\n## About [...] ## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# SkkJodhpur/Mistral-Nemo-12b-Unsloth-2x-faster-finetuning-by-skk\n\n## Folders and files\n\n| Name | | Name | Last commit message | Last commit date |\n ---  --- \n| Latest commit   History2 Commits   2 Commits | | |\n| .gitattributes | | .gitattributes |  |  |\n| README.md | | README.md |  |  |\n| app.py | | app.py |  |  |\n| gitattributes | | gitattributes |  |  |\n| requirements.txt | | requirements.txt |  |  |\n| View all files | | |\n\n## Latest commit\n\n## History\n\n## Repository files navigation",
+      "tavily_score": 0.6954834,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2603.15699",
+      "title": "[PDF] Investigating Time as a Proxy for Energy Consumption of LLMs - arXiv",
+      "snippet": "NVIDIA, “Mistral ai and nvidia unveil mistral nemo 12b,” \nnvidia.com/blog/mistral-nvidia-ai-model/, 2024, accessed: 2025-10-29.\n ——, “Nvidia blackwell sets new standard for gen ai in mlperf inference v4.1,”  mlperf-inference-benchmark-blackwell/, 2024, accessed: 2025-10-29.\n Amazon Web Services, “Mistral ai models now available on amazon bedrock,”  mistral-ai-models-now-available-on-amazon-bedrock/, 2024, accessed: 2025-10-29.\n NVIDIA, “Nvidia a100 tensor core gpu architecture,” NVIDIA Corporation, Tech.\nRep., 2020.\n[Online].\nAvail-able:  nvidia-ampere-architecture-whitepaper.pdf [...] Public sources do not disclose the exact GPU fleet serving Mistral APIs. However, Mistral reports training on H100 GPUs , and MLPerf v4.1 shows H100/H200-class acceler-ators dominate datacenter LLM inference . Since Mistral models are offered via major clouds , H100/H200-class GPUs are most likely used for API-hosted deployments.\nC. Local LLM Initialization The evaluated models, Mistral-7B-v0.3 and Mistral-NeMo-Instruct-2407 (12B), are executed in FP16 precision with TF32 acceleration on Ampere and Hopper GPUs, using device-map=”auto” for balanced memory allocation. KV-caching and left-padding are applied to optimize batch consistency and reduce redundant computation. [...] Mistral, “Mistral nemo,” 2024. [Online]. Available:  news/mistral-nemo  C. White, S. Dooley, M. Roberts, A. Pal, B. Feuer, S. Jain, R. Shwartz-Ziv, N. Jain, K. Saifullah, S. Dey et al., “Livebench: A challenging, contamination-limited llm benchmark,” arXiv preprint arXiv:2406.19314, 2024.\n D.\nPatterson, J.\nGonzalez, Q.\nLe, C.\nLiang, L.-M.\nMunguia, D. Rothchild, D. So, M. Texier, and J. Dean, “Carbon emissions and large neural network training,” arXiv preprint arXiv:2104.10350, 2021.\n P. Henderson, J. Hu, J. Romoff, E. Brunskill, D. Jurafsky, and J. Pineau, “Towards the systematic reporting of the energy and carbon footprints of machine learning,” Journal of Machine Learning Research, vol. 21, no. 248, pp. 1–43, 2020.",
+      "tavily_score": 0.6899958,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407",
+      "title": "mistralai/Mistral-Nemo-Instruct-2407 - Hugging Face",
+      "snippet": "Hugging Face's logo\n\n# mistralai / Mistral-Nemo-Instruct-2407 like 1.67k Follow Mistral AI\\_ 16.9k\n\n`transformers`\n\n# Model Card for Mistral-Nemo-Instruct-2407\n\nThe Mistral-Nemo-Instruct-2407 Large Language Model (LLM) is an instruct fine-tuned version of the Mistral-Nemo-Base-2407. Trained jointly by Mistral AI and NVIDIA, it significantly outperforms existing models smaller or similar in size.\n\nFor more details about this model please refer to our release blog post.\n\n## Key features\n\n## Model Architecture\n\nMistral Nemo is a transformer model, with the following architecture choices:\n\n## Metrics\n\n### Main Benchmarks [...] `from mistral_common.protocol.instruct.tool_calls import Function, Tool\nfrom mistral_inference.transformer import Transformer\nfrom mistral_inference.generate import generate\nfrom mistral_common.tokens.tokenizers.mistral import MistralTokenizer\nfrom mistral_common.protocol.instruct.messages import UserMessage\nfrom mistral_common.protocol.instruct.request import ChatCompletionRequest\ntokenizer = MistralTokenizer.from_file(f\"{mistral_models_path}/tekken.json\")\nmodel = Transformer.from_folder(mistral_models_path)\ncompletion_request = ChatCompletionRequest(\ntools=[\nTool(\nfunction=Function(\nname=\"get_current_weather\",\ndescription=\"Get the current weather\",\nparameters={\n\"type\": \"object\",\n\"properties\": {\n\"location\": {\n\"type\": \"string\",\n\"description\": \"The city and state, e.g. San Francisco, CA\", [...] Note that, for reasons of space, this example does not show a complete cycle of calling a tool and adding the tool call and tool\nresults to the chat history so that the model can use them in its next generation. For a full tool calling example, please\nsee the function calling guide,\nand note that Mistral does use tool call IDs, so these must be included in your tool calls and tool results. They should be\nexactly 9 alphanumeric characters.\n\nUnlike previous Mistral models, Mistral Nemo requires smaller temperatures. We recommend to use a temperature of 0.3.\n\n## Limitations",
+      "tavily_score": 0.6641271,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://arxiv.org/html/2604.09952v1",
+      "title": "1 Introduction - arXiv",
+      "snippet": "We finetuned a few variants of Mistral, Phi3 and GPT-4o-mini with the dataset consisting of 68000 instances of NL queries and the respective DSL flows, in which each instance has up to 3 or 5 RAG examples. The variants of Mistral included Mistral-7B-instruct-v0.2 and Mistral-Nemo-12B, which were compared to the performance of the Codex model finetuned with the same data, without few-shot examples. We assessed the performance of models finetuned with 3 or 5 few-shot examples retrieved based on NL query similarity, from the train data (Table 1). The analysis of performance showed that usage of 3 or 5 few-shot examples in training did not show a difference in similarity score or parse rate, but using few-shot examples during inference was shown to confer a slight performance advantage. We [...] We finetuned the initial model, OpenAI’s Code Cushman 2 (Codex), with the dataset containing around 68000 instances, using the GPT-RAG model as a baseline for performance comparison Bassamzadeh & Methani (2024). A few variants of Mistral (Mistral7B, Mistral NeMo), Phi (1.5, 2) and GPT4o-Mini were finetuned with the full-sized training dataset (68K) containing natural language queries and the corresponding DSL Jiang et al. (2023); Mistral AI and NVIDIA (2024); Li et al. (2023a); Research (2023); OpenAI (2024). This dataset contained 23000 instances enriched for signal boosting as explained in Data generation. The models were trained on 8 nodes of standard ND96asr\\_v4 machines, the same setup was used at inference time. The models were finetuned with LoRA (dropout=0.1), using Adam optimizer [...] finetuned with LoRA (dropout=0.1), using Adam optimizer and learning rate set to 0.0001. While hot-swapping LoRA adapters at runtime has negative impact on latency, we implement Punica to limit the impact to 2ms per output token Chen et al. (2023). Deepspeed was used to improve training efficiency Rasley et al. (2020). The Mistral models were used under Apache 2.0 license, Phi models under MIT license and GPT models from openAI under a commercial license.",
+      "tavily_score": 0.6628188,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://www.arxiv.org/pdf/2502.14561v1",
+      "title": "[PDF] arXiv:2502.14561v1 [cs.CL] 20 Feb 2025",
+      "snippet": "SP2 Multiple-Choice Inline 0.0 78.20 76.78 77.38 79.58 19 Mistral Nemo – 12B Few-shot SP1 Simple Inline 0.0 79.29 75.90 77.33 79.26 20 Mistral Nemo – 12B Few-shot SP1 Multiple-Choice Inline 0.0 76.80 78.55 77.30 78.45 ACL-ARC 1 Qwen 2.5 – 14B Few-shot SP3 Multiple-Choice Roles 1.0 60.88 65.36 61.04 66.91 2 Qwen 2.5 – 14B Few-shot SP3 Multiple-Choice Roles 0.0 59.75 64.49 60.24 65.47 3 Qwen 2.5 – 14B Few-shot SP3 Multiple-Choice Roles 0.2 59.66 64.49 60.07 65.47 4 Qwen 2.5 – 14B one-shot SP3 Multiple-Choice Roles 0.5 64.87 57.80 60.02 66.19 5 Qwen 2.5 – 14B one-shot SP3 Multiple-Choice Roles 1.0 64.32 58.44 59.83 66.91 6 Qwen 2.5 – 14B Many-shot SP3 Multiple-Choice Inline 0.0 63.34 62.35 59.75 66.91 7 Qwen 2.5 – 14B one-shot SP3 Multiple-Choice Roles 0.0 64.49 57.16 59.55 65.47 8 Qwen 2.5 [...] Dataset Model PM SP QT EM T F1-Score SciCite Qwen 2.5 – 14B Few-shot SP3 Multiple-Choice Roles 0.5 78.33 Mistral Nemo – 12B Few-shot SP2 Multiple-Choice Inline 0.0 77.38 Gemma 2 – 27B Few-shot SP3 Multiple-Choice Roles 0.2 76.16 Gemma 2 – 9B Few-shot SP3 Multiple-Choice Roles 0.2 74.97 Phi 3 Medium – 14B Many-shot SP3 Multiple-Choice Roles 0.2 74.67 LLaMA 3 – 8B Many-shot SP1 Multiple-Choice Roles 0.0 74.39 Qwen 2 – 7B Few-shot SP2 Simple Roles 0.2 72.89 LLaMA 3.1 – 8B Few-shot SP1 Simple Roles 0.0 72.46 Gemma 2 - 2B Many-shot SP3 Multiple-Choice Roles 0.5 68.79 Phi 3.5 Mini – 3.8B One-shot SP3 Multiple-Choice Roles 0.2 68.25 LLaMA 3.2 - 3B Many-shot SP3 Multiple-Choice Roles 0.2 67.99 LLaMA 3.2 - 1B Few-shot SP1 Simple Roles 0.2 45.44 ACL-ARC Qwen 2.5 – 14B Few-shot SP3 Multiple-Choice [...] 45.44 ACL-ARC Qwen 2.5 – 14B Few-shot SP3 Multiple-Choice Roles 1.0 61.04 Gemma 2 – 9B Few-shot SP3 Multiple-Choice Roles 1.0 57.19 Gemma 2 – 27B One-shot SP3 Multiple-Choice Roles 1.0 57.00 Mistral Nemo – 12B One-shot SP3 Multiple-Choice Inline 0.2 48.11 Qwen 2 – 7B Few-shot SP3 Multiple-Choice Roles 0.0 47.50 LLaMA 3.1 – 8B Many-shot SP3 Multiple-Choice Roles 0.2 46.43 Phi 3.5 Mini – 3.8B Zero-shot SP3 Multiple-Choice – 0.5 41.82 Phi 3 Medium - 14B One-shot SP3 Multiple-Choice Roles 0.2 39.30 LLaMA 3.2 - 3B One-shot SP2 Multiple-Choice Roles 0.2 37.82 LLaMA 3 - 8B Zero-shot SP2 Multiple-Choice – 0.2 37.29 Gemma 2 - 2B Few-shot SP2 Multiple-Choice Roles 0.0 36.80 LLaMA 3.2 - 1B Many-shot SP2 Multiple-Choice Roles 0.5 24.60 Table 12: F1-Scores of the top-performing configuration for each",
+      "tavily_score": 0.6533265,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2509.04013",
+      "title": "[PDF] On Robustness and Reliability of Benchmark-Based Evaluation of ...",
+      "snippet": "Model ARC-C HellaSwag MMLU OpenBookQA RACE SCIQ Average 1. Mistral-Large-Instruct-2411 .94 .89 .80 .88 .74 .94 .87 2. Qwen2.5-72B-Instruct .94 .83 .80 .89 .74 .95 .86 3. Llama-3.1-Nemotron-70B-Instruct-HF .93 .79 .81 .88 .73 .95 .85 4. Meta-Llama-3.1-70B-Instruct .92 .78 .80 .87 .73 .95 .84 5. gpt4omini .92 .82 .76 .85 .71 .94 .83 6. gemma-2-27b-it .89 .77 .74 .83 .70 .93 .81 7. Qwen2.5-7B-Instruct .87 .75 .70 .80 .69 .92 .79 8. gemma-2-9b-it .89 .75 .71 .79 .68 .91 .79 9. Phi-3-mini-4k-instruct .85 .76 .67 .79 .65 .90 .77 10. Pixtral-12B-2409 .85 .74 .64 .78 .67 .85 .75 11. Mixtral-8x7B-Instruct-v0.1 .82 .69 .68 .78 .66 .89 .75 12. Phi-3-mini-128k-instruct .83 .74 .65 .76 .63 .90 .75 13. aya-expanse-32b .79 .75 .65 .75 .67 .89 .75 14. Mistral-Small-Instruct-2409 .81 .61 .63 .77 .63 .88 [...] .75 14. Mistral-Small-Instruct-2409 .81 .61 .63 .77 .63 .88 .72 15. Nemotron-Mini-4B-Instruct .78 .61 .58 .76 .64 .83 .70 16. Mistral-Nemo-Instruct-2407 .71 .53 .57 .62 .61 .75 .63 17. Meta-Llama-3.1-8B-Instruct .66 .43 .54 .62 .57 .85 .61 18. aya-expanse-8b .60 .67 .53 .56 .59 .72 .61 19. Qwen2-VL-2B-Instruct .60 .50 .49 .59 .55 .79 .59 20. gemma-1.1-7b-it .64 .47 .53 .54 .56 .78 .59 21. zephyr-7b-beta .63 .41 .52 .55 .55 .70 .56 22. Meta-Llama-3-8B-Instruct .63 .31 .51 .58 .51 .80 .56 23. Ministral-8B-Instruct-2410 .58 .49 .50 .50 .57 .65 .55 24. gemma-2-2b-it .46 .26 .38 .38 .38 .70 .43 25. EuroLLM-9B-Instruct .42 .26 .38 .37 .41 .65 .41 26. Mistral-7B-Instruct-v0.1 .38 .27 .38 .36 .45 .55 .40 27. Llama-3.2-1B-Instruct .33 .25 .33 .43 .29 .60 .37 28. gemma-1.1-2b-it .29 .26 .29 .28 .29",
+      "tavily_score": 0.65252984,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/axolotl-ai-cloud/axolotl/issues/2095",
+      "title": "Mistral Nemo LoRA training has super high grad_norm · Issue #2095 · axolotl-ai-cloud/axolotl · GitHub",
+      "snippet": "### Expected Behavior\n\nBefore the gradient accumulation fixes and changes with transformers recently, the grad\\_norm when training Mistral Nemo 12B was below 1.0 like normal. Could also be because of changes to using chat\\_templates?\n\nThis was using the same config with previous versions of axolotl and transformers:  \nW B Chart 11_20_2024, 4_17_25 PM\n\nW B Chart 11_20_2024, 4_17_25 PM\n\n### Current behaviour\n\nGradient Normalization is now around 5 when training:  \nW B Chart 11_20_2024, 4_16_17 PM\n\nW B Chart 11_20_2024, 4_16_17 PM\n\n### Steps to reproduce\n\nTrain Mistral Nemo 12B Instruct with LoRA. I used the same config as I did back then when this works fine. [...] `\"chat_template\": \"{%- for message in messages %}{%- if message['role'] == 'system' -%}{{- message['content'] -}}{%- else -%}{%- if message['role'] == 'user' -%}{{-'[INST] ' + message['content'].rstrip() + ' [/INST]'-}}{%- else -%}{{-'' + message['content'] + '</s>' -}}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if add_generation_prompt -%}{{-''-}}{%- endif -%}\",`\n\nIf this is the wrong way to do it, that might be causing the high grad\\_norm? But that seems unlikely since the dataset seems to be tokenized properly when I use preprocess --debug.\n\n### Config yaml\n\n### Possible solution\n\nNo response\n\n### Which Operating Systems are you using?\n\n### Python Version\n\n3.11\n\n### axolotl branch-commit\n\nmain/db51a9e4\n\n### Acknowledgements\n\n## Metadata\n\n## Metadata\n\n### Assignees\n\n### Labels [...] Only difference is now I am using chat\\_templates, where I replace the chat template in the Mistral tokenizer\\_config.json with the chat template shown here so that it can accept repeating same roles.\n\n`{%- for message in messages %}\n{%- if message['role'] == 'system' -%}\n{{- message['content'] -}}\n{%- else -%}\n{%- if message['role'] == 'user' -%}\n{{-'[INST] ' + message['content'].rstrip() + ' [/INST]'-}}\n{%- else -%}\n{{-'' + message['content'] + '</s>' -}}\n{%- endif -%}\n{%- endif -%}\n{%- endfor -%}\n{%- if add_generation_prompt -%}\n{{-''-}}\n{%- endif -%}`\n\nI did this by changing the chat templates in the Mistral Nemo tokenizer config to this:",
+      "tavily_score": 0.6366926,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://arxiv.org/html/2509.04013v1",
+      "title": "On Robustness and Reliability of Benchmark-Based Evaluation of LLMs",
+      "snippet": "Model\n\nARC-C\n\nHellaSwag\n\nMMLU\n\nOpenBookQA\n\nRACE\n\nSCIQ\n\nAverage\n\n1.\nMistral-Large-Instruct-2411\n.94\n.89\n.80\n.88\n.74\n.94\n.87\n\n2.\nQwen2.5-72B-Instruct\n.94\n.83\n.80\n.89\n.74\n.95\n.86\n\n3.\nLlama-3.1-Nemotron-70B-Instruct-HF\n.93\n.79\n.81\n.88\n.73\n.95\n.85\n\n4.\nMeta-Llama-3.1-70B-Instruct\n.92\n.78\n.80\n.87\n.73\n.95\n.84\n\n5.\ngpt4omini\n.92\n.82\n.76\n.85\n.71\n.94\n.83\n\n6.\ngemma-2-27b-it\n.89\n.77\n.74\n.83\n.70\n.93\n.81\n\n7.\nQwen2.5-7B-Instruct\n.87\n.75\n.70\n.80\n.69\n.92\n.79\n\n8.\ngemma-2-9b-it\n.89\n.75\n.71\n.79\n.68\n.91\n.79\n\n9.\nPhi-3-mini-4k-instruct\n.85\n.76\n.67\n.79\n.65\n.90\n.77\n\n10.\nPixtral-12B-2409\n.85\n.74\n.64\n.78\n.67\n.85\n.75\n\n11.\nMixtral-8x7B-Instruct-v0.1\n.82\n.69\n.68\n.78\n.66\n.89\n.75\n\n12.\nPhi-3-mini-128k-instruct\n.83\n.74\n.65\n.76\n.63\n.90\n.75\n\n13.\naya-expanse-32b\n.79\n.75\n.65\n.75\n.67\n.89\n.75",
+      "tavily_score": 0.61168414,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2503.04834",
+      "title": "[PDF] arXiv:2503.04834v1 [cs.CL] 5 Mar 2025",
+      "snippet": "Mistral nemo: A new break-through in ai research.\n news/mistral-nemo/. Accessed: 2024-08-05.\nAI@Meta. 2024. Llama 3 model card. [...] Our experiments validate the effectiveness of ExMe, demonstrating that it provides greater im-provements in overall model performance and ro-bustness compared to other merging method.\n8 7 Limitation Our work primarily relies on model merging and model extrapolation methods, both of which lack rigorous mathematical proofs. While we have ex-perimentally validated the effectiveness of these methods, mathematical proofs have not been pro-vided. In our approach, both the model extrapola-tion and merging phases involve all parameters in the process, without identifying or addressing the impact of redundant parameters. This represents a potential direction for future optimization.\nReferences Mistral AI. 2024.\nMistral nemo: A new break-through in ai research. [...] Except for the results of Mistral-Nemo-Base-2407 where only two candidate models (β = 0.1 and β = 0.7) outperform the SFT model, all other 27 candidate models in the remaining three models outperform the SFT models. Among them, 17 candidate mod-els exhibit an overall performance improvement exceeding 2%, and 7 candidate models show an improvement exceeding 3%. This indicates that ExMe offers a relatively consistent improvement in model performance.\nModels merged with the smallest β value usu-ally perform the best overall performance.",
+      "tavily_score": 0.59457535,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2412.01113v1",
+      "title": "Think-to-Talk or Talk-to-Think? When LLMs Come Up with an Answer in Multi-Step Reasoning",
+      "snippet": "| Yang et al. (2024a) | BB\\mathrm{B}roman\\_B | −--2 | −--5 | 100 | 100 |\n| Yi1.5 (9B) | AA\\mathrm{A}roman\\_A | 4 | 32 | 50.0 | 100 | 100 |\n| Young et al. (2024) | BB\\mathrm{B}roman\\_B | −--2 | −--5 | 96.5 | 100 |\n| Yi1.5 (34B) | AA\\mathrm{A}roman\\_A | 3 | 25 | 57.7 | 100 | 100 |\n| Young et al. (2024) | BB\\mathrm{B}roman\\_B | −--2 | −--5 | 100 | 100 |\n| Llama3.1 (8B) | AA\\mathrm{A}roman\\_A | 3 | 22 | 63.4 | 100 | 100 |\n| Dubey et al. (2024) | BB\\mathrm{B}roman\\_B | −--2 | −--5 | 92.2 | 100 |\n| Llama3.2 (3B) | AA\\mathrm{A}roman\\_A | 5 | 36 | 47.9 | 98.0 | 97.6 |\n| Dubey et al. (2024) | BB\\mathrm{B}roman\\_B | 2 | 10 | 86.5 | 99.5 |\n| Mistral-Nemo (12B) | AA\\mathrm{A}roman\\_A | 5 | 35 | 39.6 | 100 | 99.6 |\n| Mistral AI Team (2024) | BB\\mathrm{B}roman\\_B | −--2 | −--5 | 91.4 | 100 |",
+      "tavily_score": 0.55565286,
+      "found_by_query": "Mistral-Nemo-12B Mistral AI architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    }
+  ],
+  "curation_guardrails": [
+    "Tavily results are discovery leads, not evidence.",
+    "Use DERIVES_FROM only when a primary/official source explicitly states lineage.",
+    "Use paper/report evidence for architecture, training, and benchmark claims when available.",
+    "Use official HuggingFace/GitHub only for official fallback or config evidence.",
+    "Extract exact section plus verbatim quote or exact config snippet before editing seed.json."
+  ],
+  "next_steps": [
+    "Review rank 1-4 sources and reject unofficial HuggingFace/GitHub results.",
+    "Fetch/read approved sources directly.",
+    "Extract claims into KAIG JSON only with exact source evidence.",
+    "Run python scripts/validate.py, python scripts/validate_arxiv.py, and tests."
+  ]
+}

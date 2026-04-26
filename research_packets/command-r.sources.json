@@ -1,0 +1,265 @@
+{
+  "model": "Command R",
+  "org": "Cohere",
+  "generated_at": "2026-04-25T22:44:36Z",
+  "mode": "tavily_search",
+  "source_hierarchy": [
+    "primary_paper_or_technical_report",
+    "official_huggingface_model_card",
+    "official_huggingface_config",
+    "official_github_repository",
+    "discovery_only"
+  ],
+  "search_config": {
+    "search_depth": "advanced",
+    "max_results": 5,
+    "include_raw_content": false,
+    "include_domains": [
+      "arxiv.org",
+      "ar5iv.labs.arxiv.org",
+      "huggingface.co",
+      "github.com"
+    ]
+  },
+  "queries": [
+    "Command R Cohere architecture paper arxiv technical report",
+    "Command R Cohere model card HuggingFace config architecture",
+    "Command R Cohere official GitHub repository config",
+    "Command R Cohere benchmark MMLU HumanEval GSM8K table"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/CohereLabs/c4ai-command-r-plus",
+      "title": "CohereLabs/c4ai-command-r-plus · Hugging Face",
+      "snippet": "# Model Card for Cohere Labs Command R+\n\n🚨 This model is non-quantized version of Cohere Labs Command R+. You can find the quantized version of Cohere Labs Command R+ using bitsandbytes here.\n\n## Model Summary [...] Quantized model through bitsandbytes, 4-bit precision\n\nThis model is non-quantized version of Cohere Labs Command R+. You can find the quantized version of Cohere Labs Command R+ using bitsandbytes here.\n\n## Model Details\n\nInput: Models input text only.\n\nOutput: Models generate text only.\n\nModel Architecture: This is an auto-regressive language model that uses an optimized transformer architecture. After pretraining, this model uses supervised fine-tuning (SFT) and preference training to align model behavior to human preferences for helpfulness and safety.\n\nLanguages covered: The model is optimized to perform well in the following languages: English, French, Spanish, Italian, German, Brazilian Portuguese, Japanese, Korean, Simplified Chinese, and Arabic. [...] `from transformers import AutoTokenizer\nmodel_id = \"CohereLabs/c4ai-command-r-plus\"\ntokenizer = AutoTokenizer.from_pretrained(model_id)\n# define conversation input:\nconversation = [\n{\"role\": \"user\", \"content\": \"Whats the biggest penguin in the world?\"}\n]\n# Define tools available for the model to use:\ntools = [\n{\n\"name\": \"internet_search\",\n\"description\": \"Returns a list of relevant document snippets for a textual query retrieved from the internet\",\n\"parameter_definitions\": {\n\"query\": {\n\"description\": \"Query to search the internet with\",\n\"type\": 'str',\n\"required\": True\n}\n}\n},\n{\n'name': \"directly_answer\",\n\"description\": \"Calls a standard (un-augmented) AI chatbot to generate a response given the conversation history\",\n'parameter_definitions': {}\n}\n]\n# render the tool use prompt as a string:",
+      "tavily_score": 0.9997658,
+      "found_by_query": "Command R Cohere model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024",
+      "title": "CohereLabs/c4ai-command-r7b-12-2024 · Hugging Face",
+      "snippet": "year={2025},\neprint={2504.00698},\narchivePrefix={arXiv},\nprimaryClass={cs.CL},\nurl={\n}` [...] # Model Card for Cohere Labs Command R7B\n\n## Model Summary\n\nCohere Labs Command R7B is an open weights research release of a 7B billion parameter model with advanced capabilities optimized for a variety of use cases including reasoning, summarization, question answering, and code. The model is trained to perform sophisticated tasks including Retrieval Augmented Generation (RAG) and tool use. The model also has powerful agentic capabilities with the ability to use and combine multiple tools over multiple steps to accomplish more difficult tasks. It obtains top performance on enterprise relevant code use cases. Command R7B is a multilingual model trained on 23 languages.\n\nDeveloped by: Cohere and Cohere Labs\n\nFor more details on how this model was developed, check out our Tech Report. [...] Output: Models generate text only.\n\nModel Architecture: This is an auto-regressive language model that uses an optimized transformer architecture. After pretraining, this model uses supervised fine-tuning (SFT) and preference training to align model behavior to human preferences for helpfulness and safety. The model features three layers with sliding window attention (window size 4096) and ROPE for efficient local context modeling and relative positional encoding. A fourth layer uses global attention without positional embeddings, enabling unrestricted token interactions across the entire sequence.",
+      "tavily_score": 0.4974371,
+      "found_by_query": "Command R Cohere architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/docs/transformers/v4.49.0/model_doc/cohere2",
+      "title": "Cohere · Hugging Face",
+      "snippet": "This is the configuration class to store the configuration of a CohereModel. It is used to instantiate an Cohere\nmodel according to the specified arguments, defining the model architecture.\n\nConfiguration objects inherit from PretrainedConfig and can be used to control the model outputs. Read the\ndocumentation from PretrainedConfig for more information. Instantiating a configuration\nwith the defaults will yield a similar configuration to that of the CohereForAI/c4ai-command-r-v01 model.\n\n## Cohere2Model\n\n### class transformers.Cohere2Model\n\n( config: Cohere2Config  )\n\nParameters [...] ( config: Cohere2Config  )\n\nParameters\n\nThe bare Cohere2 Model outputting raw hidden-states without any specific head on top.\nThis model inherits from PreTrainedModel. Check the superclass documentation for the generic methods the\nlibrary implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads\netc.)\n\nThis model is also a PyTorch torch.nn.Module subclass.\nUse it as a regular PyTorch Module and refer to the PyTorch documentation for all matter related to general usage\nand behavior.\n\nTransformer decoder consisting of config.num\\_hidden\\_layers layers. Each layer is a `Cohere2DecoderLayer`\n\n`Cohere2DecoderLayer`\n\n#### forward [...] The model features three layers with sliding window attention (window size 4096) and ROPE for efficient local context modeling and relative positional encoding. A fourth layer uses global attention without positional embeddings, enabling unrestricted token interactions across the entire sequence.\n\nThe model has been trained on 23 languages: English, French, Spanish, Italian, German, Portuguese, Japanese, Korean, Arabic, Chinese, Russian, Polish, Turkish, Vietnamese, Dutch, Czech, Indonesian, Ukrainian, Romanian, Greek, Hindi, Hebrew, and Persian.\n\n## Usage tips\n\nThe model and tokenizer can be loaded via:\n\n## Cohere2Config\n\n### class transformers.Cohere2Config",
+      "tavily_score": 0.99993443,
+      "found_by_query": "Command R Cohere model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace docs/spaces/datasets/papers are not official model cards."
+    },
+    {
+      "url": "https://huggingface.co/docs/transformers/model_doc/cohere",
+      "title": "Cohere - Hugging Face",
+      "snippet": "This is the configuration class to store the configuration of a CohereModel. It is used to instantiate a Cohere\nmodel according to the specified arguments, defining the model architecture. Instantiating a configuration with the\ndefaults will yield a similar configuration to that of the CohereForAI/c4ai-command-r-v01\n\nConfiguration objects inherit from PreTrainedConfig and can be used to control the model outputs. Read the\ndocumentation from PreTrainedConfig for more information.\n\n## CohereTokenizer\n\n### class transformers.CohereTokenizer [...] attentions (`tuple(torch.FloatTensor)`, optional, returned when `output_attentions=True` is passed or when `config.output_attentions=True`) — Tuple of `torch.FloatTensor` (one for each layer) of shape `(batch_size, num_heads, sequence_length, sequence_length)`.\n\n`tuple(torch.FloatTensor)`\n`output_attentions=True`\n`config.output_attentions=True`\n`torch.FloatTensor`\n`(batch_size, num_heads, sequence_length, sequence_length)`\n\nAttentions weights after the attention softmax, used to compute the weighted average in the self-attention\nheads.\n\n## CohereForCausalLM\n\n### class transformers.CohereForCausalLM\n\n( config  )\n\nParameters\n\nThe Cohere Model for causal language modeling. [...] Click on the Cohere models in the right sidebar for more examples of how to apply Cohere to different language tasks.\n\nThe example below demonstrates how to generate text with Pipeline or the AutoModel, and from the command line.\n\nQuantization reduces the memory burden of large models by representing the weights in a lower precision. Refer to the Quantization overview for more available quantization backends.\n\nThe example below uses bitsandbytes to quantize the weights to 4-bits.\n\nUse the AttentionMaskVisualizer to better understand what tokens the model can and cannot attend to.\n\n## Notes\n\n## CohereConfig\n\n### class transformers.CohereConfig",
+      "tavily_score": 0.9998499,
+      "found_by_query": "Command R Cohere model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace docs/spaces/datasets/papers are not official model cards."
+    },
+    {
+      "url": "https://huggingface.co/docs/transformers/v4.43.3/model_doc/cohere",
+      "title": "Cohere · Hugging Face",
+      "snippet": "This method won’t save the configuration and special token mappings of the tokenizer. Use\n`_save_pretrained()` to save the whole state of the tokenizer.\n\n`_save_pretrained()`\n\n## CohereModel\n\n### class transformers.CohereModel\n\n( config: CohereConfig  )\n\nParameters\n\nThe bare Cohere Model outputting raw hidden-states without any specific head on top.\nThis model inherits from PreTrainedModel. Check the superclass documentation for the generic methods the\nlibrary implements for all its model (such as downloading or saving, resizing the input embeddings, pruning heads\netc.)\n\nThis model is also a PyTorch torch.nn.Module subclass.\nUse it as a regular PyTorch Module and refer to the PyTorch documentation for all matter related to general usage\nand behavior. [...] \\Command-R is a generative model optimized for long context tasks such as retrieval augmented generation (RAG) and using external APIs and tools. It is designed to work in concert with our industry-leading Embed and Rerank models to provide best-in-class integration for RAG applications and excel at enterprise use cases. As a model built for companies to implement at scale, Command-R boasts:\n\nCheckout model checkpoints here.\nThis model was contributed by Saurabh Dash and Ahmet Üstün. The code of the implementation in Hugging Face is based on GPT-NeoX here.\n\n## Usage tips\n\nThe checkpoints uploaded on the Hub use `torch_dtype = 'float16'`, which will be\nused by the `AutoModel` API to cast the checkpoints from `torch.float32` to `torch.float16`. [...] Parameters\n\n`int`\n`inputs_ids`\n`int`\n`int`\n`float`\n`int`\n`int`\n`int`\n`num_key_value_heads=num_attention_heads`\n`num_key_value_heads=1`\n`num_attention_heads`\n`str`\n`function`\n`\"silu\"`\n`int`\n`float`\n`float`\n`bool`\n`True`\n`config.is_decoder=True`\n`int`\n`int`\n`int`\n`bool`\n`True`\n`float`\n`bool`\n`False`\n`False`\n`float`\n`bool`\n`False`\n\nThis is the configuration class to store the configuration of a CohereModel. It is used to instantiate an Cohere\nmodel according to the specified arguments, defining the model architecture.",
+      "tavily_score": 0.9997154,
+      "found_by_query": "Command R Cohere model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace docs/spaces/datasets/papers are not official model cards."
+    },
+    {
+      "url": "https://huggingface.co/lmstudio-community/c4ai-command-r-v01-GGUF",
+      "title": "lmstudio-community/c4ai-command-r-v01-GGUF · Hugging Face",
+      "snippet": "`llama.cpp`\n\n## Model Summary:\n\nC4AI Command-R is a 35B parameter model released by Cohere For AI. Command-R is optimized for a variety of use cases including reasoning, summarization, and question answering. Command-R has the capability for multilingual generation evaluated in 10 languages and highly performant RAG capabilities.\n\n## Prompt Template:\n\nChoose the `Cohere Command R` preset in your LM Studio.\n\n`Cohere Command R`\n\nUnder the hood, the model will see a prompt that's formatted like so:\n\n`<BOS_TOKEN><|START_OF_TURN_TOKEN|><|USER_TOKEN|>{prompt}<|END_OF_TURN_TOKEN|><|START_OF_TURN_TOKEN|><|CHATBOT_TOKEN|>`\n\nNote that this model does not support a System prompt.\n\n## Use case and examples",
+      "tavily_score": 0.9997017,
+      "found_by_query": "Command R Cohere model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2404.06654",
+      "title": "[PDF] arXiv:2404.06654v3 [cs.CL] 6 Aug 2024",
+      "snippet": "LongLoRA: Efficient fine-tuning of long-context large language models. In ICLR, 2024.\nRewon Child, Scott Gray, Alec Radford, and Ilya Sutskever. Generating long sequences with sparse Transformers. arXiv:1904.10509, 2019.\nCohere.\nCommand r, 2024.\nURL  model-details.\nTri Dao. FlashAttention-2: Faster attention with better parallelism and work partitioning.\narxiv:2307.08691, 2023.\nTri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, and Christopher R´ e. FlashAttention: Fast and memory-efficient exact attention with IO-awareness. In NeurIPS, 2022.\n11 Published as a conference paper at COLM 2024 Databricks. Introducing dbrx: A new state-of-the-art open llm, 2024. URL \ndatabricks.com/blog/introducing-dbrx-new-state-art-open-llm. [...] Model Aligned Size Context Length Huggingface (Wolf et al., 2019) / API GPT-4 (OpenAI: Josh Achiam et al., 2023) ✓ -128K gpt-4-1106-preview Gemini-1.5 (Reid et al., 2024) ✓ -1M gemini-1.5-pro Llama3.1 (Meta.AI, 2024b) ✓ 70B 128K meta-llama/Meta-Llama-3.1-70B-Instruct Llama3.1 (Meta.AI, 2024b) ✓ 8B 128K meta-llama/Meta-Llama-3.1-8B-Instruct Command-R-plus (Cohere, 2024) ✓ 104B 128K CohereForAI/c4ai-command-r-plus Qwen2 (Yang et al., 2024) ✓ 72B 128K Qwen/Qwen2-72B-Instruct Yi (Young et al., 2024) ✓ 34B 200K 01-ai/Yi-34B-200K Mixtral-8x22B (Jiang et al., 2024) ✓ 39B/141B 32K mistralai/Mixtral-8x22B-Instruct-v0.1 Mistral-v0.2 (Mistral.AI, 2023) ✓ 7B 32K mistralai/Mistral-7B-Instruct-v0.2 GLM4 (GLM et al., 2024) ✓ 9B 1M THUDM/glm-4-9b-chat-1m GradientAI/Llama3 (Meta.AI, 2024a) ✓ 70B 1M [...] Model Template GPT-4 {task template} Do not provide any explanation. Please directly give me the answer. {task answer prefix} Yi/Base {task template} {task answer prefix} Command-R ⟨BOS TOKEN⟩ ⟨|START OF TURN TOKEN|⟩ ⟨|USER TOKEN|⟩{task template} ⟨|END OF TURN TOKEN|⟩ ⟨|START OF TURN TOKEN|⟩ ⟨|CHATBOT TOKEN|⟩{task answer prefix} LWM/LongChat {system prompt} USER: {task template} ASSISTANT: {task answer prefix} GLM [ gMASK] sop⟨|user|⟩ {task template}⟨|assistant|⟩ {task answer prefix} Phi3 ⟨|user|⟩ {task template}⟨|end|⟩ ⟨|assistant|⟩ {task answer prefix} Qwen/DBRX ⟨|im start|⟩system {system prompt}⟨|im end|⟩ ⟨|im start|⟩user {task template}⟨|im end|⟩ ⟨|im start|⟩assistant {task answer prefix} Llama3/Llama3.1 ⟨|begin of text|⟩⟨|start header id|⟩user⟨|end header id|⟩ {task template}⟨|eot",
+      "tavily_score": 0.67527276,
+      "found_by_query": "Command R Cohere architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2306.10062",
+      "title": "[PDF] arXiv:2306.10062v1 [cs.CL] 14 Jun 2023 - Ryan Burnell",
+      "snippet": "Model F1 (Comprehension) F2 (Language Modeling) F3 (Reasoning) InstructGPT-text-davinci-003 1.21 0.47 3.58 InstructGPT-text-davinci-002 1.04 0.45 3.11 Anthropic-LM v4-s3 0.89 0.56 1.04 TNLG v2 1.04 0.36 0.61 Cohere Command beta (52B) 1.40 -0.46 0.50 J1-Grande v2 beta 0.81 0.44 0.33 BLOOM -0.11 1.06 -0.01 Cohere xlarge v20221108 0.98 -0.02 -0.01 GPT-3-davinci 0.69 0.13 -0.02 Cohere xlarge v20220609 0.75 0.09 -0.19 J1-Jumbo v1 0.53 0.62 -0.21 J1-Grande v1 0.28 0.48 -0.27 GPT-NeoX -0.33 1.22 -0.30 OPT 0.50 0.97 -0.33 GPT-J -0.65 1.11 -0.42 Cohere Command beta (6.1B) 0.79 -0.61 -0.43 GPT-3-curie -0.34 0.10 -0.44 InstructGPT-text-curie-001 -0.19 -0.99 -0.49 TNLG v2 -0.09 0.22 -0.50 J1-Large v1 -0.15 0.36 -0.51 OPT 0.06 0.88 -0.51 Cohere small v20220720 -2.26 -0.68 -0.53 [...] 2.3 Task demand coding To assist with the interpretation of any extracted factors, a cognitive science expert (the first author) annotated each task according to the primary cognitive ability tested by the task. The task annotations can be found in Figure 1. Note that MMLU was annotated as mixed because it includes a range of sub-tasks, some of which rely primarily on domain knowledge, and others that rely primarily on fluid reasoning .\n3 Model Size (B) Total Tokens Release Date IT RLHF Anthropic-LM v4-s3 52 4.00E+11 01/12/2021 1 1 BLOOM 176.00 3.66E+11 01/07/2022 0 0 Cohere Command beta 52.4 ?\n03/01/2023 1 ?\nCohere Command beta 6.1 ?\n03/01/2023 1 ?\nCohere large v20220720 13.1 ?\n20/07/2022 0 0 Cohere medium v20220720 6.1 ?\n20/07/2022 0 0 Cohere medium v20221108 6.1 ? [...] 20/07/2022 0 0 Cohere medium v20221108 6.1 ?\n08/11/2022 0 0 Cohere small v20220720 0.41 ?\n20/07/2022 0 0 Cohere xlarge v20220609 52.4 ?\n09/06/2022 0 0 Cohere xlarge v20221108 52.4 ?\n08/11/2022 0 0 GPT-3-ada 2.7 3.00E+11 01/05/2020 0 0 GPT-3-babbage 6.7 3.00E+11 01/05/2020 0 0 GPT-3-curie 13 3.00E+11 01/05/2020 0 0 GPT-3-davinci 175 3.00E+11 01/05/2020 0 0 GPT-J 6 4.00E+11 04/06/2021 0 0 GPT-NeoX 20 4.00E+11 14/04/2022 0 0 InstructGPT-text-ada-001 2.7 3.00E+11 27/01/2022 1 1 InstructGPT-text-babbage-001 6.7 3.00E+11 27/01/2022 1 1 InstructGPT-text-curie-001 13 3.00E+11 27/01/2022 1 1 InstructGPT-text-davinci-002 175 3.00E+11 27/01/2022 1 1 InstructGPT-text-davinci-003 175 3.00E+11 28/11/2022 1 1 J1-Grande v1 17 ?\n01/08/2021 0 0 J1-Grande v2 beta 17 ?",
+      "tavily_score": 0.6301622,
+      "found_by_query": "Command R Cohere architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/patterns-ai-core/cohere-ruby",
+      "title": "GitHub - patterns-ai-core/cohere-ruby: Cohere API client for Ruby · GitHub",
+      "snippet": "# patterns-ai-core/cohere-ruby\n\n## Folders and files\n\n| Name | | Name | Last commit message | Last commit date |\n ---  --- \n| Latest commit   History76 Commits   76 Commits | | |\n| .github/workflows | | .github/workflows |  |  |\n| bin | | bin |  |  |\n| lib | | lib |  |  |\n| sig | | sig |  |  |\n| spec | | spec |  |  |\n| .env.example | | .env.example |  |  |\n| .gitignore | | .gitignore |  |  |\n| .rspec | | .rspec |  |  |\n| CHANGELOG.md | | CHANGELOG.md |  |  |\n| Gemfile | | Gemfile |  |  |\n| Gemfile.lock | | Gemfile.lock |  |  |\n| LICENSE.txt | | LICENSE.txt |  |  |\n| README.md | | README.md |  |  |\n| Rakefile | | Rakefile |  |  |\n| cohere.gemspec | | cohere.gemspec |  |  |\n| View all files | | |\n\n## Latest commit\n\n## History\n\n## Repository files navigation\n\n# Cohere [...] ## History\n\n## Repository files navigation\n\n# Cohere\n\nCohere logo\n+  \nRuby logo\n\nCohere logo\nRuby logo\n\nCohere API client for Ruby.\n\nPart of the Langchain.rb stack.\n\nTests status\nGem Version\nDocs\nLicense\n.\n\n`chat`\n\n### Embed\n\n### Rerank\n\n### Classify\n\n### Tokenize\n\n### Detokenize\n\n### Detect language\n\n### Summarize\n\n## Development\n\nAfter checking out the repo, run `bin/setup` to install dependencies. Then, run `bundle exec rspec spec/` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.\n\n`bin/setup`\n`bundle exec rspec spec/`\n`bin/console` [...] `bin/setup`\n`bundle exec rspec spec/`\n`bin/console`\n\nTo install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and the created tag, and push the `.gem` file to rubygems.org.\n\n`bundle exec rake install`\n`version.rb`\n`bundle exec rake release`\n`.gem`\n\n## Contributing\n\nBug reports and pull requests are welcome on GitHub at .\n\n## License\n\nThe gem is available as open source under the terms of the MIT License.\n\n## About\n\nCohere API client for Ruby\n\n### Topics\n\n### Resources\n\n### License\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.",
+      "tavily_score": 0.5863576,
+      "found_by_query": "Command R Cohere official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2504.00698",
+      "title": "[PDF] Command A: An Enterprise-Ready Large Language Model - arXiv",
+      "snippet": "Cohere’s core Safety behaviour. We focus on practical safety considerations, driven both by model capabilities and deployment use cases. We consider two main settings in which our models can be deployed: • The Default setting, in which the model is used entirely outside of Cohere (e.g. open weights release).\nIn this scenario, we lack control of the preamble structure and deployment context. We ensure that the model behaves according to Cohere’s Core Safety behaviour in this general setting.\n• The Enterprise setting, in which the model is deployed by Cohere to one of our enterprise partners. [...] We use a decoder-only Transformer architecture (Vaswani et al., 2017) as depicted in Figure 2. We highlight a few key architectural decisions below: • SwiGLU. The SwiGLU activation (Shazeer, 2020) demonstrates performance improvements over other activation functions.\n• Interleaved attention layers. We use interleaved layers of sliding window attention and full attention in 3:1 ratio. Each sliding window layer uses Rotary Positional Embeddings (RoPE) (Su et al., 2021) and every full attention layer uses No Positional Embeddings (NoPE) (Kazemnejad et al., 2023). Further details can be found in Yang et al. (2025).\n• GQA. We use grouped-query attention (GQA; (Ainslie et al., 2023)) to increase serving throughput. [...] 2.3 Model Architecture Sliding Window Self-A!ention - Grouped-query a!ention - RoPE positional embeddings MLP - SwiGLU activation - No bias terms Self-A!ention MLP . . . Tokenizer - Vocabulary size : 255,000 - Multilingual - Special tokens for chat turns, tool calls. LM Head Output embeddings Input embeddings Command A Command A Transformer Block (SWA) Shared input and output embeddings Interleaved SWA and full a!ention (3:1 ratio) Transformer Block 4 Self-A!ention Transformer Block 2 (SWA) Self-A!ention MLP Transformer Block 3 (SWA) (Full) Self-A!ention MLP Transformer Block 1 (SWA) MLP Transformer Block N Self-A!ention (Full) MLP Full Self-A!ention - Grouped-query a!ention - No positional embeddings MLP - SwiGLU activation - No bias terms Command A Transformer Block (Full) Figure 2:",
+      "tavily_score": 0.56258565,
+      "found_by_query": "Command R Cohere architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/cohere-ai/cohere-aws/blob/main/notebooks/sagemaker/Run%20command%20R%20finetuning.ipynb?ref=cohere-ai.ghost.io",
+      "title": "cohere-aws/notebooks/sagemaker/Run command R finetuning.ipynb at main · cohere-ai/cohere-aws",
+      "snippet": "# cohere-aws/notebooks/sagemaker/Run command R finetuning.ipynb at main · cohere-ai/cohere-aws · GitHub\n\nSkip to content\n## Navigation Menu\n\nToggle navigation\n\nforward slash/ [...] tests  \n       .gitignore  \n       CODEOWNERS  \n       DEVELOPMENT.md  \n       LICENSE  \n       README.md  \n       setup.py  \n\n## Breadcrumbs\n\n1.   cohere-aws\n2.   /notebooks\n3.   /sagemaker\n\n/\n# Run command R finetuning.ipynb\n\nCopy path\n\nBlame More file actions\n\nBlame More file actions\n\n## Latest commit\n\nImage 1: youran-qiImage 2: hemant-co\n\nyouran-qi\n\nand\n\nhemant-co\n\nChange cohere-aws to cohere in the BYO notebook (#172)\n\nOpen commit details\n\nOct 2, 2024\n\nf8769f0·Oct 2, 2024\n\n## History\n\nHistory\n\nOpen commit details\n\n · 16.7 KB\n\n ·  · 16.7 KB\n\n · [](\n\nRaw\n\nCopy raw file\n\nDownload raw file\n\nYou must be signed in to make or propose changes\n\nMore edit options\n\nEdit and raw actions\n\n## Footer\n\n[]( © 2026 GitHub,Inc. \n\n### Footer navigation [...] ## Footer\n\n[]( © 2026 GitHub,Inc. \n\n### Footer navigation\n\n   Terms\n   Privacy\n   Security\n   Status\n   Community\n   Docs\n   Contact\n    Manage cookies \n    Do not share my personal information \n\n You can’t perform that action at this time.",
+      "tavily_score": 0.5568099,
+      "found_by_query": "Command R Cohere official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://huggingface.co/blog/rajkumarrawal/aiprl-lir-september-2025-overview",
+      "title": "September(2025) LLM Evaluations Overview Report [Foresight Analysis] By (AIPRL-LIR) AI Parivartan Research Lab(AIPRL)-LLMs Intelligence Report",
+      "snippet": "MMLU: Massive Multitask Language Understanding\n\nHellaSwag: Commonsense reasoning with adversarial context\n\nARC-Challenge: Advanced reasoning for scientific questions\n\nWinoGrande: Winograd schema challenge for pronoun resolution\n\n#### 3. Mathematics & Coding Benchmarks (4 benchmarks)\n\nGSM8K: Mathematical word problem solving\n\nMATH: Mathematical problem solving across categories\n\nHumanEval: Python code generation and debugging\n\nMBPP: Python problem-solving with natural language input\n\n#### 4. Question Answering Benchmarks (4 benchmarks)\n\nSQuAD v1.1: Reading comprehension and question answering\n\nNatural Questions: Real-world question answering from web search\n\nTriviaQA: Comprehensive factual question answering\n\nNewsQA: News article question answering [...] | Model Name | Key Metrics | Dataset/Task | Performance Value |\n ---  --- |\n| Llama-Guard-4 | Accuracy | CommonsenseQA | 89.8% |\n| Llama-Guard-4 | F1 Score | MMLU | 86.4% |\n| Llama-Guard-4 | Accuracy | GSM8K | 95.5% |\n| Llama-Guard-4 | BLEU Score | SQuAD | 81.2 |\n| Llama-Guard-4 | Perplexity | HELM | 5.9 |\n\n#### Companies Behind the Models\n\nMeta Platforms, Inc., headquartered in Menlo Park, California, USA. Key personnel: Mark Zuckerberg (CEO). Company Website.\n\n#### Research Papers and Documentation\n\n#### Use Cases and Examples\n\n#### Limitations\n\n#### Updates and Variants\n\nReleased in July 2025, with Llama-Guard-4-RoPE and Llama-Guard-4-Multimodal variants.\n\n## Benchmarks Evaluation (Aggregate) [...] | Model Name | Key Metrics | Dataset/Task | Performance Value |\n ---  --- |\n| Phi-5 | Accuracy | CommonsenseQA | 88.7% |\n| Phi-5 | F1 Score | MMLU | 85.2% |\n| Phi-5 | Accuracy | GSM8K | 94.8% |\n| Phi-5 | BLEU Score | SQuAD | 79.9 |\n| Phi-5 | Perplexity | HELM | 6.3 |\n\n#### Companies Behind the Models\n\nMicrosoft Corporation, headquartered in Redmond, Washington, USA. Key personnel: Satya Nadella (CEO). Company Website.\n\n#### Research Papers and Documentation\n\n#### Use Cases and Examples\n\n#### Limitations\n\n#### Updates and Variants\n\nReleased in December 2024, with Phi-5-mini for extreme efficiency and Phi-5-multimodal for vision capabilities.\n\n### Mistral Large 3\n\n#### Model Name",
+      "tavily_score": 0.48733237,
+      "found_by_query": "Command R Cohere benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://arxiv.org/html/2501.18795v1",
+      "title": "Rope to Nope and Back Again: A New Hybrid Attention Strategy",
+      "snippet": "Based on the analysis above, we make the following design choices: the following design choices are made for the model architecture, building on top of the Command R+ architecture (Cohere For AI, 2024). First, we remove the QK-Norm component due to its poorly shaped attention patterns, which adversely impacted long context performance. Second, NoPE layers with a full attention span are introduced to enhance the model’s retrieval capabilities. Third, a sliding window size of 4,096 is applied to RoPE embeddings, leveraging RoPE’s inherent recency bias to improve performance on short-to-medium context ranges. In particular, the sliding-window approach has been employed in several prior works (Team et al., 2024a; Jiang et al., 2023; Character.AI, 2024). Regarding the number of layers, we",
+      "tavily_score": 0.40839532,
+      "found_by_query": "Command R Cohere architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2410.08385v2",
+      "title": "Language model developers should report train-test overlap",
+      "snippet": "reports train-test overlap statistics for Apple Intelligence on 24 benchmarks (MMLU, GSM8K, HellaSwag, WinoGrande, NarrativeQA, Natural Questions, OpenBookQA, MATH\\_CoT, LegalBench, MedQA, WMT-2014, IFEval, AlpacaEval, ArenaHard, Berkeley Functional Calling, arc\\_challenge, arc\\_easy, lambada, piqa, sciq, triviaQA, webqs, HumanEval, MultiPLE-Swift); of these, Apple prefiltered its training data against 12 (MMLU, GSM8K, HellaSwag, WinoGrande, OpenBookQA, arc\\_challenge, arc\\_easy, lambada, piqa, sciq, triviaQA, webqs), filtering documents upon 4-13 gram collisions unless the n-gram reaches a “common-usage” threshold of 1000 (Gunter et al., 2024).\nApple provided specificity about the benchmarks for which its training data was prefiltered after receiving a request from the authors. [...] on LCS), and then compute the corresponding metric on the test set.” Alibaba reports results for Qwen2-72B on 14 public test sets (MMLU, GPQA, TheoremQA, HumanEval, MBPP, MultiPL-E, IFEval, LiveCodeBench v1, GSM8K, MATH, MT-Bench, MixEval, ArenaHard, and AlignBench) and reported train-test overlap on 8 of the public test sets (MMLU, GPQA, HumanEval, MBPP, MultiPL-E, GSM8K, MATH, and IFEval). [...] | Gemini 1.5 Pro | Google | 0 | Insufficient methodological details (Team et al., 2024a) |\n| Arctic | Snowflake | 0 | No analysis (Snowflake, 2024) |\n| Claude 3.5 Sonnet | Anthropic | 0 | No analysis (Anthropic, 2024) |\n| Command R | Cohere | 0 | No analysis (Cohere, 2024) |\n| Core | Reka AI | 0 | No analysis (Team et al., 2024b) |\n| DBRX | Databricks | 0 | No analysis (Databricks, 2024) |\n| DeepSeek | DeepSeek | 0 | No analysis (DeepSeek-AI et al., 2024) |\n| Falcon | TII | 0 | No analysis (Almazrouei et al., 2023) |\n| Fuyu-Heavy | Adept | 0 | No analysis (Adept, 2024) |\n| Granite | IBM | 0 | No analysis (Mishra et al., 2024) |\n| Grok-2 | xAI | 0 | No analysis (x.ai, 2024) |\n| Imbue 70B | Imbue | 0 | No analysis (Imbue, 2024) |\n| Inflection-2.5 | Inflection | 0 | No analysis (AI, 2024a) |",
+      "tavily_score": 0.39824316,
+      "found_by_query": "Command R Cohere benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2506.06522v2",
+      "title": "Fixing It in Post: A Comparative Study of LLM Post-Training Data Quality and Model Performance",
+      "snippet": "| BBH (3-shot) | 46.48 | 39.06 | 45.50 | 45.74 | 43.50 | 34.04 | 36.66 | 37.81 | 38.05 | 38.33 |\n| MuSR (0-shot) | 37.96 | 42.86 | 38.49 | 40.21 | 40.62 | 34.66 | 33.33 | 33.86 | 33.20 | 33.28 |\n| Commonsense | | | | | | | | | | |\n| HellaSwag (10-shot) | 61.44 | 60.87 | 61.54 | 60.60 | 62.98 | 53.65 | 51.01 | 52.10 | 51.61 | 51.36 |\n| WinoGrande (5-shot) | 76.87 | 76.64 | 77.19 | 71.19 | 79.22 | 68.19 | 65.90 | 65.27 | 64.96 | 66.06 |\n| Instruction Following | | | | | | | | | | |\n| IF-Eval (0-shot) | 12.45 | 74.09 | 74.51 | 57.73 | 74.84 | 23.91 | 60.25 | 56.83 | 35.17 | 60.85 |\n| Math | | | | | | | | | | |\n| GSM8K (5-shot) | 50.64 | 74.37 | 74.75 | 60.58 | 74.84 | 29.64 | 49.43 | 52.46 | 29.34 | 54.13 | [...] | Reasoning | | | | | | | | |\n| ARC-C (25-shot) | 54.44 | 58.79 | 59.64 | 58.45 | 47.10 | 49.91 | 48.89 | 48.67 |\n| BBH (3-shot) | 42.32 | 42.39 | 42.77 | 41.82 | 36.82 | 35.91 | 36.14 | 36.74 |\n| MuSR (0-shot) | 42.33 | 39.15 | 37.30 | 37.83 | 34.26 | 35.19 | 33.60 | 34.26 |\n| Commonsense | | | | | | | | |\n| HellaSwag (10-shot) | 60.52 | 62.21 | 62.70 | 62.54 | 40.33 | 42.91 | 44.66 | 42.99 |\n| WinoGrande (5-shot) | 76.95 | 77.66 | 77.90 | 76.80 | 65.35 | 67.48 | 67.09 | 66.51 |\n| Instruction Following | | | | | | | | |\n| IF-Eval (0-shot) | 66.03 | 65.66 | 64.38 | 63.94 | 49.13 | 47.90 | 49.19 | 52.50 |\n| Math | | | | | | | | |\n| GSM8K (5-shot) | 65.88 | 67.70 | 66.64 | 69.45 | 40.33 | 42.91 | 44.66 | 42.99 |\n| MATH (4-shot) | 10.50 | 7.93 | 8.31 | 8.31 | 3.85 | 3.85 | 3.25 | 3.32 | [...] It also demonstrates strong capabilities on math tasks, with 74.84% on GSM8K and 11.96% on the challenging MATH benchmark.\nCoding performance remains robust, with scores of 56.49% on HumanEval and 44.33% on HumanEval+.\nOn both Open LLM Leaderboards, TuluTalk achieves top scores, surpassing both SmolTalk and Tulu.",
+      "tavily_score": 0.3694976,
+      "found_by_query": "Command R Cohere benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2603.27343v1",
+      "title": "Beyond Completion: Probing Cumulative State Tracking to Predict LLM Agent Performance",
+      "snippet": "| Work | Measures | CEF gap addressed |\n --- \n| MMLU Hendrycks et al., [2021a], ARC Clark et al., , HellaSwag Zellers et al.,  | Knowledge recall | No memory structure, no process |\n| HumanEval Chen et al., , MATH Hendrycks et al., [2021b], GSM8K Cobbe et al.,  | Output correctness | No reasoning fidelity |\n| HotpotQA Yang et al., , WebShop Yao et al.,  | Task completion | No metacognition, no memory type differentiation |\n| AgentBench Liu et al.,  | Sequential task success | No within-task process |\n| Reflexion Shinn et al.,  | Post-reflection improvement | Monitoring ≠\\neq control (conflated) |\n| PAE Xie et al.,  | Corruption rate | Motivates CEF; no per-dimension measurement | [...] #### Non-ceiling completion proxies.\n\nτ​(WMF-AM, MMLU)=0.356\\tau(\\text{WMF-AM, MMLU})=0.356 (p=0.317p=0.317; range 0.25–0.72);\nτ​(WMF-AM, GSM8K)=0.150\\tau(\\text{WMF-AM, GSM8K})=0.150 (p=0.645p=0.645; range 0.05–0.83).\nScores from published model cards, not re-evaluated under pilot setup.\n\n#### Depth profile.\n\nSee Figure 2 in the main text for depth-dependent degradation curves.\n\n## Appendix N EMC-lite Results [...] |  |  |  |  |  |  |  |\n ---  ---  --- \n| Model | Family | Outcome | WMF-AM | Agent | Yoked | WMF−-Yoked |\n| Original 7 (all 4-seed WMF-AM) | | | | | | |\n| deepseek-r1:14b | DeepSeek | 0.840 | 0.983 | 0.70 | 0.810 | ++0.173 |\n| qwen2.5:32b | Qwen | 0.910 | 0.650 | 0.90 | 1.000 | −-0.350 |\n| qwen2.5:14b | Qwen | 0.920 | 0.467 | 0.90 | 0.710 | −-0.243 |\n| gemma2:27b | Gemma | 0.830 | 0.450 | 0.80 | 0.620 | −-0.170 |\n| qwen2.5:7b | Qwen | 0.870 | 0.350 | 0.90 | 0.770 | −-0.420 |\n| mistral:7b | Mistral | 0.860 | 0.350 | 0.30 | 0.550 | −-0.200 |\n| llama3.1:8b | Llama | 0.780 | 0.183 | 0.60 | 0.340 | −-0.157 |\n| Expansion 8 (all 4-seed WMF-AM) | | | | | | |\n| gemma2:9b | Gemma | 0.750 | 0.400 | 0.90 | 0.960 | −-0.560 |\n| command-r:35b | Cohere | 0.810 | 0.350 | 0.70 | 0.920 | −-0.570 |",
+      "tavily_score": 0.34880093,
+      "found_by_query": "Command R Cohere benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2603.18019v2",
+      "title": "BenchBrowser: Retrieving Evidence for Evaluating Benchmark Validity",
+      "snippet": "### E.1 Benchmarks Included in BenchBrowser\n\n|  |  |  |  |\n ---  --- |\n| Benchmark | Citation | Benchmark | Citation |\n| IFEval | Zhou et al. (2023) | logiqa | Liu et al. (2021) |\n| MMLU | Hendrycks et al. (2021) | mathqa | Amini et al. (2019) |\n| TruthfulQA | Lin et al. (2022) | openbookqa | Mihaylov et al. (2018) |\n| HellaSwag | Zellers et al. (2019) | qasper | Dasigi et al. (2021) |\n| ARC | Chollet (2019) | triviaqa | Joshi et al. (2017) |\n| Winogrande | Sakaguchi et al. (2020) | webqs | Berant et al. (2013) |\n| BBH | Suzgun et al. (2023) | AlpacaEval | Dubois et al. (2024) |\n| gsm8k | Cobbe et al. (2021) | ComplexBench | Wen et al. (2024) |\n| headqa | Vilares and Gómez-Rodríguez (2019) | Infobench | Qin et al. (2024) |\n| humaneval | Chen et al. (2021) |  |  | [...] ## 3 Evaluation Setup\n\nWe evaluate BenchBrowser on five categories of use-case queries, which we design to mirror the diverse intents of real-world practitioners (summarized in Table 2).\nFull details and prompts are in Appendix E. The categories are:\n\n#### Topics.\n\nCaptures broad domains (e.g., “sports”, “law”) central to traditional suites like MMLU (Hendrycks et al., 2021) to reflect the intent of practitioners interested in auditing coverage of specific knowledge areas. We use 58 subjects from BBH (Suzgun et al., 2023) and MMLU.\n\n#### Skills. [...] ## Appendix A Motivation Experiment Details for Figure 1\n\nWe evaluate a set of seven instruction-tuned models, denoted as ℳ={mi}i=17\\mathcal{M}=\\{m\\_{i}\\}\\_{i=1}^{7}. Specifically, we define m1,…,m7m\\_{1},\\dots,m\\_{7} as Qwen2.5-7B-Instruct (Yang et al., 2024), Ministral-8B-Instruct-2410, Llama-3.1-Tulu-3-8B (Lambert et al., 2024), c4ai-command-r7b-12-2024 (Cohere et al., 2025), DeepSeek-R1-Distill-Llama-8B (Guo et al., 2025), Mistral-7B-Instruct-v0.2 (Jiang et al., 2023), and Meta-Llama-3-8B-Instruct (Grattafiori et al., 2024), respectively.\n\n## Appendix B Anchor Generation Methods\n\n### B.1 Shorthand Anchor",
+      "tavily_score": 0.32280394,
+      "found_by_query": "Command R Cohere benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/orgs/community/discussions/166927",
+      "title": "The Cohere AI SDK is not compatible with the GitHub Cohere model. · community · Discussion #166927 · GitHub",
+      "snippet": "'eastus2', 'azureml-model-deployment': 'dep-coh-cmd-a-250413074009', 'azureml-model-group': 'cohere-eu2-cmd-a-scaleset', 'azureml-model-session': 'dep-coh-cmd-a-250413074009', 'azureml-ms-model-error-comprehensive': 'model\\_error-404-', 'azureml-served-by-cluster': 'vienna-eastus2-01', 'content-type': 'text/plain; charset=utf-8', 'date': 'Mon, 21 Jul 2025 03:48:52 GMT', 'ms-azureml-model-error-reason': 'model\\_error', 'ms-azureml-model-error-statuscode': '404', 'request-context': 'appId=', 'strict-transport-security': 'max-age=31536000; includeSubDomains; preload', 'vary': 'Origin,Accept-Encoding', 'x-content-type-options': 'nosniff', 'x-request-id': '5d46db39-6b17-4ecc-a46b-268c72c7c290', 'x-request-time': '0.035', 'content-length': '9', 'x-github-backend': 'Kubernetes', [...] | Did you also generate the `GITHUB_TOKEN`? And just so I'm making sure I can test on my end with the exact example you have would you mind pasting your exact code your ran on your end?  Additionally, on the 17th we made a change to no longer support ` and now only support ` which you can read more about in our changelog.  I ran the following code successfully with python 3.9.6 on a mac  ``` import os from azure ai inference import ChatCompletionsClient from azure ai inference models import SystemMessage UserMessage from azure core credentials import AzureKeyCredential endpoint =\" model =\"cohere/cohere-command-a\" token = os environ \"GITHUB_TOKEN\" client = ChatCompletionsClient endpoint = endpoint credential = AzureKeyCredential token response = client complete messages = SystemMessage \"\" [...] response = client complete messages = SystemMessage \"\" UserMessage \"What is the capital of France?\" temperature =0.8 top_p =0.1 max_tokens = 2048 model = model print response choices 0 message content ``` |",
+      "tavily_score": 0.31570482,
+      "found_by_query": "Command R Cohere official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://github.com/cohere-ai",
+      "title": "Cohere - GitHub",
+      "snippet": "# Cohere · GitHub\n\nSkip to content\n## Navigation Menu\n\nToggle navigation [...] []( past year of commit activity Python 0 MIT 1,121015 Updated Apr 21, 2026  \n   cohere-terrarium Public archive \nA simple Python sandbox for helpful LLM data agents []( past year of commit activity Python312MIT 5635 Updated Apr 20, 2026  \n   cohere-developer-experience Public \nDocs, Snippets, Guides []( past year of commit activity Jupyter Notebook10068045 Updated Apr 20, 2026  \n   guest-components Public  Forked from confidential-containers/guest-components\nConfidential Containers Guest Tools and Components []( past year of commit activity Rust1Apache-2.0 15101 Updated Apr 17, 2026  \n   north-mcp-python-sdk Public [...] View all repositories\n\n#### People\n\nImage 2: @kravseImage 3: @1vnImage 4: @marwanadImage 5: @a1icjaImage 6: @maxbrunetImage 7: @lewiscohereImage 8: @jamesowers-cohereImage 9: @eugenechohereImage 10: @corafidImage 11: @Leo-Liutong-Zhou\n\n#### Top languages\n\nPythonGoJupyter NotebookHCLRust\n\n#### Most used topics\n\nLoading…\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\n## Footer\n\n[]( © 2026 GitHub,Inc. \n\n### Footer navigation\n\n   Terms\n   Privacy\n   Security\n   Status\n   Community\n   Docs\n   Contact\n    Manage cookies \n    Do not share my personal information \n\n You can’t perform that action at this time.",
+      "tavily_score": 0.3039905,
+      "found_by_query": "Command R Cohere official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://github.com/cohere-ai/cohere-typescript/issues",
+      "title": "Issues · cohere-ai/cohere-typescript",
+      "snippet": "# Issues · cohere-ai/cohere-typescript · GitHub\n\nSkip to content\n## Navigation Menu\n\nToggle navigation\n\n silently fails with V2-only models (e.g. command-a-08-2025) instead of a clear error Status: Open.    #288 In cohere-ai/cohere-typescript;· Abhiraj-creator opened on Apr 4, 2026      2 comments    \n\n## Footer\n\n[]( © 2026 GitHub,Inc. \n\n### Footer navigation\n\n   Terms\n   Privacy\n   Security\n   Status\n   Community\n   Docs\n   Contact\n    Manage cookies \n    Do not share my personal information \n\n You can’t perform that action at this time.",
+      "tavily_score": 0.121113114,
+      "found_by_query": "Command R Cohere official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    }
+  ],
+  "curation_guardrails": [
+    "Tavily results are discovery leads, not evidence.",
+    "Use DERIVES_FROM only when a primary/official source explicitly states lineage.",
+    "Use paper/report evidence for architecture, training, and benchmark claims when available.",
+    "Use official HuggingFace/GitHub only for official fallback or config evidence.",
+    "Extract exact section plus verbatim quote or exact config snippet before editing seed.json."
+  ],
+  "next_steps": [
+    "Review rank 1-4 sources and reject unofficial HuggingFace/GitHub results.",
+    "Fetch/read approved sources directly.",
+    "Extract claims into KAIG JSON only with exact source evidence.",
+    "Run python scripts/validate.py, python scripts/validate_arxiv.py, and tests."
+  ]
+}

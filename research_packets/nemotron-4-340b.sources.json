@@ -1,0 +1,210 @@
+{
+  "model": "Nemotron-4-340B",
+  "org": "NVIDIA",
+  "generated_at": "2026-04-26T06:28:28Z",
+  "mode": "tavily_search",
+  "source_hierarchy": [
+    "primary_paper_or_technical_report",
+    "official_huggingface_model_card",
+    "official_huggingface_config",
+    "official_github_repository",
+    "discovery_only"
+  ],
+  "search_config": {
+    "search_depth": "advanced",
+    "max_results": 5,
+    "include_raw_content": false,
+    "include_domains": [
+      "arxiv.org",
+      "ar5iv.labs.arxiv.org",
+      "huggingface.co",
+      "github.com"
+    ]
+  },
+  "queries": [
+    "Nemotron-4-340B NVIDIA architecture paper arxiv technical report",
+    "Nemotron-4-340B NVIDIA model card HuggingFace config architecture",
+    "Nemotron-4-340B NVIDIA official GitHub repository config",
+    "Nemotron-4-340B NVIDIA benchmark MMLU HumanEval GSM8K table"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/nvidia/Nemotron-4-340B-Instruct/blame/3ce990b268d052ac15d54f08dc2f28c634d1dccf/README.md",
+      "title": "README.md · nvidia/Nemotron-4-340B-Instruct at 3ce990b268d052ac15d54f08dc2f28c634d1dccf",
+      "snippet": "The pretraining data has a cutoff of June 2023  ### Required Hardware  BF16 Inference: - 8x H200 (1x H200 Node) - 16x H100 (2x H100 Nodes) - 16x A100 (2x A100 Nodes)  FP8 Inference: - 8x H100 (1x H100 Node)  ### Model Architecture:  The base model, Nemotron-4-340B, was trained with a global batch-size of 2304, a sequence length of 4096 tokens, uses Grouped-Query Attention (GQA), and RoPE positional embeddings.  Architecture Type: Transformer Decoder (auto-regressive language model)  ### Software Integration  Supported Hardware Architecture Compatibility: NVIDIA H100, A100 80GB, A100 40GB  ### Usage  1. We will spin up an inference server and then call the inference server in a python script. Let’s first define the python script ``call_server.py``  ```python headers = {\"Content-Type\": [...] text, even if the prompt itself does not include anything   ``` | [...] in the Program Synthesis with Large Language Models paper.  | MBPP |   | 75.4 |   #### TFEval  Evaluated using the CantTalkAboutThis Dataset as introduced in the CantTalkAboutThis: Aligning Language Models to Stay on Topic in Dialogues paper.  | Distractor F1 | On-topic F1 |  ---------------------------- | | 81.7  | 97.7 |   ### Limitations  The base model was trained on data that contains toxic language and societal biases originally crawled from the internet. Therefore, the model may amplify those biases and return toxic responses especially when prompted with toxic prompts. The model may generate answers that may be inaccurate, omit key information, or include irrelevant or redundant text producing socially unacceptable or undesirable text, even if the prompt itself does not include",
+      "tavily_score": 0.9999782,
+      "found_by_query": "Nemotron-4-340B NVIDIA architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Nemotron-4-340B-Instruct/blame/a09b26f6374899e2abdd8f6073c82959b881d0d9/README.md",
+      "title": "README.md · nvidia/Nemotron-4-340B-Instruct at a09b26f6374899e2abdd8f6073c82959b881d0d9",
+      "snippet": "of 9 trillion tokens consisting of a diverse assortment of English based texts,50+ natural languages, and 40+ coding languages.   Subsequently the Nemotron-4-340B-Instruct model went through additional alignment steps including: - Supervised Fine-tuning (SFT) - Direct Preference Optimization (DPO) - Additional in-house alignment technique: Reward-aware Preference Optimization (RPO)  Throughout the alignment process, we relied on only approximately 20K human-annotated data while our data generation pipeline synthesized over 98% of the data used for supervised fine-tuning and preference fine-tuning (DPO & RPO). We provide comprehensive details about our synthetic data generation pipeline in the technical report.  This results in a model that is aligned for human chat preferences, [...] - 8x H100 (1x H100 Node)  ### Model Architecture:  Nemotron-4-340B-Base, is standard decoder-only Transformer, trained with a sequence length of 4096 tokens, uses Grouped-Query Attention (GQA), and Rotary Position Embeddings (RoPE).  Architecture Type: Transformer Decoder (auto-regressive language model)  Network Architecture: Nemotron-4  ### Usage  1. We will spin up an inference server and then call the inference server in a python script. Let’s first define the python script ``call_server.py``  ```python import json import requests  headers = {\"Content-Type\": \"application/json\"}  def text_generation(data, ip='localhost', port=None):     resp = requests.put(f' data=json.dumps(data), headers=headers)     return resp.json()   def get_generation(prompt, greedy, add_BOS, token_to_gen, [...] their own large language models and LLM applications.   The instruct model itself can be further customized using the NeMo Framework suite of customization tools including Parameter-Efficient Fine-Tuning (P-tuning, Adapters, LoRA), and SFT/Steer-LM/RLHF using NeMo-Aligner.  Model Developer: NVIDIA  Model Input: Text Input Format:  String Input Parameters:  One-Dimensional (1D)  Model Output: Text Output Format:  String Output Parameters:  1D  Model Dates: Nemotron-4-340B-Instruct was trained between December 2023 and May 2024  Data Freshness: The pretraining data has a cutoff of June 2023  ### Required Hardware  BF16 Inference: - 8x H200 (1x H200 Node) - 16x H100 (2x H100 Nodes) - 16x A100 (2x A100 Nodes)  FP8 Inference: - 8x H100 (1x H100 Node)  ### Model Architecture:",
+      "tavily_score": 0.9999001,
+      "found_by_query": "Nemotron-4-340B NVIDIA architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Nemotron-4-340B-Reward",
+      "title": "nvidia/Nemotron-4-340B-Reward · Hugging Face",
+      "snippet": "year={2024},\neprint={2406.08673},\narchivePrefix={arXiv},\nprimaryClass={id='cs.CL' full_name='Computation and Language' is_active=True alt_name='cmp-lg' in_archive='cs' is_general=False description='Covers natural language processing. Roughly includes material in ACM Subject Class I.2.7. Note that work on artificial languages (programming languages, logics, formal systems) that does not explicitly address natural-language issues broadly construed (natural-language processing, computational linguistics, speech, text retrieval, etc.) is not appropriate for this area.'}\n}` [...] `@misc{wang2024helpsteer2,\ntitle={HelpSteer2: Open-source dataset for training top-performing reward models},\nauthor={Zhilin Wang and Yi Dong and Olivier Delalleau and Jiaqi Zeng and Gerald Shen and Daniel Egert and Jimmy J. Zhang and Makesh Narsimhan Sreedhar and Oleksii Kuchaiev},\nyear={2024},\neprint={2406.08673},\narchivePrefix={arXiv}, [...] ### License:\n\nNVIDIA Open Model License\n\n### Intended use\n\nNemotron-4 340B Reward Model is a pretrained Reward Model intended for use in English Synthetic Data Generation and English Reinforcement Learning from AI Feedback (RLAIF).\n\nNemotron-4 340B-Reward can be used in the alignment stage to align pretrained models to human preferences. It can also be used in cases like Reward-Model-as-a-Judge.\n\nModel Developer: NVIDIA\n\nModel Input: Text only  \nInput Format: String\n\nModel Output: Scalar Values (List of 9 Floats)  \nOutput Format: Float\n\nModel Dates: Nemotron-4-340B-Reward was trained between December 2023 and May 2024\n\nData Freshness: The pretraining data has a cutoff of June 2023\n\n### Required Hardware\n\nBF16 Inference:\n\n### Usage:",
+      "tavily_score": 0.9998822,
+      "found_by_query": "Nemotron-4-340B NVIDIA architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Nemotron-4-340B-Instruct",
+      "title": "nvidia/Nemotron-4-340B-Instruct - Hugging Face",
+      "snippet": "Hugging Face's logo\n\n# nvidia / Nemotron-4-340B-Instruct like 693 Follow NVIDIA 51.2k\n\n## Nemotron-4-340B-Instruct\n\nModel architectureModel sizeLanguage\n\nModel architecture\nModel size\nLanguage\n\n### Model Overview\n\nNemotron-4-340B-Instruct is a large language model (LLM) that can be used as part of a synthetic data generation pipeline to create training data that helps researchers and developers build their own LLMs. It is a fine-tuned version of the Nemotron-4-340B-Base model, optimized for English-based single and multi-turn chat use-cases. It supports a context length of 4,096 tokens.\n\nTry this model on build.nvidia.com now. [...] The instruct model itself can be further customized using the NeMo Framework suite of customization tools including Parameter-Efficient Fine-Tuning (P-tuning, Adapters, LoRA, and more), and Model Alignment (SFT, SteerLM, RLHF, and more) using NeMo-Aligner. Refer to the documentation for examples.\n\nModel Developer: NVIDIA\n\nModel Dates: Nemotron-4-340B-Instruct was trained between December 2023 and May 2024.\n\nData Freshness: The pretraining data has a cutoff of June 2023.\n\n### Required Hardware\n\nBF16 Inference:\n\n### Model Architecture:\n\nNemotron-4-340B-Instruct is standard decoder-only Transformer, trained with a sequence length of 4096 tokens, uses Grouped-Query Attention (GQA), and Rotary Position Embeddings (RoPE).\n\nArchitecture Type: Transformer Decoder (auto-regressive language model) [...] echo \"clean up dameons: $$\"\nkill -9 $SERVER_PID\npkill python\nfi\nwait`\n`nemo_inference.sh`\n`#!/bin/bash\n#SBATCH -A SLURM-ACCOUNT\n#SBATCH -p SLURM-PARITION\n#SBATCH -N 2\n#SBATCH -J generation\n#SBATCH --ntasks-per-node=8\n#SBATCH --gpus-per-node=8\nset -x\nRESULTS=<PATH_TO_YOUR_SCRIPTS_FOLDER>\nOUTFILE=\"${RESULTS}/slurm-%j-%n.out\"\nERRFILE=\"${RESULTS}/error-%j-%n.out\"\nMODEL=<PATH_TO>/Nemotron-4-340B-Instruct\nCONTAINER=\"nvcr.io/nvidia/nemo:24.05\"\nMOUNTS=\"--container-mounts=<PATH_TO_YOUR_SCRIPTS_FOLDER>:/scripts,MODEL:/model\"\nread -r -d '' cmd <<EOF\nbash /scripts/nemo_inference.sh /model\nEOF\nsrun -o $OUTFILE -e $ERRFILE --container-image=\"$CONTAINER\" $MOUNTS bash -c \"${cmd}\"`",
+      "tavily_score": 0.85509074,
+      "found_by_query": "Nemotron-4-340B NVIDIA model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Nemotron-4-340B-Base",
+      "title": "nvidia/Nemotron-4-340B-Base · Hugging Face",
+      "snippet": "BF16 Inference:\n\n### Model Architecture:\n\nNemotron-4-340B-Base is trained with a global batch-size of 2304, a sequence length of 4096 tokens, uses Grouped-Query Attention (GQA), and Rotary Position Embeddings (RoPE).\n\nArchitecture Type: Transformer Decoder (auto-regressive language model)\n\nNetwork Architecture:\nNemotron-4\n\n### Usage\n\nDeployment and inference with Nemotron-4-340B-Base can be done in three steps using NeMo Framework:\n\nThe first task is for the Python Script. [...] Hugging Face's logo\n\n# nvidia / Nemotron-4-340B-Base like 148 Follow NVIDIA 54.5k\n\n## Nemotron-4-340B-Base\n\nModel architectureModel sizeLanguage\n\nModel architecture\nModel size\nLanguage\n\n### Model Overview: [...] Under the NVIDIA Open Model License, NVIDIA confirms:\n\n### License:\n\nNVIDIA Open Model License\n\n### Intended use\n\nNemotron-4-340B-Base is a completion model intended for use in over 50+ natural and 40+ coding languages. It is compatible with NVIDIA NeMo Framework. For best performance on a given task, users are encouraged to customize the model using the NeMo Framework suite of customization tools including Parameter-Efficient Fine-Tuning (P-tuning, Adapters, LoRA, and more), and Model Alignment (SFT, SteerLM, RLHF, and more) using NeMo-Aligner. Refer to the documentation for examples.\n\nModel Developer: NVIDIA\n\nModel Dates: Nemotron-4-340B-Base was trained between December 2023 and May 2024.\n\n### Required Hardware\n\nBF16 Inference:\n\n### Model Architecture:",
+      "tavily_score": 0.84215075,
+      "found_by_query": "Nemotron-4-340B NVIDIA model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4",
+      "title": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4 · Hugging Face",
+      "snippet": "| Synthetic WildChat-1M and arena-human-preference-140k from DeepSeek-R1, gemma-2-2b-it, gemma-3-27b-it, gpt-oss-20b, gpt-oss-120b, Mistral-7B-Instruct-v0.3, Mixtral-8x22B-Instruct-v0.1, Nemotron-4-340B-Instruct, NVIDIA-Nemotron-Nano-9B-v2, Phi-4-mini-instruct, Phi-3-small-8k-instruct, Phi-3-medium-4k-instruct, Qwen3-235B-A22B, QwQ-32B | Text | Undisclosed | WildChat-1M; arena-human-preference-140k | DeepSeek-R1; gemma-2-2b-it; gemma-3-27b-it; gpt-oss-20b; gpt-oss-120b; Mistral-7B-Instruct-v0.3; Mixtral-8x22B-Instruct-v0.1; Nemotron-4-340B-Instruct; NVIDIA-Nemotron-Nano-9B-v2; Phi-4-mini-instruct; Phi-3-small-8k-instruct; Phi-3-medium-4k-instruct; Qwen3-235B-A22B; QwQ-32B | [...] The model employs a hybrid Mixture-of-Experts (MoE) architecture, consisting of 23 Mamba-2 and MoE layers, along with 6 Attention layers. Each MoE layer includes 128 experts plus 1 shared expert, with 6 experts activated per token. The model has 3.5B active parameters and 30B parameters in total.\n\nThe supported languages include: English, German, Spanish, French, Italian, and Japanese. Improved using Qwen.\n\nThis model is ready for commercial use.\n\n### What is Nemotron?\n\nNVIDIA Nemotron™ is a family of open models with open weights, training data, and recipes, delivering leading efficiency and accuracy for building specialized AI agents.\n\nTo get started, you can use our quickstart guide below.\n\n## License/Terms of Use [...] | Synthetic Long Context Continued Post-Training Data from Papers and Permissible Books from Qwen2.5-72B-Instruct | Text |  | arXiv; National Institutes of Health ExPorter; BioRxiv; PMC Article; USPTO Backgrounds; peS2o; Global Regulation; CORE; PG-19; DOAB CC BY & CC BY-SA subset; NDLTD | Qwen2.5-72B-Instruct |\n| Synthetic Common Crawl from Qwen3-30B-A3B and Mistral-Nemo-12B-Instruct | Text | 415.8B | Common Crawl | Qwen3-30B-A3B; Mistral-NeMo-12B-Instruct |\n| Synthetic Multilingual Data from Common Crawl from Qwen3-30B-A3B | Text |  | Common Crawl | Qwen3-30B-A3B |\n| Synthetic Multilingual Data from Wikimedia from Qwen3-30B-A3B | Text |  | Wikimedia | Qwen3-30B-A3B |\n| Synthetic Math Data from Wikimedia from Nemotron-4-340B-Instruct | Text |   Nemotron-4-340B-Instruct |",
+      "tavily_score": 0.7197191,
+      "found_by_query": "Nemotron-4-340B NVIDIA model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Nemotron-4-340B-Instruct/commit/8d2ac2d1faeb36384df0dab7e497c8c0719d0db6",
+      "title": "Update README.md · nvidia/Nemotron-4-340B-Instruct at 8d2ac2d",
+      "snippet": "| 214 | Evaluated using the Instruction Following Eval (IFEval) introduced in Instruction-Following Evaluation for Large Language Models. |\n| 215 |  |\n| 216 | | Prompt-Strict Acc | Instruction-Strict Acc | |\n| 217  -----------------------  |\n| 218 | | 79.9 | 86.1 | |\n| 219 |  |\n| 220 | #### MMLU |\n|  | @@ -222,7 +251,7 @@ Evaluated using the Instruction Following Eval (IFEval) introduced in Instructi |\n| 222 | Evaluated using the Multi-task Language Understanding benchmarks as introduced in [Measuring Massive Multitask Language Understanding |\n| 223 |  |\n| 224 | |MMLU 0-shot | |\n| 225  ----------------- | |\n| 226 | | 78.7 | |\n| 227 |  |\n| 228 | #### GSM8K |\n|  | @@ -230,7 +259,7 @@ Evaluated using the Multi-task Language Understanding benchmarks as introduced i | [...] |  |  |\n|  |  |\n|  |  |\n| 239 | | 8.22 | 8.70 | 8.70 | 9.20 | 8.75 | 8.95 | 6.40 | 8.40 | 6.70 | 8.61 | 7.84 | |\n| 240 |  |\n| 241 | #### IFEval |\n|  |  |\n| 243 | Evaluated using the Instruction Following Eval (IFEval) introduced in Instruction-Following Evaluation for Large Language Models. |\n| 244 |  |\n| 245 | | Prompt-Strict Acc | Instruction-Strict Acc | |\n| 246 | +  :---------------------------- | |\n| 247 | | 79.9 | 86.1 | |\n| 248 |  |\n| 249 | #### MMLU |\n|  |  |\n| 251 | Evaluated using the Multi-task Language Understanding benchmarks as introduced in Measuring Massive Multitask Language Understanding |\n| 252 |  |\n| 253 | |MMLU 0-shot | |\n| 254 | +  |\n| 255 | | 78.7 | |\n| 256 |  |\n| 257 | #### GSM8K |\n|  |  | [...] | 255 | | 78.7 | |\n| 256 |  |\n| 257 | #### GSM8K |\n|  |  |\n| 259 | Evaluated using the Grade School Math 8K (GSM8K) benchmark as introduced in Training Verifiers to Solve Math Word Problems. |\n| 260 |  |\n| 261 | | GSM8K 0-shot | |\n| 262 | +  |\n| 263 | | 92.3 | |\n| 264 |  |\n| 265 | #### HumanEval |\n|  |  |\n| 268 |  |\n| 269 |  |\n| 270 | | HumanEval 0-shot | |\n| 271 | +  |\n| 272 | | 73.2 | |\n| 273 |  |\n| 274 | #### MBPP |\n|  |  |\n| 276 | Evaluated using the MBPP Dataset as introduced in the Program Synthesis with Large Language Models paper. |\n| 277 |  |\n| 278 | | MBPP 0-shot| |\n| 279 | +  |\n| 280 | | 75.4 | |\n| 281 |  |\n| 282 |  |\n|  |  |\n| 285 | Evaluated using the Arena-Hard Pipeline from the LMSys Org. |\n| 286 |  |\n| 287 | | Arena Hard | |\n| 288 | +  |\n| 289 | | 54.2 | |\n| 290 |  |",
+      "tavily_score": 0.83290404,
+      "found_by_query": "Nemotron-4-340B NVIDIA benchmark MMLU HumanEval GSM8K table",
+      "source_class": "official_huggingface_config",
+      "rank": 3,
+      "accepted_for": "implementation/config values only",
+      "verification_rule": "Confirm the commit belongs to the official model repository."
+    },
+    {
+      "url": "https://github.com/NVIDIA/dgxc-benchmarking/issues/21",
+      "title": "[BUG] Unable to instantiate HuggingFace AUTOTOKENIZER for nvidia/Nemotron-4-340B-Base · Issue #21 · NVIDIA/dgxc-benchmarking · GitHub",
+      "snippet": "## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# [BUG] Unable to instantiate HuggingFace AUTOTOKENIZER for nvidia/Nemotron-4-340B-Base #21\n\nsudostock\n@J3Chen51\n\n## Description\n\n@J3Chen51\n\nI am attempting to run Nemotron4-340b testing on a single GB300 rack configuration (64 GPU), bf16. I am running into some issues in regards to the latest build (25.10). This build added HuggingFace authentication as a requirement for Nemotron4-340b, but I am unable to get my authentication to work. [...] ValueError: Unable to instantiate HuggingFace AUTOTOKENIZER for nvidia/Nemotron-4-340B-Base. Exception: We couldn't connect to '' to load the files, and couldn't find them in the cached files.  \nCheck your internet connection or see how to run the library in offline mode at '[ [huggingface.co]](  \nFiddle context: failed to construct or call AutoTokenizer at .tokenizer with positional arguments: (), keyword arguments: (pretrained\\_model\\_name='nvidia/Nemotron-4-340B-Base', use\\_fast=True).\n\nI have created a new account and created a token with write permissions, and provided it to the install. I then proceeded to add the HF\\_TOKEN parameter in manually through launch.sh, and also logged in through each virtual environment. However, I am still running into this error. [...] I have been able to ping the huggingface IP address (3.170.185.35), as well as been able to run a curl command using the token. However, the script fails to connect.\n\nI have reverted to the 25.08 build, which works fine for me. Do you know what could be causing this authentication error?\n\n## Metadata\n\n## Metadata\n\n### Assignees\n\n@sudostock\n\n### Labels\n\n### Type\n\n### Projects\n\n### Milestone\n\n### Relationships\n\n### Development\n\n## Issue actions\n\n## Footer\n\n### Footer navigation",
+      "tavily_score": 0.588062,
+      "found_by_query": "Nemotron-4-340B NVIDIA official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2406.11704",
+      "title": "[PDF] Nemotron-4 340B Technical Report - arXiv",
+      "snippet": "2.2 Architectural Details Nemotron-4-340B-Base is similar in architecture to Nemotron-4-15B-Base (Parmar et al., 2024). It is a standard decoder-only Transformer architecture (Vaswani et al., 2017), with causal attention masks, uses Rotary Position Embeddings (RoPE) (Su et al., 2021), SentencePiece tokenizer (Kudo and Richardson, 2018), and squared ReLU activations in the MLP layers. It has no bias terms, has dropout rate of zero, and untied input-output embeddings. We also use grouped query attention (GQA) (Ainslie et al., 2023). The hyper-parameters for Nemotron-4-340B-Base are shown in Table 1. It has 9.4 billion embedding parameters and 331.6 billion non-embedding parameters. [...] and deliberate manner. We find that this approach yields superior results across all downstream tasks. [...] As illustrated in Table 5, Nemotron-4-340B-Instruct is competitive with currently available open access models. For instruct models, we believe zero-shot evaluation is the most important setting, as it assesses the model’s ability to accurately follow instructions in the absence of prior examples. This setting more closely resembles how people interact with LLMs in the real world. For transparency and reproducibility, 14 we include the prompts we used for evaluations in Supplementary Materials E 1.",
+      "tavily_score": 0.9999895,
+      "found_by_query": "Nemotron-4-340B NVIDIA architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2406.11704v1",
+      "title": "Nemotron-4 340B Technical Report",
+      "snippet": "Burns et al. (2023)  Collin Burns, Pavel Izmailov, Jan Hendrik Kirchner, Bowen Baker, Leo Gao, Leopold Aschenbrenner, Yining Chen, Adrien Ecoffet, Manas Joglekar, Jan Leike, et al.  Weak-to-strong generalization: Eliciting strong capabilities with weak supervision.  arXiv preprint arXiv:2312.09390, 2023. [...] ### 2.2 Architectural Details\n\nNemotron-4-340B-Base is similar in architecture to Nemotron-4-15B-Base (Parmar et al., 2024). It is a standard decoder-only Transformer architecture (Vaswani et al., 2017), with causal attention masks, uses Rotary Position Embeddings (RoPE) (Su et al., 2021), SentencePiece tokenizer (Kudo and Richardson, 2018), and squared ReLU activations in the MLP layers. It has no bias terms, has dropout rate of zero, and untied input-output embeddings. We also use grouped query attention (GQA) (Ainslie et al., 2023). The hyper-parameters for Nemotron-4-340B-Base are shown in Table 1. It has 9.4 billion embedding parameters and 331.6 billion non-embedding parameters. [...] ##### Reward-aware Preference Optimization (RPO).",
+      "tavily_score": 0.9999702,
+      "found_by_query": "Nemotron-4-340B NVIDIA architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/collabnix/awesome-nvidia-nemotron?ref=ajeetraina.com",
+      "title": "GitHub - collabnix/awesome-nvidia-nemotron at ajeetraina.com · GitHub",
+      "snippet": "### Nemotron 4 340B\n\nReleased June 2024. Designed primarily for synthetic data generation (SDG). Trained on 9 trillion tokens. 98% of alignment data is synthetically generated.\n\n| Model | Description | Links |\n --- \n| Nemotron-4-340B-Base | Base model; competitive with Llama-3 70B, Mixtral 8x22B on commonsense reasoning | HF · NIM |\n| Nemotron-4-340B-Instruct | Chat/instruction model; optimized for English single- and multi-turn; ideal for SDG pipelines | HF · NIM |\n| Nemotron-4-340B-Reward | Reward model for RLHF and synthetic preference data generation | HF |\n\n📄 Paper: Nemotron-4 340B Technical Report\n\n### Nemotron 3 8B (Enterprise) [...] ### Compressed / Distilled Models (Minitron)\n\nMinitron models are obtained by pruning NVIDIA's larger Nemotron-4 models and distilling with knowledge distillation. Offer large model quality at SLM inference cost.\n\n| Model | Base | Params | Description | Links |\n ---  --- \n| Minitron-4B-Width | Nemotron-4 15B | 4B | Width-pruned; strong reasoning and chat | HF |\n| Minitron-8B-Base | Nemotron-4 15B | 8B | Depth-pruned; compact high-quality foundation model | HF |\n| Llama-3.1-Minitron-4B-Width-Base | Llama 3.1 8B | 4B | NVIDIA compression of Llama 3.1 8B using width pruning + distillation | HF |\n\n📄 Paper: Compact Language Models via Pruning and Knowledge Distillation\n\n### Nemotron 4 340B [...] ## 📊 Model Generations at a Glance\n\n| Generation | Key Models | Architecture | Context | Released |\n ---  --- \n| Nemotron 3 | Nano, Super, Ultra | Hybrid Mamba-Transformer MoE | 1M tokens | Dec 2025 |\n| Nemotron Nano V2 | 9B-v2 | Hybrid Transformer-Mamba | 128K tokens | 2025 |\n| Llama Nemotron | Nano 4B/8B, Super 49B, Ultra 253B | Dense Transformer (Llama-based) | 128K tokens | 2025 |\n| Nemotron 4 | 340B Base/Instruct/Reward | Dense Transformer | 4K tokens | Jun 2024 |\n| Nemotron 3 (Enterprise) | 8B Base/Chat/QA | Dense Transformer | 4K tokens | Feb 2024 |\n\n## 🤖 Models\n\n### Nemotron 3 (Gen 3 — Latest)",
+      "tavily_score": 0.80771893,
+      "found_by_query": "Nemotron-4-340B NVIDIA official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://github.com/NVIDIA-NeMo/Nemotron",
+      "title": "GitHub - NVIDIA-NeMo/Nemotron: Developer Asset Hub for NVIDIA Nemotron — A one-stop resource for training recipes, usage cookbooks, datasets, and full end-to-end reference examples to build with Nemotron models · GitHub",
+      "snippet": "| Dataset | Usage | License | Model(s) | Description |\n ---  --- \n| HelpSteer3 | Reward Modeling | CC-BY-4.0 | Nemotron 3 Nano, Llama-Nemotron Super 49B | 40K+ samples; top on RM-Bench/JudgeBench with preference, feedback, edit-quality |\n| HelpSteer2 | Reward Modeling | CC-BY-4.0 | Nemotron-4-340B-Reward, Llama-3.1-Nemotron-70B-Reward | 21K samples with 5 attributes |\n| HelpSteer | SteerLM Training | CC-BY-4.0 | Nemotron-4 SteerLM | 37K samples (helpfulness, correctness, coherence, complexity, verbosity) |\n| Daring-Anteater | SFT/RLHF | CC-BY-4.0 | Nemotron-4-340B-Instruct | Instruction tuning dataset; synthetic subsets + FinQA, wikitablequestions |\n| sft\\_datablend\\_v1 | SFT | CC-BY-4.0 | — | SFT data blend for RLHF pipeline | [...] | Name | | Name | Last commit message | Last commit date |\n ---  --- \n| Latest commit   History64 Commits   64 Commits | | |\n| .github/workflows | | .github/workflows |  |  |\n| docs | | docs |  |  |\n| scripts | | scripts |  |  |\n| src | | src |  |  |\n| tests | | tests |  |  |\n| tools/budget | | tools/budget |  |  |\n| usage-cookbook | | usage-cookbook |  |  |\n| use-case-examples | | use-case-examples |  |  |\n| .gitignore | | .gitignore |  |  |\n| .pre-commit-config.yaml | | .pre-commit-config.yaml |  |  |\n| .python-version | | .python-version |  |  |\n| CHANGELOG.md | | CHANGELOG.md |  |  |\n| CONTRIBUTING.md | | CONTRIBUTING.md |  |  |\n| LICENSE | | LICENSE |  |  |\n| README.md | | README.md |  |  |\n| SECURITY.md | | SECURITY.md |  |  |\n| justfile | | justfile |  |  | [...] ### Which section should I use?\n\n|  | Training Recipes | Usage Cookbooks | Use Case Examples |\n ---  --- |\n| Purpose | Reproduce full training pipelines from raw data to model | Deploy and use trained models | Build end-to-end applications |\n| Format | Python packages with configs, scripts, and evaluation | Jupyter notebooks with step-by-step guides | Jupyter notebooks and scripts |\n| When to use | You want to train, fine-tune, or understand how a model was built | You have a model and want to deploy or run inference | You want to build an application (RAG, agents, tool use) |\n| Location | `src/nemotron/recipes/` | `usage-cookbook/` | `use-case-examples/` |\n\n`src/nemotron/recipes/`\n`usage-cookbook/`\n`use-case-examples/`\n\n## What is Nemotron?",
+      "tavily_score": 0.76701033,
+      "found_by_query": "Nemotron-4-340B NVIDIA official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://arxiv.org/html/2504.03624v1",
+      "title": "Nemotron-H: A Family of Accurate and Efficient Hybrid Mamba-Transformer Models",
+      "snippet": "Math data.  \nWe use synthetic data to enhance mathematical reasoning benchmarks like GSM8K and MATH (Cobbe et al., 2021; Hendrycks et al., 2021b), as detailed in Akter et al. (2024). We expand OpenWebMath (Paster et al., 2023) from 14 billion to over 100 billion tokens using Nemotron-4-340B (NVIDIA, 2024), yielding an 18-point improvement on GSM8K in controlled experiments. [...] |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n ---  ---  ---  ---  ---  ---  ---  ---  --- \n| Task | |  |  | N-H | | 56B-Base | | |  |  | N-H | | 47B-Base | | |  |  | Qwen-2.5 | | 72B-Base | | |  |  | Llama-3.1 | | 70B-Base | | |  |  | DS-V3 | | 671B-Base | | |  |  | Llama-3.1 | | 405B-Base | |\n| General | | | | | | |\n| MMLU-Pro (5-shot COT) | 60.5 | 61.8 | 58.8 | 51.3 | 64.4 | 52.8 |\n| MMLU (5-shot) | 84.2 | 83.6 | 86.1 | 78.8 | 87.1 | 84.4 |\n| Math | | | | | | |\n| GSM8k (8-shot COT) | 93.7 | 93.3 | 90.9 | 83.9 | 89.3 | 83.5 |\n| MATH (4-shot COT) | 59.4 | 57.4 | 64.6 | 42.9 | 61.6 | 49.0 |\n| MATH Level 5 (4-shot COT) | 35.2 | 34.1 | 41.2 | 21.1 |  |  |\n| MMLU STEM (5-shot) | 80.6 | 79.8 | 84.9 | 70.5 |  |  |\n| Code | | | | | | | [...] |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n ---  ---  ---  ---  ---  ---  ---  --- |\n| Task | |  |  | Nemotron-H | | 8B-Base | | |  |  | Nemotron-T | | 8B-Base | | |  |  | Qwen-2.5 | | 7B-Base | | |  |  | Llama-3.1 | | 8B-Base | | |  |  | Gemma-3 | | 12B-Base | |\n| General | | | | | |\n| MMLU-Pro (5-shot COT) | 44.0 | 41.4 | 48.3 | 35.9 | 45.3 |\n| MMLU (5-shot) | 72.8 | 73.2 | 74.2 | 65.3 | 74.5 |\n| Math | | | | | |\n| GSM8k (8-shot COT) | 87.1 | 89.0 | 83.3 | 55.5 | 74.1 |\n| MATH (4-shot COT) | 46.5 | 46.7 | 49.8 | 19.5 | 42.1 |\n| MATH Level 5 (4-shot COT) | 22.9 | 25.8 | 24.6 | 5.6 | 17.5 |\n| MMLU STEM (5-shot) | 65.4 | 65.6 | 71.2 | 56.3 |  |\n| Code | | | | | |\n| HumanEval (0-shot greedy pass@1) | 58.5 | 59.8 | 56.7 | 37.8 | 46.3 |",
+      "tavily_score": 0.64773196,
+      "found_by_query": "Nemotron-4-340B NVIDIA benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/ollama/ollama/issues/5068",
+      "title": "please add nvidia/Nemotron-4-340B-Instruct · Issue #5068 · ollama/ollama · GitHub",
+      "snippet": "## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# please add nvidia/Nemotron-4-340B-Instruct #5068\n\n@gileneusz\n\n## Description\n\n@gileneusz\n\nmy GPUs are not utilized fully, I need to spin my H200s!!\n\njust kidding, need quantized version of the model ;)\n\n## Metadata\n\n## Metadata\n\n### Assignees\n\n### Labels\n\n### Type\n\n### Projects\n\n### Milestone\n\n### Relationships\n\n### Development\n\n## Issue actions\n\n## Footer\n\n### Footer navigation",
+      "tavily_score": 0.62248284,
+      "found_by_query": "Nemotron-4-340B NVIDIA official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://github.com/ScrapeGraphAI/Scrapegraph-ai/issues/852",
+      "title": "Issues with accessing models from Nvidia · Issue #852 · ScrapeGraphAI/Scrapegraph-ai · GitHub",
+      "snippet": "Describe the bug:\n\nScrapeGraphAI encounters an error when attempting to use Nvidia API models with the `ChatNVIDIA` class. The expected format for specifying the model in the configuration is `\"modelprovider/modelname\"`, such as `\"nvidia/nemotron-4-340b-instruct\"`. However, the internal code in `abstract_graph.py` separates the model provider and model name before passing them to the `ChatNVIDIA` class, resulting in the model not being found.\n\n`ChatNVIDIA`\n`\"modelprovider/modelname\"`\n`\"nvidia/nemotron-4-340b-instruct\"`\n`abstract_graph.py`\n`ChatNVIDIA`\n\nTo Reproduce:\n\n`langchain_nvidia_ai_endpoints`\n`pip install scrapegraphai[other-language-models]`\n`model`\n`llm`\n`\"modelprovider/modelname\"`\n\nRun a scraping script that utilizes the configured ScrapeGraphAI instance. [...] Observe the following error message in the traceback:\n\n`ValueError: Model nemotron-4-340b-instruct is unknown, check 'available_models'`\n\nAdditional context:\n\nYou can access models from Meta and Mistral from Nvidia apis, so using model\\_provider to determine the API might not be applicable.\n\nPossible solutions:\n\nModify the code in abstract\\_graph.py to preserve the original format of \"modelprovider/modelname\" when passing it to the ChatNVIDIA class. But also add additional parameter such as model\\_source = 'Nvidia' to determine if NVIDIA's API should be called using ChatNVIDIA.\n\nUpdate the documentation to clearly explain the expected format for specifying Nvidia models in the configuration and the potential consequences of using an incorrect format.\n\n## Metadata\n\n## Metadata [...] ## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n# Issues with accessing models from Nvidia #852\n\n@chezhia\n\n## Description\n\n@chezhia\n\n## Bug Report for ScrapeGraphAI - Nvidia Model Configuration\n\nDescribe the bug:",
+      "tavily_score": 0.6002124,
+      "found_by_query": "Nemotron-4-340B NVIDIA official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    }
+  ],
+  "curation_guardrails": [
+    "Tavily results are discovery leads, not evidence.",
+    "Use DERIVES_FROM only when a primary/official source explicitly states lineage.",
+    "Use paper/report evidence for architecture, training, and benchmark claims when available.",
+    "Use official HuggingFace/GitHub only for official fallback or config evidence.",
+    "Extract exact section plus verbatim quote or exact config snippet before editing seed.json."
+  ],
+  "next_steps": [
+    "Review rank 1-4 sources and reject unofficial HuggingFace/GitHub results.",
+    "Fetch/read approved sources directly.",
+    "Extract claims into KAIG JSON only with exact source evidence.",
+    "Run python scripts/validate.py, python scripts/validate_arxiv.py, and tests."
+  ]
+}

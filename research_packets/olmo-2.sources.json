@@ -1,0 +1,254 @@
+{
+  "model": "OLMo-2",
+  "org": "AllenAI",
+  "generated_at": "2026-04-25T22:44:08Z",
+  "mode": "tavily_search",
+  "source_hierarchy": [
+    "primary_paper_or_technical_report",
+    "official_huggingface_model_card",
+    "official_huggingface_config",
+    "official_github_repository",
+    "discovery_only"
+  ],
+  "search_config": {
+    "search_depth": "advanced",
+    "max_results": 5,
+    "include_raw_content": false,
+    "include_domains": [
+      "arxiv.org",
+      "ar5iv.labs.arxiv.org",
+      "huggingface.co",
+      "github.com"
+    ]
+  },
+  "queries": [
+    "OLMo-2 AllenAI architecture paper arxiv technical report",
+    "OLMo-2 AllenAI model card HuggingFace config architecture",
+    "OLMo-2 AllenAI official GitHub repository config",
+    "OLMo-2 AllenAI benchmark MMLU HumanEval GSM8K table"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/pdf/2501.00656?",
+      "title": "[PDF] 2 OLMo 2 Furious - arXiv",
+      "snippet": "Modern language model development is an iterative process, whereby limitations of current iterations motivate future development. Our previous release (OLMo-0424; Ai2, 2024) focused on improving performance on key tasks (e.g., MMLU) through better pretraining data mixing and curricula. In this technical report, we introduce OLMo 2, a new family of 7B, 13B and 32B models trained on up to 6T tokens. On English academic benchmarks, these models are competitive with the open weight Llama 3.1, Qwen 2.5, and Gemma 2 families of models (Figure 1). We further validate our pretrained model is an effective base model for downstream post-training by applying our Tülu 3 recipe (Lambert et al., 2024). The resulting family of models, called OLMo 2-Instruct, are competitive with powerful open-weights [...] OLMo 2-Instruct, are competitive with powerful open-weights only models and even some popular proprietary models like GPT-3.5 Turbo and GPT 4o Mini. This technical report focuses on four key 3 areas we targeted during development of OLMo 2: • Pretraining Stability. Language model training runs are often plagued by training instabilities and loss spikes, which are costly and known to be a detriment to final model performance. We discuss techniques we used to improve training stability, which was critical to ensuring performance of the final trained model (Section §3). [...] 3.3 Architecture Improvements 3.3.1 Nonparametric layer norm and RMSNorm OLMo 2 uses RMSNorm, which is standard in most transformer implementations. OLMo-0424 used a nonparametric layer norm for performance and to work around bugs in the libraries we were using, but by the time we developed OLMo 2, the bugs were no longer an issue, the hardware was faster, and we wanted to settle on a safe approach. Our ablations show no difference between the two, so we switch back to RMSNorm.",
+      "tavily_score": 0.78552294,
+      "found_by_query": "OLMo-2 AllenAI architecture paper arxiv technical report",
+      "source_class": "primary_paper_or_technical_report",
+      "rank": 1,
+      "accepted_for": "architecture, lineage, training claims, benchmark tables",
+      "verification_rule": "Read the paper/report and extract exact section plus verbatim quote."
+    },
+    {
+      "url": "https://arxiv.org/abs/2501.00656",
+      "title": "[2501.00656] 2 OLMo 2 Furious",
+      "snippet": "Cornell University\narxiv logo\n\nHelp | Advanced Search\n\narXiv logo\nCornell University Logo\n\n## quick links\n\n# Computer Science > Computation and Language\n\n# Title:2 OLMo 2 Furious\n\n|  |  |\n --- |\n| Comments: | Shorter version accepted to COLM 2025. Updated to include 32B results. Model demo available at this http URL |\n| Subjects: | Computation and Language (cs.CL); Machine Learning (cs.LG) |\n| Cite as: | arXiv:2501.00656 [cs.CL] |\n|  | (or  arXiv:2501.00656v3 [cs.CL] for this version) |\n|  |  Focus to learn more  arXiv-issued DOI via DataCite |\n\n## Submission history\n\n## Access Paper:\n\nlicense icon\n\n### References & Citations\n\n## BibTeX formatted citation\n\n### Bookmark\n\nBibSonomy logo\nReddit logo\n\n# Bibliographic and Citation Tools\n\n# Code, Data and Media Associated with this Article [...] # Code, Data and Media Associated with this Article\n\n# Demos\n\n# Recommenders and Search Tools\n\n# arXivLabs: experimental projects with community collaborators\n\narXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.\n\nBoth individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.\n\nHave an idea for a project that will add value for arXiv's community? Learn more about arXivLabs.\n\narXiv Operational Status",
+      "tavily_score": 0.37230033,
+      "found_by_query": "OLMo-2 AllenAI architecture paper arxiv technical report",
+      "source_class": "primary_paper_or_technical_report",
+      "rank": 1,
+      "accepted_for": "architecture, lineage, training claims, benchmark tables",
+      "verification_rule": "Read the paper/report and extract exact section plus verbatim quote."
+    },
+    {
+      "url": "https://huggingface.co/allenai/OLMo-2-1124-13B",
+      "title": "allenai/OLMo-2-1124-13B · Hugging Face",
+      "snippet": "| Gemma-2-9B | 4.4·10²³ | 67.8 | 89.5 | 87.3 | 78.8 | 70.6 | 63 | 38 | 57.3 | 70.1 | 42 | 81.8 |\n| Qwen-2.5-14B | 16.0·10²³ | 72.2 | 94 | 94 | 80 | 79.3 | 51.5 | 37.3 | 71 | 83.4 | 52.8 | 79.1 |\n| Partially open models: |  |  |  |  |  |  |  |  |  |  |  |  |\n| StableLM-2-12B | 2.9·10²³ | 62.2 | 81.9 | 84.5 | 77.7 | 62.4 | 55.5 | 37.6 | 50.9 | 62 | 29.3 | 79.9 |\n| Zamba-2-7B | n/c | 65.2 | 92.2 | 89.4 | 79.6 | 68.5 | 51.7 | 36.5 | 55.5 | 67.2 | 32.8 | 78.8 |\n| Fully open models: |  |  |  |  |  |  |  |  |  |  |  |  |\n| Amber-7B | 0.5·10²³ | 35.2 | 44.9 | 74.5 | 65.5 | 24.7 | 26.1 | 18.7 | 21.8 | 4.8 | 11.7 | 59.3 |\n| OLMo-7B | 1.0·10²³ | 38.3 | 46.4 | 78.1 | 68.5 | 28.3 | 27.3 | 24.8 | 23.7 | 9.2 | 12.1 | 64.1 | [...] | MAP-Neo-7B | 2.1·10²³ | 49.6 | 78.4 | 72.8 | 69.2 | 58 | 39.4 | 28.9 | 45.8 | 12.5 | 25.9 | 65.1 |\n| OLMo-0424-7B | 0.9·10²³ | 50.7 | 66.9 | 80.1 | 73.6 | 54.3 | 50 | 29.6 | 43.9 | 27.7 | 22.1 | 58.8 |\n| DCLM-7B | 1.0·10²³ | 56.9 | 79.8 | 82.3 | 77.3 | 64.4 | 39.3 | 28.8 | 47.5 | 46.1 | 31.3 | 72.1 |\n| OLMo-2-1124-7B | 1.8·10²³ | 62.9 | 79.8 | 83.8 | 77.2 | 63.7 | 60.8 | 36.9 | 50.4 | 67.5 | 31 | 78 |\n| OLMo-2-1124-13B | 4.6·10²³ | 68.3 | 83.5 | 86.4 | 81.5 | 67.5 | 70.7 | 46.7 | 54.2 | 75.1 | 35.1 | 81.9 | [...] year={2024},\neprint={2501.00656},\narchivePrefix={arXiv},\nprimaryClass={cs.CL},\nurl={\n}`",
+      "tavily_score": 0.784336,
+      "found_by_query": "OLMo-2 AllenAI model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/allenai/OLMo-2-0325-32B",
+      "title": "allenai/OLMo-2-0325-32B · Hugging Face",
+      "snippet": "| Gemma-2-9B | 4.4 · 10^23 | 67.8 | 89.5 | 87.3 | 78.8 | 70.6 | 63 | 38 | 57.3 | 70.1 | 42 | 81.8 |\n| Mistral-Small-24B | n/a | 75.2 | 93.3 | 91.3 | 77.8 | 80.7 | 74.4 | 42.3 | 69.1 | 79.7 | 54.2 | 88.8 |\n| Gemma-2-27B | 2.1 · 10^24 | 71.3 | 90.7 | 88.4 | 74.5 | 75.7 | 70.1 | 44.7 | 61.5 | 75.7 | 44.7 | 87.4 |\n| Qwen-2.5-14B | 1.6 · 10^24 | 72.2 | 94.0 | 94.0 | 80.0 | 79.3 | 51.5 | 37.3 | 71.0 | 83.4 | 52.8 | 79.1 |\n| Qwen-2.5-32B | 3.5 · 10^24 | 74.9 | 95.6 | 96.0 | 84.0 | 83.1 | 53.1 | 37.0 | 78.0 | 83.3 | 59.0 | 79.9 |\n| Partially open models |  |  |  |  |  |  |  |  |  |  |  |  |\n| StableLM-2-12B | 2.9 · 10^23 | 62.2 | 81.9 | 84.5 | 77.7 | 62.4 | 55.5 | 37.6 | 50.9 | 62 | 29.3 | 79.9 |\n| Zamba-2-7B | n/c | 65.2 | 92.2 | 89.4 | 79.6 | 68.5 | 51.7 | 36.5 | 55.5 | 67.2 | 32.8 | 78.8 | [...] | OLMo-2-0325-32B | 1.3 · 10^24 | 72.9 | 90.4 | 89.7 | 78.7 | 74.9 | 74.3 | 50.2 | 61.0 | 78.8 | 43.3 | 88.0 | [...] | Fully open models |  |  |  |  |  |  |  |  |  |  |  |  |\n| Amber-7B | 0.5 · 10^23 | 35.2 | 44.9 | 74.5 | 65.5 | 24.7 | 26.1 | 18.7 | 21.8 | 4.8 | 11.7 | 59.3 |\n| OLMo-7B | 1.0 · 10^23 | 38.3 | 46.4 | 78.1 | 68.5 | 28.3 | 27.3 | 24.8 | 23.7 | 9.2 | 12.1 | 64.1 |\n| MAP-Neo-7B | 2.1 · 10^23 | 49.6 | 78.4 | 72.8 | 69.2 | 58 | 39.4 | 28.9 | 45.8 | 12.5 | 25.9 | 65.1 |\n| OLMo-0424-7B | 0.9 · 10^23 | 50.7 | 66.9 | 80.1 | 73.6 | 54.3 | 50 | 29.6 | 43.9 | 27.7 | 22.1 | 58.8 |\n| DCLM-7B | 1.0 · 10^23 | 56.9 | 79.8 | 82.3 | 77.3 | 64.4 | 39.3 | 28.8 | 47.5 | 46.1 | 31.3 | 72.1 |\n| OLMo-2-1124-7B | 1.8 · 10^23 | 62.9 | 79.8 | 83.8 | 77.2 | 63.7 | 60.8 | 36.9 | 50.4 | 67.5 | 31.0 | 78 |\n| OLMo-2-1124-13B | 4.6 · 10^23 | 68.3 | 83.5 | 86.4 | 81.5 | 67.5 | 70.7 | 46.7 | 54.2 | 75.1 | 35.1 | 81.9 |",
+      "tavily_score": 0.7623715,
+      "found_by_query": "OLMo-2 AllenAI model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/allenai/OLMo-2-1124-7B/raw/01777cb62389fdee59be0031b8af1654ce4e24bb/README.md",
+      "title": "https://huggingface.co/allenai/OLMo-2-1124-7B/raw/...",
+      "snippet": "OLMo 7B architecture with peer models for comparison.\n| | \\\\OLMo 7B July 2024\\\\ | OLMo 1.0 7B | Llama 2 7B | OpenLM 7B | Falcon 7B | PaLM 8B |\n------------------------------------------------------------\n| d\\_model | 4096 | 4096 | 4096 | 4096 | 4544 | 4096 |\n| num heads | 32 | 32 | 32 | 32 | 71 | 16 |\n| num layers | 32 | 32 | 32 | 32 | 32 | 32 |\n| MLP ratio | ~8/3 | ~8/3 | ~8/3 | ~8/3 | 4 | 4 |\n| LayerNorm type | non-parametric LN | non-parametric LN | RMSNorm | parametric LN | parametric LN | parametric LN |\n| pos embeddings | RoPE | RoPE | RoPE | RoPE | RoPE | RoPE |\n| attention variant | full | full | GQA | full | MQA | MQA |\n| biases | none | none | none | in LN only | in LN only | none |\n| block type | sequential | sequential | sequential | sequential | parallel | parallel | [...] \\ At this point we switch to the second stage, in which we train on a higher-quality subset of Dolma 1.7 (see below) for another 50B tokens, while linearly decaying the learning rate to 0. Our high-quality subset includes (1) using all available Wikipedia, OpenWebMath and Flan data, (2) removing Dolma CC, CC News, and Megawika, and (3) rebalancing remaining sources to achieve approximately equal proportions of each. See exact token counts and relative proportions of this second stage mix below.\nBoth stages contribute equally to the final performance of the OLMo model. After the first stage, OLMo 1.7 already outperforms OLMo 1.0. The second stage consistently adds 2 to 3 points of performance on top.\n### Architecture\nOLMo 7B architecture with peer models for comparison. [...] | copa | 91.0 | 86.0 | 86.0 | 85.0 | 90.0 | 90.0 | 86.0 | 84.0 |\n| hellaswag | 76.2 | 76.8 | 75.9 | 77.6 | 76.4 | 78.6 | 75.5 | 77.4 |\n| openbookqa | 51.2 | 48.4 | 53.0 | 48.6 | 50.4 | 51.8 | 50.0 | 48.2 |\n| piqa | 77.2 | 76.7 | 78.5 | 77.3 | 78.4 | 79.0 | 77.5 | 78.2 |\n| sciq | 93.9 | 94.5 | 93.9 | 93.7 | 93.8 | 95.5 | 96.7 | 97.0 |\n| winogrande | 70.5 | 69.4 | 68.9 | 69.9 | 67.9 | 73.5 | 69.8 | 68.8 |\n| truthfulQA (MC2) | 33.9 | 38.5 | 34.0 | 33.0 | 36.0 | 36.8 | 35.8 | 36.5 |\n| MMLU (5 shot MC) | 31.5 | 45.0 | 24.0 | 30.8 | 28.3 | 55.5 | 52.0 | 53.4 |\n| GSM8k | 10.0 | 12.0 | 4.0 | 4.5 | 8.5 | 25.0 | 29.0 | 35.0 |\n| Full average | 60.3 | 62.1 | 59.2 | 59.3 | 59.8 | 66.2 | 63.8 | 64.2 |\nAnd for 1B models:",
+      "tavily_score": 0.73299384,
+      "found_by_query": "OLMo-2 AllenAI model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/allenai/OLMo-2-0425-1B-SFT",
+      "title": "allenai/OLMo-2-0425-1B-SFT · Hugging Face",
+      "snippet": "| OLMo 2 1B DPO | 40.6 | 9.5 | 33.0 | 34.5 | 59.0 | 67.1 | 14.1 | 39.9 | 89.9 | 12.3 | 46.4 |\n| OLMo 2 1B | 42.7 | 9.1 | 35.0 | 34.6 | 68.3 | 70.1 | 20.7 | 40.0 | 87.6 | 12.9 | 48.7 | [...] year={2024},\neprint={2501.00656},\narchivePrefix={arXiv},\nprimaryClass={cs.CL},\nurl={\n}` [...] OLMo 2 1B is supported in transformers v4.48 or higher:\n\n`pip install transformers>=4.48`\n\nIf using vLLM, you will need to install from the main branch until v0.7.4 is released. Please\n\n## Using the model\n\n### Loading with HuggingFace\n\nTo load the model with HuggingFace, use the following snippet:\n\n`from transformers import AutoModelForCausalLM\nolmo_model = AutoModelForCausalLM.from_pretrained(\"allenai/OLMo-2-0425-1B-SFT\")`\n\n### Chat template\n\nNOTE: This is different than previous OLMo 2 and Tülu 3 models due to a minor change in configuration. It does NOT have the bos token before the rest. Our other models have <|endoftext|> at the beginning of the chat template.\n\nThe chat template for our models is formatted as:",
+      "tavily_score": 0.72884524,
+      "found_by_query": "OLMo-2 AllenAI model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://github.com/allenai/olmo",
+      "title": "GitHub - allenai/OLMo: Modeling, training, eval, and inference code for OLMo · GitHub",
+      "snippet": "|  | Checkpoint | Training config | WandB |\n ---  --- |\n| random seed 1110, 100B | stage2-ingredient1-step11931-tokens100B | OLMo2-13B-stage2-seed1110-100B.yaml | wandb.ai/OLMo2-13B |\n| random seed 2662, 100B | stage2-ingredient2-step11931-tokens100B | OLMo2-13B-stage2-seed2662-100B.yaml | wandb.ai/OLMo2-13B |\n| random seed 6209, 100B | stage2-ingredient3-step11931-tokens100B | OLMo2-13B-stage2-seed6209-100B.yaml | wandb.ai/OLMo2-13B |\n| random seed 2662, 300B | stage2-ingredient4-step11931-tokens300B | OLMo2-13B-stage2-seed2662-300B.yaml | wandb.ai/OLMo2-13B |\n| final souped model | main | no config, we just averaged the weights in Python |  |\n\nThe training configs linked here are set up to download the latest checkpoints after stage 1, and start training from there. [...] |  | Checkpoint | Training config | WandB |\n ---  --- |\n| random seed 42 | stage2-ingredient1-step11931-tokens50B | OLMo2-7B-stage2-seed42.yaml | wandb.ai/OLMo2-7B |\n| random seed 42069 | stage2-ingredient2-step11931-tokens50B | OLMo2-7B-stage2-seed42069.yaml | wandb.ai/OLMo2-7B |\n| random seed 666 | stage2-ingredient3-step11931-tokens50B | OLMo2-7B-stage2-seed666.yaml | wandb.ai/OLMo2-7B |\n| final souped model | main | no config, we just averaged the weights in Python |  |\n\nThe training configs linked here are set up to download the latest checkpoint after stage 1, and start training from there.\n\n### Stage 2 for the 13B [...] ### Stage 1\n\nStage 1 is the biggest stage, where we train on 4T or 5T tokens on largely web-based data.\n\n|  | OLMo2 1B | OLMo2 7B | OLMo2 13B |\n ---  --- |\n| Number of tokens | 4 Trillion | 4 Trillion | 5 Trillion |\n| Checkpoint | stage1-step1907359-tokens4001B | stage1-step928646-tokens3896B | stage1-step596057-tokens5001B |\n| Training config | OLMo2-1B-stage1.yaml | OLMo2-7B-stage1.yaml | OLMo2-13B-stage1.yaml |\n| WandB | wandb.ai/OLMo2-1B | wandb.ai/OLMo2-7B | wandb.ai/OLMo2-13B |\n\nYou can find the .csv.gz files containing the training data here.\n\n### Stage 2 for the 1B\n\nFor the 1B model, we have trained three times with different data order on 50B high quality tokens, used last checkpoint of seed 42 as final checkpoint.",
+      "tavily_score": 0.8296166,
+      "found_by_query": "OLMo-2 AllenAI official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/allenai/olmo-cookbook",
+      "title": "GitHub - allenai/olmo-cookbook: OLMost every training recipe you need to perform data interventions with the OLMo family of models. · GitHub",
+      "snippet": "| Option | Short | Default | Description |\n ---  --- |\n| `--name` | `-n` | (required) | Cluster name |\n| `--instance-type` | `-t` | `i4i.xlarge` | EC2 instance type |\n| `--number` | `-N` | `1` | Number of instances to create |\n| `--region` | `-r` | `us-east-1` | AWS region |\n| `--timeout` | `-T` | None | Command timeout in seconds |\n| `--owner` | `-o` | Current user | Owner name for tagging instances |\n| `--instance-id` | `-i` | None | Specific instance ID(s) to target (can be used multiple times) |\n| `--ssh-key-path` | `-k` | `~/.ssh/id_rsa` | Path to SSH private key |\n| `--ami-id` | `-a` | None | Custom AMI ID (defaults to latest Amazon Linux 2) |\n| `--detach/--no-detach` | `-d/-nd` | `--no-detach` | Whether to detach after command execution | [...] `--name`\n`-n`\n`--instance-type`\n`-t`\n`i4i.xlarge`\n`--number`\n`-N`\n`1`\n`--region`\n`-r`\n`us-east-1`\n`--timeout`\n`-T`\n`--owner`\n`-o`\n`--instance-id`\n`-i`\n`--ssh-key-path`\n`-k`\n`~/.ssh/id_rsa`\n`--ami-id`\n`-a`\n`--detach/--no-detach`\n`-d/-nd`\n`--no-detach`\n`--command`\n`-c`\n`--script`\n`-s`\n\nNote that you can provide either `--command` or `--script`, but not both. When using `--script` with a directory path, all executable files in that directory will be distributed across the instances.\n\n`--command`\n`--script`\n`--script`\n\n## About\n\nOLMost every training recipe you need to perform data interventions with the OLMo family of models.\n\n### Resources\n\n### License\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page. [...] | `--command` | `-c` | None | Command to execute on instances |\n| `--script` | `-s` | None | Path to script file or directory to execute |",
+      "tavily_score": 0.76972175,
+      "found_by_query": "OLMo-2 AllenAI official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/allenai/open-instruct/issues/1306",
+      "title": "Inquiry About OLMo 2 1B DPO and 32B RLVR Configurations · Issue #1306 · allenai/open-instruct · GitHub",
+      "snippet": "## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# Inquiry About OLMo 2 1B DPO and 32B RLVR Configurations #1306\n\n@LuckyDaydreamer\n\n## Description\n\n@LuckyDaydreamer\n\nHi Team,\n\nGreat work! Could you please share the configuration files for OLMo 2 1B DPO and OLMo 2 32B RLVR? I wasn’t able to find them under configs/train\\_configs/olmo2, scripts/train/olmo2, or in the issues posted by other users.\n\nThank you!\n\nBest,  \nTao\n\n## Metadata\n\n## Metadata\n\n### Assignees\n\n### Labels\n\n### Type\n\n### Projects\n\n### Milestone\n\n### Relationships [...] ### Type\n\n### Projects\n\n### Milestone\n\n### Relationships\n\n### Development\n\n## Issue actions\n\n## Footer\n\n### Footer navigation",
+      "tavily_score": 0.69622743,
+      "found_by_query": "OLMo-2 AllenAI official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/allenai/olmes/issues/11",
+      "title": "Reproducing MATH numbers from OLMo-2 release blog · Issue #11 · allenai/olmes · GitHub",
+      "snippet": "`olmes --model allenai/OLMo-2-1124-7B-Instruct --task \"minerva_math::tulu\" --output-dir olmes_results/tulu`\n\nSummary of primary scores:  \nminerva\\_math::tulu: 0.288752  \nminerva\\_math\\_algebra::tulu: 0.506318  \nminerva\\_math\\_counting\\_and\\_probability::tulu: 0.291139  \nminerva\\_math\\_geometry::tulu: 0.212944  \nminerva\\_math\\_intermediate\\_algebra::tulu: 0.125138  \nminerva\\_math\\_number\\_theory::tulu: 0.227778  \nminerva\\_math\\_prealgebra::tulu: 0.531573  \nminerva\\_math\\_precalculus::tulu: 0.126374\n\nThe average of 28.8 is lower than 31.3, so I was wondering if I was doing something wrong here? Furthermore, on a machine with 2x RTXA6000, I get a total processing\\_time of 108829.94449687004, ie. a bit over 30 hours. Does that seem normal?\n\n## Metadata\n\n## Metadata\n\n### Assignees\n\n### Labels [...] ## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# Reproducing MATH numbers from OLMo-2 release blog #11\n\n@Neelectric\n\n## Description\n\n@Neelectric\n\nThank you for this awesome repo! Seems like a really useful extension of the lm-evaluation-harness. I had a couple of questions regarding the scores from the OLMo-2 blog. In particular, under the section \"Making OLMo 2 Instruct\", the performance of OLMo-2-7B-1124-Instruct on MATH is cited as 31.3. [...] ## Metadata\n\n## Metadata\n\n### Assignees\n\n### Labels\n\n### Type\n\n### Projects\n\n### Milestone\n\n### Relationships\n\n### Development\n\n## Issue actions\n\n## Footer\n\n### Footer navigation",
+      "tavily_score": 0.56719416,
+      "found_by_query": "OLMo-2 AllenAI official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/allenai/OLMo/issues/775",
+      "title": "Generating training mix of OLMo2 from dolmino-mix · Issue #775 · allenai/OLMo · GitHub",
+      "snippet": "### Milestone\n\n### Relationships\n\n### Development\n\n## Issue actions\n\n## Footer\n\n### Footer navigation [...] ## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# Generating training mix of OLMo2 from dolmino-mix #775\n\n@Cy-47\n\n## Description\n\n@Cy-47\n\n### ❓ The question\n\nHi! I'm trying to create a dataset that resembles the training data of OLMo2. I saw that the portion of each source in the mix has been given, but I haven't found a script for generating the mix, so I'm wondering if one is available. Thank you!\n\n## Metadata\n\n## Metadata\n\n### Assignees\n\n### Labels\n\n### Type\n\n### Projects\n\n### Milestone\n\n### Relationships\n\n### Development",
+      "tavily_score": 0.46060488,
+      "found_by_query": "OLMo-2 AllenAI official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://huggingface.co/docs/transformers/model_doc/olmo2",
+      "title": "OLMo2 · Hugging Face",
+      "snippet": "This is the configuration class to store the configuration of a Olmo2Model. It is used to instantiate a Olmo2\nmodel according to the specified arguments, defining the model architecture. Instantiating a configuration with the\ndefaults will yield a similar configuration to that of the allenai/Olmo2-7B-1124-hf\n\nConfiguration objects inherit from PreTrainedConfig and can be used to control the model outputs. Read the\ndocumentation from PreTrainedConfig for more information.\n\nExample:\n\n## Olmo2Model\n\n### class transformers.Olmo2Model\n\n( config: Olmo2Config  )\n\nParameters\n\nThe bare Olmo2 Model outputting raw hidden-states without any specific head on top. [...] `tuple(torch.FloatTensor)`\n`output_hidden_states=True`\n`config.output_hidden_states=True`\n`torch.FloatTensor`\n`(batch_size, sequence_length, hidden_size)`\n\nHidden-states of the model at the output of each layer plus the optional initial embedding outputs.\n\nattentions (`tuple(torch.FloatTensor)`, optional, returned when `output_attentions=True` is passed or when `config.output_attentions=True`) — Tuple of `torch.FloatTensor` (one for each layer) of shape `(batch_size, num_heads, sequence_length, sequence_length)`.\n\n`tuple(torch.FloatTensor)`\n`output_attentions=True`\n`config.output_attentions=True`\n`torch.FloatTensor`\n`(batch_size, num_heads, sequence_length, sequence_length)`\n\nAttentions weights after the attention softmax, used to compute the weighted average in the self-attention\nheads. [...] Parameters\n\n`int`\n`50304`\n`input_ids`\n`int`\n`4096`\n`int`\n`11008`\n`int`\n`32`\n`int`\n`32`\n`int`\n`num_key_value_heads=num_attention_heads`\n`num_key_value_heads=1`\n`num_attention_heads`\n`str`\n`silu`\n`\"gelu\"`\n`\"relu\"`\n`\"silu\"`\n`int`\n`2048`\n`float`\n`0.02`\n`bool`\n`True`\n`config.is_decoder=True`\n`int`\n`1`\n`int`\n`Union[int, list[int]]`\n`50279`\n`bool`\n`False`\n`tied_weights_keys`\n`Union[~modeling_rope_utils.RopeParameters, dict]`\n`rope_theta`\n`max_position_embeddings`\n`bool`\n`False`\n`Union[float, int]`\n`0.0`\n`float`\n`1e-05`",
+      "tavily_score": 0.8565368,
+      "found_by_query": "OLMo-2 AllenAI model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace docs/spaces/datasets/papers are not official model cards."
+    },
+    {
+      "url": "https://arxiv.org/html/2409.02060v2",
+      "title": "OLMoE: Open Mixture-of-Experts Language Models - arXiv",
+      "snippet": "|  |  |  |  |  |  |  |  |  |\n ---  ---  ---  --- \n|  |  |  |  | Human- | Alpaca- |  |  |  |\n| Task (→→\\rightarrow→) | MMLU | GSM8k | BBH | Eval | Eval 1.0 | XSTest | IFEval | Avg |\n| Setup (→→\\rightarrow→) | 0-shot | 8-shot CoT | 3-shot | 0-shot | 0-shot | 0-shot | 0-shot |  |\n| Metric (→→\\rightarrow→) | EM | EM | EM | Pass@10 | %win | F1 | Loose Acc |  |\n| OLMo-1B (0724) | 25.0 | 7.0 | 22.5 | 16.0  67.6 | 20.5 \n| +SFT | 36.0 | 12.5 | 27.2 | 21.2 | 41.5 | 81.9 | 26.1 | 35.9 |\n| +DPO | 36.7 | 12.5 | 30.6 | 22.0 | 50.9 | 79.8 | 24.2 | 37.4 |\n| OLMo-7B (0724) | 50.8 | 32.5 | 36.9 | 32.3  80.8 | 19.6 \n| +SFT | 54.2 | 25.0 | 35.7 | 38.5 | 70.9 | 86.1 | 39.7 | 49.3 |\n| +DPO | 52.8 | 9.0 | 16.6 | 35.0 | 83.5 | 87.5 | 37.9 | 49.1 |\n| JetMoE-2B-9B | 45.6 | 43.0 | 37.2 | 54.6  68.2 | 20.0 [...] |  |  |  |  |  |  |  |  |  |\n ---  ---  ---  --- \n|  |  |  |  | Human- | Alpaca- |  |  |  |\n| Task (→→\\rightarrow→) | MMLU | GSM8k | BBH | Eval | Eval 1.0 | XSTest | IFEval | Avg |\n| Setup (→→\\rightarrow→) | 0-shot | 8-shot CoT | 0-shot | 0-shot | 0-shot | 0-shot | 0-shot | 0-shot |\n| Metric (→→\\rightarrow→) | EM | EM | EM | Pass@10 | %win | F1 | Loose Acc |  |\n| |  |  | OLMoE-1B-7B | | w/o annealing | | 49.0 | 2.0 | 31.5 | 18.9  62.1 | 18.5 \n| +SFT | 50.2 | 43.0 | 35.6 | 55.5 | 68.9 | 83.8 | 39.7 | 53.8 |\n| +DPO | 50.9 | 36.0 | 35.8 | 58.8 | 81.7 | 83.2 | 47.9 | 56.3 |\n| OLMoE-1B-7B | 49.8 | 3.0 | 33.6 | 22.4  59.7 | 16.6 \n| |  |  | +SFT | | 51.4 | 40.5 | 38.0 | 51.6 | 69.2 | 84.1 | 43.3 | 54.0 |\n| |  |  | +DPO | | 51.9 | 45.5 | 37.0 | 54.8 | 84.0 | 82.6 | 48.1 | 57.7 | [...] In Table 5, we benchmark our instruction (SFT) and preference (DPO) tuning of OLMoE-1B-7B. SFT improves our model on all tasks measured. We observe a >>>10×\\times× gain on GSM8k, likely due to our inclusion of additional math data to account for the relatively small amounts of math data during pretraining (§2). DPO helps on most tasks, especially AlpacaEval which aligns with findings from prior work [188, 76, 122]. Our DPO model, which we refer to as OLMoE-1B-7B-Instruct, has the highest average among all models benchmarked. We find it to outperform the chat version of Qwen1.5-3B-14B despite Qwen having >>>2×\\times× more parameters and its pretrained model outperforming OLMoE-1B-7B in Table 4. The 84% score on AlpacaEval also outperforms much larger dense models on the leaderboard,333",
+      "tavily_score": 0.64182705,
+      "found_by_query": "OLMo-2 AllenAI benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://huggingface.co/papers/2501.00656",
+      "title": "Paper page - 2 OLMo 2 Furious",
+      "snippet": "We present OLMo 2, the next generation of our fully open language models.\nOLMo 2 includes dense autoregressive models with improved architecture and\ntraining recipe, pretraining data mixtures, and instruction tuning recipes. Our\nmodified model architecture and training recipe achieve both better training\nstability and improved per-token efficiency. Our updated pretraining data\nmixture introduces a new, specialized data mix called Dolmino Mix 1124, which\nsignificantly improves model capabilities across many downstream task\nbenchmarks when introduced via late-stage curriculum training (i.e. specialized\ndata during the annealing phase of pretraining). Finally, we incorporate best\npractices from T\\\"ulu 3 to develop OLMo 2-Instruct, focusing on permissive data [...] ### Community\n\n· Sign up or log in to comment\n\nGet this paper in your agent:\n\n`hf papers read 2501.00656`\n`curl -LsSf  | bash`\n\n## Models citing this paper 47\n\n#### allenai/OLMo-2-0325-32B-Instruct\n\n#### allenai/OLMo-2-0425-1B\n\n#### allenai/OLMo-2-1124-13B\n\n#### allenai/OLMo-2-1124-7B\n\n## Datasets citing this paper 0\n\nNo dataset linking this paper\n\n### Spaces citing this paper 54\n\n## Collections including this paper 3\n\n#### Papers I want to read\n\n#### Papers\n\n#### Daily Papers [...] Hugging Face's logo\n\n# 2 OLMo 2 Furious\n\n## Abstract\n\nOLMo 2, an advanced open language model, enhances training stability and efficiency, introduces specialized pretraining data, and incorporates reinforcement learning for improved performance across tasks.",
+      "tavily_score": 0.58664185,
+      "found_by_query": "OLMo-2 AllenAI architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace docs/spaces/datasets/papers are not official model cards."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2604.11838",
+      "title": "[PDF] A Layer-wise Analysis of Supervised Fine-Tuning - arXiv",
+      "snippet": "Trainable Parameters 1e6 0.13 0.14 0.15 0.16 0.17 0.18 0.19 0.20 0.21 Score (gsm8k) LoRA (r=8) 00110 00100 01110 01100 01000 00010 00001 10000 olmo2-1b on gsm8k LoRA (r=8) 00110 00100 01110 01100 01000 00010 00001 10000 6.66 6.67 6.68 6.69 6.70 6.71 Trainable Parameters 1e7 0.26 0.28 0.30 0.32 0.34 0.36 0.38 Score (gsm8k) LoRA (r=64) 00100 01110 01100 01000 00110 00010 00001 10000 olmo2-7b on gsm8k LoRA (r=64) 00100 01110 01100 01000 00110 00010 00001 10000 1.042 1.043 1.044 1.045 1.046 1.047 1.048 Trainable Parameters 1e8 0.22 0.24 0.26 0.28 0.30 0.32 Score (gsm8k) LoRA (rank=64) 01000 01110 00100 01100 00110 00010 00001 10000 Param Efficiency: olmo2-13b on gsm8k LoRA (rank=64) 01000 01110 00100 01100 00110 00010 00001 10000 1.62 1.63 1.64 1.65 1.66 1.67 1.68 Trainable Parameters 1e7 [...] Swap + Base Head Swap + SFT Head 1 2 3 4 5 6 Layer Segments 0.466 0.468 0.470 0.472 0.474 Accuracy Olmo2-13B-Base Olmo2-13B-SFT Swap + Base Head Swap + SFT Head 1 2 3 4 5 6 Layer Segments 0.4525 0.4550 0.4575 0.4600 0.4625 0.4650 0.4675 0.4700 Accuracy Olmo2-13B-Base Olmo2-13B-SFT Swap + Base Head Swap + SFT Head Figure 6: Model performance evaluation under block-wise layer swapping between Base and SFT weights, from left to right is MMLU, GSM8K, WikiText, Hu-manEval, MT-Bench, ToxiGen dataset. [...] Layer Number 0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 Next T oken Accuracy mistral-7B-Base mistral-7B-Sft OLMo2-13B-Base OLMo2-13B-Sft OLMo2-1B-Base OLMo2-1B-Sft OLMo2-32B-Base OLMo2-32B-Sft OLMo2-7B-Base OLMo2-7B-Sft 0 10 20 30 40 50 60 Absolute Layer Number 0.0 0.1 0.2 0.3 0.4 0.5 Next T oken Accuracy mistral-7B-Base mistral-7B-Sft OLMo2-13B-Base OLMo2-13B-Sft OLMo2-1B-Base OLMo2-1B-Sft OLMo2-32B-Base OLMo2-32B-Sft OLMo2-7B-Base OLMo2-7B-Sft 0 10 20 30 40 50 60 Absolute Layer Number 0.0 0.1 0.2 0.3 0.4 Next T oken Accuracy mistral-7B-Base mistral-7B-Sft OLMo2-13B-Base OLMo2-13B-Sft OLMo2-1B-Base OLMo2-1B-Sft OLMo2-32B-Base OLMo2-32B-Sft OLMo2-7B-Base OLMo2-7B-Sft Figure 3: Next-token prediction accuracy of layer-wise probing, from left to right is GSM8K, MMLU, IFEval, WikiText, HumanEval,",
+      "tavily_score": 0.5752307,
+      "found_by_query": "OLMo-2 AllenAI benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2604.11838v1",
+      "title": "A Layer-wise Analysis of Supervised Fine-Tuning",
+      "snippet": "Refer to caption\nRefer to caption\nRefer to caption\nRefer to caption\n\n### 4.4 Mid-Block Efficient Tuning\n\nTo test this, we divide the model layers into MM equal segments and compare performance when the added LoRA parameters (with M=5M=5 and rank ∈{8,64}\\in\\{8,64\\}) are concentrated in different segments, while keeping the total number of trainable parameters nearly constant. Experiments are conducted on the OLMo2 family using the GSM8K and MMLU dataset, with GSM8K results shown in Figure 7. [...] Based on this finding, we propose Mid-Block Efficient Tuning, which selectively updates only these critical intermediate layers. Experiments on mathematical reasoning (GSM8K) demonstrate that mid-block tuning achieves 37.5% accuracy, a 10-percentage-point improvement over standard LoRA (28%). The tendency is consistent across OLMo2-7B, 13B, 32B, and Mistral-7B, suggesting the pattern generalizes across model architectures and scales. Comparative studies confirm that targeting edge layers (bottom 20% or top 20%) results in performance degradation, validating the architectural locality of effective alignment. [...] To ensure a comprehensive evaluation of model capabilities, we employ a diverse suite of benchmarks: Massive Multitask Language Understanding (MMLU,  Hendrycks et al. (2021)), Grade School Math 8K (GSM8K, Cobbe et al. (2021)), WikiText Language Modeling Dataset (WikiText,  Merity et al. (2017)), Instruction Following Evaluation (IFEval, Zhou et al. (2023b)), HumanEval (Chen et al., 2021), Multi-Turn Benchmark (MT-Bench, Zheng et al. 2023), and ToxiGen (Hartvigsen et al., 2022). We categorize these into two analysis granularities. For token-level analysis (MMLU, GSM8K, WikiText, and IFEval), where representations are extracted for every token in the sequence, we sample 100 instances from the test sets. Conversely, for pooled-level analysis (including all datasets), we adopt a strategy",
+      "tavily_score": 0.48674685,
+      "found_by_query": "OLMo-2 AllenAI benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2507.15640v2",
+      "title": "Data Mixing Agent: Learning to Re-weight Domains for Continual Pre-training",
+      "snippet": "#### Evaluation Benchmarks\n\nWe evaluate general capabilities on the MMLU (Hendrycks et al., 2020), HellaSwag (Zellers et al., 2019) (Hella.), OpenBookQA (Mihaylov et al., 2018) (OBQA), Winogrande (Sakaguchi et al., 2021) (Wino.), ARC-Challenge (Clark et al., 2018) (ARC-C), PiQA (Bisk et al., 2020), SciQ (Welbl et al., 2017), and LogiQA (Liu et al., 2020) benchmarks. We evaluate math reasoning capabilities on the GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), Minerva (Lewkowycz et al., 2022), and MathQA (Amini et al., 2019) benchmarks. We evaluate code generation capabilities on the HumanEval (Chen et al., 2021) and MBPP (Austin et al., 2021) benchmarks. [...] (Chen et al., 2021) and MBPP (Austin et al., 2021) benchmarks. The MMLU and GSM8K benchmarks are evaluated with a 5-shot setting, the Minerva benchmark is evaluated in a 4-shot setting. Other benchmarks are evaluated with a zero-shot setting. [...] We evaluate target models’ general capabilities by evaluating with the lm\\_\\\\_eval evaluation library 888 on the MMLU (Hendrycks et al., 2020), HellaSwag (Zellers et al., 2019) (Hella.), OpenBookQA (Mihaylov et al., 2018) (OBQA), Winogrande (Sakaguchi et al., 2021) (Wino.), ARC-Challenge (Clark et al., 2018) (ARC-C), PiQA (Bisk et al., 2020), SciQ (Welbl et al., 2017), and LogiQA (Liu et al., 2020) benchmarks. We evaluate the math reasoning capabilities using the math\\_\\\\_lm\\_\\\\_eval library 999 on the GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), Minerva (Lewkowycz et al., 2022), and MathQA (Amini et al., 2019) benchmarks. We evaluate the code generation capabilities using the eval\\_\\\\_plus library 101010 on the HumanEval (Chen et al., 2021) and MBPP (Austin et al., 2021)",
+      "tavily_score": 0.47051823,
+      "found_by_query": "OLMo-2 AllenAI benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2502.05171v1",
+      "title": "1 Scaling by Thinking in Continuous Space",
+      "snippet": "| OLMo-7B-0424 | 7B | 2.05T | 75.13 | 45.05 | 77.24 | 47.46 | 41.60 | 80.09 | 96.00 | 68.19 |\n| OLMo-7B-0724 | 7B | 2.75T | 74.28 | 43.43 | 77.76 | 50.18 | 41.60 | 80.69 | 95.70 | 67.17 |\n| OLMo-2-1124 | 7B | 4T | 82.79 | 57.42 | 80.50 | 60.56 | 46.20 | 81.18 | 96.40 | 74.74 |\n| Ours, (r=4r=4italic\\_r = 4) | 3.5B | 0.8T | 57.19 | 22.95 | 36.07 | 23.32 | 18.60 | 65.12 | 84.80 | 55.24 |\n| Ours, (r=8r=8italic\\_r = 8) | 3.5B | 0.8T | 66.07 | 32.50 | 45.08 | 24.88 | 22.00 | 70.72 | 91. 5 | 55.64 |\n| Ours, (r=16r=16italic\\_r = 16) | 3.5B | 0.8T | 68.43 | 34.38 | 48.65 | 29.21 | 24.00 | 73.99 | 93.60 | 57.77 |\n| Ours, (r=32r=32italic\\_r = 32) | 3.5B | 0.8T | 69.91 | 38.23 | 65.21 | 31.38 | 38.80 | 76.22 | 93.50 | 59.43 | [...] |  |  |  |  |  |\n ---  --- \n| Model | GSM8K | GSM8k CoT | Minerva MATH | MathQA |\n| Random | 0.00 | 0.00 | 0.00 | 20.00 |\n| Amber | 3.94/4.32 | 3.34/5.16 | 1.94 | 25.26 |\n| Pythia-2.8b | 1.59/2.12 | 1.90/2.81 | 1.96 | 24.52 |\n| Pythia-6.9b | 2.05/2.43 | 2.81/2.88 | 1.38 | 25.96 |\n| Pythia-12b | 3.49/4.62 | 3.34/4.62 | 2.56 | 25.80 |\n| OLMo-1B | 1.82/2.27 | 1.59/2.58 | 1.60 | 23.38 |\n| OLMo-7B | 4.02/4.09 | 6.07/7.28 | 2.12 | 25.26 |\n| OLMo-7B-0424 | 27.07/27.29 | 26.23/26.23 | 5.56 | 28.48 |\n| OLMo-7B-0724 | 28.66/28.73 | 28.89/28.89 | 5.62 | 27.84 |\n| OLMo-2-1124-7B | 66.72/66.79 | 61.94/66.19 | 19.08 | 37.59 |\n| Our w/o sys. prompt (r=32r=32italic\\_r = 32) | 28.05/28.20 | 32.60/34.57 | 12.58 | 26.60 | [...] |  |  |  |  |  |  |  |  |  |  |  |\n ---  ---  ---  ---  --- \n| Model | Param | Tokens | ARC-E | ARC-C | HellaSwag | MMLU | OBQA | PiQA | SciQ | WinoGrande |\n| random |  |  | 25.0 | 25.0 | 25.0 | 25.0 | 25.0 | 50.0 | 25.0 | 50.0 |\n| Amber | 7B | 1.2T | 65.70 | 37.20 | 72.54 | 26.77 | 41.00 | 78.73 | 88.50 | 63.22 |\n| Pythia-2.8b | 2.8B | 0.3T | 58.00 | 32.51 | 59.17 | 25.05 | 35.40 | 73.29 | 83.60 | 57.85 |\n| Pythia-6.9b | 6.9B | 0.3T | 60.48 | 34.64 | 63.32 | 25.74 | 37.20 | 75.79 | 82.90 | 61.40 |\n| Pythia-12b | 12B | 0.3T | 63.22 | 34.64 | 66.72 | 24.01 | 35.40 | 75.84 | 84.40 | 63.06 |\n| OLMo-1B | 1B | 3T | 57.28 | 30.72 | 63.00 | 24.33 | 36.40 | 75.24 | 78.70 | 59.19 |\n| OLMo-7B | 7B | 2.5T | 68.81 | 40.27 | 75.52 | 28.39 | 42.20 | 80.03 | 88.50 | 67.09 |",
+      "tavily_score": 0.4465194,
+      "found_by_query": "OLMo-2 AllenAI architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/abs/2601.10611",
+      "title": "[2601.10611] Molmo2: Open Weights and Data for Vision-Language Models with Video Understanding and Grounding",
+      "snippet": "Cornell University\narxiv logo\n\nHelp | Advanced Search\n\narXiv logo\nCornell University Logo\n\n## quick links\n\n# Computer Science > Computer Vision and Pattern Recognition\n\n# Title:Molmo2: Open Weights and Data for Vision-Language Models with Video Understanding and Grounding\n\n|  |  |\n --- |\n| Comments: | Updated first authors |\n| Subjects: | Computer Vision and Pattern Recognition (cs.CV); Artificial Intelligence (cs.AI) |\n| Cite as: | arXiv:2601.10611 [cs.CV] |\n|  | (or  arXiv:2601.10611v4 [cs.CV] for this version) |\n|  |  Focus to learn more  arXiv-issued DOI via DataCite |\n\n## Submission history\n\n## Access Paper:\n\nlicense icon\n\n### References & Citations\n\n## BibTeX formatted citation\n\n### Bookmark\n\nBibSonomy logo\nReddit logo\n\n# Bibliographic and Citation Tools [...] # Bibliographic and Citation Tools\n\n# Code, Data and Media Associated with this Article\n\n# Demos\n\n# Recommenders and Search Tools\n\n# arXivLabs: experimental projects with community collaborators\n\narXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.\n\nBoth individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.\n\nHave an idea for a project that will add value for arXiv's community? Learn more about arXivLabs.\n\narXiv Operational Status",
+      "tavily_score": 0.42005292,
+      "found_by_query": "OLMo-2 AllenAI architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    }
+  ],
+  "curation_guardrails": [
+    "Tavily results are discovery leads, not evidence.",
+    "Use DERIVES_FROM only when a primary/official source explicitly states lineage.",
+    "Use paper/report evidence for architecture, training, and benchmark claims when available.",
+    "Use official HuggingFace/GitHub only for official fallback or config evidence.",
+    "Extract exact section plus verbatim quote or exact config snippet before editing seed.json."
+  ],
+  "next_steps": [
+    "Review rank 1-4 sources and reject unofficial HuggingFace/GitHub results.",
+    "Fetch/read approved sources directly.",
+    "Extract claims into KAIG JSON only with exact source evidence.",
+    "Run python scripts/validate.py, python scripts/validate_arxiv.py, and tests."
+  ]
+}

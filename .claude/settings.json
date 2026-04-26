@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m unittest discover -s tests)",
+      "Bash(python3)",
+      "Bash(python3 scripts/validate.py)",
+      "Bash(python3 scripts/validate_arxiv.py)"
+    ]
+  }
+}

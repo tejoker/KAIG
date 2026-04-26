@@ -1,0 +1,243 @@
+{
+  "model": "LLaMA-3.1",
+  "org": "Meta",
+  "generated_at": "2026-04-25T22:44:41Z",
+  "mode": "tavily_search",
+  "source_hierarchy": [
+    "primary_paper_or_technical_report",
+    "official_huggingface_model_card",
+    "official_huggingface_config",
+    "official_github_repository",
+    "discovery_only"
+  ],
+  "search_config": {
+    "search_depth": "advanced",
+    "max_results": 5,
+    "include_raw_content": false,
+    "include_domains": [
+      "arxiv.org",
+      "ar5iv.labs.arxiv.org",
+      "huggingface.co",
+      "github.com"
+    ]
+  },
+  "queries": [
+    "LLaMA-3.1 Meta architecture paper arxiv technical report",
+    "LLaMA-3.1 Meta model card HuggingFace config architecture",
+    "LLaMA-3.1 Meta official GitHub repository config",
+    "LLaMA-3.1 Meta benchmark MMLU HumanEval GSM8K table"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/pdf/2601.21051",
+      "title": "[PDF] Llama-3.1-FoundationAI-SecurityLLM-Reasoning-8B Technical Report",
+      "snippet": "To verify that our cybersecurity specialization does not compromise general intelli-gence, we evaluate on 10 general-purpose benchmarks spanning diverse capabilities. Table 4 summarizes these benchmarks, which include: AlpacaEval 2.0 for human preference alignment [Dubois et al., 2024]; Big-Bench Hard (BBH) for complex reasoning [Suzgun et al., 2022]; GPQA for graduate-level knowl-edge [Rein et al., 2024]; GSM8K and MATH for mathematical reasoning [Cobbe et al., 2021, Hendrycks et al., 2021b]; HumanEval for code synthesis [Chen et al., 2021]; IFEval for instruction following [Zhou et al., 2023]; 2WikiMultihopQA and HotpotQA for multi-hop question answering [Ho et al., 2020, Yang et al., 2018]; and MMLU for broad multitask language understanding [Hendrycks et al., 2021a]. [...] 3\n4\n11 Benchmark Evaluation Area Few-Shot Metric AlpacaEval Human preference alignment 0 Length-Controlled Win Rate BBH Complex reasoning 3 Exact Match GPQA Graduate-level knowledge 0 Exact Match GSM8K Grade-school math 8 Exact Match HumanEval Code synthesis 0 Pass@10 Success Rate IFEval Instruction following 0 Instruction-Level Loose Accuracy 2WikiMultihopQA Multi-hop QA (long context) 0 Question Answering F1 Score HotpotQA Multi-hop QA (long context) 0 Question Answering F1 Score MATH Competition mathematics 4 Math-Verify Accuracy MMLU Broad multitask understanding 5 Exact Match Table 4 | Overview of general-purpose benchmarks. All metrics range from 0 to 1. [...] As shown in Table 7, Foundation-Sec-8B-Reasoning-SFT-Checkpoint already demonstrates strong baseline performance across many benchmarks. On cybersecurity tasks, the SFT checkpoint achieves 68.4% on CTIBench-MCQA, 69.5% on CTIBench-RCM, and 85.3% on CTIBench-VSP, indicating that the supervised fine-tuning phase successfully imparts core cybersecurity knowledge and instruction-following capabilities. On general-purpose benchmarks, the SFT checkpoint shows competitive per-formance on tasks like HumanEval (82.3%) and GSM8K (75.5%), demonstrating that the SFT phase maintains broad capabilities while incorporating cybersecurity expertise.",
+      "tavily_score": 0.76659125,
+      "found_by_query": "LLaMA-3.1 Meta benchmark MMLU HumanEval GSM8K table",
+      "source_class": "primary_paper_or_technical_report",
+      "rank": 1,
+      "accepted_for": "architecture, lineage, training claims, benchmark tables",
+      "verification_rule": "Read the paper/report and extract exact section plus verbatim quote."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2508.01059",
+      "title": "[PDF] Llama-3.1-FoundationAI-SecurityLLM-8B-Instruct Technical Report",
+      "snippet": "Benchmark Metric Notes MMLU exact match weighted macro average HumanEval pass@10 temperature 0.8 BigBenchHard exact match 3-shot CoT IFEval pass@1 prompt loose average AlpacaEval 2 length controlled win rate 0-shot GSM8K exact match 8-shot CoT MATH flex exact match 4-shot CoT Table 7 | Summary of the post-training evaluation metrics. For MATH, we adopt the ‘flex, exact match‘ evaluation scheme from . [...] 26 Tulu 3 SFT Tulu 2 SFT Open-Platypus Nemotron-Safety Nemotron-Chat Benchmark EM NG ES LLM-ES EM NG ES LLM-ES EM NG ES LLM-ES EM NG ES LLM-ES EM NG ES LLM-ES Post-Training Benchmarks BigBenchHard 0.02 0.23 14.52 0.3 0.02 0.11 4.13 0.1 0.00 0.02 8.57 0.1 0.00 0.02 0.00 0.0 0.00 0.02 0.46 0.0 GSM8K 0.00 0.15 82.99 4.4 0.00 0.08 69.83 0.6 0.00 0.00 63.53 0.1 0.00 0.00 0.00 0.0 0.00 0.00 0.68 0.1 HumanEval 0.00 0.00 100.00 46.3 0.00 0.00 76.22 23.8 0.00 0.00 57.32 1.8 0.00 0.00 0.00 0.0 0.00 0.00 4.27 1.2 IFEval 0.00 0.00 28.83 2.8 0.00 0.00 21.07 0.7 0.00 0.00 2.40 0.0 0.00 0.00 2.22 0.2 0.00 0.00 4.25 0.0 MATH 0.00 0.30 52.58 5.3 0.00 0.00 9.44 0.0 97.80 42.78 99.78 91.0 0.00 0.00 0.00 0.0 0.00 0.00 0.72 0.0 MMLU 0.96 0.75 21.14 4.4 0.88 0.38 14.41 0.5 0.21 0.16 11.64 0.3 0.01 0.00 1.18 [...] 3. Benchmarks We evaluate Foundation-Sec-8B-Instruct on both cybersecurity-specific and general post-training bench-marks. We evaluate the model on both cybersecurity-specific and general post-training benchmarks, 3 Benchmark Domain CTIBench-MCQA cybersecurity CTIBench-RCM cybersecurity CTIBench-VSP cybersecurity CyberMetric-500 cybersecurity SecBench cybersecurity SecEval cybersecurity MMLU knowledge IFEval instruction following GSM8K math MATH math HumanEval code BigBenchHard reasoning AlpacaEval 2 human preference Table 1 | Benchmarks used for our model evaluations and comparisons.\nchosen to assess domain knowledge, instruction-following, practical utility, and reasoning skills. Table 1 summarizes all benchmarks used in our evaluation.",
+      "tavily_score": 0.7598145,
+      "found_by_query": "LLaMA-3.1 Meta benchmark MMLU HumanEval GSM8K table",
+      "source_class": "primary_paper_or_technical_report",
+      "rank": 1,
+      "accepted_for": "architecture, lineage, training claims, benchmark tables",
+      "verification_rule": "Read the paper/report and extract exact section plus verbatim quote."
+    },
+    {
+      "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/blob/main/README.md",
+      "title": "README.md · meta-llama/Llama-3.1-8B-Instruct at main",
+      "snippet": "Model developer: Meta\n\nModel Architecture: Llama 3.1 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety.\n\n|  |  |  |  |  |  |  |  |  |\n ---  ---  ---  --- \n|  | Training Data | Params | Input modalities | Output modalities | Context length | GQA | Token count | Knowledge cutoff |\n| Llama 3.1 (text only) | A new mix of publicly available online data. | 8B | Multilingual Text | Multilingual Text and code | 128k | Yes | 15T+ | December 2023 |\n| 70B | Multilingual Text | Multilingual Text and code | 128k | Yes |\n| 405B | Multilingual Text | Multilingual Text and code | 128k | Yes | [...] ### Instruction tuned models [...] Hugging Face's logo\n\n# meta-llama / Llama-3.1-8B-Instruct like 5.74k Follow Meta Llama 78.9k\n\nvontimitta's picture\n\n## Model Information\n\nThe Meta Llama 3.1 collection of multilingual large language models (LLMs) is a collection of pretrained and instruction tuned generative models in 8B, 70B and 405B sizes (text in/text out). The Llama 3.1 instruction tuned text only models (8B, 70B, 405B) are optimized for multilingual dialogue use cases and outperform many of the available open source and closed chat models on common industry benchmarks.\n\nModel developer: Meta",
+      "tavily_score": 0.99913067,
+      "found_by_query": "LLaMA-3.1 Meta model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+      "title": "meta-llama/Llama-3.1-8B-Instruct - Hugging Face",
+      "snippet": "`llama`\n\n## Model Information\n\nThe Meta Llama 3.1 collection of multilingual large language models (LLMs) is a collection of pretrained and instruction tuned generative models in 8B, 70B and 405B sizes (text in/text out). The Llama 3.1 instruction tuned text only models (8B, 70B, 405B) are optimized for multilingual dialogue use cases and outperform many of the available open source and closed chat models on common industry benchmarks.\n\nModel developer: Meta\n\nModel Architecture: Llama 3.1 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety. [...] ### Instruction tuned models [...] |  |  |  |  |  |  |  |  |  |\n ---  ---  ---  --- \n|  | Training Data | Params | Input modalities | Output modalities | Context length | GQA | Token count | Knowledge cutoff |\n| Llama 3.1 (text only) | A new mix of publicly available online data. | 8B | Multilingual Text | Multilingual Text and code | 128k | Yes | 15T+ | December 2023 |\n| 70B | Multilingual Text | Multilingual Text and code | 128k | Yes |\n| 405B | Multilingual Text | Multilingual Text and code | 128k | Yes |\n\nSupported languages: English, German, French, Italian, Portuguese, Hindi, Spanish, and Thai.\n\nLlama 3.1 family of models. Token counts refer to pretraining data only. All model versions use Grouped-Query Attention (GQA) for improved inference scalability.\n\nModel Release Date: July 23, 2024.",
+      "tavily_score": 0.9986646,
+      "found_by_query": "LLaMA-3.1 Meta model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/discussions/81",
+      "title": "meta-llama/Llama-3.1-8B-Instruct · GSM8K Evaluation Result: 84.5 vs. 76.95",
+      "snippet": "My Fine-tuning:\n\n`| Groups |Version|Filter|n-shot| Metric | |Value | |Stderr|\n------------:------\n|leaderboard |N/A |none | 0|acc |↑ |0.3526|± |0.0044|\n| | |none | 0|acc_norm |↑ |0.4573|± |0.0054|\n| | |none | 0|exact_match |↑ |0.1110|± |0.0084|\n| | |none | 0|inst_level_loose_acc |↑ |0.7326|± |N/A |\n| | |none | 0|inst_level_strict_acc |↑ |0.7050|± |N/A |\n| | |none | 0|prompt_level_loose_acc |↑ |0.6322|± |0.0208|\n| | |none | 0|prompt_level_strict_acc|↑ |0.6026|± |0.0211|\n| - leaderboard_bbh |N/A |none | 3|acc_norm |↑ |0.4956|± |0.0063|\n| - leaderboard_gpqa |N/A |none | 0|acc_norm |↑ |0.2919|± |0.0132|\n| - leaderboard_math_hard|N/A |none | 4|exact_match |↑ |0.1110|± |0.0084|\n| - leaderboard_musr |N/A |none | 0|acc_norm |↑ |0.4259|± |0.0176` [...] @Orenguteng  I understand. Looking forward to your V3 result.\n\n· Sign up or log in to comment [...] @tanliboy  Did you ensure that it is set to num\\_fewshot=8\n\n@Orenguteng  thanks for pointing it out! The above result was actually 5-shot.\n\nI corrected it with a new run and got the result below:\n\n`|Tasks|Version| Filter |n-shot| Metric | |Value | |Stderr|\n------:-----:------\n|gsm8k| 3|flexible-extract| 8|exact_match|↑ |0.7779|± |0.0114|\n| | |strict-match | 8|exact_match|↑ |0.7672|± |0.0116|`\n\nIt is better than 5-shot, but there is still a wide gap.\n\n@wukaixingxp  Any thoughts on the difference?",
+      "tavily_score": 0.7634314,
+      "found_by_query": "LLaMA-3.1 Meta benchmark MMLU HumanEval GSM8K table",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://github.com/meta-llama/llama3",
+      "title": "The official Meta Llama 3 GitHub site",
+      "snippet": "| Name | Name | Last commit message | Last commit date |\n ---  --- |\n| Latest commit   History132 Commits 132 Commits |\n| .github/ISSUE\\_TEMPLATE | .github/ISSUE\\_TEMPLATE |  |  |\n| llama | llama |  |  |\n| .gitignore | .gitignore |  |  |\n| CODE\\_OF\\_CONDUCT.md | CODE\\_OF\\_CONDUCT.md |  |  |\n| CONTRIBUTING.md | CONTRIBUTING.md |  |  |\n| LICENSE | LICENSE |  |  |\n| Llama3\\_Repo.jpeg | Llama3\\_Repo.jpeg |  |  |\n| MODEL\\_CARD.md | MODEL\\_CARD.md |  |  |\n| README.md | README.md |  |  |\n| USE\\_POLICY.md | USE\\_POLICY.md |  |  |\n| download.sh | download.sh |  |  |\n| eval\\_details.md | eval\\_details.md |  |  |\n| example\\_chat\\_completion.py | example\\_chat\\_completion.py |  |  |\n| example\\_text\\_completion.py | example\\_text\\_completion.py |  |  |\n| requirements.txt | requirements.txt |  |  | [...] | requirements.txt | requirements.txt |  |  |\n| setup.py | setup.py |  |  |\n|  | [...] ### Watchers\n\n250 watching\n\n### Forks\n\n3.5k forks\n\nReport repository\n\n## Releases\n\nNo releases published\n\n## Packages 0\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\n## Contributors\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\n## Languages\n\n Python 94.0%\n Shell 6.0%\n\nYou can’t perform that action at this time.",
+      "tavily_score": 0.8497846,
+      "found_by_query": "LLaMA-3.1 Meta official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/meta-llama/llama/issues/1158",
+      "title": "Meta-Llama-3.1-70B-Instruct does not appear to have a file named config.json · Issue #1158 · meta-llama/llama · GitHub",
+      "snippet": "I inspected the download.sh and it does not call for a config.json for the Llama-3.1-70B-Instruct? Maybe this is the cause of the error, I am do not know the file structure so i did not want to modify. It also appears that the config file exists on the hugging face site, however i am unsure how to gain access to the model their vs GitHub?\n\nRegardless primary issues is the model wants a config.json.\n\n## Metadata\n\n## Metadata\n\n### Assignees\n\n### Labels\n\n### Type\n\n### Projects\n\n### Milestone\n\n### Relationships\n\n### Development\n\n## Issue actions\n\n## Footer\n\n### Footer navigation [...] `~/Meta-Llama-3.1-70B-Instruct$ ls\nconsolidated.00.pth consolidated.02.pth consolidated.04.pth consolidated.06.pth download.sh tokenizer.model\nconsolidated.01.pth consolidated.03.pth consolidated.05.pth consolidated.07.pth params.json`\n\nIn Juptyer Notebook I preformed the following Python Syntax:\n\n`from transformers import AutoTokenizer, AutoModelForCausalLM\ntokenizer = AutoTokenizer.from_pretrained(\"Meta-Llama-3.1-70B-Instruct\")\nmodel = AutoModelForCausalLM.from_pretrained(\"Meta-Llama-3.1-70B-Instruct\")`\n\nresulting in an error:\n\n`OSError: Meta-Llama-3.1-70B-Instruct does not appear to have a file named config.json. Checkout ' for available files.`\n\n`OSError: Meta-Llama-3.1-70B-Instruct does not appear to have a file named config.json. Checkout ' for available files.` [...] ## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# Meta-Llama-3.1-70B-Instruct does not appear to have a file named config.json #1158\n\n@jcruzer2012\n\n## Description\n\n@jcruzer2012\n\nI submitted a request for access and obtained a key from the following URL: \n\nInstructions refer to download refer to this link : \n\nI replicated the download.sh on my system.\n\ni ran `./download.sh`\n\n`./download.sh`\n\nIt asked the questions of which model i wanted, i selected the Meta-Llama-3.1-70B-Instruct which resulted in:",
+      "tavily_score": 0.73981786,
+      "found_by_query": "LLaMA-3.1 Meta official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/meta-llama/llama",
+      "title": "GitHub - meta-llama/llama: Inference code for Llama models · GitHub",
+      "snippet": "| Name | | Name | Last commit message | Last commit date |\n ---  --- \n| Latest commit   History148 Commits   148 Commits | | |\n| .github/ISSUE\\_TEMPLATE | | .github/ISSUE\\_TEMPLATE |  |  |\n| llama | | llama |  |  |\n| .gitignore | | .gitignore |  |  |\n| CODE\\_OF\\_CONDUCT.md | | CODE\\_OF\\_CONDUCT.md |  |  |\n| CONTRIBUTING.md | | CONTRIBUTING.md |  |  |\n| LICENSE | | LICENSE |  |  |\n| MODEL\\_CARD.md | | MODEL\\_CARD.md |  |  |\n| README.md | | README.md |  |  |\n| Responsible-Use-Guide.pdf | | Responsible-Use-Guide.pdf |  |  |\n| UPDATES.md | | UPDATES.md |  |  |\n| USE\\_POLICY.md | | USE\\_POLICY.md |  |  |\n| download.sh | | download.sh |  |  |\n| example\\_chat\\_completion.py | | example\\_chat\\_completion.py |  |  |\n| example\\_text\\_completion.py | | example\\_text\\_completion.py |  |  | [...] ## Latest commit\n\n## History\n\n## Repository files navigation\n\n## Note of deprecation\n\nThank you for developing with Llama models. As part of the Llama 3.1 release, we’ve consolidated GitHub repos and added some additional repos as we’ve expanded Llama’s functionality into being an e2e Llama Stack. Please use the following repos going forward:\n\nIf you have any questions, please feel free to file an issue on any of the above repos and we will do our best to respond in a timely manner.\n\nThank you!\n\n# (Deprecated) Llama 2\n\nWe are unlocking the power of large language models. Llama 2 is now accessible to individuals, creators, researchers, and businesses of all sizes so that they can experiment, innovate, and scale their ideas responsibly. [...] This release includes model weights and starting code for pre-trained and fine-tuned Llama language models — ranging from 7B to 70B parameters.\n\nThis repository is intended as a minimal example to load Llama 2 models and run inference. For more detailed examples leveraging Hugging Face, see llama-cookbook.\n\n## Updates post-launch\n\nSee UPDATES.md. Also for a running list of frequently asked questions, see here.\n\n## Download\n\nIn order to download the model weights and tokenizer, please visit the Meta website and accept our License.\n\nOnce your request is approved, you will receive a signed URL over email. Then run the download.sh script, passing the URL provided when prompted to start the download.",
+      "tavily_score": 0.7211353,
+      "found_by_query": "LLaMA-3.1 Meta official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/meta-llama",
+      "title": "Meta Llama · GitHub",
+      "snippet": "## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n@meta-llama\n\n# Meta Llama\n\n## Popular repositories Loading\n\nInference code for Llama models\n\nPython\n59.4k\n9.8k\n\nThe official Meta Llama 3 GitHub site\n\nPython\n29.3k\n3.5k\n\nWelcome to the Llama Cookbook! This is your go to guide for Building with Llama: Getting started with Inference, Fine-Tuning, RAG. We also show you how to solve end to end problems using Llama mode…\n\nJupyter Notebook\n18.3k\n2.7k\n\nInference code for CodeLlama models\n\nPython\n16.3k\n1.9k [...] Inference code for CodeLlama models\n\nPython\n16.3k\n1.9k\n\nUtilities intended for use with Llama models.\n\nPython\n7.6k\n1.4k\n\nSet of tools to assess and improve LLM security.\n\nPython\n4.1k\n724\n\n### Repositories\n\nThe official Typescript library for the Llama API\n\nSet of tools to assess and improve LLM security.\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\nThe official Python library for the Llama API\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page. [...] There was an error while loading. Please reload this page.\n\nOps files for https//github.com/meta-llama/llama-stack\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\nInference code for Llama models\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n#### People\n\n@litesaber15\n@DhavalKapil\n@cynikolai\n@rohit-ptl\n@SimonWan\n@heyjustinai\n@miffycs\n@kplawiak\n\n#### Top languages\n\nLoading…\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n#### Most used topics\n\nLoading…\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.",
+      "tavily_score": 0.66308063,
+      "found_by_query": "LLaMA-3.1 Meta official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/meta-llama/llama-cookbook",
+      "title": "Llama Cookbook - GitHub",
+      "snippet": "| Name | | Name | Last commit message | Last commit date |\n ---  --- \n| Latest commit   History2,279 Commits   2,279 Commits | | |\n| .github | | .github |  |  |\n| 3p-integrations | | 3p-integrations |  |  |\n| end-to-end-use-cases | | end-to-end-use-cases |  |  |\n| getting-started | | getting-started |  |  |\n| recipes/quickstart | | recipes/quickstart |  |  |\n| src | | src |  |  |\n| .gitignore | | .gitignore |  |  |\n| CODE\\_OF\\_CONDUCT.md | | CODE\\_OF\\_CONDUCT.md |  |  |\n| CONTRIBUTING.md | | CONTRIBUTING.md |  |  |\n| LICENSE | | LICENSE |  |  |\n| README.md | | README.md |  |  |\n| UPDATES.md | | UPDATES.md |  |  |\n| dev\\_requirements.txt | | dev\\_requirements.txt |  |  |\n| pyproject.toml | | pyproject.toml |  |  |\n| requirements.txt | | requirements.txt |  |  |\n| View all files | | | [...] ## Latest commit\n\n## History\n\n## Repository files navigation\n\n# Llama Cookbook\n\n[](\n[](\n\nLlama Model cards\nLlama Documentation\nHugging Face meta-llama\n\nLlama Model cards\nLlama Documentation\nHugging Face meta-llama\n\nLlama Tools Syntethic Data Kit\nLlama Tools Syntethic Data Kit\n\nLlama Tools Syntethic Data Kit\nLlama Tools Syntethic Data Kit\n\n## Official Guide to building with Llama\n\nWelcome to the official repository for helping you get started with inference, fine-tuning and end-to-end use-cases of building with the Llama Model family.\n\nThis repository covers the most popular community approaches, use-cases and the latest recipes for Llama Text and Vision models.\n\n## Latest Llama 4 recipes\n\n## Repository Structure:",
+      "tavily_score": 0.64639384,
+      "found_by_query": "LLaMA-3.1 Meta official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://huggingface.co/RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8-dynamic",
+      "title": "RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8-dynamic · Hugging Face",
+      "snippet": "`import torch\nfrom transformers import AutoTokenizer\nfrom llmcompressor.transformers import SparseAutoModelForCausalLM, oneshot\nfrom llmcompressor.transformers.compression.helpers import ( # noqa\ncalculate_offload_device_map,\ncustom_offload_device_map,\n)\nrecipe = \"\"\"\nquant_stage:\n quant_modifiers:\n QuantizationModifier:\n ignore: [\"lm_head\"]\n config_groups:\n group_0:\n weights:\n num_bits: 8\n type: float\n strategy: channel\n dynamic: false\n symmetric: true\n input_activations:\n num_bits: 8\n type: float\n strategy: token\n dynamic: true\n symmetric: true\n targets: [\"Linear\"]\n\"\"\"\nmodel_stub = \"meta-llama/Meta-Llama-3.1-8B-Instruct\"\nmodel_name = model_stub.split(\"/\")[-1]\ndevice_map = calculate_offload_device_map(\nmodel_stub, reserve_for_hessians=False, num_gpus=1, torch_dtype=\"auto\"\n) [...] | Math-|v|-5 (4-shot) | 15.7 | 16.5 | 105.4% |\n| GPQA (0-shot) | 3.7 | 5.7 | 156.0% |\n| MuSR (0-shot) | 7.6 | 7.5 | 98.8% |\n| Average | 27.6 | 28.0 | 101.2% |\n| Coding |\n| HumanEval pass@1 | 67.3 | 67.3 | 100.0% |\n| HumanEval+ pass@1 | 60.7 | 61.3 | 101.0% | [...] #### Hellaswag\n\n`lm_eval \\\n--model vllm \\\n--model_args pretrained=\"neuralmagic/Meta-Llama-3.1-8B-Instruct-FP8-dynamic\",dtype=auto,add_bos_token=True,max_model_len=4096,tensor_parallel_size=1 \\\n--tasks hellaswag \\\n--num_fewshot 10 \\\n--batch_size auto`\n\n#### Winogrande\n\n`lm_eval \\\n--model vllm \\\n--model_args pretrained=\"neuralmagic/Meta-Llama-3.1-8B-Instruct-FP8-dynamic\",dtype=auto,add_bos_token=True,max_model_len=4096,tensor_parallel_size=1 \\\n--tasks winogrande \\\n--num_fewshot 5 \\\n--batch_size auto`\n\n#### TruthfulQA\n\n`lm_eval \\\n--model vllm \\\n--model_args pretrained=\"neuralmagic/Meta-Llama-3.1-8B-Instruct-FP8-dynamic\",dtype=auto,add_bos_token=True,max_model_len=4096,tensor_parallel_size=1 \\\n--tasks truthfulqa \\\n--num_fewshot 0 \\\n--batch_size auto`\n\n#### OpenLLM v2",
+      "tavily_score": 0.9928231,
+      "found_by_query": "LLaMA-3.1 Meta model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Llama-3.1-8B-Medusa-FP8/discussions/1/files",
+      "title": "nvidia/Llama-3.1-8B-Medusa-FP8 · Update README.md",
+      "snippet": "| 13 | + |\n| 14 | + ## Third-Party Community Consideration: |\n| 15 | + This model is not owned or developed by NVIDIA. This model has been developed and built to a third-party’s requirements for this application and use case; see link to Non-NVIDIA (Meta-Llama-3.1-8B-Instruct) Model Card. |\n| 16 | + |\n| 17 | + ### License/Terms of Use: |\n| 18 | + GOVERNING TERMS: Use of this model is governed by the NVIDIA Open Models License. ADDITIONAL INFORMATION: Llama 3.1 Community License Agreement. Built with Meta Llama 3.1. |\n| 19 | + |\n| 20 | + ## Model Architecture: |\n| 21 | + \\\\Architecture Type:\\\\ Transformer <br> |\n| 22 | + \\\\Network Architecture:\\\\ Llama3.1 <br> |\n| 23 | + |\n| 24 | + ## Input: |\n| 25 | + \\\\Input Type(s):\\\\ Text <br> |\n| 26 | + \\\\Input Format(s):\\\\ String <br> | [...] | 8 \n| 9 | - ~~## Third-Party Community Consideration:~~ |\n| 10 | - ~~This~~ ~~model~~ ~~is~~ ~~not~~ ~~owned~~ ~~or~~ ~~developed~~ ~~by NVIDIA. This~~ model ~~has~~ ~~been~~ ~~developed~~ ~~and~~ ~~built~~ ~~to~~ ~~a third-party’s requirements for this application~~ and ~~use~~ ~~case;~~ ~~see link to Non-NVIDIA~~ ~~(Meta-Llama-3.1-8B-Instruct)~~ Model ~~Card~~. |\n| 11 \n| 12 | - ~~###~~ ~~License/Terms~~ ~~of~~ ~~Use:~~ |\n| 13 | - ~~GOVERNING TERMS: Use of this model is governed by the NVIDIA Open Models License. ADDITIONAL INFORMATION: Llama 3.1 Community License Agreement. Built with Meta Llama 3.1.~~ |\n| 14 \n| 15 | - ~~##~~ Model ~~Architecture~~: |\n| 16 | - ~~\\\\Architecture Type:\\\\ Transformer <br>~~ |\n| 17 | - ~~\\\\Network~~ ~~Architecture:\\\\~~ ~~Llama3.1~~ ~~<br>~~ |\n| 18",
+      "tavily_score": 0.9914887,
+      "found_by_query": "LLaMA-3.1 Meta model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://huggingface.co/NousResearch/Meta-Llama-3.1-8B/blob/05f8bc3bb2cae28c769dc5321f3d8ca78632e6cb/README.md",
+      "title": "README.md · NousResearch/Meta-Llama-3.1-8B at 05f8bc3bb2cae28c769dc5321f3d8ca78632e6cb",
+      "snippet": "Model developer: Meta\n\nModel Architecture: Llama 3.1 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety.\n\n|  |  |  |  |  |  |  |  |  |\n ---  ---  ---  --- \n|  | Training Data | Params | Input modalities | Output modalities | Context length | GQA | Token count | Knowledge cutoff |\n| Llama 3.1 (text only) | A new mix of publicly available online data. | 8B | Multilingual Text | Multilingual Text and code | 128k | Yes | 15T+ | December 2023 |\n| 70B | Multilingual Text | Multilingual Text and code | 128k | Yes |\n| 405B | Multilingual Text | Multilingual Text and code | 128k | Yes | [...] |  |  |  |  |  |\n ---  --- \n|  | Training Time (GPU hours) | Training Power Consumption (W) | Training Location-Based Greenhouse Gas Emissions (tons CO2eq) | Training Market-Based Greenhouse Gas Emissions (tons CO2eq) |\n| Llama 3.1 8B | 1.46M | 700 | 420 | 0 |\n| Llama 3.1 70B | 7.0M | 700 | 2,040 | 0 |\n| Llama 3.1 405B | 30.84M | 700 | 8,930 | 0 |\n| Total | 39.3M |  | 11,390 | 0 |\n\n(tons CO2eq)\n\n(tons CO2eq)\n\nThe methodology used to determine training energy use and greenhouse gas emissions can be found here. Since Meta is openly releasing these models, the training energy use and greenhouse gas emissions will not be incurred by others.\n\n## Training Data [...] #### Llama 3.1 systems\n\nLarge language models, including Llama 3.1, are not designed to be deployed in isolation but instead should be deployed as part of an overall AI system with additional safety guardrails as required. Developers are expected to deploy system safeguards when building agentic systems. Safeguards are key to achieve the right helpfulness-safety alignment as well as mitigating safety and security risks inherent to the system and any integration of the model or system with external tools.",
+      "tavily_score": 0.6711479,
+      "found_by_query": "LLaMA-3.1 Meta architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://arxiv.org/html/2312.17080v4",
+      "title": "MR-GSM8K: A Meta-Reasoning Benchmark for Large Language Model Evaluation",
+      "snippet": "Table-1 presents the statistics of MR-GSM8K, illustrating the distribution of correct and incorrect solutions across the three different types of questions. It is noteworthy that the reversed question type exhibits a significantly longer average question length due to its construction methodology. This type of question, due to its complex nature, also tends to have longer solution lengths as indicated in the table. Conversely, questions classified under the Program-of-Thought category, which typically require code solutions, have the shortest solution lengths, reflecting the concise and succinct nature of coding language. Despite these variations in average solution lengths and step counts, the average position of the first error step remains remarkably consistent across all question [...] Table 1: MR-GSM8K statistics: The first two columns are the numbers of correct and incorrect solutions. The following two columns hold the lengths of questions and solutions, which are measured in number of words. The last two column shows the averaged solution steps and first error steps.\n\n| Question Types | Correct | Incorrect | Q Length | S Length | S Steps | First Error Steps |\n ---  ---  --- \n| Original | 693 | 725 | 46.9 | 100.5 | 7. | 3.4 |\n| POT | 113 | 109 | 45.1 | 34.9 | 6.5 | 3.9 |\n| Reverse | 622 | 737 | 62.4 | 157.0 | 11.3 | 4.5 |\n| Total | 1428 | 1571 | 51.5 | 97.5 | 8.3 | 3.9 |\n\n### 3.4 Dataset Statistics [...] Overall Performance: As depicted in the table, GPT-4-Turbo significantly outperforms all other models across both open-source and closed-source domains. Among the open-source models, Llama3-70B exhibits the closest performance to GPT-4, yet it still lags by more than 12 absolute points in MR-Score. In the small to medium model size category, Phi3-3.8B outshines others, even surpassing the scores of Claude3-Haiku. Notably, most specialized models we evaluated failed to adapt to our evaluation paradigm and systematically underperformed compared to the generalized chat models. Despite similar levels of success on GSM8K, as illustrated in Figure-1, all models tested show a significant drop in performance in our benchmark, resulting in a much wider differentiation in scores.",
+      "tavily_score": 0.64826655,
+      "found_by_query": "LLaMA-3.1 Meta benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://huggingface.co/papers/2508.01059",
+      "title": "Paper page - Llama-3.1-FoundationAI-SecurityLLM-8B-Instruct Technical Report",
+      "snippet": "`@librarian-bot  recommend`\n\narXiv explained breakdown of this paper 👉 \n\n· Sign up or log in to comment\n\nGet this paper in your agent:\n\n`hf papers read 2508.01059`\n`curl -LsSf  | bash`\n\n## Models citing this paper 2\n\n#### fdtn-ai/Foundation-Sec-8B-Instruct\n\n#### Dinegonos/slm-rag-anonymization-tram\n\n## Datasets citing this paper 0\n\nNo dataset linking this paper\n\n### Spaces citing this paper 3\n\n## Collections including this paper 5\n\n#### Models\n\n#### research-catchup\n\n#### reading\n\n#### LLM in Cybersecurity [...] Hugging Face's logo\n\n# Llama-3.1-FoundationAI-SecurityLLM-8B-Instruct Technical Report\n\n## Abstract\n\nFoundation-Sec-8B-Instruct is a cybersecurity-focused LLM designed for chat-style interactions and instruction-following, outperforming other models in cybersecurity tasks while matching their instruction-following capabilities. [...] Large language models (LLMs) have shown remarkable success across many\ndomains, yet their integration into cybersecurity applications remains limited\ndue to a lack of general-purpose cybersecurity data, representational\ncomplexity, and safety and regulatory concerns. To address this gap, we\npreviously introduced Foundation-Sec-8B, a cybersecurity-focused LLM suitable\nfor fine-tuning on downstream tasks. That model, however, was not designed for\nchat-style interactions or instruction-following. In this report, we release\nFoundation-Sec-8B-Instruct: a model specifically trained for general-purpose\ncybersecurity dialogue. Built on Foundation-Sec-8B, it combines domain-specific\nknowledge with instruction-following, conversational capabilities, and",
+      "tavily_score": 0.5550741,
+      "found_by_query": "LLaMA-3.1 Meta architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace docs/spaces/datasets/papers are not official model cards."
+    },
+    {
+      "url": "https://github.com/marketplace/models/azureml-meta/Meta-Llama-3-1-405B-Instruct",
+      "title": "Meta-Llama-3.1-405B-Instruct · GitHub Models · GitHub",
+      "snippet": "## Model architecture\n\nLlama 3.1 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety.\n\n## Long context\n\nNote that this release introduces new capabilities, including a longer context window, multilingual inputs and outputs and possible integrations by developers with third party tools.\n\n## Optimizing model performance\n\nThe provider has not supplied this information.\n\n## Additional assets [...] # Pricing\n\nPricing is based on a number of factors, including deployment type and tokens used. See pricing details here.\n\n# Technical specs\n\nLlama 3.1 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety.\n\n## Training cut-off date\n\nThe pretraining data has a cutoff of December 2023.\n\n## Training time\n\nThe provider has not supplied this information.\n\n## Input formats\n\nThe provider has not supplied this information.\n\n## Output formats\n\nThe provider has not supplied this information.\n\n## Supported languages",
+      "tavily_score": 0.47475353,
+      "found_by_query": "LLaMA-3.1 Meta architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://ar5iv.labs.arxiv.org/html/2407.21783",
+      "title": "[2407.21783] The Llama 3 Herd of Models",
+      "snippet": "As part of the Llama 3 development process we also develop multimodal extensions to the models, enabling image recognition, video recognition, and speech understanding capabilities. These models are still under active development and not yet ready for release. In addition to our language modeling results, the paper presents results of our initial experiments with those multimodal models.\n\n## 2 General Overview\n\nThe model architecture of Llama 3 is illustrated in Figure1. The development of our Llama 3 language models comprises two main stages: [...] Image 1: Refer to caption\n\nFigure 1: Illustration of the overall architecture and training of Llama 3. Llama 3 is a Transformer language model trained to predict the next token of a textual sequence. See text for details.\n\nThe resulting models have a rich set of capabilities. They can answer questions in at least eight languages, write high-quality code, solve complex reasoning problems, and use tools out-of-the-box or in a zero-shot way.\n\nWe also perform experiments in which we add image, video, and speech capabilities to Llama 3 using a compositional approach. The approach we study comprises the three additional stages illustrated in Figure28: [...] Our multimodal experiments lead to models that can recognize the content of images and videos, and support interaction via a speech interface. These models are still under development and not yet ready for release.\n\n## 3 Pre-Training\n\nLanguage model pre-training involves: (1) the curation and filtering of a large-scale training corpus, (2) the development of a model architecture and corresponding scaling laws for determining model size, (3) the development of techniques for efficient pre-training at large scale, and (4) the development of a pre-training recipe. We present each of these components separately below.\n\n### 3.1 Pre-Training Data",
+      "tavily_score": 0.46249792,
+      "found_by_query": "LLaMA-3.1 Meta architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2506.00469v1",
+      "title": "Massively Multilingual Adaptation of Large Language Models Using Bilingual Translation Data",
+      "snippet": "| Qwen 2 7B | 56.06 | 23.01 | 18.17 | 5.57 | 38.90 | 18.40 |\n| Qwen 2.5 7B | 54.85 | 17.82 | 18.46 | 5.71 | 40.11 | 19.97 |\n| Marco-LLM GLO 7B | 65.07 | 21.97 | 24.79 | 9.51 | 45.89 | 26.38 |\n| Llama 3 8B | 65.53 | 23.61 | 25.84 | 10.51 | 45.72 | 25.49 |\n| Llama 3.1 8B | 63.17 | 22.02 | 26.46 | 10.66 | 46.13 | 25.91 |\n| LLaMAX Llama 3 8B | 49.70 | 22.91 | 4.93 | 0.49 | 4.87 | 0.52 |\n| LLaMAX Llama 3 8B Alpaca | 60.91 | 20.48 | 28.94 | 12.44 | 47.43 | 26.91 |\n| EMMA-500 Llama 3 8B Mono | 62.34 | 22.16 | 41.29 | 22.03 | 53.16 | 32.55 |\n| EMMA-500 Llama 3 8B Bi | 39.65 | 26.72 | 45.22 | 25.99 | 56.69 | 36.72 |\n| EMMA-500 Llama 3.1 8B Mono | 26.17 | 19.62 | 40.32 | 21.06 | 50.34 | 29.51 |\n| EMMA-500 Llama 3.1 8B Bi | 63.33 | 25.42 | 45.07 | 25.80 | 55.84 | 35.91 | [...] | Marco-LLM GLO 7B | 64.15 | 21.99 | 62.45 | 63.87 | 43.99 | 53.95 | 36.34 | 51.85 | 52.02 |\n| Llama 3 8B | 63.70 | 21.73 | 61.71 | 63.41 | 44.97 | 40.73 | 34.80 | 27.45 | 28.13 |\n| Llama 3.1 8B | 61.42 | 20.20 | 61.71 | 63.58 | 45.62 | 45.19 | 34.93 | 28.36 | 27.31 |\n| LLaMAX Llama 3 8B | 48.60 | 23.01 | 63.04 | 64.31 | 44.13 | 36.96 | 33.54 | 20.80 | 19.96 |\n| LLaMAX Llama 3 8B Alpaca | 58.97 | 17.71 | 64.36 | 68.27 | 45.08 | 39.41 | 34.53 | 14.18 | 17.16 |\n| EMMA-500 Llama 3 8B Mono | 60.62 | 22.32 | 66.20 | 67.36 | 44.15 | 39.73 | 33.22 | 23.53 | 25.33 |\n| EMMA-500 Llama 3 8B Bi | 39.40 | 25.13 | 66.82 | 68.35 | 45.15 | 39.84 | 34.84 | 23.49 | 26.29 |\n| EMMA-500 Llama 3.1 8B Mono | 26.16 | 19.71 | 65.38 | 67.64 | 39.98 | 38.86 | 34.00 | 24.95 | 27.35 | [...] | Qwen 2 7B | 17.17 | 5.56 | 37.61 | 17.39 | 6.65 | 56.31 | 8.63 | 56.14 | 10.18 | 69.35 |\n| Qwen 2.5 7B | 17.49 | 5.72 | 38.89 | 18.95 | 7.44 | 61.62 | 9.04 | 58.91 | 10.41 | 69.69 |\n| Marco-LLM GLO 7B | 23.34 | 9.27 | 44.57 | 25.17 | 6.57 | 57.15 | 8.10 | 57.45 | 11.46 | 70.41 |\n| Llama 3 8B | 24.08 | 9.93 | 43.72 | 23.78 | 5.10 | 55.58 | 6.44 | 50.98 | 8.47 | 67.08 |\n| Llama 3.1 8B | 24.69 | 10.11 | 44.10 | 24.19 | 5.41 | 56.09 | 6.77 | 54.96 | 8.57 | 66.97 |\n| LLaMAX Llama 3 8B | 4.65 | 0.45 | 4.66 | 0.48 | 6.00 | 65.90 | 8.77 | 66.46 | 8.28 | 66.72 |\n| LLaMAX Llama 3 8B Alpaca | 26.86 | 11.64 | 45.45 | 25.10 | 7.62 | 67.64 | 12.44 | 68.95 | 11.39 | 69.99 |\n| EMMA-500 Llama 3 8B Mono | 38.34 | 20.33 | 50.86 | 30.38 | 5.38 | 61.06 | 7.18 | 63.46 | 9.11 | 66.12 |",
+      "tavily_score": 0.4233394,
+      "found_by_query": "LLaMA-3.1 Meta architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    }
+  ],
+  "curation_guardrails": [
+    "Tavily results are discovery leads, not evidence.",
+    "Use DERIVES_FROM only when a primary/official source explicitly states lineage.",
+    "Use paper/report evidence for architecture, training, and benchmark claims when available.",
+    "Use official HuggingFace/GitHub only for official fallback or config evidence.",
+    "Extract exact section plus verbatim quote or exact config snippet before editing seed.json."
+  ],
+  "next_steps": [
+    "Review rank 1-4 sources and reject unofficial HuggingFace/GitHub results.",
+    "Fetch/read approved sources directly.",
+    "Extract claims into KAIG JSON only with exact source evidence.",
+    "Run python scripts/validate.py, python scripts/validate_arxiv.py, and tests."
+  ]
+}

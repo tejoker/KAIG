@@ -1,0 +1,243 @@
+{
+  "model": "DeepSeek-Coder-V2",
+  "org": "DeepSeek AI",
+  "generated_at": "2026-04-25T22:44:47Z",
+  "mode": "tavily_search",
+  "source_hierarchy": [
+    "primary_paper_or_technical_report",
+    "official_huggingface_model_card",
+    "official_huggingface_config",
+    "official_github_repository",
+    "discovery_only"
+  ],
+  "search_config": {
+    "search_depth": "advanced",
+    "max_results": 5,
+    "include_raw_content": false,
+    "include_domains": [
+      "arxiv.org",
+      "ar5iv.labs.arxiv.org",
+      "huggingface.co",
+      "github.com"
+    ]
+  },
+  "queries": [
+    "DeepSeek-Coder-V2 DeepSeek AI architecture paper arxiv technical report",
+    "DeepSeek-Coder-V2 DeepSeek AI model card HuggingFace config architecture",
+    "DeepSeek-Coder-V2 DeepSeek AI official GitHub repository config",
+    "DeepSeek-Coder-V2 DeepSeek AI benchmark MMLU HumanEval GSM8K table"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/pdf/2406.11931",
+      "title": "[PDF] DeepSeek-Coder-V2 - arXiv",
+      "snippet": "3.2. Model Architecture Our architecture aligns with that of DeepSeekV2 (DeepSeek-AI, 2024). The hyperparameters settings, 16B and 236B, correspond to those used in DeepSeek-V2-Lite and DeepSeek-V2, respec-tively. Notably, we encountered instability during training and spikes in gradient values, which we attributed to the exponential normalization technique. To address this, we reverted to the conventional normalization method. [...] DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence Qihao Zhu, Daya Guo, Zhihong Shao, Dejian Yang, Peiyi Wang, Runxin Xu, Y. Wu Yukun Li, Huazuo Gao, Shirong Ma, Wangding Zeng, Xiao Bi, Zihui Gu, Hanwei Xu, Damai Dai Kai Dong, Liyue Zhang, Yishi Piao, Zhibin Gou, Zhenda Xie, Zhewen Hao, Bingxuan Wang Junxiao Song, Deli Chen, Xin Xie, Kang Guan, Yuxiang You, Aixin Liu, Qiushi Du, Wenjun Gao Xuan Lu, Qinyu Chen, Yaohui Wang, Chengqi Deng, Jiashi Li, Chenggang Zhao Chong Ruan, Fuli Luo, Wenfeng Liang DeepSeek-AI  Abstract We present DeepSeek-Coder-V2, an open-source Mixture-of-Experts (MoE) code language model that achieves performance comparable to GPT4-Turbo in code-specific tasks. Specifically, DeepSeek-Coder-V2 is further pre-trained from an intermediate [...] 5. Conclusion In this paper, we introduce DeepSeek-Coder-V2 to further advance the field of code intelligence, which is continually pre-trained from DeepSeek-V2 with 6 trillion tokens sourced from a high-quality and multi-source corpus. Through this continued pre-training, we find that DeepSeek-14 Coder-V2 significantly enhances the model’s capabilities in coding and mathematical reasoning while maintaining comparable general language performance to DeepSeek-V2. Compared to DeepSeek-Coder, DeepSeek-Coder-V2 supports a significantly larger number of programming languages, increasing from 86 to 338, and extends the maximum context length from 16K to 128K tokens. Experimental results demonstrate that DeepSeek-Coder-V2 achieves performance comparable to state-of-the-art closed-source models",
+      "tavily_score": 0.86441374,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI architecture paper arxiv technical report",
+      "source_class": "primary_paper_or_technical_report",
+      "rank": 1,
+      "accepted_for": "architecture, lineage, training claims, benchmark tables",
+      "verification_rule": "Read the paper/report and extract exact section plus verbatim quote."
+    },
+    {
+      "url": "https://arxiv.org/abs/2406.11931",
+      "title": "[2406.11931] DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence",
+      "snippet": "Subjects:Software Engineering (cs.SE); Artificial Intelligence (cs.AI); Machine Learning (cs.LG)\nCite as:arXiv:2406.11931 [cs.SE]\n(or arXiv:2406.11931v1 [cs.SE] for this version)\n\nFocus to learn more\n\n arXiv-issued DOI via DataCite\n\n## Submission history\n\n From: Qihao Zhu [view email] \n\n[v1] Mon, 17 Jun 2024 13:51:35 UTC (3,182 KB)\n\n\n   TeX Source\n\nImage 5: license iconview license\n\n Current browse context: \n\ncs.SE\n\n<prev\") | next>\")\n\nnew | recent | 2024-06\n\n Change to browse by: \n\ncs\n\ncs.AI\n\ncs.LG\n\n### References & Citations\n\n   NASA ADS\n   Google Scholar\n   Semantic Scholar\n\nexport BibTeX citation Loading...\n\n## BibTeX formatted citation\n\n×\n\nData provided by: _\n\n- [x] Connected Papers Toggle \n\nConnected Papers _(What is Connected Papers?)_\n\n- [x] Litmaps Toggle [...] Authors:DeepSeek-AI, Qihao Zhu, Daya Guo, Zhihong Shao, Dejian Yang, Peiyi Wang, Runxin Xu, Y. Wu, Yukun Li, Huazuo Gao, Shirong Ma, Wangding Zeng, Xiao Bi, Zihui Gu, Hanwei Xu, Damai Dai, Kai Dong, Liyue Zhang, Yishi Piao, Zhibin Gou, Zhenda Xie, Zhewen Hao, Bingxuan Wang, Junxiao Song, Deli Chen, Xin Xie, Kang Guan, Yuxiang You, Aixin Liu, Qiushi Du, Wenjun Gao, Xuan Lu, Qinyu Chen, Yaohui Wang, Chengqi Deng, Jiashi Li, Chenggang Zhao, Chong Ruan, Fuli Luo, Wenfeng Liang\n\nView a PDF of the paper titled DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence, by DeepSeek-AI and 39 other authors [...] > Abstract:We present DeepSeek-Coder-V2, an open-source Mixture-of-Experts (MoE) code language model that achieves performance comparable to GPT4-Turbo in code-specific tasks. Specifically, DeepSeek-Coder-V2 is further pre-trained from an intermediate checkpoint of DeepSeek-V2 with additional 6 trillion tokens. Through this continued pre-training, DeepSeek-Coder-V2 substantially enhances the coding and mathematical reasoning capabilities of DeepSeek-V2, while maintaining comparable performance in general language tasks. Compared to DeepSeek-Coder-33B, DeepSeek-Coder-V2 demonstrates significant advancements in various aspects of code-related tasks, as well as reasoning and general capabilities. Additionally, DeepSeek-Coder-V2 expands its support for programming languages from 86 to 338,",
+      "tavily_score": 0.8215175,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI architecture paper arxiv technical report",
+      "source_class": "primary_paper_or_technical_report",
+      "rank": 1,
+      "accepted_for": "architecture, lineage, training claims, benchmark tables",
+      "verification_rule": "Read the paper/report and extract exact section plus verbatim quote."
+    },
+    {
+      "url": "https://arxiv.org/html/2406.11931v1",
+      "title": "DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models ...",
+      "snippet": "|  |  |  |  |  |  |  |\n ---  ---  --- \n|  | Benchmark (Metric) | # Shots | DeepSeek-V2-Lite | DeepSeek-Coder-V2-Lite | DeepSeek-V2 | DeepSeek-Coder-V2 |\n|  | Chat | Instruct | Chat | Instruct |\n|  | # Active Params  2.4B | 2.4B | 21B | 21B |\n|  | # Total Params  16B | 16B | 236B | 236B |\n|  | # Training Tokens  5.7T | 10.2T | 8.1T | 10.2T |\n| English | BBH (EM) | 3-shot | 48.1 | 61.2 | 79.7 | 83.9 |\n| MMLU (Acc.) | 5-shot | 55.7 | 60.1 | 78.1 | 79.2 |\n| ARC-Easy (Acc.) | 25-shot | 86.1 | 88.9 | 98.1 | 97.4 |\n| ARC-Challenge (Acc.) | 25-shot | 73.4 | 77.4 | 92.3 | 92.8 |\n| TriviaQA (EM) | 5-shot | 65.2 | 59.5 | 86.7 | 82.3 |\n| NaturalQuestions (EM) | 5-shot | 35.5 | 30.8 | 53.4 | 47.5 |\n| AGIEval (Acc.) | 0-shot | 42.8 | 28.7 | 61.4 | 60.0 | [...] Math:\nDeepSeek-Coder-V2 exhibits strong mathematical reasoning abilities, rivaling top closed-source models such as GPT-4o, Gemini 1.5 Pro, and Claude 3 Opus on both elementary benchmarks like GSM8K (Cobbe et al., 2021) and advanced competition-level benchmarks including MATH (Hendrycks et al., 2021), AIME (MAA, 2024), and Math Odyssey (Netmind.AI, 2024).\nNotably, DeepSeek-Coder-V2 attains an accuracy of 75.7% on the MATH benchmark, nearly matching the state-of-the-art accuracy of 76.6% achieved by GPT-4o.\nFurthermore, it surpasses the performance of these closed-source models in the AIME 2024 competition. [...] To demonstrate the effectiveness of the new code corpus, we conducted ablation studies (see Table 1) using a 1B parameter model, comparing it with the corpus used to train DeepSeek-Coder. Pre-training the 1B model on the new code corpus using 1T tokens resulted in improvements of 5.5% and 4.4% in accuracy on the HumanEval (from 30.5% to 36.0%) and MBPP (from 44.6% to 49.0%) benchmarks, respectively. Further training the 1B model with 2T tokens led to additional improvements, with HumanEval and MBPP scores rising to 37.2% and 54.0%, respectively. Therefore, the new code corpus is superior to the code corpus used to train DeepSeek-Coder.",
+      "tavily_score": 0.76826453,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI benchmark MMLU HumanEval GSM8K table",
+      "source_class": "primary_paper_or_technical_report",
+      "rank": 1,
+      "accepted_for": "architecture, lineage, training claims, benchmark tables",
+      "verification_rule": "Read the paper/report and extract exact section plus verbatim quote."
+    },
+    {
+      "url": "https://github.com/deepseek-ai/deepseek-v2",
+      "title": "GitHub - deepseek-ai/DeepSeek-V2: DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model · GitHub",
+      "snippet": "#### Standard Benchmark (Models larger than 67B)\n\n| Benchmark | Domain | LLaMA3 70B | Mixtral 8x22B | DeepSeek-V1 (Dense-67B) | DeepSeek-V2 (MoE-236B) |\n ---  ---  --- |\n| MMLU | English | 78.9 | 77.6 | 71.3 | 78.5 |\n| BBH | English | 81.0 | 78.9 | 68.7 | 78.9 |\n| C-Eval | Chinese | 67.5 | 58.6 | 66.1 | 81.7 |\n| CMMLU | Chinese | 69.3 | 60.0 | 70.8 | 84.0 |\n| HumanEval | Code | 48.2 | 53.1 | 45.1 | 48.8 |\n| MBPP | Code | 68.6 | 64.2 | 57.4 | 66.6 |\n| GSM8K | Math | 83.0 | 80.3 | 63.4 | 79.2 |\n| Math | Math | 42.2 | 42.5 | 18.7 | 43.6 |\n\n#### Standard Benchmark (Models smaller than 16B) [...] #### Standard Benchmark (Models larger than 67B)\n\n| Benchmark | Domain | QWen1.5 72B Chat | Mixtral 8x22B | LLaMA3 70B Instruct | DeepSeek-V1 Chat (SFT) | DeepSeek-V2 Chat (SFT) | DeepSeek-V2 Chat (RL) |\n ---  ---  ---  --- |\n| MMLU | English | 76.2 | 77.8 | 80.3 | 71.1 | 78.4 | 77.8 |\n| BBH | English | 65.9 | 78.4 | 80.1 | 71.7 | 81.3 | 79.7 |\n| C-Eval | Chinese | 82.2 | 60.0 | 67.9 | 65.2 | 80.9 | 78.0 |\n| CMMLU | Chinese | 82.9 | 61.0 | 70.7 | 67.8 | 82.4 | 81.6 |\n| HumanEval | Code | 68.9 | 75.0 | 76.2 | 73.8 | 76.8 | 81.1 |\n| MBPP | Code | 52.2 | 64.4 | 69.8 | 61.4 | 70.4 | 72.0 |\n| LiveCodeBench (0901-0401) | Code | 18.8 | 25.0 | 30.5 | 18.3 | 28.7 | 32.5 |\n| GSM8K | Math | 81.9 | 87.9 | 93.2 | 84.1 | 90.8 | 92.2 |\n| Math | Math | 40.6 | 49.8 | 48.5 | 32.6 | 52.7 | 53.9 | [...] | 模型 | 开源/闭源 | 总分 | 中文推理 | 中文语言 |\n ---  --- \n| gpt-4-1106-preview | 闭源 | 8.01 | 7.73 | 8.29 |\n| DeepSeek-V2 Chat (RL) | 开源 | 7.91 | 7.45 | 8.36 |\n| erniebot-4.0-202404 (文心一言) | 闭源 | 7.89 | 7.61 | 8.17 |\n| DeepSeek-V2 Chat (SFT) | 开源 | 7.74 | 7.30 | 8.17 |\n| gpt-4-0613 | 闭源 | 7.53 | 7.47 | 7.59 |\n| erniebot-4.0-202312 (文心一言) | 闭源 | 7.36 | 6.84 | 7.88 |\n| moonshot-v1-32k-202404 (月之暗面) | 闭源 | 7.22 | 6.42 | 8.02 |\n| Qwen1.5-72B-Chat (通义千问) | 开源 | 7.19 | 6.45 | 7.93 |\n| DeepSeek-67B-Chat | 开源 | 6.43 | 5.75 | 7.11 |\n| Yi-34B-Chat (零一万物) | 开源 | 6.12 | 4.86 | 7.38 |\n| gpt-3.5-turbo-0613 | 闭源 | 6.08 | 5.35 | 6.71 |\n| DeepSeek-V2-Lite 16B Chat | 开源 | 6.01 | 4.71 | 7.32 |\n\n#### Coding Benchmarks",
+      "tavily_score": 0.734139,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/deepseek-ai/deepseek-v3",
+      "title": "deepseek-ai/DeepSeek-V3 - GitHub",
+      "snippet": "| # Shots | DeepSeek-V2 | Qwen2.5 72B | LLaMA3.1 405B | DeepSeek-V3 |\n ---  ---  --- \n|  | Architecture  MoE | Dense | Dense | MoE |\n|  | # Activated Params  21B | 72B | 405B | 37B |\n|  | # Total Params  236B | 72B | 405B | 671B |\n| English | Pile-test (BPB)  0.606 | 0.638 | 0.542 | 0.548 |\n|  | BBH (EM) | 3-shot | 78.8 | 79.8 | 82.9 | 87.5 |\n|  | MMLU (Acc.) | 5-shot | 78.4 | 85.0 | 84.4 | 87.1 |\n|  | MMLU-Redux (Acc.) | 5-shot | 75.6 | 83.2 | 81.3 | 86.2 |\n|  | MMLU-Pro (Acc.) | 5-shot | 51.4 | 58.3 | 52.8 | 64.4 |\n|  | DROP (F1) | 3-shot | 80.4 | 80.6 | 86.0 | 89.0 |\n|  | ARC-Easy (Acc.) | 25-shot | 97.6 | 98.4 | 98.4 | 98.9 |\n|  | ARC-Challenge (Acc.) | 25-shot | 92.2 | 94.5 | 95.3 | 95.3 |\n|  | HellaSwag (Acc.) | 10-shot | 87.1 | 84.8 | 89.2 | 88.9 | [...] | DeepSeek V2-0506 | DeepSeek V2.5-0905 | Qwen2.5 72B-Inst. | Llama3.1 405B-Inst. | Claude-3.5-Sonnet-1022 | GPT-4o 0513 | DeepSeek V3 |\n ---  ---  ---  --- \n|  | Architecture | MoE | MoE | Dense | Dense  - | MoE |\n|  | # Activated Params | 21B | 21B | 72B | 405B  - | 37B |\n|  | # Total Params | 236B | 236B | 72B | 405B  - | 671B |\n| English | MMLU (EM) | 78.2 | 80.6 | 85.3 | 88.6 | 88.3 | 87.2 | 88.5 |\n|  | MMLU-Redux (EM) | 77.9 | 80.3 | 85.6 | 86.2 | 88.9 | 88.0 | 89.1 |\n|  | MMLU-Pro (EM) | 58.5 | 66.2 | 71.6 | 73.3 | 78.0 | 72.6 | 75.9 |\n|  | DROP (3-shot F1) | 83.0 | 87.8 | 76.7 | 88.7 | 88.3 | 83.7 | 91.6 |\n|  | IF-Eval (Prompt Strict) | 57.7 | 80.6 | 84.1 | 86.0 | 86.5 | 84.3 | 86.1 |\n|  | GPQA-Diamond (Pass@1) | 35.3 | 41.3 | 49.0 | 51.1 | 65.0 | 49.9 | 59.1 | [...] |  | SimpleQA (Correct) | 9.0 | 10.2 | 9.1 | 17.1 | 28.4 | 38.2 | 24.9 |\n|  | FRAMES (Acc.) | 66.9 | 65.4 | 69.8 | 70.0 | 72.5 | 80.5 | 73.3 |\n|  | LongBench v2 (Acc.) | 31.6 | 35.4 | 39.4 | 36.1 | 41.0 | 48.1 | 48.7 |\n| Code | HumanEval-Mul (Pass@1) | 69.3 | 77.4 | 77.3 | 77.2 | 81.7 | 80.5 | 82.6 |\n|  | LiveCodeBench (Pass@1-COT) | 18.8 | 29.2 | 31.1 | 28.4 | 36.3 | 33.4 | 40.5 |\n|  | LiveCodeBench (Pass@1) | 20.3 | 28.4 | 28.7 | 30.1 | 32.8 | 34.2 | 37.6 |\n|  | Codeforces (Percentile) | 17.5 | 35.6 | 24.8 | 25.3 | 20.3 | 23.6 | 51.6 |\n|  | SWE Verified (Resolved)  22.6 | 23.8 | 24.5 | 50.8 | 38.8 | 42.0 |\n|  | Aider-Edit (Acc.) | 60.3 | 71.6 | 65.4 | 63.9 | 84.2 | 72.9 | 79.7 |\n|  | Aider-Polyglot (Acc.)  18.2 | 7.6 | 5.8 | 45.3 | 16.0 | 49.6 |",
+      "tavily_score": 0.7279179,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/deepseek-ai/awesome-deepseek-integration",
+      "title": "Integrate the DeepSeek API into popular software · GitHub",
+      "snippet": "|  |  |  |\n --- \n| Icon | AutoDev | ‍AutoDev is an open-source AI coding assistant in JetBrain's IDE. |\n| Icon | Onegai Copilot | Onegai Copilot is an AI coding assistant in JetBrain's IDE. |\n| Icon | Continue | Continue is an open-source autopilot in IDE. |\n| Icon | Chinese-English Translate | Chinese-English Translate is a multiple translation services in JetBrain's IDE. |\n| Icon | AI Git Commit | This plugin uses AI to automatically generate commit messages based on the changes in your code. | [...] | Icon | Alpha Pai | AI Research Assistant / The Next-Generation Financial Information Portal Driven by AI. Proxy for investors to attend meetings and take notes, as well as providing search and Q&A services for financial information and quantitative analysis for investment research. |\n| Icon | argo | Locally download and run Ollama and Huggingface models with RAG on Mac/Windows/Linux. Support LLM API too. |\n| Icon | PeterCat | A conversational Q&A agent configuration system, self-hosted deployment solutions, and a convenient all-in-one application SDK, allowing you to create intelligent Q&A bots for your GitHub repositories. | [...] |  |  |  |\n --- \n| Icon | Continue | Continue is an open-source autopilot in IDE. |\n| Icon | Cline | Meet Cline, an AI assistant that can use your CLI aNd Editor. |\n| Icon | AI Commit | Use AI to generate git commit messages in VS Code. |\n| Icon | SeekCode Copilot | vscode intelligent coding assistant supports configuring locally deployed DeepSeek models |\n| Icon | Comment Translation | This extension helps developers translate comments, strings, code hints, error messages, and variable names in their code. |\n| Icon | AI Toolkit | AI Toolkit for Visual Studio Code is a comprehensive extension that empowers developers and AI engineers to build, test, and deploy intelligent applications using generative AI models. |",
+      "tavily_score": 0.6260562,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/deepseek-ai/DeepSeek-Coder-V2",
+      "title": "DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models ...",
+      "snippet": "BranchesTags\n\nOpen more actions menu\n\n## Folders and files\n\n| Name | Name | Last commit message | Last commit date |\n ---  --- |\n| Latest commit   History10 Commits 10 Commits |\n| figures | figures |  |  |\n| LICENSE-CODE | LICENSE-CODE |  |  |\n| LICENSE-MODEL | LICENSE-MODEL |  |  |\n| README.md | README.md |  |  |\n| paper.pdf | paper.pdf |  |  |\n| supported\\_langs.txt | supported\\_langs.txt |  |  |\n|  |\n\n## Repository files navigation\n\nDeepSeek-V2\n\nHomepage   Chat   Hugging Face\n\nDiscord   Wechat   Twitter Follow\n\nCode License   Model License\n\nModel Download | Evaluation Results | API Platform | How to Use | License | Citation\n\nPaper Link👁️\n\n# DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence\n\n## 1. Introduction [...] ### 3.2 Code Completion\n\n| Model | #TP | #AP | RepoBench (Python) | RepoBench (Java) | HumanEval FIM |\n ---  ---  --- |\n| CodeStral | 22B | 22B | 46.1 | 45.7 | 83.0 |\n| DeepSeek-Coder-Base | 7B | 7B | 36.2 | 43.3 | 86.1 |\n| DeepSeek-Coder-Base | 33B | 33B | 39.1 | 44.8 | 86.4 |\n| DeepSeek-Coder-V2-Lite-Base | 16B | 2.4B | 38.9 | 43.3 | 86.4 |\n\n### 3.3 Code Fixing [...] from transformers import AutoTokenizer from vllm import LLM SamplingParams max_model_len tp_size = 8192 1 model_name =\"deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct\" tokenizer = AutoTokenizer from_pretrained model_name llm = LLM model = model_name tensor_parallel_size = tp_size max_model_len = max_model_len trust_remote_code = True enforce_eager = True sampling_params = SamplingParams temperature =0.3 max_tokens = 256 stop_token_ids = tokenizer eos_token_id messages_list = \"role\" \"user\" \"content\" \"Who are you?\" \"role\" \"user\" \"content\"\"write a quick sort algorithm in python.\" \"role\" \"user\" \"content\"\"Write a piece of quicksort code in C++.\" prompt_token_ids = tokenizer apply_chat_template messages add_generation_prompt = True for messages in messages_list outputs = llm generate",
+      "tavily_score": 0.6102915,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2412.19437",
+      "title": "[PDF] DeepSeek-V3 Technical Report - arXiv",
+      "snippet": "Our main contribution includes: Architecture: Innovative Load Balancing Strategy and Training Objective • On top of the efficient architecture of DeepSeek-V2, we pioneer an auxiliary-loss-free strategy for load balancing, which minimizes the performance degradation that arises from encouraging load balancing.\n• We investigate a Multi-Token Prediction (MTP) objective and prove it beneficial to model performance. It can also be used for speculative decoding for inference acceleration.\nPre-Training: Towards Ultimate Training Efficiency • We design an FP8 mixed precision training framework and, for the first time, validate the feasibility and effectiveness of FP8 training on an extremely large-scale model. [...] With a forward-looking perspective, we consistently strive for strong model performance and economical costs. Therefore, in terms of architecture, DeepSeek-V3 still adopts Multi-head Latent Attention (MLA) (DeepSeek-AI, 2024c) for efficient inference and DeepSeekMoE (Dai et al., 2024) for cost-effective training. These two architectures have been validated in DeepSeek-V2 (DeepSeek-AI, 2024c), demonstrating their capability to maintain robust model performance while achieving efficient training and inference. Beyond the basic architecture, we implement two additional strategies to further enhance the model capabilities. Firstly, DeepSeek-V3 pi-oneers an auxiliary-loss-free strategy (Wang et al., 2024a) for load balancing, with the aim of minimizing the adverse impact on model performance [...] 2. Architecture We first introduce the basic architecture of DeepSeek-V3, featured by Multi-head Latent Atten-tion (MLA) (DeepSeek-AI, 2024c) for efficient inference and DeepSeekMoE (Dai et al., 2024) for economical training. Then, we present a Multi-Token Prediction (MTP) training objective, which we have observed to enhance the overall performance on evaluation benchmarks. For other minor details not explicitly mentioned, DeepSeek-V3 adheres to the settings of DeepSeek-V2 (DeepSeek-AI, 2024c).",
+      "tavily_score": 0.798643,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2412.19437v2",
+      "title": "DeepSeek-V3 Technical Report - arXiv",
+      "snippet": "With a forward-looking perspective, we consistently strive for strong model performance and economical costs. Therefore, in terms of architecture, DeepSeek-V3 still adopts Multi-head Latent Attention(MLA)(DeepSeek-AI, 2024c) for efficient inference and DeepSeekMoE(Dai et al., 2024) for cost-effective training. These two architectures have been validated in DeepSeek-V2(DeepSeek-AI, 2024c), demonstrating their capability to maintain robust model performance while achieving efficient training and inference. Beyond the basic architecture, we implement two additional strategies to further enhance the model capabilities. Firstly, DeepSeek-V3 pioneers an auxiliary-loss-free strategy(Wang et al., 2024a) for load balancing, with the aim of minimizing the adverse impact on model performance that [...] Our main contribution includes:\n\nArchitecture: Innovative Load Balancing Strategy and Training Objective\n\n   •On top of the efficient architecture of DeepSeek-V2, we pioneer an auxiliary-loss-free strategy for load balancing, which minimizes the performance degradation that arises from encouraging load balancing. \n   •We investigate a Multi-Token Prediction (MTP) objective and prove it beneficial to model performance. It can also be used for speculative decoding for inference acceleration. \n\nPre-Training: Towards Ultimate Training Efficiency [...] ## 2 Architecture\n\nWe first introduce the basic architecture of DeepSeek-V3, featured by Multi-head Latent Attention(MLA)(DeepSeek-AI, 2024c) for efficient inference and DeepSeekMoE(Dai et al., 2024) for economical training. Then, we present a Multi-Token Prediction (MTP) training objective, which we have observed to enhance the overall performance on evaluation benchmarks. For other minor details not explicitly mentioned, DeepSeek-V3 adheres to the settings of DeepSeek-V2(DeepSeek-AI, 2024c).\n\nImage 2: Refer to caption\n\nFigure 2:  Illustration of the basic architecture of DeepSeek-V3. Following DeepSeek-V2, we adopt MLA and DeepSeekMoE for efficient inference and economical training. \n\n### 2.1 Basic Architecture",
+      "tavily_score": 0.779339,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2405.04434",
+      "title": "[PDF] DeepSeek-V2 - arXiv",
+      "snippet": "In the rest of this paper, we first provide a detailed description of the model architecture of DeepSeek-V2 (Section 2). Subsequently, we introduce our pre-training endeavors, including the training data construction, hyper-parameter settings, infrastructures, long context extension, and the evaluation of model performance and efficiency (Section 3). Following this, we demon-strate our efforts in alignment, encompassing Supervised Fine-Tuning (SFT), Reinforcement 5 Learning (RL), the evaluation results, and other discussion (Section 4). Finally, we summarize the conclusion, deliberate on the current limitations of DeepSeek-V2, and outline our future work (Section 5). [...] 2. Architecture By and large, DeepSeek-V2 is still in the Transformer architecture (Vaswani et al., 2017), where each Transformer block consists of an attention module and a Feed-Forward Network (FFN).\nHowever, for both the attention module and the FFN, we design and employ innovative archi-tectures. For attention, we design MLA, which utilizes low-rank key-value joint compression to eliminate the bottleneck of inference-time key-value cache, thus supporting efficient inference. [...] J. Bai, S. Bai, Y. Chu, Z. Cui, K. Dang, X. Deng, Y. Fan, W. Ge, Y. Han, F. Huang, B. Hui, L. Ji, M. Li, J. Lin, R. Lin, D. Liu, G. Liu, C. Lu, K. Lu, J. Ma, R. Men, X. Ren, X. Ren, C. Tan, S. Tan, J. Tu, P. Wang, S. Wang, W. Wang, S. Wu, B. Xu, J. Xu, A. Yang, H. Yang, J. Yang, S. Yang, Y. Yao, B. Yu, H. Yuan, Z. Yuan, J. Zhang, X. Zhang, Y. Zhang, Z. Zhang, C. Zhou, J. Zhou, X. Zhou, and T. Zhu. Qwen technical report. arXiv preprint arXiv:2309.16609, 2023.",
+      "tavily_score": 0.77913743,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite",
+      "title": "deepseek-ai/DeepSeek-V2-Lite · Hugging Face",
+      "snippet": "### Base Model\n\n#### Standard Benchmark\n\n| Benchmark | Domain | DeepSeek 7B (Dense) | DeepSeekMoE 16B | DeepSeek-V2-Lite (MoE-16B) |\n ---  --- \n| Architecture  MHA+Dense | MHA+MoE | MLA+MoE |\n| MMLU | English | 48.2 | 45.0 | 58.3 |\n| BBH | English | 39.5 | 38.9 | 44.1 |\n| C-Eval | Chinese | 45.0 | 40.6 | 60.3 |\n| CMMLU | Chinese | 47.2 | 42.5 | 64.3 |\n| HumanEval | Code | 26.2 | 26.8 | 29.9 |\n| MBPP | Code | 39.0 | 39.2 | 43.2 |\n| GSM8K | Math | 17.4 | 18.8 | 41.1 |\n| Math | Math | 3.3 | 4.3 | 17.1 |\n\n### Chat Model\n\n#### Standard Benchmark [...] ### Chat Model\n\n#### Standard Benchmark\n\n| Benchmark | Domain | DeepSeek 7B Chat (SFT) | DeepSeekMoE 16B Chat (SFT) | DeepSeek-V2-Lite 16B Chat (SFT) |\n ---  --- \n| MMLU | English | 49.7 | 47.2 | 55.7 |\n| BBH | English | 43.1 | 42.2 | 48.1 |\n| C-Eval | Chinese | 44.7 | 40.0 | 60.1 |\n| CMMLU | Chinese | 51.2 | 49.3 | 62.5 |\n| HumanEval | Code | 45.1 | 45.7 | 57.3 |\n| MBPP | Code | 39.0 | 46.2 | 45.8 |\n| GSM8K | Math | 62.6 | 62.2 | 72.0 |\n| Math | Math | 14.7 | 15.2 | 27.9 |\n\n## 5. Model Architecture\n\nDeepSeek-V2 adopts innovative architectures to guarantee economical training and efficient inference： [...] DeepSeek-V2, a strong Mixture-of-Experts (MoE) language model characterized by economical training and efficient inference. DeepSeek-V2 adopts innovative architectures including Multi-head Latent Attention (MLA) and DeepSeekMoE. MLA guarantees efficient inference through significantly compressing the Key-Value (KV) cache into a latent vector, while DeepSeekMoE enables training strong models at an economical cost through sparse computation.\n\n## 2. News\n\n## 3. Model Downloads\n\nWith DeepSeek-V2, we are open-sourcing base and chat models across two sizes:",
+      "tavily_score": 0.7777226,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://arxiv.org/html/2401.02954v1",
+      "title": "DeepSeek LLM Scaling Open-Source Language Models with Longtermism",
+      "snippet": "|  |  |  |  |  |  |\n ---  ---  --- |\n| Language | Benchmark | DeepSeek | DeepSeek | DeepSeek | DeepSeek |\n| 7B Base | 7B Chat | 67B Base | 67B Chat |\n| English | HellaSwag | 75.4 | 68.5 | 84.0 | 75.7 |\n| PIQA | 79.2 | 77.6 | 83.6 | 82.6 |\n| WinoGrande | 70.5 | 66.9 | 79.8 | 76.0 |\n| RACE-Middle | 63.2 | 65.2 | 69.9 | 70.9 |\n| RACE-High | 46.5 | 50.8 | 50.7 | 56.0 |\n| TriviaQA | 59.7 | 57.9 | 78.9 | 81.5 |\n| NaturalQuestions | 22.2 | 32.5 | 36.6 | 47.0 |\n| MMLU | 48.2 | 49.4 | 71.3 | 71.1 |\n| ARC-Easy | 67.9 | 71.0 | 76.9 | 81.6 |\n| ARC-Challenge | 48.1 | 49.4 | 59.0 | 64.1 |\n| GSM8K | 17.4 | 63.0 | 63.4 | 84.1 |\n| MATH | 6.0 | 15.8 | 18.7 | 32.6 |\n| HumanEval | 26.2 | 48.2 | 42.7 | 73.8 |\n| MBPP | 39.0 | 35.2 | 57.4 | 61.4 |\n| DROP | 41.0 | 49.1 | 67.9 | 71.9 | [...] Table 5 presents the main results on the evaluation benchmark. Despite DeepSeek models are pre-trained on 2T bilingual corpus, they show comparable performance on English language understanding benchmarks with LLaMA2 models, which also consume 2T tokens but focus on English. Furthermore, DeepSeek 67B achieves considerably better performance on MATH, GSM8K, HumanEval, MBPP, BBH, and Chinese benchmarks compared to LLaMA2 70B. We show the benchmark curve in the Appendix A.3. We can see some task performance is boosted as model scaling, such as GSM8K and BBH. Given that we train both 7B and 67B on the same dataset, the emergence of this improvement can be attributed to the powerful few-shot learning ability of large models. However, as the proportion of mathematical data increases, the [...] | DROP | 1-shot | 39.8 | 41.0 | 69.2 | 67.9 |\n| MATH | 4-shot | 2.5 | 6.0 | 13.5 | 18.7 |\n| GSM8K | 8-shot | 15.5 | 17.4 | 58.4 | 63.4 |\n| HumanEval | 0-shot | 14.6 | 26.2 | 28.7 | 42.7 |\n| MBPP | 3-shot | 21.8 | 39.0 | 45.6 | 57.4 |\n| BBH | 3-shot | 38.5 | 39.5 | 62.9 | 68.7 |\n| AGIEval | 0-shot | 22.8 | 26.4 | 37.2 | 41.3 |\n| Pile-test  0.741 | 0.725 | 0.649 | 0.642 |\n| Chinese | CLUEWSC | 5-shot | 64.0 | 73.1 | 76.5 | 81.0 |\n| CHID | 0-shot | 37.9 | 89.3 | 55.5 | 92.1 |\n| C-Eval | 5-shot | 33.9 | 45.0 | 51.4 | 66.1 |\n| CMMLU | 5-shot | 32.6 | 47.2 | 53.1 | 70.8 |\n| CMath | 3-shot | 25.1 | 34.5 | 53.9 | 63.0 |\n| C3 | 0-shot | 47.4 | 65.4 | 61.7 | 75.3 |\n| CCPM | 0-shot | 60.7 | 76.9 | 66.2 | 88.5 |",
+      "tavily_score": 0.776708,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://huggingface.co/lmstudio-community/DeepSeek-Coder-V2-Lite-Instruct-GGUF",
+      "title": "lmstudio-community/DeepSeek-Coder-V2-Lite-Instruct-GGUF · Hugging Face",
+      "snippet": "The \"official\" template seems to tend towards generating Chinese, however if you'd like to use it you can set it up by choosing the `LM Studio Blank Preset` preset in your LM Studio and then:\n\n`LM Studio Blank Preset`\n\nSet your User Message Prefix to `User:`\n\n`User:` \n\nSet your User Message Suffix to `\\n\\nAssistant:`\n\n`\\n\\nAssistant:` \n\nThis will format the prompt as follows:\n\n`User: {user_message}\nAssistant: {assistant_message}`\n\n## Technical Details\n\nThis model is an MoE architecture, using 16B total weights with only 2.4B activated to achieve excellent inference speed.\n\nDeepSeek-Coder-V2 is based on the DeepSeek-V2 model, further trained on 6 trillion high quality coding tokens to enhance coding and mathematical reasoning.\n\nIt supports an incredible 128k context length. [...] ## Model Summary:\n\nThis is a brand new Mixture of Export (MoE) model from DeepSeek, specializing in coding instructions.  \nThis model performs well across a series of coding benchmarks and should be used for both instruction following and code completion.\n\n## Prompt template:\n\nThe best performing template is `Deepseek Coder` preset in your LM Studio.\n\n`Deepseek Coder`\n\nThis will format the prompt as follows:\n\n`You are an AI programming assistant, utilizing the Deepseek Coder model, developed by Deepseek Company, and you only answer questions related to computer science.\",\n### Instruction: {user_message}\n### Response: {assistant_message}` [...] Hugging Face's logo\n\n# Duplicated from  bartowski/DeepSeek-Coder-V2-Lite-Instruct-GGUF lmstudio-community / DeepSeek-Coder-V2-Lite-Instruct-GGUF like 78 Follow LM Studio Community 3.99k\n\nDuplicated from  bartowski/DeepSeek-Coder-V2-Lite-Instruct-GGUF\n\n## 💫 Community Model> DeepSeek-Coder-V2-Lite-Instruct by DeepSeek\n\n👾 LM Studio Community models highlights program. Highlighting new & noteworthy models by the community. Join the conversation on Discord.\n\nModel creator: DeepSeek  \nOriginal model: DeepSeek-Coder-V2-Lite-Instruct  \nGGUF quantization: provided by bartowski based on `llama.cpp` release b3166\n\n`llama.cpp`\n\n## Model Settings:\n\nRequires LM Studio 0.2.25, update can be downloaded from here: \n\nFlash attention MUST be disabled for this model to work.\n\n## Model Summary:",
+      "tavily_score": 0.7686816,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2401.14196",
+      "title": "[PDF] DeepSeek-Coder: When the Large Language Model Meets ... - arXiv",
+      "snippet": "These benchmarks includes GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021), GSM-Hard (Gao et al., 2023), SVAMP (Patel et al., 2021), TabMWP (Lu et al., 2022), ASDiv (Miao et al., 2020) and MAWPS (Gou et al., 2023). In each of these benchmarks, the model is prompted to alternately describe a solution step in natural language and then execute that step with code. As seen in Table 8, DeepSeek-Coder models achieve a remarkable performance across all benchmarks, especially the 33B variant, which demonstrates the potential of using such models in applications that require complex mathematical computations and problem-solving abilities.",
+      "tavily_score": 0.72698855,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://huggingface.co/lmstudio-community/DeepSeek-V2.5-GGUF",
+      "title": "lmstudio-community/DeepSeek-V2.5-GGUF · Hugging Face",
+      "snippet": "It will then format as so:\n\n`<｜begin▁of▁sentence｜>{system_message}<｜User｜>{user_message_1}<｜Assistant｜>{assistant_message_1}<｜end▁of▁sentence｜><｜User｜>{user_message_2}<｜Assistant｜>`\n\n## Technical Details\n\nContext window of 163840.\n\nMoE architecture means it has the brains of a 200B model with the speed of a 21B model.\n\n## Special thanks\n\n🙏 Special thanks to Georgi Gerganov and the whole team working on llama.cpp for making all of this possible.\n\n## Disclaimers",
+      "tavily_score": 0.7106489,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+      "title": "deepseek-ai/DeepSeek-V3 · Hugging Face",
+      "snippet": "|  | Benchmark (Metric) | DeepSeek V2-0506 | DeepSeek V2.5-0905 | Qwen2.5 72B-Inst. | Llama3.1 405B-Inst. | Claude-3.5-Sonnet-1022 | GPT-4o 0513 | DeepSeek V3 |\n ---  ---  ---  --- \n|  | Architecture | MoE | MoE | Dense | Dense  - | MoE |\n|  | # Activated Params | 21B | 21B | 72B | 405B  - | 37B |\n|  | # Total Params | 236B | 236B | 72B | 405B  - | 671B |\n| English | MMLU (EM) | 78.2 | 80.6 | 85.3 | 88.6 | 88.3 | 87.2 | 88.5 |\n|  | MMLU-Redux (EM) | 77.9 | 80.3 | 85.6 | 86.2 | 88.9 | 88.0 | 89.1 |\n|  | MMLU-Pro (EM) | 58.5 | 66.2 | 71.6 | 73.3 | 78.0 | 72.6 | 75.9 |\n|  | DROP (3-shot F1) | 83.0 | 87.8 | 76.7 | 88.7 | 88.3 | 83.7 | 91.6 |\n|  | IF-Eval (Prompt Strict) | 57.7 | 80.6 | 84.1 | 86.0 | 86.5 | 84.3 | 86.1 | [...] |  | Benchmark (Metric) | # Shots | DeepSeek-V2 | Qwen2.5 72B | LLaMA3.1 405B | DeepSeek-V3 |\n ---  ---  --- \n|  | Architecture  MoE | Dense | Dense | MoE |\n|  | # Activated Params  21B | 72B | 405B | 37B |\n|  | # Total Params  236B | 72B | 405B | 671B |\n| English | Pile-test (BPB)  0.606 | 0.638 | 0.542 | 0.548 |\n|  | BBH (EM) | 3-shot | 78.8 | 79.8 | 82.9 | 87.5 |\n|  | MMLU (Acc.) | 5-shot | 78.4 | 85.0 | 84.4 | 87.1 |\n|  | MMLU-Redux (Acc.) | 5-shot | 75.6 | 83.2 | 81.3 | 86.2 |\n|  | MMLU-Pro (Acc.) | 5-shot | 51.4 | 58.3 | 52.8 | 64.4 |\n|  | DROP (F1) | 3-shot | 80.4 | 80.6 | 86.0 | 89.0 |\n|  | ARC-Easy (Acc.) | 25-shot | 97.6 | 98.4 | 98.4 | 98.9 |\n|  | ARC-Challenge (Acc.) | 25-shot | 92.2 | 94.5 | 95.3 | 95.3 |\n|  | HellaSwag (Acc.) | 10-shot | 87.1 | 84.8 | 89.2 | 88.9 |",
+      "tavily_score": 0.7099254,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://huggingface.co/RedHatAI/DeepSeek-Coder-V2-Instruct-0724-FP8",
+      "title": "RedHatAI/DeepSeek-Coder-V2-Instruct-0724-FP8 · Hugging Face",
+      "snippet": "`python quantize.py --model_path deepseek-ai/DeepSeek-Coder-V2-Instruct-0724 --quant_path \"output_dir\" --calib_size 128`\n`import argparse\nfrom datasets import load_dataset\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nfrom llmcompressor.modifiers.quantization import QuantizationModifier\nfrom llmcompressor.transformers import oneshot\nfrom llmcompressor.transformers.compression.helpers import calculate_offload_device_map\nimport torch\nimport os\ndef main():\n# Set up command line argument parsing\nparser = argparse.ArgumentParser(description='Quantize a transformer model to FP8')\nparser.add_argument('--model_id', type=str, required=True,\nhelp='The model ID from HuggingFace (e.g., \"meta-llama/Meta-Llama-3-8B-Instruct\")')\nparser.add_argument('--save_path', type=str, default='.', [...] Hugging Face's logo\n\n# RedHatAI / DeepSeek-Coder-V2-Instruct-0724-FP8 like 1 Follow Red Hat AI 2.25k\n\n# DeepSeek-Coder-V2-Instruct-0724-FP8\n\n## Model Overview\n\nQuantized version of DeepSeek-Coder-V2-Instruct-0724.\n\n### Model Optimizations\n\nThis model was obtained by quantizing weights and activations to FP8 data type, ready for inference with vLLM >= 0.5.2.\nThis optimization reduces the number of bits per parameter from 16 to 8, reducing the disk size and GPU memory requirements by approximately 50%. Only the weights and activations of the linear operators within transformers blocks are quantized, except the MLP routers.\n\n## Deployment\n\n### Use with vLLM\n\nThis model can be deployed efficiently using the vLLM backend, as shown in the example below. [...] generated_text = [output.outputs.text for output in outputs]\nprint(generated_text)`",
+      "tavily_score": 0.6914979,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://github.com/TheR1D/shell_gpt/discussions/644",
+      "title": "Shell-GPT with local `deepseek-coder-v2` working config · TheR1D/shell_gpt · Discussion #644",
+      "snippet": "# Shell-GPT with local `deepseek-coder-v2` working config · TheR1D/shell_gpt · Discussion #644 · GitHub\n\nSkip to content\n## Navigation Menu\n\nToggle navigation\n\n\n3.   set `USE_LITELLM` to `true`\n4.   paste your Deepseek API key as the value of the `OPENAI_API_KEY` environment variable\n\nYou should now be able to run `sgpt hello` and get an answer from your local `deepseek-coder-v2`!\n\nBeta Was this translation helpful?Give feedback.\n\n2 You must be logged in to vote\n\n👍3\n\nAll reactions\n   👍3\n\n## Replies:  0 comments\n\nSign up for freeto join this conversation on GitHub. Already have an account? Sign in to comment\n\n Category \n\n🙌 Show and tell\n\n Labels \n\n None yet \n\n 1 participant \n\nImage 3: @JohnRDOrazio\n\nHeading\n\nBold\n\nItalic\n\nQuote\n\nCode\n\nLink\n\n  \n\nNumbered list\n\nUnordered list\n\nTask list [...] Link\n\n  \n\nNumbered list\n\nUnordered list\n\nTask list\n\n  \n\nAttach files\n\nMention\n\nReference\n\nMenu\n\n    Heading \n    Bold \n    Italic \n    Quote \n    Code \n    Link \n\n    Numbered list \n    Unordered list \n    Task list \n\n    Attach files \n    Mention \n    Reference \n\n# Select a reply\n\nLoading\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nCreate a new saved reply\n\n👍1 reacted with thumbs up emoji👎1 reacted with thumbs down emoji😄1 reacted with laugh emoji🎉1 reacted with hooray emoji😕1 reacted with confused emoji❤️1 reacted with heart emoji🚀1 reacted with rocket emoji👀1 reacted with eyes emoji\n\n## Footer\n\n[]( © 2026 GitHub,Inc. \n\n### Footer navigation",
+      "tavily_score": 0.657561,
+      "found_by_query": "DeepSeek-Coder-V2 DeepSeek AI official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    }
+  ],
+  "curation_guardrails": [
+    "Tavily results are discovery leads, not evidence.",
+    "Use DERIVES_FROM only when a primary/official source explicitly states lineage.",
+    "Use paper/report evidence for architecture, training, and benchmark claims when available.",
+    "Use official HuggingFace/GitHub only for official fallback or config evidence.",
+    "Extract exact section plus verbatim quote or exact config snippet before editing seed.json."
+  ],
+  "next_steps": [
+    "Review rank 1-4 sources and reject unofficial HuggingFace/GitHub results.",
+    "Fetch/read approved sources directly.",
+    "Extract claims into KAIG JSON only with exact source evidence.",
+    "Run python scripts/validate.py, python scripts/validate_arxiv.py, and tests."
+  ]
+}

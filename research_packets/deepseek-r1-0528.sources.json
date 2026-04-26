@@ -1,0 +1,210 @@
+{
+  "model": "DeepSeek-R1-0528",
+  "org": "DeepSeek AI",
+  "generated_at": "2026-04-26T06:30:59Z",
+  "mode": "tavily_search",
+  "source_hierarchy": [
+    "primary_paper_or_technical_report",
+    "official_huggingface_model_card",
+    "official_huggingface_config",
+    "official_github_repository",
+    "discovery_only"
+  ],
+  "search_config": {
+    "search_depth": "advanced",
+    "max_results": 5,
+    "include_raw_content": false,
+    "include_domains": [
+      "arxiv.org",
+      "ar5iv.labs.arxiv.org",
+      "huggingface.co",
+      "github.com"
+    ]
+  },
+  "queries": [
+    "DeepSeek-R1-0528 DeepSeek AI architecture paper arxiv technical report",
+    "DeepSeek-R1-0528 DeepSeek AI model card HuggingFace config architecture",
+    "DeepSeek-R1-0528 DeepSeek AI official GitHub repository config",
+    "DeepSeek-R1-0528 DeepSeek AI benchmark MMLU HumanEval GSM8K table"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528",
+      "title": "deepseek-ai/DeepSeek-R1-0528 · Hugging Face",
+      "snippet": "```\n\n## 5. License\n\nThis code repository is licensed under MIT License. The use of DeepSeek-R1 models is also subject to MIT License. DeepSeek-R1 series (including Base and Chat) supports commercial use and distillation.\n\n## 6. Citation\n\n```\n@misc{deepseekai2025deepseekr1incentivizingreasoningcapability,\n      title={DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning}, \n      author={DeepSeek-AI},\n      year={2025},\n      eprint={2501.12948},\n      archivePrefix={arXiv},\n      primaryClass={cs.CL},\n      url={ \n}\n\n```\n\n## 7. Contact\n\nIf you have any questions, please raise an issue or contact us at service@deepseek.com.\n\nDownloads last month\n:   1,050,632\n\n \n\nSafetensors\n\nModel size\n\n685B params\n\nTensor type\n\nBF16\n\n·\n\nF8\\_E4M3\n\n·\n\nF32\n\n· [...] ## 4. How to Run Locally\n\nPlease visit DeepSeek-R1 repository for more information about running DeepSeek-R1-0528 locally.\n\nCompared to previous versions of DeepSeek-R1, the usage recommendations for DeepSeek-R1-0528 have the following changes:\n\n1. System prompt is supported now.\n2. It is not required to add \"<think>\\n\" at the beginning of the output to force the model into thinking pattern.\n\nThe model architecture of DeepSeek-R1-0528-Qwen3-8B is identical to that of Qwen3-8B, but it shares the same tokenizer configuration as DeepSeek-R1-0528. This model can be run in the same manner as Qwen3-8B.\n\n### System Prompt\n\nIn the official DeepSeek web/app, we use the same system prompt with a specific date.\n\n```\n该助手为DeepSeek-R1，由深度求索公司创造。\n今天是{current date}。\n\n```\n\nFor example, [...] 685B params\n\nTensor type\n\nBF16\n\n·\n\nF8\\_E4M3\n\n·\n\nF32\n\n·\n\n## Model tree for deepseek-ai/DeepSeek-R1-0528\n\nAdapters\n\n 16 models\n\nFinetunes\n\n 59 models\n\nMerges\n\n 3 models\n\nQuantizations\n\n 45 models\n\n  \n\n## Spaces using deepseek-ai/DeepSeek-R1-0528 100\n\n \n\n## Collection including deepseek-ai/DeepSeek-R1-0528\n\n#### DeepSeek-R1\n\n10 items • Updated  •  839\n\n \n\n## Paper for deepseek-ai/DeepSeek-R1-0528\n\n#### DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning\n\nPaper • 2501.12948 • Published  •  443\n\n## Evaluation results\n\n Mmlu Pro on TIGER-Lab/MMLU-Pro  community",
+      "tavily_score": 0.9996018,
+      "found_by_query": "DeepSeek-R1-0528 DeepSeek AI architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://github.com/deepseek-ai/deepseek-r1",
+      "title": "DeepSeek-R1 - GitHub",
+      "snippet": "| Claude-3.5-Sonnet-1022 | GPT-4o 0513 | DeepSeek V3 | OpenAI o1-mini | OpenAI o1-1217 | DeepSeek R1 |\n ---  ---  ---  --- |\n|  | Architecture  - | MoE  - | MoE |\n|  | # Activated Params  - | 37B  - | 37B |\n|  | # Total Params  - | 671B  - | 671B |\n| English | MMLU (Pass@1) | 88.3 | 87.2 | 88.5 | 85.2 | 91.8 | 90.8 |\n|  | MMLU-Redux (EM) | 88.9 | 88.0 | 89.1 | 86.7  92.9 |\n|  | MMLU-Pro (EM) | 78.0 | 72.6 | 75.9 | 80.3  84.0 |\n|  | DROP (3-shot F1) | 88.3 | 83.7 | 91.6 | 83.9 | 90.2 | 92.2 |\n|  | IF-Eval (Prompt Strict) | 86.5 | 84.3 | 86.1 | 84.8  83.3 |\n|  | GPQA-Diamond (Pass@1) | 65.0 | 49.9 | 59.1 | 60.0 | 75.7 | 71.5 |\n|  | SimpleQA (Correct) | 28.4 | 38.2 | 24.9 | 7.0 | 47.0 | 30.1 |\n|  | FRAMES (Acc.) | 72.5 | 80.5 | 73.3 | 76.9  82.5 | [...] |  | FRAMES (Acc.) | 72.5 | 80.5 | 73.3 | 76.9  82.5 |\n|  | AlpacaEval2.0 (LC-winrate) | 52.0 | 51.1 | 70.0 | 57.8  87.6 |\n|  | ArenaHard (GPT-4-1106) | 85.2 | 80.4 | 85.5 | 92.0  92.3 |\n| Code | LiveCodeBench (Pass@1-COT) | 33.8 | 34.2  53.8 | 63.4 | 65.9 |\n|  | Codeforces (Percentile) | 20.3 | 23.6 | 58.7 | 93.4 | 96.6 | 96.3 |\n|  | Codeforces (Rating) | 717 | 759 | 1134 | 1820 | 2061 | 2029 |\n|  | SWE Verified (Resolved) | 50.8 | 38.8 | 42.0 | 41.6 | 48.9 | 49.2 |\n|  | Aider-Polyglot (Acc.) | 45.3 | 16.0 | 49.6 | 32.9 | 61.7 | 53.3 |\n| Math | AIME 2024 (Pass@1) | 16.0 | 9.3 | 39.2 | 63.6 | 79.2 | 79.8 |\n|  | MATH-500 (Pass@1) | 78.3 | 74.6 | 90.2 | 90.0 | 96.4 | 97.3 |\n|  | CNMO 2024 (Pass@1) | 13.1 | 10.8 | 43.2 | 67.6  78.8 | [...] |  | CNMO 2024 (Pass@1) | 13.1 | 10.8 | 43.2 | 67.6  78.8 |\n| Chinese | CLUEWSC (EM) | 85.4 | 87.9 | 90.9 | 89.9  92.8 |\n|  | C-Eval (EM) | 76.7 | 76.0 | 86.5 | 68.9  91.8 |\n|  | C-SimpleQA (Correct) | 55.4 | 58.7 | 68.0 | 40.3  63.7 |",
+      "tavily_score": 0.74251556,
+      "found_by_query": "DeepSeek-R1-0528 DeepSeek AI official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/deepseek-ai/deepseek-v3",
+      "title": "deepseek-ai/DeepSeek-V3 - GitHub",
+      "snippet": "|  | SimpleQA (Correct) | 9.0 | 10.2 | 9.1 | 17.1 | 28.4 | 38.2 | 24.9 |\n|  | FRAMES (Acc.) | 66.9 | 65.4 | 69.8 | 70.0 | 72.5 | 80.5 | 73.3 |\n|  | LongBench v2 (Acc.) | 31.6 | 35.4 | 39.4 | 36.1 | 41.0 | 48.1 | 48.7 |\n| Code | HumanEval-Mul (Pass@1) | 69.3 | 77.4 | 77.3 | 77.2 | 81.7 | 80.5 | 82.6 |\n|  | LiveCodeBench (Pass@1-COT) | 18.8 | 29.2 | 31.1 | 28.4 | 36.3 | 33.4 | 40.5 |\n|  | LiveCodeBench (Pass@1) | 20.3 | 28.4 | 28.7 | 30.1 | 32.8 | 34.2 | 37.6 |\n|  | Codeforces (Percentile) | 17.5 | 35.6 | 24.8 | 25.3 | 20.3 | 23.6 | 51.6 |\n|  | SWE Verified (Resolved)  22.6 | 23.8 | 24.5 | 50.8 | 38.8 | 42.0 |\n|  | Aider-Edit (Acc.) | 60.3 | 71.6 | 65.4 | 63.9 | 84.2 | 72.9 | 79.7 |\n|  | Aider-Polyglot (Acc.)  18.2 | 7.6 | 5.8 | 45.3 | 16.0 | 49.6 | [...] |  | PIQA (Acc.) | 0-shot | 83.9 | 82.6 | 85.9 | 84.7 |\n|  | WinoGrande (Acc.) | 5-shot | 86.3 | 82.3 | 85.2 | 84.9 |\n|  | RACE-Middle (Acc.) | 5-shot | 73.1 | 68.1 | 74.2 | 67.1 |\n|  | RACE-High (Acc.) | 5-shot | 52.6 | 50.3 | 56.8 | 51.3 |\n|  | TriviaQA (EM) | 5-shot | 80.0 | 71.9 | 82.7 | 82.9 |\n|  | NaturalQuestions (EM) | 5-shot | 38.6 | 33.2 | 41.5 | 40.0 |\n|  | AGIEval (Acc.) | 0-shot | 57.5 | 75.8 | 60.6 | 79.6 |\n| Code | HumanEval (Pass@1) | 0-shot | 43.3 | 53.0 | 54.9 | 65.2 |\n|  | MBPP (Pass@1) | 3-shot | 65.0 | 72.6 | 68.4 | 75.4 |\n|  | LiveCodeBench-Base (Pass@1) | 3-shot | 11.6 | 12.9 | 15.5 | 19.4 |\n|  | CRUXEval-I (Acc.) | 2-shot | 52.5 | 59.1 | 58.5 | 67.3 |\n|  | CRUXEval-O (Acc.) | 2-shot | 49.8 | 59.9 | 59.9 | 69.8 | [...] | # Shots | DeepSeek-V2 | Qwen2.5 72B | LLaMA3.1 405B | DeepSeek-V3 |\n ---  ---  --- \n|  | Architecture  MoE | Dense | Dense | MoE |\n|  | # Activated Params  21B | 72B | 405B | 37B |\n|  | # Total Params  236B | 72B | 405B | 671B |\n| English | Pile-test (BPB)  0.606 | 0.638 | 0.542 | 0.548 |\n|  | BBH (EM) | 3-shot | 78.8 | 79.8 | 82.9 | 87.5 |\n|  | MMLU (Acc.) | 5-shot | 78.4 | 85.0 | 84.4 | 87.1 |\n|  | MMLU-Redux (Acc.) | 5-shot | 75.6 | 83.2 | 81.3 | 86.2 |\n|  | MMLU-Pro (Acc.) | 5-shot | 51.4 | 58.3 | 52.8 | 64.4 |\n|  | DROP (F1) | 3-shot | 80.4 | 80.6 | 86.0 | 89.0 |\n|  | ARC-Easy (Acc.) | 25-shot | 97.6 | 98.4 | 98.4 | 98.9 |\n|  | ARC-Challenge (Acc.) | 25-shot | 92.2 | 94.5 | 95.3 | 95.3 |\n|  | HellaSwag (Acc.) | 10-shot | 87.1 | 84.8 | 89.2 | 88.9 |",
+      "tavily_score": 0.7352811,
+      "found_by_query": "DeepSeek-R1-0528 DeepSeek AI official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/deepseek-ai/DeepEP",
+      "title": "deepseek-ai/DeepEP - GitHub",
+      "snippet": "| install.sh | install.sh | Support UE8M0 data format. (\")#206)\") | Jun 12, 2025 |\n| pyproject.toml | pyproject.toml | Add CPP and Python linter. (  Add format scripts.  Formated  Fix ruff check.\")#435)  Add format scripts.  Formated  Fix ruff check.\") | Oct 11, 2025 |\n| requirements-lint.txt | requirements-lint.txt | Add CPP and Python linter. (  Add format scripts.  Formated  Fix ruff check.\")#435)  Add format scripts.  Formated  Fix ruff check.\") | Oct 11, 2025 | [...] success Feb 3, 2026 567632d·Feb 3, 2026 ## History 240 Commits Open commit details #528) Signed-off-by: Salman Muin Kayser Chishti <13schishti@gmail.com>\") | Dec 24, 2025 |",
+      "tavily_score": 0.6504012,
+      "found_by_query": "DeepSeek-R1-0528 DeepSeek AI official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2412.19437",
+      "title": "DeepSeek-V3 Technical Report",
+      "snippet": "2. Architecture We first introduce the basic architecture of DeepSeek-V3, featured by Multi-head Latent Atten-tion (MLA) (DeepSeek-AI, 2024c) for efficient inference and DeepSeekMoE (Dai et al., 2024) for economical training. Then, we present a Multi-Token Prediction (MTP) training objective, which we have observed to enhance the overall performance on evaluation benchmarks. For other minor details not explicitly mentioned, DeepSeek-V3 adheres to the settings of DeepSeek-V2 (DeepSeek-AI, 2024c). [...] Our main contribution includes: Architecture: Innovative Load Balancing Strategy and Training Objective • On top of the efficient architecture of DeepSeek-V2, we pioneer an auxiliary-loss-free strategy for load balancing, which minimizes the performance degradation that arises from encouraging load balancing.\n• We investigate a Multi-Token Prediction (MTP) objective and prove it beneficial to model performance. It can also be used for speculative decoding for inference acceleration.\nPre-Training: Towards Ultimate Training Efficiency • We design an FP8 mixed precision training framework and, for the first time, validate the feasibility and effectiveness of FP8 training on an extremely large-scale model. [...] In the remainder of this paper, we first present a detailed exposition of our DeepSeek-V3 model architecture (Section 2). Subsequently, we introduce our infrastructures, encompassing our compute clusters, the training framework, the support for FP8 training, the inference deployment strategy, and our suggestions on future hardware design. Next, we describe our pre-training process, including the construction of training data, hyper-parameter settings, long-context extension techniques, the associated evaluations, as well as some discussions (Section 4).",
+      "tavily_score": 0.9995197,
+      "found_by_query": "DeepSeek-R1-0528 DeepSeek AI architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2508.10173",
+      "title": "[PDF] Benchmark-Driven Selection of AI: Evidence from DeepSeek-R1",
+      "snippet": "and DS-R1-0528, we used the recommended system prompts. For DS-R1, the use of system prompt is not recommended. Phi-4-reasoning-plus System Prompt: See Abdin et al. (2025), p. 10 – system_message. DeepSeek-R1-0528 System Prompt: 该助手为DeepSeek-R1，由深度求索公司创造。 今天是{current date}。 {current date} = 2025/06/07 and 2025/06/08 corresponding to the date of sampling. DeepSeek-R1 System Prompt: N/A 13 Parameter Phi-4-reasoning-plus DeepSeek-R1-0528 DeepSeek-R1 Max Output Tokens 32,768 65,536 32,768 Temperature 0.8 0.6 0.6 Top-p 0.95 0.95 0.95 Top-k 50 N/A N/A Weights Format BF16 FP8 FP8 Provider (all via OpenRouter.ai) Deep Infra Lambda AI Nebius AI Studio Table 2: Sampling parameters by model References Abdin M, Agarwal S, Awadallah A, Balachandran V, Behl H, Chen L, de Rosa G, Gunasekar S, Javaheripi [...] and our test task included in it. This means that the performance gap could vanish if we account for benchmark-driven AI selection. To test this, we measured performance of DS-R1 on our test task. DS-R1 was released before our test task was included in HLE (see Table 1). In this case, we see a sharp performance drop, suggesting that benchmark-driven AI selection is, at least partially, responsible for the performance gain of DS-R1-0528 on our task. The model card of DS-R1- 8 Bayesian credible intervals were calculated using  7 0528 reports5 that better performance stems from an improved reasoning depth and inference capabilities created by an increased computational budget and algorithmic optimization at the post-training stage and as an example refers to an almost double average output [...] Nye M, Andreassen AJ, Gur-Ari G, Michalewski H, Austin J, Bieber D, Dohan D, Lewkowycz A, Bosma M, Luan D et al. (2021) Show Your Work: Scratchpads for Intermediate Computation with Language Models. arXiv:2112.00114 [cs.LG].  Perdomo J, Zrnic T, Mendler-Dünner C, Hardt M (2020) Performative Prediction. Proceedings of the 37th International Conference on Machine Learning, PMLR 119, pp. 7599-7609.  Raji D, Denton E, Bender EM, Hanna A, Paullada A (2021) AI and the Everything in the Whole Wide World Benchmark. Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks 1.  Schurz G. (2019) Hume’s Problem Solved: The Optimality of Meta-Induction. Cambridge, MA: The MIT Press. Setlur A, Yang MYR, Snell C, Greer J, Wu I, Smith V, Simchowitz M, Kumar A (2025) e3:",
+      "tavily_score": 0.9991959,
+      "found_by_query": "DeepSeek-R1-0528 DeepSeek AI architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2508.10173?",
+      "title": "[PDF] Benchmark-Driven Selection of AI: Evidence from DeepSeek-R1",
+      "snippet": "and DS-R1-0528, we used the recommended system prompts. For DS-R1, the use of system prompt is not recommended. Phi-4-reasoning-plus System Prompt: See Abdin et al. (2025), p. 10 – system_message. DeepSeek-R1-0528 System Prompt: 该助手为DeepSeek-R1，由深度求索公司创造。 今天是{current date}。 {current date} = 2025/06/07 and 2025/06/08 corresponding to the date of sampling. DeepSeek-R1 System Prompt: N/A 13 Parameter Phi-4-reasoning-plus DeepSeek-R1-0528 DeepSeek-R1 Max Output Tokens 32,768 65,536 32,768 Temperature 0.8 0.6 0.6 Top-p 0.95 0.95 0.95 Top-k 50 N/A N/A Weights Format BF16 FP8 FP8 Provider (all via OpenRouter.ai) Deep Infra Lambda AI Nebius AI Studio Table 2: Sampling parameters by model References Abdin M, Agarwal S, Awadallah A, Balachandran V, Behl H, Chen L, de Rosa G, Gunasekar S, Javaheripi [...] and our test task included in it. This means that the performance gap could vanish if we account for benchmark-driven AI selection. To test this, we measured performance of DS-R1 on our test task. DS-R1 was released before our test task was included in HLE (see Table 1). In this case, we see a sharp performance drop, suggesting that benchmark-driven AI selection is, at least partially, responsible for the performance gain of DS-R1-0528 on our task. The model card of DS-R1- 8 Bayesian credible intervals were calculated using  7 0528 reports5 that better performance stems from an improved reasoning depth and inference capabilities created by an increased computational budget and algorithmic optimization at the post-training stage and as an example refers to an almost double average output [...] Nye M, Andreassen AJ, Gur-Ari G, Michalewski H, Austin J, Bieber D, Dohan D, Lewkowycz A, Bosma M, Luan D et al. (2021) Show Your Work: Scratchpads for Intermediate Computation with Language Models. arXiv:2112.00114 [cs.LG].  Perdomo J, Zrnic T, Mendler-Dünner C, Hardt M (2020) Performative Prediction. Proceedings of the 37th International Conference on Machine Learning, PMLR 119, pp. 7599-7609.  Raji D, Denton E, Bender EM, Hanna A, Paullada A (2021) AI and the Everything in the Whole Wide World Benchmark. Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks 1.  Schurz G. (2019) Hume’s Problem Solved: The Optimality of Meta-Induction. Cambridge, MA: The MIT Press. Setlur A, Yang MYR, Snell C, Greer J, Wu I, Smith V, Simchowitz M, Kumar A (2025) e3:",
+      "tavily_score": 0.9991959,
+      "found_by_query": "DeepSeek-R1-0528 DeepSeek AI architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2604.18566v1",
+      "title": "Cloud Versus Local Large Language Models on CLD Extraction and ...",
+      "snippet": "### 9.2 DeepSeek R1-0528 (IQ4NL, 671B)",
+      "tavily_score": 0.9990527,
+      "found_by_query": "DeepSeek-R1-0528 DeepSeek AI architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/DeepSeek-R1-0528-NVFP4-v2",
+      "title": "nvidia/DeepSeek-R1-0528-NVFP4-v2 · Hugging Face",
+      "snippet": "## Third-Party Community Consideration\n\nThis model is not owned or developed by NVIDIA. This model has been developed and built to a third-party’s requirements for this application and use case; see link to Non-NVIDIA (DeepSeek R1) Model Card.\n\n### License/Terms of Use:\n\nMIT\n\n## Model Architecture:\n\nArchitecture Type: Transformers   \nNetwork Architecture: DeepSeek R1\n\n## Input:\n\nInput Type(s): Text   \nInput Format(s): String   \nInput Parameters: 1D (One Dimensional): Sequences   \nOther Properties Related to Input: DeepSeek recommends adhering to the following configurations when utilizing the DeepSeek-R1 series models, including benchmarking, to achieve the expected performance: \\\n\n## Output: [...] Hugging Face's logo\n\n# nvidia / DeepSeek-R1-0528-NVFP4-v2 like 23 Follow NVIDIA 55.5k\n\n# Model Overview\n\n## Description:\n\nThe NVIDIA DeepSeek-R1-0528-FP4 v2 model is the quantized version of the DeepSeek AI's DeepSeek R1 0528 model, which is an auto-regressive language model that uses an optimized transformer architecture. For more information, please check here. The NVIDIA DeepSeek R1 FP4 model is quantized with TensorRT Model Optimizer.\n\nCompared to nvidia/DeepSeek-R1-0528-FP4, this checkpoint additionally quantizes the wo module in attention layers.\n\nThis model is ready for commercial/non-commercial use.\n\n## Third-Party Community Consideration [...] |  |  |  |  |  |  |  |\n ---  ---  --- \n| Precision | MMLU-Pro | GPQA Diamond | LiveCodeBench | SCICODE | MATH-500 | AIME 2024 |\n| FP8 (AA Ref) | 85 | 81 | 77 | 40 | 98 | 89 |\n| FP4 | 84 | 80 | 77 | 44 | 98 | 88 |\n|\n\n\\Max OSL for LiveCodeBench eval can be as high as 128K.\n\n## Model Limitations:\n\nThe base model was trained on data that contains toxic language and societal biases originally crawled from the internet. Therefore, the model may amplify those biases and return toxic responses especially when prompted with toxic prompts. The model may generate answers that may be inaccurate, omit key information, or include irrelevant or redundant text producing socially unacceptable or undesirable text, even if the prompt itself does not include anything explicitly offensive.",
+      "tavily_score": 0.8412138,
+      "found_by_query": "DeepSeek-R1-0528 DeepSeek AI model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://huggingface.co/unsloth/DeepSeek-R1-0528-GGUF",
+      "title": "unsloth/DeepSeek-R1-0528-GGUF · Hugging Face",
+      "snippet": "## 4. How to Run Locally\n\nPlease visit DeepSeek-R1 repository for more information about running DeepSeek-R1-0528 locally.\n\nCompared to previous versions of DeepSeek-R1, the usage recommendations for DeepSeek-R1-0528 have the following changes:\n\nThe model architecture of DeepSeek-R1-0528-Qwen3-8B is identical to that of Qwen3-8B, but it shares the same tokenizer configuration as DeepSeek-R1-0528. This model can be run in the same manner as Qwen3-8B.\n\n### System Prompt\n\nIn the official DeepSeek web/app, we use the same system prompt with a specific date.\n\n`该助手为DeepSeek-R1，由深度求索公司创造。\n今天是{current date}。`\n\nFor example,\n\n`该助手为DeepSeek-R1，由深度求索公司创造。\n今天是2025年5月28日，星期一。`\n\n### Temperature\n\nIn our web and application environments, the temperature parameter $T\\_{model}$ is set to 0.6. [...] Paper Link👁️\n\n## 1. Introduction\n\nThe DeepSeek R1 model has undergone a minor version upgrade, with the current version being DeepSeek-R1-0528. In the latest update, DeepSeek R1 has significantly improved its depth of reasoning and inference capabilities by leveraging increased computational resources and introducing algorithmic optimization mechanisms during post-training. The model has demonstrated outstanding performance across various benchmark evaluations, including mathematics, programming, and general logic. Its overall performance is now approaching that of leading models, such as O3 and Gemini 2.5 Pro. [...] | Tools |  |  |  |\n|  | BFCL\\_v3\\_MultiTurn (Acc)  37.0 |\n|  | Tau-Bench (Pass@1)  53.5(Airline)/63.9(Retail) |",
+      "tavily_score": 0.8351749,
+      "found_by_query": "DeepSeek-R1-0528 DeepSeek AI model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
+      "title": "deepseek-ai/DeepSeek-R1 - Hugging Face",
+      "snippet": "DeepSeek-R1-Zero & DeepSeek-R1 are trained based on DeepSeek-V3-Base.\nFor more details regarding the model architecture, please refer to DeepSeek-V3 repository.\n\n### DeepSeek-R1-Distill Models\n\n| Model | Base Model | Download |\n --- \n| DeepSeek-R1-Distill-Qwen-1.5B | Qwen2.5-Math-1.5B | 🤗 HuggingFace |\n| DeepSeek-R1-Distill-Qwen-7B | Qwen2.5-Math-7B | 🤗 HuggingFace |\n| DeepSeek-R1-Distill-Llama-8B | Llama-3.1-8B | 🤗 HuggingFace |\n| DeepSeek-R1-Distill-Qwen-14B | Qwen2.5-14B | 🤗 HuggingFace |\n| DeepSeek-R1-Distill-Qwen-32B | Qwen2.5-32B | 🤗 HuggingFace |\n| DeepSeek-R1-Distill-Llama-70B | Llama-3.3-70B-Instruct | 🤗 HuggingFace | [...] | Category | Benchmark (Metric) | Claude-3.5-Sonnet-1022 | GPT-4o 0513 | DeepSeek V3 | OpenAI o1-mini | OpenAI o1-1217 | DeepSeek R1 |\n ---  ---  ---  --- |\n|  | Architecture  - | MoE  - | MoE |\n|  | # Activated Params  - | 37B  - | 37B |\n|  | # Total Params  - | 671B  - | 671B |\n| English | MMLU (Pass@1) | 88.3 | 87.2 | 88.5 | 85.2 | 91.8 | 90.8 |\n|  | MMLU-Redux (EM) | 88.9 | 88.0 | 89.1 | 86.7  92.9 |\n|  | MMLU-Pro (EM) | 78.0 | 72.6 | 75.9 | 80.3  84.0 |\n|  | DROP (3-shot F1) | 88.3 | 83.7 | 91.6 | 83.9 | 90.2 | 92.2 |\n|  | IF-Eval (Prompt Strict) | 86.5 | 84.3 | 86.1 | 84.8  83.3 |\n|  | GPQA-Diamond (Pass@1) | 65.0 | 49.9 | 59.1 | 60.0 | 75.7 | 71.5 |\n|  | SimpleQA (Correct) | 28.4 | 38.2 | 24.9 | 7.0 | 47.0 | 30.1 |\n|  | FRAMES (Acc.) | 72.5 | 80.5 | 73.3 | 76.9  82.5 | [...] | Model | AIME 2024 pass@1 | AIME 2024 cons@64 | MATH-500 pass@1 | GPQA Diamond pass@1 | LiveCodeBench pass@1 | CodeForces rating |\n ---  ---  --- \n| GPT-4o-0513 | 9.3 | 13.4 | 74.6 | 49.9 | 32.9 | 759 |\n| Claude-3.5-Sonnet-1022 | 16.0 | 26.7 | 78.3 | 65.0 | 38.9 | 717 |\n| o1-mini | 63.6 | 80.0 | 90.0 | 60.0 | 53.8 | 1820 |\n| QwQ-32B-Preview | 44.0 | 60.0 | 90.6 | 54.5 | 41.9 | 1316 |\n| DeepSeek-R1-Distill-Qwen-1.5B | 28.9 | 52.7 | 83.9 | 33.8 | 16.9 | 954 |\n| DeepSeek-R1-Distill-Qwen-7B | 55.5 | 83.3 | 92.8 | 49.1 | 37.6 | 1189 |\n| DeepSeek-R1-Distill-Qwen-14B | 69.7 | 80.0 | 93.9 | 59.1 | 53.1 | 1481 |\n| DeepSeek-R1-Distill-Qwen-32B | 72.6 | 83.3 | 94.3 | 62.1 | 57.2 | 1691 |\n| DeepSeek-R1-Distill-Llama-8B | 50.4 | 80.0 | 89.1 | 49.0 | 39.6 | 1205 |",
+      "tavily_score": 0.81025416,
+      "found_by_query": "DeepSeek-R1-0528 DeepSeek AI model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://arxiv.org/html/2401.02954v1",
+      "title": "DeepSeek LLM Scaling Open-Source Language Models with Longtermism",
+      "snippet": "|  |  |  |  |  |  |\n ---  ---  --- |\n| Language | Benchmark | DeepSeek | DeepSeek | DeepSeek | DeepSeek |\n| 7B Base | 7B Chat | 67B Base | 67B Chat |\n| English | HellaSwag | 75.4 | 68.5 | 84.0 | 75.7 |\n| PIQA | 79.2 | 77.6 | 83.6 | 82.6 |\n| WinoGrande | 70.5 | 66.9 | 79.8 | 76.0 |\n| RACE-Middle | 63.2 | 65.2 | 69.9 | 70.9 |\n| RACE-High | 46.5 | 50.8 | 50.7 | 56.0 |\n| TriviaQA | 59.7 | 57.9 | 78.9 | 81.5 |\n| NaturalQuestions | 22.2 | 32.5 | 36.6 | 47.0 |\n| MMLU | 48.2 | 49.4 | 71.3 | 71.1 |\n| ARC-Easy | 67.9 | 71.0 | 76.9 | 81.6 |\n| ARC-Challenge | 48.1 | 49.4 | 59.0 | 64.1 |\n| GSM8K | 17.4 | 63.0 | 63.4 | 84.1 |\n| MATH | 6.0 | 15.8 | 18.7 | 32.6 |\n| HumanEval | 26.2 | 48.2 | 42.7 | 73.8 |\n| MBPP | 39.0 | 35.2 | 57.4 | 61.4 |\n| DROP | 41.0 | 49.1 | 67.9 | 71.9 | [...] Table 5 presents the main results on the evaluation benchmark. Despite DeepSeek models are pre-trained on 2T bilingual corpus, they show comparable performance on English language understanding benchmarks with LLaMA2 models, which also consume 2T tokens but focus on English. Furthermore, DeepSeek 67B achieves considerably better performance on MATH, GSM8K, HumanEval, MBPP, BBH, and Chinese benchmarks compared to LLaMA2 70B. We show the benchmark curve in the Appendix A.3. We can see some task performance is boosted as model scaling, such as GSM8K and BBH. Given that we train both 7B and 67B on the same dataset, the emergence of this improvement can be attributed to the powerful few-shot learning ability of large models. However, as the proportion of mathematical data increases, the [...] | DROP | 1-shot | 39.8 | 41.0 | 69.2 | 67.9 |\n| MATH | 4-shot | 2.5 | 6.0 | 13.5 | 18.7 |\n| GSM8K | 8-shot | 15.5 | 17.4 | 58.4 | 63.4 |\n| HumanEval | 0-shot | 14.6 | 26.2 | 28.7 | 42.7 |\n| MBPP | 3-shot | 21.8 | 39.0 | 45.6 | 57.4 |\n| BBH | 3-shot | 38.5 | 39.5 | 62.9 | 68.7 |\n| AGIEval | 0-shot | 22.8 | 26.4 | 37.2 | 41.3 |\n| Pile-test  0.741 | 0.725 | 0.649 | 0.642 |\n| Chinese | CLUEWSC | 5-shot | 64.0 | 73.1 | 76.5 | 81.0 |\n| CHID | 0-shot | 37.9 | 89.3 | 55.5 | 92.1 |\n| C-Eval | 5-shot | 33.9 | 45.0 | 51.4 | 66.1 |\n| CMMLU | 5-shot | 32.6 | 47.2 | 53.1 | 70.8 |\n| CMath | 3-shot | 25.1 | 34.5 | 53.9 | 63.0 |\n| C3 | 0-shot | 47.4 | 65.4 | 61.7 | 75.3 |\n| CCPM | 0-shot | 60.7 | 76.9 | 66.2 | 88.5 |",
+      "tavily_score": 0.78512776,
+      "found_by_query": "DeepSeek-R1-0528 DeepSeek AI benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/ollama/ollama/issues/10935",
+      "title": "DeepSeek-R1 0528 models missing tool calling updates in Ollama registry · Issue #10935 · ollama/ollama · GitHub",
+      "snippet": "MacStories (May 29, 2025):\n\n\"DeepSeek released an updated version of their popular R1 reasoning model (version 0528) with – according to the company – increased benchmark performance, reduced hallucinations, and native support for function calling and JSON output.\"\n\n### 2. Timeline Issue: Ollama Models Outdated\n\n### 3. Model Capability Confirmed for 0528\n\nDirect testing shows the model can generate perfect function calling JSON when prompted manually:\n\nTest Prompt: \"Generate a function call JSON to get current time in Los Angeles\"\n\nModel Response:\n\nThis proves the underlying model fully supports function calling - the issue is in Ollama's template configuration.\n\n## Related Issues\n\n### Existing Reports\n\n### Downstream Impact\n\nMultiple projects affected by this Ollama configuration issue: [...] ### 3. Model Capability Confirmed for 0528\n\nDirect testing shows the model can generate perfect function calling JSON when prompted manually:\n\nTest Prompt: \"Generate a function call JSON to get current time in Los Angeles\"\n\nModel Response:\n\n`{\n\"function_call\": {\n\"name\": \"get_current_time\",\n\"arguments\": {\n\"timezone\": \"America/Los_Angeles\"\n}\n}\n}`\n\nThis proves the underlying model fully supports function calling - the issue is in Ollama's template configuration.\n\n## Related Issues\n\n### Existing Reports\n\n### Downstream Impact\n\nMultiple projects affected by this Ollama configuration issue:\n\n## Community Workarounds (Proof of Fix)\n\nThe community has successfully created working versions with proper tool calling templates:\n\n### 1. okamototk/deepseek-r1\n\n### 2. MFDoom/deepseek-r1-tool-calling [...] `\"does not support tools\"`\n\n## Environment\n\n`hf.co/unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF:Q5_K_XL`\n\n## Expected Behavior\n\nDeepSeek-R1 models should support Ollama's native tools API, allowing integration with tool-calling applications.\n\n## Actual Behavior\n\n`{\n\"error\": {\n\"message\": \"registry.ollama.ai/library/deepseek-r1:70b does not support tools\",\n\"type\": \"api_error\",\n\"param\": null,\n\"code\": null\n}\n}`\n\n## Evidence of 0528 Function Calling Addition\n\n### 1. Function Calling Added in 0528 Update (May 28, 2025)\n\nVentureBeat (3 days ago):",
+      "tavily_score": 0.74318707,
+      "found_by_query": "DeepSeek-R1-0528 DeepSeek AI official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+      "title": "deepseek-ai/DeepSeek-V4-Pro - Hugging Face",
+      "snippet": "##  | # Shots | DeepSeek-V3.2-Base | DeepSeek-V4-Flash-Base | DeepSeek-V4-Pro-Base |\n :---:  :---: \n| Architecture  MoE | MoE | MoE |\n| # Activated Params  37B | 13B | 49B |\n| # Total Params  671B | 284B | 1.6T |\n| World Knowledge |  |  |  |  |\n| AGIEval (EM) | 0-shot | 80.1 | 82.6 | 83.1 |\n| MMLU (EM) | 5-shot | 87.8 | 88.7 | 90.1 |\n| MMLU-Redux (EM) | 5-shot | 87.5 | 89.4 | 90.8 |\n| MMLU-Pro (EM) | 5-shot | 65.5 | 68.3 | 73.5 |\n| MMMLU (EM) | 5-shot | 87.9 | 88.8 | 90.3 |\n| C-Eval (EM) | 5-shot | 90.4 | 92.1 | 93.1 |\n| CMMLU (EM) | 5-shot | 88.9 | 90.4 | 90.8 |\n| MultiLoKo (EM) | 5-shot | 38.7 | 42.2 | 51.1 |\n| Simple-QA verified (EM) | 25-shot | 28.3 | 30.1 | 55.2 |\n| SuperGPQA (EM) | 5-shot | 45.0 | 46.5 | 53.9 |\n| FACTS Parametric (EM) | 25-shot | 27.1 | 33.9 | 62.6 | [...] 1.   Hybrid Attention Architecture: We design a hybrid attention mechanism combining Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA) to dramatically improve long-context efficiency. In the 1M-token context setting, DeepSeek-V4-Pro requires only 27% of single-token inference FLOPs and 10% of KV cache compared with DeepSeek-V3.2.\n2.   Manifold-Constrained Hyper-Connections (mHC): We incorporate mHC to strengthen conventional residual connections, enhancing stability of signal propagation across layers while preserving model expressivity.\n3.   Muon Optimizer: We employ the Muon optimizer for faster convergence and greater training stability. [...] License\n\n       Citation\n\n       Contact\n\n#  language models — DeepSeek-V4-Pro with 1.6T parameters (49B activated) and DeepSeek-V4-Flash with 284B parameters (13B activated) — both supporting a context length of one million tokens.\n\nDeepSeek-V4 series incorporate several key upgrades in architecture and optimization:",
+      "tavily_score": 0.72977066,
+      "found_by_query": "DeepSeek-R1-0528 DeepSeek AI model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm/issues/19001",
+      "title": "[Usage]: How to use DeepSeek-R1-0528-Qwen3-8B with function call · Issue #19001 · vllm-project/vllm · GitHub",
+      "snippet": "GPU 2: NVIDIA RTX A4000 GPU 3: NVIDIA RTX A4000 GPU 4: NVIDIA RTX A4000 GPU 5: NVIDIA RTX A4000 Nvidia driver version: 565.57.01 cuDNN version: Probably one of the following: /usr/lib/x86_64-linux-gnu/libcudnn.so.8.9.7 /usr/lib/x86_64-linux-gnu/libcudnn.so.9.5.1 /usr/lib/x86_64-linux-gnu/libcudnn_adv.so.9.5.1 /usr/lib/x86_64-linux-gnu/libcudnn_adv_infer.so.8.9.7 /usr/lib/x86_64-linux-gnu/libcudnn_adv_train.so.8.9.7 /usr/lib/x86_64-linux-gnu/libcudnn_cnn.so.9.5.1 /usr/lib/x86_64-linux-gnu/libcudnn_cnn_infer.so.8.9.7 /usr/lib/x86_64-linux-gnu/libcudnn_cnn_train.so.8.9.7 /usr/lib/x86_64-linux-gnu/libcudnn_engines_precompiled.so.9.5.1 /usr/lib/x86_64-linux-gnu/libcudnn_engines_runtime_compiled.so.9.5.1 /usr/lib/x86_64-linux-gnu/libcudnn_graph.so.9.5.1 [...] 2-5°C (36-41°F), and nights can be much colder. It\\'s the wettest season, and daylight hours are shorter.\\n\\nIn summary: Expect mild, changeable weather in Paris. It\\'s rarely extremely hot or cold, but be prepared for rain and cool temperatures, especially outside of the peak summer months. Always check the current forecast for your specific travel dates!' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 708, 'prompt_tokens': 11, 'total_tokens': 719, 'completion_tokens_details': None, 'prompt_tokens_details': None}, 'model_name': 'deepseek-ai/DeepSeek-R1-0528-Qwen3-8B', 'system_fingerprint': None, 'id': 'chatcmpl-7d9dbdbbeca441ddac943dfd0a652ab9', 'service_tier': None, 'finish_reason': 'stop', 'logprobs': None} [...] /usr/lib/x86_64-linux-gnu/libcudnn_graph.so.9.5.1 /usr/lib/x86_64-linux-gnu/libcudnn_heuristic.so.9.5.1 /usr/lib/x86_64-linux-gnu/libcudnn_ops.so.9.5.1 /usr/lib/x86_64-linux-gnu/libcudnn_ops_infer.so.8.9.7 /usr/lib/x86_64-linux-gnu/libcudnn_ops_train.so.8.9.7 HIP runtime version: N/A MIOpen runtime version: N/A Is XNNPACK available: True CPU: Architecture: x86_64 CPU op-mode(s): 32-bit, 64-bit Address sizes: 46 bits physical, 48 bits virtual Byte Order: Little Endian CPU(s): 120 On-line CPU(s) list: 0-119 Vendor ID: GenuineIntel Model name: Intel(R) Xeon(R) CPU E7-4890 v2 @ 2.80GHz CPU family: 6 Model: 62 Thread(s) per core: 2 Core(s) per socket: 15 Socket(s): 4 Stepping: 7 CPU max MHz: 3400,0000 CPU min MHz: 1200,0000 BogoMIPS: 5586.99 Flags: fpu vme de pse tsc msr pae mce cx8 apic sep",
+      "tavily_score": 0.71040785,
+      "found_by_query": "DeepSeek-R1-0528 DeepSeek AI official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    }
+  ],
+  "curation_guardrails": [
+    "Tavily results are discovery leads, not evidence.",
+    "Use DERIVES_FROM only when a primary/official source explicitly states lineage.",
+    "Use paper/report evidence for architecture, training, and benchmark claims when available.",
+    "Use official HuggingFace/GitHub only for official fallback or config evidence.",
+    "Extract exact section plus verbatim quote or exact config snippet before editing seed.json."
+  ],
+  "next_steps": [
+    "Review rank 1-4 sources and reject unofficial HuggingFace/GitHub results.",
+    "Fetch/read approved sources directly.",
+    "Extract claims into KAIG JSON only with exact source evidence.",
+    "Run python scripts/validate.py, python scripts/validate_arxiv.py, and tests."
+  ]
+}

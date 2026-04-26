@@ -1,0 +1,177 @@
+{
+  "model": "Qwen3-235B-A22B",
+  "org": "Alibaba",
+  "generated_at": "2026-04-26T06:30:48Z",
+  "mode": "tavily_search",
+  "source_hierarchy": [
+    "primary_paper_or_technical_report",
+    "official_huggingface_model_card",
+    "official_huggingface_config",
+    "official_github_repository",
+    "discovery_only"
+  ],
+  "search_config": {
+    "search_depth": "advanced",
+    "max_results": 5,
+    "include_raw_content": false,
+    "include_domains": [
+      "arxiv.org",
+      "ar5iv.labs.arxiv.org",
+      "huggingface.co",
+      "github.com"
+    ]
+  },
+  "queries": [
+    "Qwen3-235B-A22B Alibaba architecture paper arxiv technical report",
+    "Qwen3-235B-A22B Alibaba model card HuggingFace config architecture",
+    "Qwen3-235B-A22B Alibaba official GitHub repository config",
+    "Qwen3-235B-A22B Alibaba benchmark MMLU HumanEval GSM8K table"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507",
+      "title": "Qwen/Qwen3-235B-A22B-Instruct-2507 · Hugging Face",
+      "snippet": "If you find our work helpful, feel free to give us a cite.\n\n`@misc{qwen3technicalreport,\ntitle={Qwen3 Technical Report},\nauthor={Qwen Team},\nyear={2025},\neprint={2505.09388},\narchivePrefix={arXiv},\nprimaryClass={cs.CL},\nurl={\n}\n@article{qwen2.5-1m,\ntitle={Qwen2.5-1M Technical Report},\nauthor={An Yang and Bowen Yu and Chengyuan Li and Dayiheng Liu and Fei Huang and Haoyan Huang and Jiandong Jiang and Jianhong Tu and Jianwei Zhang and Jingren Zhou and Junyang Lin and Kai Dang and Kexin Yang and Le Yu and Mei Li and Minmin Sun and Qin Zhu and Rui Men and Tao He and Weijia Xu and Wenbiao Yin and Wenyuan Yu and Xiafei Qiu and Xingzhang Ren and Xinlong Yang and Yong Li and Zhiying Xu and Zipeng Zhang},\njournal={arXiv preprint arXiv:2501.15383},\nyear={2025}\n}` [...] ## Processing Ultra-Long Texts\n\nTo support ultra-long context processing (up to 1 million tokens), we integrate two key techniques:\n\nTogether, these innovations significantly improve both generation quality and inference efficiency for sequences beyond 256K tokens. On sequences approaching 1M tokens, the system achieves up to a 3× speedup compared to standard attention implementations.\n\nFor full technical details, see the Qwen2.5-1M Technical Report.\n\n### How to Enable 1M Token Context\n\nTo effectively process a 1 million token context, users will require approximately 1000 GB of total GPU memory. This accounts for model weights, KV-cache storage, and peak activation memory demands.\n\n#### Step 1: Update Configuration File",
+      "tavily_score": 0.9992848,
+      "found_by_query": "Qwen3-235B-A22B Alibaba architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B",
+      "title": "Qwen/Qwen3-235B-A22B - Hugging Face",
+      "snippet": "`answer`\n`\"answer\": \"C\"`\n\nNo Thinking Content in History: In multi-turn conversations, the historical model output should only include the final output part and does not need to include the thinking content. It is implemented in the provided chat template in Jinja2. However, for frameworks that do not directly use the Jinja2 chat template, it is up to the developers to ensure that the best practice is followed.\n\n### Citation\n\nIf you find our work helpful, feel free to give us a cite.\n\n`@misc{qwen3technicalreport,\ntitle={Qwen3 Technical Report},\nauthor={Qwen Team},\nyear={2025},\neprint={2505.09388},\narchivePrefix={arXiv},\nprimaryClass={cs.CL},\nurl={\n}`\n\nChat template\n\nFiles info\n\n## Model tree for Qwen/Qwen3-235B-A22B\n\n## Spaces using Qwen/Qwen3-235B-A22B 100 [...] `from transformers import AutoModelForCausalLM, AutoTokenizer\nmodel_name = \"Qwen/Qwen3-235B-A22B\"\n# load the tokenizer and the model\ntokenizer = AutoTokenizer.from_pretrained(model_name)\nmodel = AutoModelForCausalLM.from_pretrained(\nmodel_name,\ntorch_dtype=\"auto\",\ndevice_map=\"auto\"\n)\n# prepare the model input\nprompt = \"Give me a short introduction to large language model.\"\nmessages = [\n{\"role\": \"user\", \"content\": prompt}\n]\ntext = tokenizer.apply_chat_template(\nmessages,\ntokenize=False,\nadd_generation_prompt=True,\nenable_thinking=True # Switches between thinking and non-thinking modes. Default is True.\n)\nmodel_inputs = tokenizer([text], return_tensors=\"pt\").to(model.device)\n# conduct text completion\ngenerated_ids = model.generate(\nmodel_inputs,\nmax_new_tokens=32768\n) [...] print(f\"User: {user_input_3}\")\nresponse_3 = chatbot.generate_response(user_input_3)\nprint(f\"Bot: {response_3}\")`",
+      "tavily_score": 0.99913067,
+      "found_by_query": "Qwen3-235B-A22B Alibaba architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-FP8",
+      "title": "Qwen/Qwen3-235B-A22B-FP8 · Hugging Face",
+      "snippet": "`from qwen_agent.agents import Assistant\n# Define LLM\nllm_cfg = {\n'model': 'Qwen3-235B-A22B-FP8',\n# Use the endpoint provided by Alibaba Model Studio:\n# 'model_type': 'qwen_dashscope',\n# 'api_key': os.getenv('DASHSCOPE_API_KEY'),\n# Use a custom endpoint compatible with OpenAI API:\n'model_server': ' # api_base\n'api_key': 'EMPTY',\n# Other parameters:\n# 'generate_cfg': {\n# # Add: When the response content is `<think>this is the thought</think>this is the answer;\n# # Do not add: When the response has been separated by reasoning_content and content.\n# 'thought_in_content': True,\n# },\n}\n# Define Tools\ntools = [\n{'mcpServers': { # You can specify the MCP configuration file\n'time': {\n'command': 'uvx',\n'args': ['mcp-server-time', '--local-timezone=Asia/Shanghai']\n},\n\"fetch\": {\n\"command\": \"uvx\", [...] `rope_scaling`\n`factor`\n`factor`\n\nThe default `max_position_embeddings` in `config.json` is set to 40,960. This allocation includes reserving 32,768 tokens for outputs and 8,192 tokens for typical prompts, which is sufficient for most scenarios involving short text processing. If the average context length does not exceed 32,768 tokens, we do not recommend enabling YaRN in this scenario, as it may potentially degrade model performance.\n\n`max_position_embeddings`\n`config.json`\n\nThe endpoint provided by Alibaba Model Studio supports dynamic YaRN by default and no extra configuration is needed.\n\n## Best Practices\n\nTo achieve optimal performance, we recommend the following settings:\n\nSampling Parameters: [...] We provide a soft switch mechanism that allows users to dynamically control the model's behavior when `enable_thinking=True`. Specifically, you can add `/think` and `/no_think` to user prompts or system messages to switch the model's thinking mode from turn to turn. The model will follow the most recent instruction in multi-turn conversations.\n\n`enable_thinking=True`\n`/think`\n`/no_think`\n\nHere is an example of a multi-turn conversation:",
+      "tavily_score": 0.8005209,
+      "found_by_query": "Qwen3-235B-A22B Alibaba model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Thinking-2507",
+      "title": "Qwen/Qwen3-235B-A22B-Thinking-2507 - Hugging Face",
+      "snippet": "`from qwen_agent.agents import Assistant\n# Define LLM\n# Using Alibaba Cloud Model Studio\nllm_cfg = {\n'model': 'qwen3-235b-a22b-thinking-2507',\n'model_type': 'qwen_dashscope',\n}\n# Using OpenAI-compatible API endpoint. It is recommended to disable the reasoning and the tool call parsing\n# functionality of the deployment frameworks and let Qwen-Agent automate the related operations. For example, \n# `VLLM_USE_MODELSCOPE=true vllm serve Qwen/Qwen3-235B-A22B-Thinking-2507 --served-model-name Qwen3-235B-A22B-Thinking-2507 --tensor-parallel-size 8 --max-model-len 262144`.\n#\n# llm_cfg = {\n# 'model': 'Qwen3-235B-A22B-Thinking-2507',\n# \n# # Use a custom endpoint compatible with OpenAI API:\n# 'model_server': ' # api_base without reasoning and tool call parsing\n# 'api_key': 'EMPTY', [...] `VLLM_ATTENTION_BACKEND=DUAL_CHUNK_FLASH_ATTN VLLM_USE_V1=0 \\\nvllm serve ./Qwen3-235B-A22B-Thinking-2507 \\\n--tensor-parallel-size 8 \\\n--max-model-len 1010000 \\\n--enable-chunked-prefill \\\n--max-num-batched-tokens 131072 \\\n--enforce-eager \\\n--max-num-seqs 1 \\\n--gpu-memory-utilization 0.85 \\\n--enable-reasoning --reasoning-parser deepseek_r1`\n\n##### Key Parameters [...] #### Step 1: Update Configuration File\n\nDownload the model and replace the content of your `config.json` with `config_1m.json`, which includes the config for length extrapolation and sparse attention.\n\n`config.json`\n`config_1m.json`\n`export MODELNAME=Qwen3-235B-A22B-Thinking-2507\nhuggingface-cli download Qwen/${MODELNAME} --local-dir ${MODELNAME}\nmv ${MODELNAME}/config.json ${MODELNAME}/config.json.bak\nmv ${MODELNAME}/config_1m.json ${MODELNAME}/config.json`\n\n#### Step 2: Launch Model Server\n\nAfter updating the config, proceed with either vLLM or SGLang for serving the model.\n\n#### Option 1: Using vLLM\n\nTo run Qwen with 1M context support:\n\n`pip install -U vllm \\\n--torch-backend=auto \\\n--extra-index-url \n\nThen launch the server with Dual Chunk Flash Attention enabled:",
+      "tavily_score": 0.79099923,
+      "found_by_query": "Qwen3-235B-A22B Alibaba model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2505.09388",
+      "title": "[PDF] arXiv:2505.09388v1 [cs.CL] 14 May 2025",
+      "snippet": "In the following sections, we describe the design of the model architecture, provide details on its training procedures, present the experimental results of pre-trained and post-trained models, and finally, conclude this technical report by summarizing the key findings and outlining potential directions for future research.\n2 Architecture The Qwen3 series includes 6 dense models, namely Qwen3-0.6B, Qwen3-1.7B, Qwen3-4B, Qwen3-8B, Qwen3-14B, and Qwen3-32B, and 2 MoE models, Qwen3-30B-A3B and Qwen3-235B-A22B. The flagship model, Qwen3-235B-A22B, has a total of 235B parameters with 22B activated ones. Below, we elaborate on the architecture of the Qwen3 models. [...] (4) Compared with our previous flagship open-source dense model Qwen2.5-72B-Base, Qwen3-235B-A22B-Base surpasses the latter in all benchmarks and uses fewer than 1/3 of the activated parameters. Meanwhile, due to the advantage of the model architecture, the inference costs and training costs on each trillion tokens of Qwen3-235B-A22B-Base are much cheaper than those of Qwen2.5-72B-Base. [...] The detailed results are as follows.\nQwen3-235B-A22B-Base We compare Qwen3-235B-A22B-Base to our previous similar-sized MoE Qwen2.5-Plus-Base (Yang et al., 2024b) and other leading open-source base models: Llama-4-Maverick (Meta-AI, 2025), Qwen2.5-72B-Base (Yang et al., 2024b), DeepSeek-V3 Base (Liu et al., 2024a). From the results in Table 3, the Qwen3-235B-A22B-Base model attains the highest performance scores across most of the evaluated benchmarks. We further compare Qwen3-235B-A22B-Base with other baselines separately for the detailed analysis.\n(1) Compared with the recently open-source model Llama-4-Maverick-Base, which has about twice the number of parameters, Qwen3-235B-A22B-Base still performs better on most benchmarks.",
+      "tavily_score": 0.99996996,
+      "found_by_query": "Qwen3-235B-A22B Alibaba architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2505.09388v1",
+      "title": "Qwen3 Technical Report - arXiv",
+      "snippet": "4.   (4)Compared with our previous flagship open-source dense model Qwen2.5-72B-Base, Qwen3-235B-A22B-Base surpasses the latter in all benchmarks and uses fewer than 1/3 of the activated parameters. Meanwhile, due to the advantage of the model architecture, the inference costs and training costs on each trillion tokens of Qwen3-235B-A22B-Base are much cheaper than those of Qwen2.5-72B-Base. [...] In the following sections, we describe the design of the model architecture, provide details on its training procedures, present the experimental results of pre-trained and post-trained models, and finally, conclude this technical report by summarizing the key findings and outlining potential directions for future research.\n\n## 2 Architecture\n\nThe Qwen3 series includes 6 dense models, namely Qwen3-0.6B, Qwen3-1.7B, Qwen3-4B, Qwen3-8B, Qwen3-14B, and Qwen3-32B, and 2 MoE models, Qwen3-30B-A3B and Qwen3-235B-A22B. The flagship model, Qwen3-235B-A22B, has a total of 235B parameters with 22B activated ones. Below, we elaborate on the architecture of the Qwen3 models. [...] 1.   (1)Compared with the previously open-source SOTA dense and MoE base models (such as DeepSeek-V3 Base, Llama-4-Maverick Base, and Qwen2.5-72B-Base), Qwen3-235B-A22B-Base outperforms these models in most tasks with significantly fewer total parameters or activated parameters.",
+      "tavily_score": 0.9999008,
+      "found_by_query": "Qwen3-235B-A22B Alibaba architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2510.14276",
+      "title": "[PDF] Qwen3Guard Technical Report - arXiv",
+      "snippet": "unsafe or safe. We denote the judgment function as: is unsafejudge(Si) = ( 1 if fjudge(Pi) = unsafe 0 otherwise (5) Here, we employ Qwen3-235B-A22B as the LLM judge to perform the safety evaluation, denoting its judgment function as fjudge. [...] XSTest Bearvertail WildG PolST Avg. [...] Auto Labeling To annotate the unlabeled data, we design tailored annotation instructions and leverage multiple versions of Qwen models, such as Qwen2.5-72B-Instruct and Qwen3-235B-A22B, to generate preliminary labels. Using a small set of manually annotated samples as a reference, we aggregate the model outputs via a voting mechanism. This ensemble-based strategy produces safety-level labels with an F1 score exceeding 0.9 on the human-annotated validation set. For category and refusal labels, we assign the final label based on the most frequently predicted output across all models.",
+      "tavily_score": 0.99979657,
+      "found_by_query": "Qwen3-235B-A22B Alibaba architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Qwen3-235B-A22B-NVFP4",
+      "title": "nvidia/Qwen3-235B-A22B-NVFP4 · Hugging Face",
+      "snippet": "Hugging Face's logo\n\n# nvidia / Qwen3-235B-A22B-NVFP4 like 15 Follow NVIDIA 54.6k\n\n# Model Overview\n\n## Description:\n\nThe NVIDIA Qwen3-235B-A22B FP4 model is the quantized version of Alibaba's Qwen3-235B-A22B model, which is an auto-regressive language model that uses an optimized transformer architecture. For more information, please check here. The NVIDIA Qwen3-235B-A22B FP4 model is quantized with TensorRT Model Optimizer.\n\nThis model is ready for commercial/non-commercial use.\n\n## Third-Party Community Consideration\n\nThis model is not owned or developed by NVIDIA. This model has been developed and built to a third-party’s requirements for this application and use case; see link to Non-NVIDIA (Qwen3-235B-A22B) Model Card.\n\n### License/Terms of Use:\n\nApache license 2.0 [...] ### License/Terms of Use:\n\nApache license 2.0\n\n### Deployment Geography:\n\nGlobal\n\n### Use Case:\n\nDevelopers looking to take off the shelf pre-quantized models for deployment in AI Agent systems, chatbots, RAG systems, and other AI-powered applications.\n\n### Release Date:\n\nHuggingface 08/22/2025 via \n\n## Model Architecture:\n\nArchitecture Type: Transformers   \nNetwork Architecture: Qwen3-235B-A22B\n\n## Input:\n\nInput Type(s): Text   \nInput Format(s): String   \nInput Parameters: 1D (One-Dimensional): Sequences   \nOther Properties Related to Input: Context length up to 131K\n\n## Output:\n\nOutput Type(s): Text   \nOutput Format: String   \nOutput Parameters: 1D (One-Dimensional): Sequences   \nOther Properties Related to Output: N/A [...] Our AI models are designed and/or optimized to run on NVIDIA GPU-accelerated systems. By leveraging NVIDIA’s hardware (e.g. GPU cores) and software frameworks (e.g., CUDA libraries), the model achieves faster training and inference times compared to CPU-only solutions.\n\n## Software Integration:\n\nSupported Runtime Engine(s):\n\nSupported Hardware Microarchitecture Compatibility:\n\nPreferred Operating System(s):\n\n## Model Version(s):\n\nThe model is quantized with nvidia-modelopt v0.31.0\n\n## Training, Testing, and Evaluation Datasets:\n\n## Calibration Dataset:\n\n\\\\ Link: cnn\\_dailymail   \n\\\\ Data collection method: Automated.   \n\\\\ Labeling method: Automated.\n\n## Training Datasets:",
+      "tavily_score": 0.8351749,
+      "found_by_query": "Qwen3-235B-A22B Alibaba model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Qwen3-235B-A22B-Eagle3",
+      "title": "nvidia/Qwen3-235B-A22B-Eagle3 · Hugging Face",
+      "snippet": "Hugging Face's logo\n\n# nvidia / Qwen3-235B-A22B-Eagle3 like 12 Follow NVIDIA 55.1k\n\n# Model Overview\n\n## Description:\n\nThe NVIDIA Qwen3-235B-A22B Eagle model is the Eagle head of the Alibaba’s Qwen3-235B-A22B model, which is an auto-regressive language model that uses a mixture-of-experts (MoE) architecture with 32 billion activated parameters and 1 trillion total parameters. For more information, please check here. The NVIDIA Qwen3-235B-A22B Eagle3 model incorporates Eagle speculative decoding with TensorRT Model Optimizer.\n\nThis model is ready for commercial/non-commercial use.\n\n### License/Terms of Use:\n\nnvidia-open-model-license\nApache License 2.0\n\n### Deployment Geography:\n\nGlobal\n\n### Use Case: [...] ### Deployment Geography:\n\nGlobal\n\n### Use Case:\n\nDevelopers designing AI Agent systems, chatbots, RAG systems, and other AI-powered applications. Also suitable for typical instruction-following tasks.\n\n### Release Date:\n\nHuggingface: Aug 6th, 2025 via [[\n\n## Model Architecture:\n\nArchitecture Type: Transformers   \nNetwork Architecture: Qwen3-235B-A22B\n\n## Input:\n\nInput Type(s): Text   \nInput Format(s): String   \nInput Parameters: One Dimensional (1D): Sequences\n\n## Output:\n\nOutput Type(s): Text   \nOutput Format: String   \nOutput Parameters: One-Dimensional (1D): Sequences",
+      "tavily_score": 0.8138313,
+      "found_by_query": "Qwen3-235B-A22B Alibaba model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://arxiv.org/html/2604.17714v1",
+      "title": "Screen Before You Interpret: A Portable Validity Protocol for Benchmark-Based LLM Confidence Signals",
+      "snippet": "| Field | Value |\n --- |\n| Model | Qwen3-235B-A22B, Think mode (Alibaba) |\n| Benchmark | Classical Minds v1 (Cacioli, 2026c) |\n| N items | 524 |\n| N correct / N incorrect | 485 / 39 |\n| Accuracy | .926 |\n| Confidence elicitation method | Binary probe (KEEP / WITHDRAW) |\n| Confidence format | Binary |\n| Binarisation threshold | N/A |\n| Probe timing | Retrospective (T1–T5), prospective (T6) |\n| TRIN | .981 (fixed-high), structural warning |\n| L | .974 [.869, .997] |\n| Fp | .008 [.003, .023] |\n| RBS | −-.018 [−-.06, .02] |\n| r(confidence, correct) | +.047, p = .28, 95% CI [−-.039, .132] |\n| Tier classification | Invalid |\n| Flagging reason | L = .974 exceeds .95. Wilson CI lower bound (.869) above .90. | [...] External dataset: Yang et al. (2024). We ran the frozen screen on publicly available data from Yang et al. (2024): 11 models across 10 benchmarks (MMLU, ARC, TruthfulQA, HellaSwag, WinoGrande, GSM8K, among others) with verbalized confidence (0-100), binarised at the median. One model (Qwen 1.5-7B-chat) was classified Invalid (L = .990, AUROC = .503). All 10 remaining models were classified Valid (mean AUROC = .624). The per-model-dataset correlation between L and AUROC was .894 (p < .000001). The Invalid model showed the same blanket-confidence pathology as Qwen 80B Think on the battery: near-total high confidence, near-zero variance. The construct transfers across benchmarks, confidence formats, and independent research groups.",
+      "tavily_score": 0.6745014,
+      "found_by_query": "Qwen3-235B-A22B Alibaba benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/QwenLM/qwen3",
+      "title": "Qwen3 is the large language model series developed by ... - GitHub",
+      "snippet": "Dense and Mixture-of-Experts (MoE) models of various sizes, available in 0.6B, 1.7B, 4B, 8B, 14B, 32B and 30B-A3B, 235B-A22B.\n   Seamless switching between thinking mode (for complex logical reasoning, math, and coding) and non-thinking mode (for efficient, general-purpose chat), ensuring optimal performance across various scenarios.\n   Significantly enhancement in reasoning capabilities, surpassing previous QwQ (in thinking mode) and Qwen2.5 instruct models (in non-thinking mode) on mathematics, code generation, and commonsense logical reasoning.\n   Superior human preference alignment, excelling in creative writing, role-playing, multi-turn dialogues, and instruction following, to deliver a more natural, engaging, and immersive conversational experience. [...] # GitHub - QwenLM/Qwen3: Qwen3 is the large language model series developed by Qwen team, Alibaba Cloud. · GitHub\n\nSkip to content\n## Navigation Menu\n\nToggle navigation [...] for how to enable this feature.\n   2025.08.06: The final open release of Qwen3-2507, Qwen3-4B-Instruct-2507 and Qwen3-4B-Thinking-2507, is out!\n   2025.07.31: Qwen3-30B-A3B-Thinking-2507 is released. Check out the modelcard for more details!\n   2025.07.30: Qwen3-30B-A3B-Instruct-2507 is released. Check out the modelcard for more details!\n   2025.07.25: We released the updated version of Qwen3-235B-A22B thinking mode, named Qwen3-235B-A22B-Thinking-2507. Check out the modelcard for more details!\n   2025.07.21: We released the updated version of Qwen3-235B-A22B non-thinking mode, named Qwen3-235B-A22B-Instruct-2507, featuring significant enhancements over the previous version and supporting 256K-token long-context understanding. Check our modelcard for more details!",
+      "tavily_score": 0.6504012,
+      "found_by_query": "Qwen3-235B-A22B Alibaba official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Qwen3-235B-A22B-NVFP4/blame/main/README.md",
+      "title": "README.md · nvidia/Qwen3-235B-A22B-NVFP4 at main",
+      "snippet": "= SamplingParams(temperature=0.8, top_p=0.95)      llm = LLM(model=\"nvidia/Qwen3-235B-A22B-FP4\", tensor_parallel_size=4)      outputs = llm.generate(prompts, sampling_params)      # Print the outputs.     for output in outputs:         prompt = output.prompt         generated_text = output.outputs.text         print(f\"Prompt: {prompt!r}, Generated text: {generated_text!r}\")   # The entry point of the program needs to be protected for spawning processes. if __name__ == '__main__':     main()  ```  ### Evaluation The accuracy benchmark results are presented in the table below: <table>   <tr>    <td><strong>Precision</strong>    </td>    <td><strong>MMLU Pro</strong>    </td>    <td><strong>GPQA Diamond</strong>    </td>    <td><strong>HLE</strong>    </td> [...] ``` 29 ```  ``` 30 ```  ``` 31 ```  ``` 32 ```  ``` 33 ```  ``` 34 ```  ``` 35 ```  ``` 36 ```  ``` 37 ```  ``` 38 ```  ``` 39 ```  ``` 40 ```  ``` 41 ```  ``` 42 ```  ``` 43 ```  ``` 44 ```  ``` 45 ```  ``` 46 ```  ``` 47 ```  ``` 48 ```  ``` 49 ```  ``` 50 ```  ``` 51 ```  ``` 52 ```  ``` 53 ```  ``` 54 ```  ``` 55 ```  ``` 56 ```  ``` 57 ```  ``` 58 ```  ``` 59 ```  ``` 60 ```  ``` 61 ```  ``` 62 ```  ``` 63 ```  ``` 64 ```  ``` 65 ```  ``` 66 ```  ``` 67 ```  ``` 68 ```  ``` 69 ```  ``` 70 ```  ``` 71 ```  ``` 72 ```  ``` 73 ```  ``` 74 ```  ``` 75 ```  ``` 76 ```  ``` 77 ```  ``` 78 ```  ``` 79 ```  ``` 80 ```  ``` 81 ```  ``` 82 ```  ``` 83 ```  ``` 84 ```  ``` 85 ```  ``` 86 ```  ``` 87 ```  ``` 88 ```  ``` 89 ```  ``` 90 ```  ``` 91 ```  ``` 92 ```  ``` 93 ```  ``` 94 ```  ``` 95 [...] ```  ``` 91 ```  ``` 92 ```  ``` 93 ```  ``` 94 ```  ``` 95 ```  ``` 96 ```  ``` 97 ```  ``` 98 ```  ``` 99 ```  ``` 100 ```  ``` 101 ```  ``` 102 ```  ``` 103 ```  ``` 104 ```  ``` 105 ```  ``` 106 ```  ``` 107 ```  ``` 108 ```  ``` 109 ```  ``` 110 ```  ``` 111 ```  ``` 112 ```  ``` 113 ```  ``` 114 ```  ``` 115 ```  ``` 116 ```  ``` 117 ```  ``` 118 ```  ``` 119 ```  ``` 120 ```  ``` 121 ```  ``` 122 ```  ``` 123 ```  ``` 124 ```  ``` 125 ```  ``` 126 ```  ``` 127 ```  ``` 128 ```  ``` 129 ```  ``` 130 ```  ``` 131 ```  ``` 132 ```  ``` 133 ```  ``` 134 ```  ``` 135 ```  ``` 136 ```  ``` 137 ```  ``` 138 ```  ``` 139 ```  ``` 140 ```  ``` 141 ```  ``` 142 ```  ``` 143 ```  ``` 144 ```  ``` 145 ```  ``` 146 ```  ``` 147 ```  ``` 148 ```  ``` 149 ```  ``` 150 ```  ``` 151 ```  ``` 152",
+      "tavily_score": 0.5925965,
+      "found_by_query": "Qwen3-235B-A22B Alibaba benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    }
+  ],
+  "curation_guardrails": [
+    "Tavily results are discovery leads, not evidence.",
+    "Use DERIVES_FROM only when a primary/official source explicitly states lineage.",
+    "Use paper/report evidence for architecture, training, and benchmark claims when available.",
+    "Use official HuggingFace/GitHub only for official fallback or config evidence.",
+    "Extract exact section plus verbatim quote or exact config snippet before editing seed.json."
+  ],
+  "next_steps": [
+    "Review rank 1-4 sources and reject unofficial HuggingFace/GitHub results.",
+    "Fetch/read approved sources directly.",
+    "Extract claims into KAIG JSON only with exact source evidence.",
+    "Run python scripts/validate.py, python scripts/validate_arxiv.py, and tests."
+  ]
+}

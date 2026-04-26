@@ -1,0 +1,188 @@
+{
+  "model": "Phi-3.5-MoE",
+  "org": "Microsoft",
+  "generated_at": "2026-04-25T22:44:39Z",
+  "mode": "tavily_search",
+  "source_hierarchy": [
+    "primary_paper_or_technical_report",
+    "official_huggingface_model_card",
+    "official_huggingface_config",
+    "official_github_repository",
+    "discovery_only"
+  ],
+  "search_config": {
+    "search_depth": "advanced",
+    "max_results": 5,
+    "include_raw_content": false,
+    "include_domains": [
+      "arxiv.org",
+      "ar5iv.labs.arxiv.org",
+      "huggingface.co",
+      "github.com"
+    ]
+  },
+  "queries": [
+    "Phi-3.5-MoE Microsoft architecture paper arxiv technical report",
+    "Phi-3.5-MoE Microsoft model card HuggingFace config architecture",
+    "Phi-3.5-MoE Microsoft official GitHub repository config",
+    "Phi-3.5-MoE Microsoft benchmark MMLU HumanEval GSM8K table"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/microsoft/Phi-3.5-MoE-instruct",
+      "title": "microsoft/Phi-3.5-MoE-instruct · Hugging Face",
+      "snippet": "Hugging Face's logo\n\n# microsoft / Phi-3.5-MoE-instruct like 574 Follow Microsoft 19.5k\n\n## Model Summary\n\nPhi-3.5-MoE is a lightweight, state-of-the-art open model built upon datasets used for Phi-3 - synthetic data and filtered publicly available documents - with a focus on very high-quality, reasoning dense data. The model supports multilingual and comes with 128K context length (in tokens). The model underwent a rigorous enhancement process, incorporating supervised fine-tuning, proximal policy optimization, and direct preference optimization to ensure precise instruction adherence and robust safety measures.\n\n🏡 Phi-3 Portal   \n📰 Phi-3 Microsoft Blog   \n📖 Phi-3 Technical Report   \n👩‍🍳 Phi-3 Cookbook   \n🖥️ Try It\n\nMoE references:\n📜Phi-3.5-MoE Blog | 😁GRIN MoE\n\nPhi-3.5: ( ( ; ( [...] Architecture: Phi-3.5-MoE has 16x3.8B parameters with 6.6B active parameters when using 2 experts. The model is a mixture-of-expert decoder-only Transformer model using the tokenizer with vocabulary size of 32,064.  \nInputs: Text. It is best suited for prompts using chat format.  \nContext length: 128K tokens  \nGPUs: 512 H100-80G  \nTraining time: 23 days  \nTraining data: 4.9T tokens  \nOutputs: Generated text in response to the input  \nDates: Trained between April and August 2024  \nStatus: This is a static model trained on an offline dataset with cutoff date October 2023 for publicly available data. Future versions of the tuned models may be released as we improve models. [...] #### Phi-3\n\n## Papers for microsoft/Phi-3.5-MoE-instruct\n\n#### Phi-3 Safety Post-Training: Aligning Language Models with a \"Break-Fix\" Cycle\n\n#### Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone\n\n#### CLIcK: A Benchmark Dataset of Cultural and Linguistic Intelligence in Korean",
+      "tavily_score": 0.66569364,
+      "found_by_query": "Phi-3.5-MoE Microsoft architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/microsoft/Phi-tiny-MoE-instruct",
+      "title": "microsoft/Phi-tiny-MoE-instruct · Hugging Face",
+      "snippet": "| Model | # Total param | # Act. param | MMLU | MMLU pro | BBH | Arc-C (chat) | Human-eval | GSM8K | MT-bench |\n ---  ---  ---  ---  --- |\n| MoE Models |  |  |  |  |  |  |  |  |  |\n| Phi 3.5-MoE | 42B | 6.6B | 78.36 | 59.38 | 63.93 | 91.38 | 81.70 | 87.87 | 8.34 |\n| Qwen 1.5 MoE | 14B | 2.7B | 60.73 | 26.49 | 42.65 | 67.24 | 46.30 | 53.07 | 6.55 |\n| DeepSeek V2 Lite | 16B | 2.4B | 56.69 | 17.89 | 36.30 | 61.09 | 54.40 | 63.23 | 6.82 |\n| OL-MoE | 7B | 1.3B | 54.27 | 20.87 | 38.00 | 55.63 | 37.80 | 71.49 | 6.60 |\n| Granite 3.0 MoE | 3.4B | 0.8B | 50.06 | 4.82 | 39.65 | 56.06 | 51.80 | 60.12 | 6.91 |\n| Dense Models |  |  |  |  |  |  |  |  |  |\n| LLaMA 3.1 8B | 8B | 8B | 68.71 | 45.28 | 50.86 | 82.42 | 69.50 | 84.84 | 8.03 | [...] Hugging Face's logo\n\n# microsoft / Phi-tiny-MoE-instruct like 35 Follow Microsoft 19.5k\n\n## Model Summary\n\nPhi-tiny-MoE is a lightweight Mixture of Experts (MoE) model with 3.8B total parameters and 1.1B activated parameters. It is compressed and distilled from the base model shared by Phi-3.5-MoE and GRIN-MoE using the SlimMoE approach, then post-trained via supervised fine-tuning and direct preference optimization for instruction following and safety. The model is trained on Phi-3 synthetic data and filtered public documents, with a focus on high-quality, reasoning-dense content. It is part of the SlimMoE series, which includes a larger variant, Phi-mini-MoE, with 7.6B total and 2.4B activated parameters.\n\nReferences:   \n📖 SlimMoE Paper   \n📖 Phi-3 Technical Report   \n📖 GRIN-MoE [...] #### GRIN: GRadient-INformed MoE\n\n#### Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone",
+      "tavily_score": 0.5611433,
+      "found_by_query": "Phi-3.5-MoE Microsoft architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://github.com/microsoft/PhiCookBook",
+      "title": "Phi Cookbook: Hands-On Examples with Microsoft's Phi Models",
+      "snippet": "- Phi-4 Samples\n       [📓] Generate project code using Phi-4-multimodal\n    - Phi-3 / 3.5 Samples\n       Build your own Visual Studio Code GitHub Copilot Chat with Microsoft Phi-3 Family\n       Create your own Visual Studio Code Chat Copilot Agent with Phi-3.5 by GitHub Models\n  + Advanced Reasoning Samples\n\n    - Phi-4 Samples\n       [📓] Phi-4-mini-reasoning or Phi-4-reasoning Samples\n       [📓] Fine-tuning Phi-4-mini-reasoning with Microsoft Olive\n       [📓] Fine-tuning Phi-4-mini-reasoning with Apple MLX\n       [📓] Phi-4-mini-reasoning with GitHub Models\n       [📓] Phi-4-mini-reasoning with Microsoft Foundry Models\n  + Demos\n\n    - Phi-4-mini demos hosted on Hugging Face Spaces\n    - Phi-4-multimodal demos hosted on Hugginge Face Spaces\n  + Vision Samples [...] Playground Each model has a dedicated playground to test the model.\n\n### Phi on Hugging Face\n\nYou can also find the model on the Hugging Face\n\nPlayground Hugging Chat playground\n\n## 🎒 Other Courses\n\nOur team produces other courses! Check out:\n\n### LangChain\n\n## LangChain4j for Beginners LangChain.js for Beginners LangChain for Beginners\n\n### Azure / Edge / MCP / Agents\n\nAZD for Beginners Edge AI for Beginners MCP for Beginners AI Agents for Beginners\n\n### Generative AI Series\n\nGenerative AI for Beginners Generative AI (.NET) Generative AI (Java) Generative AI (JavaScript)\n\n### Core Learning\n\nML for Beginners Data Science for Beginners AI for Beginners Cybersecurity for Beginners Web Dev for Beginners IoT for Beginners XR Development for Beginners\n\n### Copilot Series [...] ## Table of Contents\n\n Introduction\n\n  + Welcome to the Phi Family\n  + Setting up your environment\n  + Understanding Key Technologies\n  + AI Safety for Phi Models\n  + Phi Hardware Support\n  + Phi Models & Availability across platforms\n  + Using Guidance-ai and Phi\n  + GitHub Marketplace Models\n  + Azure AI Model Catalog\n Inference Phi in different environment\n\n  + Hugging face\n  + GitHub Models\n  + Microsoft Foundry Model Catalog\n  + Ollama\n  + AI Toolkit VSCode (AITK)\n  + NVIDIA NIM\n  + Foundry Local\n Inference Phi Family",
+      "tavily_score": 0.38311088,
+      "found_by_query": "Phi-3.5-MoE Microsoft model card HuggingFace config architecture",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/inferless/phi-3-5-moe-instruct",
+      "title": "GitHub - inferless/phi-3-5-moe-instruct: An instruction-tuned variant of Phi-3.5, delivering efficient, context-aware responses across diverse language tasks.  <metadata> gpu: A100 | collections: [\"HF Transformers\"] </metadata> · GitHub",
+      "snippet": "## History\n\n## Repository files navigation\n\n# Deploy Phi-3.5-MoE using Inferless\n\nMicrosoft has introduced Phi-3.5-MoE, a compact yet powerful model designed for instruction-following tasks.\nThis model is part of the Phi-3 family, known for its efficiency and high performance. The Phi-3 Mini-128K-Instruct exhibited robust, state-of-the-art performance among models with fewer than 13 billion parameters.\n\n## TL;DR:\n\n`inferless-runtime-config.yaml`\n`app.py`\n`inferless-runtime-config.yaml`\n`inferless.yaml`\n`app.py`\n`initialize`\n`infer`\n`finalize`\n`input_schema.py`\n\n### Fork the Repository\n\nGet started by forking the repository. You can do this by clicking on the fork button in the top right corner of the repository page. [...] ## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# inferless/phi-3-5-moe-instruct\n\n## Folders and files\n\n| Name | | Name | Last commit message | Last commit date |\n ---  --- \n| Latest commit   History19 Commits   19 Commits | | |\n| README.md | | README.md |  |  |\n| app.py | | app.py |  |  |\n| inferless-runtime-config.yaml | | inferless-runtime-config.yaml |  |  |\n| inferless.yaml | | inferless.yaml |  |  |\n| input\\_schema.py | | input\\_schema.py |  |  |\n| View all files | | |\n\n## Latest commit\n\n## History\n\n## Repository files navigation [...] `Add a custom model`\n`Github`\n\nEnter all the required details to Import your model. Refer this link for more information on model import.\n\n## Customizing the Code\n\nOpen the `app.py` file. This contains the main code for inference. It has three main functions, initialize, infer and finalize.\n\n`app.py`\n\nInitialize - This function is executed during the cold start and is used to initialize the model. If you have any custom configurations or settings that need to be applied during the initialization, make sure to add them in this function.\n\nInfer - This function is where the inference happens. The argument to this function `inputs`, is a dictionary containing all the input parameters. The keys are the same as the name given in inputs. Refer to input for more.\n\n`inputs`",
+      "tavily_score": 0.80844593,
+      "found_by_query": "Phi-3.5-MoE Microsoft official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2404.14219",
+      "title": "[PDF] Phi-3 Technical Report: A Highly Capable Language Model ... - arXiv",
+      "snippet": "The phi-3.5-MoE adopts an Mixture-of-Experts (MoE) architecture to selectively activate parts of modules on specific inputs to improve the model efficiency. It incorporates MoE layer as its feedforward models, employing the top2 routing among 16 expert networks. Particularly, each expert network is a separate GLU network and the routing module will selectively activate 2 expert networks out of the 16 expert networks for each token, leaving 16×3.8B model to have 6.6B activated parameters with 42B 1We remove BoS tokens and add some additional tokens for chat template.\n2We remove unused tokens from the vocabulary.\n2 Figure 1: Toy illustration of the blocksparse attention in phi-3-small with 2 local blocks and vertical stride of 3. [...] 7 Phi-3.5-Vision 7.1 Technical Specifications Architecture The Phi-3.5-Vision (4.2B parameters) is a multimodal model designed to process an image/multi-image and a textual prompt as inputs, and subsequently generate textual outputs. This model is composed of two primary components: an image encoder, i.e., CLIP ViT-L/14 [RKH+21] and a transformer decoder, i.e., phi-3.5-mini. The visual tokens, once extracted by the image encoder, are then combined with text tokens in an interleaved way (no particular order for image and text tokens). To accommodate high-resolution images and various aspect ratios, a dynamic cropping strategy [DZZ+24b] is utilized to split the input image into a 2d array of blocks, where the tokens of the blocks are concatenated to represent the whole image. For [...] such as Arabic, Chinese, Russian, Ukrainian, and Vietnamese, with average MMLU-multilingual scores of 55.4 and 47.3, respectively. Due to its larger model capacity, phi-3.5-MoE achieves a significantly higher average score of 69.9, outperforming phi-3.5-mini.",
+      "tavily_score": 0.7971311,
+      "found_by_query": "Phi-3.5-MoE Microsoft architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/EricLBuehler/mistral.rs/blob/master/docs/PHI3.5MOE.md",
+      "title": "mistral.rs/docs/PHI3.5MOE.md at master · EricLBuehler/mistral.rs · GitHub",
+      "snippet": "## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n## FilesExpand file tree\n\n## Breadcrumbs\n\n# PHI3.5MOE.md\n\n## Latest commit\n\n## History\n\n## Breadcrumbs\n\n# PHI3.5MOE.md\n\n## File metadata and controls\n\n# Phi 3.5 MoE Model: `microsoft/Phi-3.5-MoE-instruct`\n\n`microsoft/Phi-3.5-MoE-instruct`\n\nThe Phi 3.5 MoE model is a 16x3.8B parameter decoder-only text-to-text mixture of expert LLM.\n\nNote\n\nThis model supports MoQE which can be activated in the ISQ organization parameter within the various APIs, as demonstrated below.\n\n## Quick Start [...] ## Quick Start\n\nWith MoQE:\n\n## HTTP API\n\n## Python SDK\n\n## Rust SDK\n\nYou can find this example here.\n\n## Footer\n\n### Footer navigation",
+      "tavily_score": 0.767429,
+      "found_by_query": "Phi-3.5-MoE Microsoft official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://huggingface.co/onnx-community/Phi-3.5-mini-instruct-onnx-web/raw/main/README.md",
+      "title": "https://huggingface.co/onnx-community/Phi-3.5-mini...",
+      "snippet": "| | Social IQA (5-shot) | 74.7 | 73 | 75.3 | 71.8 | 74.7 | 77.8 | 82.9 |\n| | TruthfulQA (MC2) (10-shot) | 64 | 64.7 | 68.1 | 69.2 | 76.6 | 76.6 | 78.2 |\n| | WinoGrande (5-shot) | 68.5 | 58.1 | 70.4 | 64.7 | 74 | 74.7 | 76.9 |\n| Multilingual | Multilingual MMLU (5-shot) | 55.4 | 47.4 | 58.9 | 56.2 | 63.8 | 77.2 | 72.9 |\n| | MGSM (0-shot CoT) | 47.9 | 31.8 | 63.3 | 56.7 | 76.4 | 75.8 | 81.7 |\n| Math | GSM8K (8-shot, CoT) | 86.2 | 54.4 | 84.2 | 82.4 | 84.9 | 82.4 | 91.3 |\n| | MATH (0-shot, CoT) | 48.5 | 19 | 31.2 | 47.6 | 50.9 | 38 | 70.2 |\n| Long context | Qasper | 41.9 | 31.4 | 30.7 | 37.2 | 13.9 | 43.5 | 39.8 |\n| | SQuALITY | 24.3 | 25.9 | 25.8 | 26.2 | 0 | 23.5 | 23.8 |\n| Code Generation| HumanEval (0-shot) | 62.8 | 35.4 | 63.4 | 66.5 | 61 | 74.4 | 86.6 | [...] | Popular aggregated benchmark | Arena Hard | 37 | 18.1 | 39.4 | 25.7 | 42 | 55.2 | 75 |\n| | BigBench Hard CoT (0-shot) | 69 | 33.4 | 60.2 | 63.4 | 63.5 | 66.7 | 80.4 |\n| | MMLU (5-shot) | 69 | 60.3 | 67.2 | 68.1 | 71.3 | 78.7 | 77.2 |\n| | MMLU-Pro (0-shot, CoT) | 47.4 | 18 | 40.7 | 44 | 50.1 | 57.2 | 62.8 |\n| Reasoning | ARC Challenge (10-shot) | 84.6 | 77.9 | 84.8 | 83.1 | 89.8 | 92.8 | 93.5 |\n| | BoolQ (2-shot) | 78 | 80.5 | 82.5 | 82.8 | 85.7 | 85.8 | 88.7 |\n| | GPQA (0-shot, CoT) | 30.4 | 15.6 | 28.6 | 26.3 | 29.2 | 37.5 | 41.1 |\n| | HellaSwag (5-shot) | 69.4 | 71.6 | 76.7 | 73.5 | 80.9 | 67.5 | 87.1 |\n| | OpenBookQA (10-shot) | 79.2 | 78 | 84.4 | 84.8 | 89.6 | 89 | 90 |\n| | PIQA (5-shot) | 81 | 73.4 | 83.5 | 81.2 | 83.7 | 87.5 | 88.7 | [...] | MGSM | 47.9 | 41.56 | 31.8 | 63.3 | 56.7 | 75.1 | 75.8 | 81.7 |\n| MEGA MLQA | 61.7 | 55.5 | 43.9 | 61.2 | 45.2 | 54.4 | 61.6 | 70.0 |\n| MEGA TyDi QA | 62.2 | 55.9 | 54.0 | 63.7 | 54.5 | 65.6 | 63.6 | 81.8 |\n| MEGA UDPOS | 46.5 | 48.1 | 57.2 | 58.2 | 54.1 | 56.6 | 62.4 | 66.0 |\n| MEGA XCOPA | 63.1 | 62.4 | 58.8 | 10.8 | 21.1 | 31.2 | 95.0 | 90.3 |\n| MEGA XStoryCloze | 73.5 | 73.6 | 75.5 | 92.3 | 71.0 | 87.0 | 20.7 | 96.6 |\n| \\\\Average\\\\ | \\\\55.2\\\\ | \\\\52.3\\\\ | \\\\47.9\\\\ | \\\\55.3\\\\ | \\\\47.5\\\\ | \\\\59.6\\\\ | \\\\64.3\\\\ | \\\\76.6\\\\ |\nThe table below shows Multilingual MMLU scores in some of the supported languages. For more multi-lingual benchmarks and details, see Appendix A.",
+      "tavily_score": 0.70067,
+      "found_by_query": "Phi-3.5-MoE Microsoft benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/discussions/9115",
+      "title": "Support Phi 3.5 MoE · ggml-org/llama.cpp · Discussion #9115 · GitHub",
+      "snippet": "| `PhiMoEForCausalLM`  From:   ``` {   \"_name_or_path\": \"Phi-3.5-MoE-instruct\",   \"architectures\": [     \"PhiMoEForCausalLM\"   ],   \"attention_bias\": true,   \"attention_dropout\": 0.0,   \"auto_map\": {     \"AutoConfig\": \"configuration_phimoe.PhiMoEConfig\",     \"AutoModelForCausalLM\": \"modeling_phimoe.PhiMoEForCausalLM\"   },   \"bos_token_id\": 1,   \"eos_token_id\": 32000,   \"hidden_act\": \"silu\",   \"hidden_dropout\": 0.0,   \"hidden_size\": 4096,   \"initializer_range\": 0.02,   \"input_jitter_noise\": 0.01,   \"intermediate_size\": 6400,   \"lm_head_bias\": true,   \"max_position_embeddings\": 131072,   \"model_type\": \"phimoe\",   \"num_attention_heads\": 32,   \"num_experts_per_tok\": 2,   \"num_hidden_layers\": 32,   \"num_key_value_heads\": 8,   \"num_local_experts\": 16,   \"original_max_position_embeddings\": 4096, [...] 16,   \"original_max_position_embeddings\": 4096,   \"output_router_logits\": false,   \"rms_norm_eps\": 1e-05,   \"rope_scaling\": {     \"long_factor\": [       1.0199999809265137,       1.0299999713897705,       \"...\",       64.95999908447266     ],     \"long_mscale\": 1.243163121016122,     \"original_max_position_embeddings\": 4096,     \"short_factor\": [       1.0,       1.0399999618530273,       1.0399999618530273,       \"...\",       2.7899999618530273     ],     \"short_mscale\": 1.243163121016122,     \"type\": \"longrope\"   },   \"rope_theta\": 10000.0,   \"router_aux_loss_coef\": 0.0,   \"router_jitter_noise\": 0.01,   \"sliding_window\": 131072,   \"tie_word_embeddings\": false,   \"torch_dtype\": \"bfloat16\",   \"transformers_version\": \"4.43.3\",   \"use_cache\": true,   \"vocab_size\": 32064 } ``` | [...] There was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n#### aviallon Apr 24, 2025\n\n-\n\n|  |\n\n| @gardner How would one use this `config.json` to use the correct ROPE scaling parameters for the model to work properly? |\n\n@gardner How would one use this `config.json` to use the correct ROPE scaling parameters for the model to work properly?\n\n`config.json`\n\nBeta\nWas this translation helpful?\nGive feedback.\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n# {{title}}\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n### gardner Aug 25, 2024\n\n-\n\n|  |",
+      "tavily_score": 0.6633424,
+      "found_by_query": "Phi-3.5-MoE Microsoft official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/7336",
+      "title": "[Feature]: Verify / Support `microsoft/Phi-3.5-MoE-instruct` · Issue #7336 · vllm-project/vllm-ascend · GitHub",
+      "snippet": "Highlights:\n\nUse Cases:\n\n### Adaptation Analysis\n\nMoE architecture requiring expert routing implementation\n\n### Deliverables\n\nTest Cases: Add comprehensive test cases for Phi-3.5-MoE-instruct\n\n`tests/e2e/models/configs`\n\nTutorial: Create tutorial documentation\n\n`docs/source/tutorials/models`\n\nSKILL.md: You must use AI assistance to complete this task and comment your agent SKILL.md or prompts used under this issue for reference\n\n## Metadata\n\n## Metadata\n\n### Assignees\n\n### Labels\n\n### Type\n\n### Projects\n\n### Milestone\n\n### Relationships\n\n### Development\n\n## Issue actions\n\n## Footer\n\n### Footer navigation [...] ## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# [Feature]: Verify / Support `microsoft/Phi-3.5-MoE-instruct` #7336\n\n`microsoft/Phi-3.5-MoE-instruct`\n`microsoft/Phi-3.5-MoE-instruct`\n@wjunLu\n\n## Description\n\n@wjunLu\n\n### The feature, motivation and pitch\n\n## Verify / Support microsoft/Phi-3.5-MoE-instruct\n\n### Description\n\nRequest to verify or support the Phi-3.5-MoE-instruct model.\n\nModel Information:\n\n`microsoft/Phi-3.5-MoE-instruct`\n\nHighlights:\n\nUse Cases:\n\n### Adaptation Analysis",
+      "tavily_score": 0.64639384,
+      "found_by_query": "Phi-3.5-MoE Microsoft official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://huggingface.co/microsoft/Phi-3-small-8k-instruct",
+      "title": "microsoft/Phi-3-small-8k-instruct - Hugging Face",
+      "snippet": "| Benchmark | Phi-3-Small-8K-Instruct 7b | Gemma 7B | Mixtral 8x7B | Llama-3-Instruct 8b | GPT-3.5-Turbo version 1106 | Gemini Pro | GPT-4-Turbo version 1106 (Chat) |\n ---  ---  ---  --- |\n| AGI Eval 5-shot | 45.1 | 42.1 | 45.2 | 42.0 | 48.4 | 49.0 | 59.6 |\n| MMLU 5-shot | 75.7 | 63.6 | 70.5 | 66.5 | 71.4 | 66.7 | 84.0 |\n| BigBench Hard 3-shot | 79.1 | 59.6 | 69.7 | 51.5 | 68.3 | 75.6 | 87.7 |\n| ANLI 7-shot | 58.1 | 48.7 | 55.2 | 57.3 | 58.1 | 64.2 | 71.7 |\n| HellaSwag 5-shot | 77.0 | 49.8 | 70.4 | 71.1 | 78.8 | 76.2 | 88.3 |\n| ARC Challenge 10-shot | 90.7 | 78.3 | 87.3 | 82.8 | 87.4 | 88.3 | 95.6 |\n| ARC Easy 10-shot | 97.0 | 91.4 | 95.6 | 93.4 | 96.3 | 96.1 | 98.8 |\n| BoolQ 2-shot | 84.8 | 66.0 | 76.6 | 80.9 | 79.1 | 86.4 | 91.3 | [...] | CommonsenseQA 10-shot | 80.0 | 76.2 | 78.1 | 79.0 | 79.6 | 81.8 | 86.7 |\n| MedQA 2-shot | 65.4 | 49.6 | 62.2 | 60.5 | 63.4 | 58.2 | 83.7 |\n| OpenBookQA 10-shot | 88.0 | 78.6 | 85.8 | 82.6 | 86.0 | 86.4 | 93.4 |\n| PIQA 5-shot | 86.9 | 78.1 | 86.0 | 75.7 | 86.6 | 86.2 | 90.1 |\n| Social IQA 5-shot | 79.2 | 65.5 | 75.9 | 73.9 | 68.3 | 75.4 | 81.7 |\n| TruthfulQA (MC2) 10-shot | 70.2 | 52.1 | 60.1 | 63.2 | 67.7 | 72.6 | 85.2 |\n| WinoGrande 5-shot | 81.5 | 55.6 | 62.0 | 65.0 | 68.8 | 72.2 | 86.7 |\n| TriviaQA 5-shot | 58.1 | 72.3 | 82.2 | 67.7 | 85.8 | 80.2 | 73.3 |\n| GSM8K Chain of Thought 8-shot | 89.6 | 59.8 | 64.7 | 77.4 | 78.1 | 80.4 | 94.2 |\n| HumanEval 0-shot | 61.0 | 34.1 | 37.8 | 60.4 | 62.2 | 64.4 | 79.9 |\n| MBPP 3-shot | 71.7 | 51.5 | 60.2 | 67.7 | 77.8 | 73.2 | 86.7 | [...] | Benchmark | Phi-3-Small-8K-Instruct 7b | Gemma 7B | Mixtral 8x7B | Llama-3-Instruct 8b | GPT-3.5-Turbo version 1106 | Gemini Pro | GPT-4-Turbo version 1106 (Chat) |\n ---  ---  ---  --- |\n| Popular aggregated benchmark | 71.1 | 59.4 | 66.2 | 59.9 | 67.0 | 67.5 | 80.5 |\n| Reasoning | 82.4 | 69.1 | 77.0 | 75.7 | 78.3 | 80.4 | 89.3 |\n| Language understanding | 70.6 | 58.4 | 64.9 | 65.4 | 70.4 | 75.3 | 81.6 |\n| Code generation | 60.7 | 45.6 | 52.7 | 56.4 | 70.4 | 66.7 | 76.1 |\n| Math | 51.6 | 35.8 | 40.3 | 41.1 | 52.8 | 50.9 | 67.1 |\n| Factual knowledge | 38.6 | 46.7 | 58.6 | 43.1 | 63.4 | 54.6 | 45.9 |\n| Multilingual | 62.5 | 63.2 | 63.4 | 65.0 | 69.1 | 76.5 | 82.0 |\n| Robustness | 72.9 | 38.4 | 51.0 | 64.5 | 69.3 | 69.7 | 84.6 |\n\n## Software\n\n## Hardware",
+      "tavily_score": 0.6391287,
+      "found_by_query": "Phi-3.5-MoE Microsoft benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://arxiv.org/html/2506.18349v1",
+      "title": "SlimMoE: Structured Compression of Large MoE Models via Expert Slimming and Distillation",
+      "snippet": "In this paper, we focus on Phi-3.5-MoE (Abdin et al., 2024), which sets nexpert=16subscript𝑛expert16n\\_{\\text{expert}}=16italic\\_n start\\_POSTSUBSCRIPT expert end\\_POSTSUBSCRIPT = 16, selects the top-2222 experts, and uses the SparseMixer-v2 routing mechanism (Liu et al., 2023c, b, 2024b). SparseMixer-v2 enables gradient flow through routing by replacing hard TopK with stochastic expert selection and applying a third-order approximation to the routing gradient, improving training stability and scalability. [...] Attention Pruning. We also prune attention layers as they begin to dominate the parameter count and inference time at smaller scales. Since Phi-3.5-MoE adopts GQA that ties four query heads to a shared key/value projection, we prune at the granularity of entire GQA groups, eliminating both the shared KV pair and its four associated queries.\n\nTarget Architecture. We reduce the expert dimension of Phi-3.5-MoE (41.9B total / 6.6B activated parameters) to 15% of its original size to yield Phi-mini-MoE (7.6B total / 2.4B activated parameters). To obtain Phi-tiny-MoE (3.8B total / 1.1B activated parameters), we further reduce the expert dimension to 7% and prune 50% of the GQA groups. Table 1 summarizes the detailed architecture configurations. [...] In this paper, we presented SlimMoE, a multi-stage framework for compressing large MoE models by high ratios.\nUsing SlimMoE, we compressed Phi 3.5-MoE to create Phi-mini-MoE and Phi-tiny-MoE using only 10% of the original pretraining data.\nThese models significantly outperform both MoE and dense models with similar activated parameter counts.\nOur experiments demonstrate the effectiveness of the multi-stage approach and highlight the importance of preserving knowledge across experts through expert slimming.\nNotably, while our evaluation focuses on Phi-series models, SlimMoE is architecturally agnostic, making it broadly applicable to other MoE architectures.",
+      "tavily_score": 0.5792344,
+      "found_by_query": "Phi-3.5-MoE Microsoft architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct",
+      "title": "microsoft/Phi-3.5-mini-instruct - Hugging Face",
+      "snippet": "#### Phi-3\n\n## Papers for microsoft/Phi-3.5-mini-instruct\n\n#### Phi-3 Safety Post-Training: Aligning Language Models with a \"Break-Fix\" Cycle\n\n#### Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone\n\n#### CLIcK: A Benchmark Dataset of Cultural and Linguistic Intelligence in Korean\n\n## Evaluation results [...] ### Training Datasets\n\nOur training data includes a wide variety of sources, totaling 3.4 trillion tokens, and is a combination of\n\nWe are focusing on the quality of data that could potentially improve the reasoning ability for the model, and we filter the publicly available documents to contain the correct level of knowledge. As an example, the result of a game in premier league in a particular day might be good training data for frontier models, but we need to remove such information to leave more model capacity for reasoning for the small size models. More details about data can be found in the Phi-3 Technical Report.\n\n### Fine-tuning\n\nA basic example of multi-GPUs supervised fine-tuning (SFT) with TRL and Accelerate modules is provided here.\n\n## Benchmarks [...] across all models in the prior release of Phi models, red teaming was largely focused on Phi-3.5 MOE across multiple languages and risk categories for this release as\nit is the largest and more capable model of the three models. Details on prior red team evaluations across Phi models can be found in the Phi-3 Safety Post-Training paper.\nFor this release, insights from red teaming indicate that the models may refuse to generate undesirable outputs in English, even when the request for undesirable output\nis in another language. Models may also be more susceptible to longer multi-turn jailbreak techniques across both English and non-English languages. These findings",
+      "tavily_score": 0.49275014,
+      "found_by_query": "Phi-3.5-MoE Microsoft architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://huggingface.co/Lexius/Phi-3.5-mini-instruct/commit/e8376608f93374c5b15b27d94e6c743a680e28a9",
+      "title": "Replicate microsoft/Phi-3.5-mini-instruct and fix AttributeError: 'DynamicCache' object has no attribute 'get_max_length' · Lexius/Phi-3.5-mini-instruct at e837660",
+      "snippet": "| 34 | +  model according to the specified arguments, defining the model architecture. Instantiating a configuration with the |\n| 35 | +  defaults will yield a similar configuration to that of the |\n| 36 | +  microsoft/Phi-3-mini-4k-instruct. |\n| 37 | + |\n| 38 | +  Configuration objects inherit from [`PretrainedConfig`] and can be used to control the model outputs. Read the |\n| 39 | +  documentation from [`PretrainedConfig`] for more information. |\n| 40 | + |\n| 41 | +  Args: |\n| 42 | +  vocab\\_size (`int`, \\optional\\, defaults to 32064): |\n| 43 | +  Vocabulary size of the Phi-3 model. Defines the number of different tokens that can be represented by the |\n| 44 | +  `inputs\\_ids` passed when calling [`Phi3Model`]. |\n| 45 | +  hidden\\_size (`int`, \\optional\\, defaults to 3072): | [...] | 271 | +  self.max\\_position\\_embeddings = config.max\\_position\\_embeddings |\n| 272 | +  self.original\\_max\\_position\\_embeddings = config.original\\_max\\_position\\_embeddings |\n| 273 | +  self.rope\\_theta = config.rope\\_theta |\n| 274 | +  self.rope\\_scaling = config.rope\\_scaling |\n| 275 | +  self.is\\_causal = True |\n| 276 | + |\n| 277 | +  if (self.head\\_dim \\ self.num\\_heads) != self.hidden\\_size: |\n| 278 | +  raise ValueError( |\n| 279 | +  f\"hidden\\_size must be divisible by num\\_heads (got `hidden\\_size`: {self.hidden\\_size}\" |\n| 280 | +  f\" and `num\\_heads`: {self.num\\_heads}).\" |\n| 281 | +  ) |\n| 282 | + |\n| 283 | +  op\\_size = self.num\\_heads \\ self.head\\_dim + 2 \\ (self.num\\_key\\_value\\_heads \\ self.head\\_dim) | [...] |  |  |\n --- |\n|  |  |\n| 1 | + # coding=utf-8 |\n| 2 | + # Copyright 2024 Microsoft and the HuggingFace Inc. team. All rights reserved. |\n| 3 | + # |\n| 4 | + # Licensed under the Apache License, Version 2.0 (the \"License\"); |\n| 5 | + # you may not use this file except in compliance with the License. |\n| 6 | + # You may obtain a copy of the License at |\n| 7 | + # |\n| 8 | + #  |\n| 9 | + # |\n| 10 | + # Unless required by applicable law or agreed to in writing, software |\n| 11 | + # distributed under the License is distributed on an \"AS IS\" BASIS, |\n| 12 | + # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. |\n| 13 | + # See the License for the specific language governing permissions and |\n| 14 | + # limitations under the License. |\n| 15 | + |",
+      "tavily_score": 0.43568602,
+      "found_by_query": "Phi-3.5-MoE Microsoft model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    }
+  ],
+  "curation_guardrails": [
+    "Tavily results are discovery leads, not evidence.",
+    "Use DERIVES_FROM only when a primary/official source explicitly states lineage.",
+    "Use paper/report evidence for architecture, training, and benchmark claims when available.",
+    "Use official HuggingFace/GitHub only for official fallback or config evidence.",
+    "Extract exact section plus verbatim quote or exact config snippet before editing seed.json."
+  ],
+  "next_steps": [
+    "Review rank 1-4 sources and reject unofficial HuggingFace/GitHub results.",
+    "Fetch/read approved sources directly.",
+    "Extract claims into KAIG JSON only with exact source evidence.",
+    "Run python scripts/validate.py, python scripts/validate_arxiv.py, and tests."
+  ]
+}

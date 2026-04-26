@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environments and vendored dependencies
+.venv/
+.deps/
+venv/
+env/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+frontend/dist/
+frontend/node_modules/
+
+# Local/editor files
+.env
+.env.*
+!.env.example
+frontend/.env.local
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Discovery scratch files
+research_packets/*.dry-run.json

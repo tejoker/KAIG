@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kaig.local/schema/seed.schema.json",
+  "title": "KAIG seed dataset",
+  "type": "object",
+  "required": ["papers", "components", "models"],
+  "additionalProperties": false,
+  "properties": {
+    "papers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/paper" }
+    },
+    "components": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/component" }
+    },
+    "models": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/model" }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nullableNumber": {
+      "type": ["number", "null"]
+    },
+    "paperReview": {
+      "type": "object",
+      "required": [
+        "core_claim",
+        "method",
+        "key_result",
+        "limitation",
+        "ecosystem_impact",
+        "reviewer_confidence",
+        "reviewed_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "core_claim": { "$ref": "#/$defs/nonEmptyString" },
+        "method": { "$ref": "#/$defs/nonEmptyString" },
+        "key_result": { "$ref": "#/$defs/nonEmptyString" },
+        "limitation": { "$ref": "#/$defs/nonEmptyString" },
+        "ecosystem_impact": { "$ref": "#/$defs/nonEmptyString" },
+        "reviewer_confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "paper": {
+      "type": "object",
+      "required": ["arxiv_id", "title", "year", "authors"],
+      "additionalProperties": false,
+      "properties": {
+        "arxiv_id": { "$ref": "#/$defs/nonEmptyString" },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "year": {
+          "type": "integer",
+          "minimum": 2017
+        },
+        "authors": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "url": { "$ref": "#/$defs/nonEmptyString" },
+        "org": { "$ref": "#/$defs/nonEmptyString" },
+        "note": { "$ref": "#/$defs/nonEmptyString" },
+        "review": { "$ref": "#/$defs/paperReview" }
+      }
+    },
+    "component": {
+      "type": "object",
+      "required": ["uid", "name", "type", "description", "introduced_in", "params"],
+      "additionalProperties": false,
+      "properties": {
+        "uid": { "$ref": "#/$defs/nonEmptyString" },
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "type": {
+          "type": "string",
+          "enum": [
+            "attention",
+            "norm",
+            "pe",
+            "tokenizer",
+            "ffn",
+            "training_obj",
+            "optimizer",
+            "data",
+            "arch",
+            "ssm"
+          ]
+        },
+        "description": { "$ref": "#/$defs/nonEmptyString" },
+        "introduced_in": { "$ref": "#/$defs/nonEmptyString" },
+        "params": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "trainingData": {
+      "type": "object",
+      "required": ["tokens_B", "sources", "rlhf"],
+      "additionalProperties": false,
+      "properties": {
+        "tokens_B": { "type": ["integer", "null"], "minimum": 0 },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "rlhf": { "type": "boolean" }
+      }
+    },
+    "derivesFrom": {
+      "type": "object",
+      "required": ["parent", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "parent": { "$ref": "#/$defs/nonEmptyString" },
+        "reason": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "benchmarkProtocol": {
+      "type": "object",
+      "required": [
+        "benchmark",
+        "shots",
+        "harness",
+        "source",
+        "score",
+        "provenance_confidence",
+        "provenance_note"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "benchmark": { "$ref": "#/$defs/nonEmptyString" },
+        "shots": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "harness": {
+          "type": "string",
+          "enum": ["reported", "lm-eval", "internal"]
+        },
+        "source": { "$ref": "#/$defs/nonEmptyString" },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "provenance_confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "provenance_note": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "uid",
+        "rel",
+        "component_uid",
+        "arxiv_id",
+        "section",
+        "quote",
+        "verified_at",
+        "verified_by"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "uid": { "$ref": "#/$defs/nonEmptyString" },
+        "rel": {
+          "type": "string",
+          "enum": ["INTRODUCES", "REUSES", "MODIFIES", "REMOVES"]
+        },
+        "component_uid": { "$ref": "#/$defs/nonEmptyString" },
+        "arxiv_id": { "$ref": "#/$defs/nonEmptyString" },
+        "section": { "$ref": "#/$defs/nonEmptyString" },
+        "table": { "$ref": "#/$defs/nonEmptyString" },
+        "quote": { "$ref": "#/$defs/nonEmptyString" },
+        "verified_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "verified_by": {
+          "type": "string",
+          "enum": [
+            "ar5iv HTML",
+            "PDF direct download verified",
+            "Meta blog \u2014 arxiv paper withdrawn",
+            "arxiv abstract \u2014 paper withdrawn",
+            "huggingface.co/tiiuae/falcon-180B model card",
+            "huggingface.co/mistralai/Mixtral-8x22B model card",
+            "databricks.com blog post verified",
+            "official HuggingFace model card",
+            "official HuggingFace config",
+            "official GitHub repository",
+            "official lab blog post"
+          ]
+        },
+        "lineage_justification": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "name",
+        "year",
+        "org",
+        "params_total_B",
+        "params_active_B",
+        "context_length",
+        "arxiv_id",
+        "architecture",
+        "license",
+        "training_data",
+        "derives_from",
+        "benchmark_protocols",
+        "claims"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "year": {
+          "type": "integer",
+          "minimum": 2017
+        },
+        "org": { "$ref": "#/$defs/nonEmptyString" },
+        "params_total_B": { "$ref": "#/$defs/nullableNumber" },
+        "params_active_B": { "$ref": "#/$defs/nullableNumber" },
+        "context_length": { "type": ["integer", "null"], "minimum": 1 },
+        "arxiv_id": { "$ref": "#/$defs/nonEmptyString" },
+        "architecture": {
+          "type": "string",
+          "enum": ["dense", "moe"]
+        },
+        "license": { "$ref": "#/$defs/nonEmptyString" },
+        "training_data": { "$ref": "#/$defs/trainingData" },
+        "derives_from": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/derivesFrom" }
+        },
+        "benchmark_protocols": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/benchmarkProtocol" }
+        },
+        "claims": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/claim" }
+        }
+      }
+    }
+  }
+}

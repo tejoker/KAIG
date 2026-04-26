@@ -1,0 +1,232 @@
+{
+  "model": "Llama-3.1-Nemotron-70B-Instruct",
+  "org": "NVIDIA",
+  "generated_at": "2026-04-26T06:28:40Z",
+  "mode": "tavily_search",
+  "source_hierarchy": [
+    "primary_paper_or_technical_report",
+    "official_huggingface_model_card",
+    "official_huggingface_config",
+    "official_github_repository",
+    "discovery_only"
+  ],
+  "search_config": {
+    "search_depth": "advanced",
+    "max_results": 5,
+    "include_raw_content": false,
+    "include_domains": [
+      "arxiv.org",
+      "ar5iv.labs.arxiv.org",
+      "huggingface.co",
+      "github.com"
+    ]
+  },
+  "queries": [
+    "Llama-3.1-Nemotron-70B-Instruct NVIDIA architecture paper arxiv technical report",
+    "Llama-3.1-Nemotron-70B-Instruct NVIDIA model card HuggingFace config architecture",
+    "Llama-3.1-Nemotron-70B-Instruct NVIDIA official GitHub repository config",
+    "Llama-3.1-Nemotron-70B-Instruct NVIDIA benchmark MMLU HumanEval GSM8K table"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct-HF/discussions/22",
+      "title": "nvidia/Llama-3.1-Nemotron-70B-Instruct-HF · Suitable hardware config for usage this model",
+      "snippet": "Hugging Face's logo\n\n# nvidia / Llama-3.1-Nemotron-70B-Instruct-HF like 2.06k Follow NVIDIA 55.6k\n\n## Suitable hardware config for usage this model\n\nI'm looking for a good hardware confidg which can run this model well. Is anyone could run this model and use it on server or local machines? if so share the hardware config of that machine. contains GPU model and ram and ....\n\nHello! To run the 70b for 4bit quantization you would need at least 42GB VRAM to fully offload the model in the GPU for fastest inference. Else offload the rest of it to your RAM. Ideally get 64GB RAM and 2x RTX 3090 for a cost effective setup! Hope that helps! [...] Hello! To run the 70b for 4bit quantization you would need at least 42GB VRAM to fully offload the model in the GPU for fastest inference. Else offload the rest of it to your RAM. Ideally get 64GB RAM and 2x RTX 3090 for a cost effective setup! Hope that helps!\n\nThank you for your reply, would you mind tell me this configs come from what resource ??\n\nSure thing, please check out the following website regarding the resource requirements: \n\nSure thing, please check out the following website regarding the resource requirements: \n\nMany thanks my friend [...] Many thanks my friend\n\nHello! To run the 70b for 4bit quantization you would need at least 42GB VRAM to fully offload the model in the GPU for fastest inference. Else offload the rest of it to your RAM. Ideally get 64GB RAM and 2x RTX 3090 for a cost effective setup! Hope that helps!\n\nI don't think that's enough if you use long context, I load it on a server with 4x NVIDIA A40 and it runs smoothly, about same speed as chatgpt, but I don't use the full context length.\n\nThank you for your remark, trully 4x A40 would be amazing, although a bit costly for the solo enthusiast (5k USD per gpu), and even that isn't enough sometimes to run full precision models... Try to evaluate what your needs are and based on that decide what fits u better and adjust your hardware accordingly.",
+      "tavily_score": 0.86024034,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct",
+      "title": "nvidia/Llama-3.1-Nemotron-70B-Instruct · Hugging Face",
+      "snippet": "`HF_HOME=/hf_home python scripts/deploy/nlp/deploy_inframework_triton.py --nemo_checkpoint /opt/checkpoints/Llama-3.1-Nemotron-70B-Instruct --model_type=\"llama\" --triton_model_name nemotron --triton_http_address 0.0.0.0 --triton_port 8000 --num_gpus 2 --max_input_len 3072 --max_output_len 1024 --max_batch_size 1 &`\n\nOnce the server is ready (i.e. when you see this messages below), you are ready to launch your client code\n\n`Started HTTPService at 0.0.0.0:8000\nStarted GRPCInferenceService at 0.0.0.0:8001\nStarted Metrics Service at 0.0.0.0:8002`\n`python scripts/deploy/nlp/query_inframework.py -mn nemotron -p \"How many r in strawberry?\" -mol 1024`\n\n## References(s):\n\n## Model Architecture:\n\nArchitecture Type: Transformer   \nNetwork Architecture: Llama 3.1\n\n## Input: [...] Hugging Face's logo\n\n# nvidia / Llama-3.1-Nemotron-70B-Instruct like 568 Follow NVIDIA 54.8k\n\n# Model Overview\n\n## Description:\n\nLlama-3.1-Nemotron-70B-Instruct is a large language model customized by NVIDIA to improve the helpfulness of LLM generated responses to user queries.\n\nThis model reaches Arena Hard of 85.0, AlpacaEval 2 LC of 57.6 and GPT-4-Turbo MT-Bench of 8.98, which are known to be predictive of LMSys Chatbot Arena Elo\n\nAs of 1 Oct 2024, this model is #1 on all three automatic alignment benchmarks (verified tab for AlpacaEval 2 LC), edging out strong frontier models such as GPT-4o and Claude 3.5 Sonnet.\n\nAs of Oct 24th, 2024 the model has Elo Score of 1267(+-7), rank 9 and style controlled rank of 26 on ChatBot Arena leaderboard. [...] | Model | Arena Hard | AlpacaEval | MT-Bench | Mean Response Length |\n ---  --- \n| Details | (95% CI) | 2 LC (SE) | (GPT-4-Turbo) | (# of Characters for MT-Bench) |\n| Llama-3.1-Nemotron-70B-Instruct | 85.0 (-1.5, 1.5) | 57.6 (1.65) | 8.98 | 2199.8 |\n| Llama-3.1-70B-Instruct | 55.7 (-2.9, 2.7) | 38.1 (0.90) | 8.22 | 1728.6 |\n| Llama-3.1-405B-Instruct | 69.3 (-2.4, 2.2) | 39.3 (1.43) | 8.49 | 1664.7 |\n| Claude-3-5-Sonnet-20240620 | 79.2 (-1.9, 1.7) | 52.4 (1.47) | 8.81 | 1619.9 |\n| GPT-4o-2024-05-13 | 79.3 (-2.1, 2.0) | 57.5 (1.47) | 8.74 | 1752.2 |\n\n## Usage:\n\nWe demonstrate inference using NVIDIA NeMo Framework, which allows hassle-free model deployment based on NVIDIA TRT-LLM, a highly optimized inference solution focussing on high throughput and low latency.",
+      "tavily_score": 0.8559598,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct-HF",
+      "title": "nvidia/Llama-3.1-Nemotron-70B-Instruct-HF - Hugging Face",
+      "snippet": "| Model | Arena Hard | AlpacaEval | MT-Bench | Mean Response Length |\n ---  --- \n| Details | (95% CI) | 2 LC (SE) | (GPT-4-Turbo) | (# of Characters for MT-Bench) |\n| Llama-3.1-Nemotron-70B-Instruct | 85.0 (-1.5, 1.5) | 57.6 (1.65) | 8.98 | 2199.8 |\n| Llama-3.1-70B-Instruct | 55.7 (-2.9, 2.7) | 38.1 (0.90) | 8.22 | 1728.6 |\n| Llama-3.1-405B-Instruct | 69.3 (-2.4, 2.2) | 39.3 (1.43) | 8.49 | 1664.7 |\n| Claude-3-5-Sonnet-20240620 | 79.2 (-1.9, 1.7) | 52.4 (1.47) | 8.81 | 1619.9 |\n| GPT-4o-2024-05-13 | 79.3 (-2.1, 2.0) | 57.5 (1.47) | 8.74 | 1752.2 |\n\n## Usage:\n\nYou can use the model using HuggingFace Transformers library with 2 or more 80GB GPUs (NVIDIA Ampere or newer) with at least 150GB of free disk space to accomodate the download. [...] ## References(s):\n\n## Model Architecture:\n\nArchitecture Type: Transformer   \nNetwork Architecture: Llama 3.1\n\n## Input:\n\nInput Type(s): Text   \nInput Format: String   \nInput Parameters: One Dimensional (1D)   \nOther Properties Related to Input: Max of 128k tokens\n\n## Output:\n\nOutput Type(s): Text   \nOutput Format: String   \nOutput Parameters: One Dimensional (1D)   \nOther Properties Related to Output: Max of 4k tokens\n\n## Software Integration:\n\nSupported Hardware Microarchitecture Compatibility:\n\n## Model Version:\n\nv1.0\n\n# Training & Evaluation:\n\n## Alignment methodology\n\n## Datasets:\n\nData Collection Method by dataset\n\nLabeling Method by dataset\n\nLink:\n\nProperties (Quantity, Dataset Descriptions, Sensor(s)):\n\n# Inference:\n\nEngine: Triton   \nTest Hardware: H100, A100 80GB, A100 40GB [...] Hugging Face's logo\n\n# nvidia / Llama-3.1-Nemotron-70B-Instruct-HF like 2.06k Follow NVIDIA 54.4k\n\n# Model Overview\n\n## Description:\n\nLlama-3.1-Nemotron-70B-Instruct is a large language model customized by NVIDIA to improve the helpfulness of LLM generated responses to user queries.\n\nThis model reaches Arena Hard of 85.0, AlpacaEval 2 LC of 57.6 and GPT-4-Turbo MT-Bench of 8.98, which are known to be predictive of LMSys Chatbot Arena Elo\n\nAs of 1 Oct 2024, this model is #1 on all three automatic alignment benchmarks (verified tab for AlpacaEval 2 LC), edging out strong frontier models such as GPT-4o and Claude 3.5 Sonnet.\n\nAs of Oct 24th, 2024 the model has Elo Score of 1267(+-7), rank 9 and style controlled rank of 26 on ChatBot Arena leaderboard.",
+      "tavily_score": 0.8479807,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct/blame/e6198ff311a319e8f8eb614529df6df2e89969f0/README.md",
+      "title": "README.md · nvidia/Llama-3.1-Nemotron-70B-Instruct at e6198ff311a319e8f8eb614529df6df2e89969f0",
+      "snippet": "title={HelpSteer2-Preference: Complementing Ratings with Preferences},        author={Zhilin Wang and Alexander Bukharin and Olivier Delalleau and Daniel Egert and Gerald Shen and Jiaqi Zeng and Oleksii Kuchaiev and Yi Dong},       year={2024},       eprint={2410.01257},       archivePrefix={arXiv},       primaryClass={cs.LG},       url={  } @misc{wang2024helpsteer2,       title={HelpSteer2: Open-source dataset for training top-performing reward models},        author={Zhilin Wang and Yi Dong and Olivier Delalleau and Jiaqi Zeng and Gerald Shen and Daniel Egert and Jimmy J. Zhang and Makesh Narsimhan Sreedhar and Oleksii Kuchaiev},       year={2024},       eprint={2406.08673},       archivePrefix={arXiv},       primaryClass={id='cs.CL' full_name='Computation and Language' [...] | 85.0 (-1.5, 1.5) | 57.6 (1.65) | 8.98 | 2199.8 |  | Llama-3.1-70B-Instruct | 55.7 (-2.9, 2.7) | 38.1 (0.90)  | 8.22 | 1728.6 | | Llama-3.1-405B-Instruct | 69.3 (-2.4, 2.2) | 39.3 (1.43) | 8.49 | 1664.7 | | Claude-3-5-Sonnet-20240620 | 79.2 (-1.9, 1.7) | 52.4 (1.47) | 8.81 | 1619.9 | | GPT-4o-2024-05-13 | 79.3 (-2.1, 2.0) | 57.5 (1.47) | 8.74 | 1752.2 |           ## Usage:  We demonstrate inference using NVIDIA NeMo Framework, which allows hassle-free model deployment based on NVIDIA TRT-LLM, a highly optimized inference solution focussing on high throughput and low latency.  Pre-requisite: You would need at least a machine with 4 40GB or 2 80GB NVIDIA GPUs, and 150GB of free disk space.   1. Please sign up to get free and immediate access to NVIDIA NeMo Framework container. If you don’t [...] Transformer <br> Network Architecture: Llama 3.1 <br>  ## Input: Input Type(s): Text <br> Input Format: String <br> Input Parameters: One Dimensional (1D) <br> Other Properties Related to Input: Max of 128k tokens<br>  ## Output: Output Type(s): Text <br> Output Format: String <br> Output Parameters: One Dimensional (1D) <br> Other Properties Related to Output:  Max of 4k tokens <br>   ## Software Integration: Supported Hardware Microarchitecture Compatibility: <br>  NVIDIA Ampere <br>  NVIDIA Hopper <br>  NVIDIA Turing <br> Supported Operating System(s): Linux <br>  ## Model Version:  v1.0  # Training & Evaluation:   ## Datasets:  Data Collection Method by dataset <br>  [Hybrid: Human, Synthetic] <br>  Labeling Method by dataset <br>  [Human] <br>  Link:   HelpSteer2  Properties",
+      "tavily_score": 0.82048416,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Reward",
+      "title": "nvidia/Llama-3.1-Nemotron-70B-Reward · Hugging Face",
+      "snippet": "year={2024},\neprint={2406.08673},\narchivePrefix={arXiv},\nprimaryClass={id='cs.CL' full_name='Computation and Language' is_active=True alt_name='cmp-lg' in_archive='cs' is_general=False description='Covers natural language processing. Roughly includes material in ACM Subject Class I.2.7. Note that work on artificial languages (programming languages, logics, formal systems) that does not explicitly address natural-language issues broadly construed (natural-language processing, computational linguistics, speech, text retrieval, etc.) is not appropriate for this area.'}\n}` [...] Using this reward model for RLHF (specifically, REINFORCE), we were able to tune a Llama-3.1-70B-Instruct model to reach AlpacaEval 2 LC of 57.6, Arena Hard of 85.0 and GPT-4-Turbo MT-Bench of 8.98, which are known to be predictive of LMSys Chatbot Arena Elo This Instruct model is available at Llama-3.1-Nemotron-70B-Instruct as .nemo model and Llama-3.1-Nemotron-70B-Instruct-HF as a HF Transformers model.\n\nAs of 1 Oct 2024, this model is #1 on all three automatic alignment benchmarks, edging out strong frontier models such as GPT-4o and Claude 3.5 Sonnet.\n\nSee details on our paper at  - as a preview, this model can correctly the question `How many r in strawberry?` without specialized prompting or additional reasoning tokens: [...] ## References(s):\n\n## Model Architecture:\n\nArchitecture Type: Transformer   \nNetwork Architecture: Llama 3.1\n\n## Input:\n\nInput Type(s): Text   \nInput Format: String   \nInput Parameters: NA   \nOther Properties Related to Input: Provided text must be within 4096 tokens\n\n## Output:\n\nOutput Type(s): Float   \nOutput Format: One Single Float   \nOutput Parameters: NA   \nOther Properties Related to Output: NA\n\n## Software Integration:\n\nSupported Hardware Microarchitecture Compatibility:\n\n## Model Version:\n\nv1.0\n\n# Training & Evaluation:\n\n## Datasets:\n\nData Collection Method by dataset\n\nLabeling Method by dataset\n\nLink:\n\nProperties (Quantity, Dataset Descriptions, Sensor(s)):\n\n# Inference:\n\nEngine: Triton   \nTest Hardware: H100, A100 80GB, A100 40GB\n\n## Ethical Considerations:",
+      "tavily_score": 0.79675186,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Reward-HF",
+      "title": "nvidia/Llama-3.1-Nemotron-70B-Reward-HF · Hugging Face",
+      "snippet": "year={2024},\neprint={2406.08673},\narchivePrefix={arXiv},\nprimaryClass={id='cs.CL' full_name='Computation and Language' is_active=True alt_name='cmp-lg' in_archive='cs' is_general=False description='Covers natural language processing. Roughly includes material in ACM Subject Class I.2.7. Note that work on artificial languages (programming languages, logics, formal systems) that does not explicitly address natural-language issues broadly construed (natural-language processing, computational linguistics, speech, text retrieval, etc.) is not appropriate for this area.'}\n}` [...] Using this reward model for RLHF (specifically, REINFORCE), we were able to tune a Llama-3.1-70B-Instruct model to reach AlpacaEval 2 LC of 57.6, Arena Hard of 85.0 and GPT-4-Turbo MT-Bench of 8.98, which are known to be predictive of LMSys Chatbot Arena Elo This Instruct model is available at Llama-3.1-Nemotron-70B-Instruct as .nemo model and Llama-3.1-Nemotron-70B-Instruct-HF as a HF Transformers model.\n\nAs of 1 Oct 2024, this model is #1 on all three automatic alignment benchmarks, edging out strong frontier models such as GPT-4o and Claude 3.5 Sonnet.\n\nSee details on our paper at  - as a preview, this model can correctly the question `How many r in strawberry?` without specialized prompting or additional reasoning tokens: [...] ## References(s):\n\n## Model Architecture:\n\nArchitecture Type: Transformer   \nNetwork Architecture: Llama 3.1\n\n## Input:\n\nInput Type(s): Text   \nInput Format: String   \nInput Parameters: NA   \nOther Properties Related to Input: Provided text must be within 4096 tokens\n\n## Output:\n\nOutput Type(s): Float   \nOutput Format: One Single Float   \nOutput Parameters: NA   \nOther Properties Related to Output: NA\n\n## Software Integration:\n\nSupported Hardware Microarchitecture Compatibility:\n\n## Model Version:\n\nv1.0\n\n# Training & Evaluation:\n\n## Datasets:\n\nData Collection Method by dataset\n\nLabeling Method by dataset\n\nLink:\n\nProperties (Quantity, Dataset Descriptions, Sensor(s)):\n\n# Inference:\n\nEngine: Triton   \nTest Hardware: H100, A100 80GB, A100 40GB\n\n## Ethical Considerations:",
+      "tavily_score": 0.78670514,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://github.com/NVIDIA/NeMo-Aligner/issues/360",
+      "title": "How can I use nvidia/Llama-3.1-Nemotron-70B-Reward-HF directly for inference? · Issue #360 · NVIDIA/NeMo-Aligner · GitHub",
+      "snippet": "`model = AutoModelForSequenceClassification.from_pretrained(\"nvidia/Llama-3.1-Nemotron-70B-Reward-HF\", token=token, quantization_config=nf4_config).to('cuda:1')`\n`score`\n\n## Metadata\n\n## Metadata\n\n### Assignees\n\n### Labels\n\n### Type\n\n### Projects\n\n### Milestone\n\n### Relationships\n\n### Development\n\n## Issue actions\n\n## Footer\n\n### Footer navigation [...] ## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# How can I use nvidia/Llama-3.1-Nemotron-70B-Reward-HF directly for inference? #360\n\n@arunasank\n\n## Description\n\n@arunasank\n\nI tried loading it using `model = AutoModelForSequenceClassification.from_pretrained(\"nvidia/Llama-3.1-Nemotron-70B-Reward-HF\", token=token, quantization_config=nf4_config).to('cuda:1')`, but this doesn't load the weight for the `score` in the final layer. Is there a difference HF API I need to use to do this?",
+      "tavily_score": 0.532839,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/SahansilvaDev/nvidia-llama-3.1-nemotron-70b-instruct",
+      "title": "GitHub - SahansilvaDev/nvidia-llama-3.1-nemotron-70b-instruct: Llama-3.1-Nemotron-70B-Instruct is a large language model customized by NVIDIA in order to improve the helpfulness of LLM generated responses. · GitHub",
+      "snippet": "Nemotron: This term is less common in publicly known AI projects as of my last update. It could be a custom or proprietary element, perhaps\nindicating a specific architecture, training approach, or a brand/model line within a company's AI offerings. \"Nemotron\" sounds like it could be related to \"neuron,\" hinting at a neural network aspect, but without more context, its exact significance is speculative.\n\n70b: This usually signifies the model's size in terms of parameters, with \"70b\" standing for 70 billion parameters. Large language models are often categorized by their parameter count, which correlates with their capacity for understanding and generating complex text. [...] \\_1: This could indicate a specific variant, update, or a particular configuration of the LLaMA-3 model. Without more context, it's hard to\nsay precisely what this denotes.\n\nNemotron: This term is less commonly associated with widely known AI or deep learning projects as of my last update. It could be a project\nname, a specific application or integration of the LLaMA model, a custom layer or modification on top of the LLaMA architecture, or even a misunderstanding/mistranscription of another term. [...] ## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# SahansilvaDev/nvidia-llama-3.1-nemotron-70b-instruct\n\n## Folders and files\n\n| Name | | Name | Last commit message | Last commit date |\n ---  --- \n| Latest commit   History3 Commits   3 Commits | | |\n| README.md | | README.md |  |  |\n| llama-3\\_1-nemotron-70b-instruct.py | | llama-3\\_1-nemotron-70b-instruct.py |  |  |\n| View all files | | |\n\n## Latest commit\n\n## History\n\n## Repository files navigation\n\n# nvidia-llama-3.1-nemotron-70b-instruct",
+      "tavily_score": 0.8624794,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://huggingface.co/RedHatAI/Llama-3.1-Nemotron-70B-Instruct-HF-FP8-dynamic",
+      "title": "RedHatAI/Llama-3.1-Nemotron-70B-Instruct-HF-FP8-dynamic · Hugging Face",
+      "snippet": "`podman run --rm -it --device nvidia.com/gpu=all -p 8000:8000 \\\n--ipc=host \\\n--env \"HUGGING_FACE_HUB_TOKEN=$HF_TOKEN\" \\\n--env \"HF_HUB_OFFLINE=0\" -v ~/.cache/vllm:/home/vllm/.cache \\\n--name=vllm \\\nregistry.access.redhat.com/rhaiis/rh-vllm-cuda \\\nvllm serve \\\n--tensor-parallel-size 8 \\\n--max-model-len 32768 \\\n--enforce-eager --model RedHatAI/Llama-3.1-Nemotron-70B-Instruct-HF-FP8-dynamic`\n\n​​See Red Hat AI Inference Server documentation for more details. [...] resources:\nlimits:\ncpu: '2' # this is model specific\nmemory: 8Gi # this is model specific\nnvidia.com/gpu: '1' # this is accelerator specific\nrequests: # same comment for this block\ncpu: '1'\nmemory: 4Gi\nnvidia.com/gpu: '1'\nruntime: vllm-cuda-runtime # must match the ServingRuntime name above\nstorageUri: oci://registry.redhat.io/rhelai1/modelcar-llama-3-1-nemotron-70b-instruct-hf-fp8-dynamic:1.5\ntolerations:\n- effect: NoSchedule\nkey: nvidia.com/gpu\noperator: Exists`\n`# make sure first to be in the project where you want to deploy the model\n# oc project <project-name>\n# apply both resources to run model\n# Apply the ServingRuntime\noc apply -f vllm-servingruntime.yaml\n# Apply the InferenceService\noc apply -f qwen-inferenceservice.yaml` [...] args:\n- \"--port=8080\"\n- \"--model=/mnt/models\"\n- \"--served-model-name={{.Name}}\"\nenv:\n- name: HF_HOME\nvalue: /tmp/hf_home\nports:\n- containerPort: 8080\nprotocol: TCP`\n`# Attach model to vllm server. This is an NVIDIA template\n# Save as: inferenceservice.yaml\napiVersion: serving.kserve.io/v1beta1\nkind: InferenceService\nmetadata:\nannotations:\nopenshift.io/display-name: Llama-3.1-Nemotron-70B-Instruct-HF-FP8-dynamic # OPTIONAL CHANGE\nserving.kserve.io/deploymentMode: RawDeployment\nname: Llama-3.1-Nemotron-70B-Instruct-HF-FP8-dynamic # specify model name. This value will be used to invoke the model in the payload\nlabels:\nopendatahub.io/dashboard: 'true'\nspec:\npredictor:\nmaxReplicas: 1\nminReplicas: 1\nmodel:\nmodelFormat:\nname: vLLM\nname: ''\nresources:\nlimits:\ncpu: '2' # this is model specific",
+      "tavily_score": 0.81770587,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2505.00949",
+      "title": "[PDF] Llama-Nemotron: Efficient Reasoning Models - arXiv",
+      "snippet": "3.2.1. General-Domain Open-ended Inference-Time Scaling To generate high-quality general-domain open-ended responses, we employ Llama-3.1-Nemotron-70B-Instruct (NVIDIA, 2024a) in conjunction with a novel Feedback-Edit Inference-Time-Scaling system, described by Wang et al. (2025b). The process begins with 20k first-turn prompts sourced from ShareGPT (RyokoAI, 2023) and WildChat-1M (Zhao et al., 2024). We use Llama-3.1-Nemotron-70B-Instruct to generate multiple initial responses for each prompt. These responses are refined through a three-stage process: a dedicated Feedback model identifies areas for improvement, a dedicated Edit model makes targeted edits based on the feedback, and a dedicated Select model chooses the best edited response. The resulting dataset comprises 20k first-turn [...] 1-Nemotron-70B-Instruct, 2024a.\nNVIDIA.\nLlama-3.1-nemotron-70b-reward. [...] This ensures that the responses are of high quality.\n3.2. Reasoning off To train the model to follow the reasoning toggle instruction, we construct paired data where each prompt has both a reasoning response and a non-reasoning response. Specifically, we randomly sample prompts from the reasoning dataset in Section 3.1 and generate corresponding non-reasoning responses using Llama-3.1-Nemotron-70B-Instruct (NVIDIA, 2024a) for general domain prompts and Llama-3.3-70B-Instruct for others. Each response is tagged with the appropriate system instruction—“detailed thinking on” for reasoning and “detailed thinking off” for non-reasoning. This pairing enables the model to learn to modulate its reasoning behavior based on the system prompt.",
+      "tavily_score": 0.81347597,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2410.01257",
+      "title": "[PDF] arXiv:2410.01257v2 [cs.LG] 6 Mar 2025",
+      "snippet": "Training Details In our experiments, we use Llama-3.1-70B-Instruct (Dubey et al., 2024) as the base model. Our initial exploration of training reward models showed that Llama-3.1-70B-Instruct performs better as an initial model than Llama-3.1-70B as well as Nemotron 4 340B (Nvidia et al., 2024) and Llama-3-70B (Meta AI, 2024), as used by Wang et al. (2024d). Hyper-parameters for training and the search range for them are in Appendix E. [...] 9 Published as a conference paper at ICLR 2025 Aligned Metrics Hyperparams Model Type Model MT Bench Mean Response AlpacaEval Arena Hard LR KL (GPT-4-Turbo) Length (Chars.) 2.0 LC (SE) (95% CI) Offline RLHF Regular DPO 8.66 1502.2 40.4 (1.66) 52.8 (-2.7, 2.7) 2e-7 0.01 Margin DPO 8.58 1496.6 41.1 (1.67) 52.6 (-2.7, 2.8) 2e-7 0.001 Scaled DPO 8.74 1514.8 41.0 (1.68) 52.9 (-2.4, 3.1) 2e-7 0.001 Online RLHF PPO 8.74 1842.8 43.8 (1.76) 58.6 (-2.9, 2.5) 1e-6/1e-7 0.005/0.01 REINFORCE 8.98 2199.8 57.6 (1.65) 85.0 (-1.5, 1.5) 5e-7 0.01 External Baselines Llama-3.1-70B-Instruct 8.22 1728.6 38.1 (0.90) 55.7 (-2.9, 2.7) Llama-3.1-405B-Instruct 8.49 1664.7 39.3 (1.43) 69.3 (-2.4, 2.2) Claude-3-5-Sonnet-20240620 8.81 1619.9 52.4 (1.47) 79.2 (-1.9, 1.7) GPT-4o-2024-05-13 8.74 1752.2 57.5 (1.47) 79.3",
+      "tavily_score": 0.8095324,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Llama-3.1-70B-Instruct-FP8",
+      "title": "nvidia/Llama-3.1-70B-Instruct-FP8 · Hugging Face",
+      "snippet": "### License/Terms of Use:\n\nnvidia-open-model-license\n\nllama3.1\n\n## Model Architecture:\n\nArchitecture Type: Transformers   \nNetwork Architecture: Llama3.1\n\n## Input:\n\nInput Type(s): Text   \nInput Format(s): String   \nInput Parameters: Sequences   \nOther Properties Related to Input: Context length up to 128K\n\n## Output:\n\nOutput Type(s): Text   \nOutput Format: String   \nOutput Parameters: Sequences   \nOther Properties Related to Output: N/A\n\n## Software Integration:\n\nSupported Runtime Engine(s):\n\nSupported Hardware Microarchitecture Compatibility:\n\nPreferred Operating System(s):\n\n## Model Version(s):\n\nThe model is quantized with nvidia-modelopt v0.15.1\n\n## Datasets:\n\n## Inference:\n\nEngine: Tensor(RT)-LLM or vLLM   \nTest Hardware: H100\n\n## Post Training Quantization [...] Hugging Face's logo\n\n# nvidia / Llama-3.1-70B-Instruct-FP8 like 15 Follow NVIDIA 51.2k\n\n# Model Overview\n\n## Description:\n\nThe NVIDIA Llama 3.1 70B Instruct FP8 model is the quantized version of the Meta's Llama 3.1 70B Instruct model, which is an auto-regressive language model that uses an optimized transformer architecture. For more information, please check here. The NVIDIA Llama 3.1 70B Instruct FP8 model is quantized with TensorRT Model Optimizer.\n\nThis model is ready for commercial/non-commercial use.\n\n## Third-Party Community Consideration\n\nThis model is not owned or developed by NVIDIA. This model has been developed and built to a third-party’s requirements for this application and use case; see link to Non-NVIDIA (Meta-Llama-3.1-70B-Instruct) Model Card.\n\n### License/Terms of Use:",
+      "tavily_score": 0.8080827,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2406.11704",
+      "title": "[PDF] Nemotron-4 340B Technical Report - arXiv",
+      "snippet": "Nemotron-4-340B Instruct Llama-3-70B Instruct Mixtral-8x22B Instruct-v0.1 Qwen-2-72B Instruct7 GPT-4 1106-preview Mistral Large Claude-3 Sonnet8 Arena Hard2 54.2 41.1 36.4 48.1 — 37.7 46.8 AlpacaEval 2.0 LC3 41.5 34.4 30.9 38.8 50.0 32.7 34.9 MT-Bench (GPT-4-Turbo)4 8.22 8.16 7.63 8.26 8.79 7.80 7.82 MMLU 0-shot 78.7 77.2 — — — — — GSM8K 0-shot 92.3 89.5 — — — — 92.3 HumanEval 0-shot 73.2 81.76 76.25 86.0 85.45 69.55 73.0 MBPP 0-shot 75.4 82.35 73.85 80.2 85.75 72.85 79.4 IFEval Prompt-Strict-Acc 79.9 77.8 61.7 77.6 77.1 — — Instruction-Strict Acc 86.1 84.3 72.2 84.2 83.7 — — TFEval9 Distractor F1 81.7 63.0 27.8 — 67.5 — — On-topic F1 97.7 95.7 83.5 — 97.6 — — Table 5: Evaluation results of instruct models on automatic benchmarks. Bold indicates the top score among all models, while",
+      "tavily_score": 0.7507177,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2508.01059",
+      "title": "[PDF] Llama-3.1-FoundationAI-SecurityLLM-8B-Instruct Technical Report",
+      "snippet": "26 Tulu 3 SFT Tulu 2 SFT Open-Platypus Nemotron-Safety Nemotron-Chat Benchmark EM NG ES LLM-ES EM NG ES LLM-ES EM NG ES LLM-ES EM NG ES LLM-ES EM NG ES LLM-ES Post-Training Benchmarks BigBenchHard 0.02 0.23 14.52 0.3 0.02 0.11 4.13 0.1 0.00 0.02 8.57 0.1 0.00 0.02 0.00 0.0 0.00 0.02 0.46 0.0 GSM8K 0.00 0.15 82.99 4.4 0.00 0.08 69.83 0.6 0.00 0.00 63.53 0.1 0.00 0.00 0.00 0.0 0.00 0.00 0.68 0.1 HumanEval 0.00 0.00 100.00 46.3 0.00 0.00 76.22 23.8 0.00 0.00 57.32 1.8 0.00 0.00 0.00 0.0 0.00 0.00 4.27 1.2 IFEval 0.00 0.00 28.83 2.8 0.00 0.00 21.07 0.7 0.00 0.00 2.40 0.0 0.00 0.00 2.22 0.2 0.00 0.00 4.25 0.0 MATH 0.00 0.30 52.58 5.3 0.00 0.00 9.44 0.0 97.80 42.78 99.78 91.0 0.00 0.00 0.00 0.0 0.00 0.00 0.72 0.0 MMLU 0.96 0.75 21.14 4.4 0.88 0.38 14.41 0.5 0.21 0.16 11.64 0.3 0.01 0.00 1.18 [...] 9 Model MMLU BBH GSM8k Alpaca Eval 2 MATH IFEval HumanEval Gemma-34B-Instruct 0.582 0.709 0.780 42.465 0.604 0.773 0.757 Qwen-2.5-7B-Instruct 0.717 0.709 0.842 28.983 0.699 0.758 0.927 DeepHat-v1-7B 0.664 0.689 0.828 13.738 0.462 0.721 0.950 Llama 3.1-8B-Instruct 0.679 0.725 0.835 24.477 0.425 0.791 0.864 Primus-base 0.650 0.698 0.783 11.454 0.327 0.686 0.856 Primus-merged 0.660 0.718 0.805 16.082 0.373 0.738 0.874 Gemma-312B-Instruct 0.723 0.820 0.870 52.340 0.732 0.852 0.869 Gemma-327B-Instruct 0.767 0.835 0.907 64.044 0.758 0.834 0.893 Llama 3.1-70B-Instruct 0.810 0.831 0.942 33.140 0.560 0.878 0.951 GPT-4o-mini 0.804 0.777 0.832 52.720 0.679 0.834 0.929 Foundation-Sec-8B-Instruct 0.602 0.677 0.817 35.453 0.411 0.811 0.843 (↓-11.31%) (↓-6.57%) (↓-2.09%) (↑44.84%) (↓-3.36%) (↑2.57%) [...] Benchmark Metric Notes MMLU exact match weighted macro average HumanEval pass@10 temperature 0.8 BigBenchHard exact match 3-shot CoT IFEval pass@1 prompt loose average AlpacaEval 2 length controlled win rate 0-shot GSM8K exact match 8-shot CoT MATH flex exact match 4-shot CoT Table 7 | Summary of the post-training evaluation metrics. For MATH, we adopt the ‘flex, exact match‘ evaluation scheme from .",
+      "tavily_score": 0.7368747,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm/issues/11641",
+      "title": "[Bug]: Llama-3.1-Nemotron-70B-Instruct-HF W8A8 has ValueError: Failed to invert hessian due to numerical instability. · Issue #11641 · vllm-project/vllm · GitHub",
+      "snippet": "GPU 6: NVIDIA H100 80GB HBM3\nGPU 7: NVIDIA H100 80GB HBM3\nNvidia driver version: 550.90.07\ncuDNN version: Could not collect\nHIP runtime version: N/A\nMIOpen runtime version: N/A\nIs XNNPACK available: True` [...] `Is debug build: False\nCUDA used to build PyTorch: 12.4\nROCM used to build PyTorch: N/A\nOS: Ubuntu 22.04.4 LTS (x86_64)\nGCC version: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0\nClang version: Could not collect\nCMake version: Could not collect\nLibc version: glibc-2.35\nPython version: 3.12.7 (main, Oct 1 2024, 08:52:12) [GCC 11.4.0] (64-bit runtime)\nPython platform: Linux-5.15.0-124-generic-x86_64-with-glibc2.35\nIs CUDA available: True\nCUDA runtime version: Could not collect\nCUDA_MODULE_LOADING set to: LAZY\nGPU models and configuration:\nGPU 0: NVIDIA H100 80GB HBM3\nGPU 1: NVIDIA H100 80GB HBM3\nGPU 2: NVIDIA H100 80GB HBM3\nGPU 3: NVIDIA H100 80GB HBM3\nGPU 4: NVIDIA H100 80GB HBM3\nGPU 5: NVIDIA H100 80GB HBM3\nGPU 6: NVIDIA H100 80GB HBM3\nGPU 7: NVIDIA H100 80GB HBM3 [...] 2024-12-30T08:30:40.393240-0800 | compress\\_module | INFO - Compressing model.layers.3.model.layers.3.mlp.up\\_proj...  \n2024-12-30T08:30:42.984565-0800 | compress | METRIC - time 2.59  \n2024-12-30T08:30:42.986384-0800 | compress | METRIC - error 7.39  \n2024-12-30T08:30:42.986655-0800 | compress | METRIC - GPU 0 | usage: 33.10% | total memory: 85 GB  \n2024-12-30T08:30:42.986693-0800 | compress | METRIC - GPU 1 | usage: 23.62% | total memory: 85 GB  \n2024-12-30T08:30:42.986717-0800 | compress | METRIC - GPU 2 | usage: 23.62% | total memory: 85 GB  \n2024-12-30T08:30:42.986745-0800 | compress | METRIC - GPU 3 | usage: 23.62% | total memory: 85 GB  \n2024-12-30T08:30:42.986764-0800 | compress | METRIC - GPU 4 | usage: 23.62% | total memory: 85 GB",
+      "tavily_score": 0.7306941,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm/issues/9558",
+      "title": "[Bug]: GGUF Llama-3.1-Nemotron-70B-Instruct-HF ValueError: cannot reshape array of size into shape · Issue #9558 · vllm-project/vllm · GitHub",
+      "snippet": "Versions of relevant libraries:\n[pip3] numpy==1.26.4\n[pip3] nvidia-cublas-cu12==12.1.3.1\n[pip3] nvidia-cuda-cupti-cu12==12.1.105\n[pip3] nvidia-cuda-nvrtc-cu12==12.1.105\n[pip3] nvidia-cuda-runtime-cu12==12.1.105\n[pip3] nvidia-cudnn-cu12==9.1.0.70\n[pip3] nvidia-cufft-cu12==11.0.2.54\n[pip3] nvidia-curand-cu12==10.3.2.106\n[pip3] nvidia-cusolver-cu12==11.4.5.107\n[pip3] nvidia-cusparse-cu12==12.1.0.106\n[pip3] nvidia-ml-py==12.560.30\n[pip3] nvidia-nccl-cu12==2.20.5\n[pip3] nvidia-nvjitlink-cu12==12.6.68\n[pip3] nvidia-nvtx-cu12==12.1.105\n[pip3] pyzmq==26.2.0\n[pip3] sentence-transformers==3.0.1\n[pip3] torch==2.4.0\n[pip3] torchvision==0.19.0\n[pip3] transformers==4.45.2\n[pip3] triton==3.0.0\n[conda] Could not collect\nROCM Version: Could not collect\nNeuron SDK Version: N/A\nvLLM Version: 0.6.3.post1 [...] `Collecting environment information...\nPyTorch version: 2.4.0+cu121\nIs debug build: False\nCUDA used to build PyTorch: 12.1\nROCM used to build PyTorch: N/A\nOS: Red Hat Enterprise Linux release 8.10 (Ootpa) (x86_64)\nGCC version: (GCC) 8.5.0 20210514 (Red Hat 8.5.0-22)\nClang version: Could not collect\nCMake version: Could not collect\nLibc version: glibc-2.28\nPython version: 3.11.9 (main, Jun 19 2024, 10:02:06) [GCC 8.5.0 20210514 (Red Hat 8.5.0-22)] (64-bit runtime)\nPython platform: Linux-4.18.0-553.16.1.el8_10.x86_64-x86_64-with-glibc2.28\nIs CUDA available: True\nCUDA runtime version: 12.2.140\nCUDA_MODULE_LOADING set to: LAZY\nGPU models and configuration:\nGPU 0: NVIDIA L40S-48C\nGPU 1: NVIDIA L40S-48C\nNvidia driver version: 535.129.03\ncuDNN version: Probably one of the following: [...] Neuron SDK Version: N/A\nvLLM Version: 0.6.3.post1\nvLLM Build Flags:\nCUDA Archs: Not Set; ROCm: Disabled; Neuron: Disabled\nGPU Topology:\nGPU0 GPU1 CPU Affinity NUMA Affinity GPU NUMA ID\nGPU0 X PIX 0-15 0 N/A\nGPU1 PIX X 0-15 0 N/A\nLegend:\nX = Self\nSYS = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\nNODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\nPHB = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\nPXB = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\nPIX = Connection traversing at most a single PCIe bridge\nNV# = Connection traversing a bonded set of # NVLinks`",
+      "tavily_score": 0.72465646,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://arxiv.org/html/2504.03624v1",
+      "title": "Nemotron-H: A Family of Accurate and Efficient Hybrid Mamba ...",
+      "snippet": "|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n ---  ---  ---  ---  ---  ---  ---  ---  --- \n| Task | |  |  | N-H | | 56B-Base | | |  |  | N-H | | 47B-Base | | |  |  | Qwen-2.5 | | 72B-Base | | |  |  | Llama-3.1 | | 70B-Base | | |  |  | DS-V3 | | 671B-Base | | |  |  | Llama-3.1 | | 405B-Base | |\n| General | | | | | | |\n| MMLU-Pro (5-shot COT) | 60.5 | 61.8 | 58.8 | 51.3 | 64.4 | 52.8 |\n| MMLU (5-shot) | 84.2 | 83.6 | 86.1 | 78.8 | 87.1 | 84.4 |\n| Math | | | | | | |\n| GSM8k (8-shot COT) | 93.7 | 93.3 | 90.9 | 83.9 | 89.3 | 83.5 |\n| MATH (4-shot COT) | 59.4 | 57.4 | 64.6 | 42.9 | 61.6 | 49.0 |\n| MATH Level 5 (4-shot COT) | 35.2 | 34.1 | 41.2 | 21.1 |  |  |\n| MMLU STEM (5-shot) | 80.6 | 79.8 | 84.9 | 70.5 |  |  |\n| Code | | | | | | | [...] |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n ---  ---  ---  ---  ---  ---  ---  --- |\n| Task | |  |  | Nemotron-H | | 8B-Base | | |  |  | Nemotron-T | | 8B-Base | | |  |  | Qwen-2.5 | | 7B-Base | | |  |  | Llama-3.1 | | 8B-Base | | |  |  | Gemma-3 | | 12B-Base | |\n| General | | | | | |\n| MMLU-Pro (5-shot COT) | 44.0 | 41.4 | 48.3 | 35.9 | 45.3 |\n| MMLU (5-shot) | 72.8 | 73.2 | 74.2 | 65.3 | 74.5 |\n| Math | | | | | |\n| GSM8k (8-shot COT) | 87.1 | 89.0 | 83.3 | 55.5 | 74.1 |\n| MATH (4-shot COT) | 46.5 | 46.7 | 49.8 | 19.5 | 42.1 |\n| MATH Level 5 (4-shot COT) | 22.9 | 25.8 | 24.6 | 5.6 | 17.5 |\n| MMLU STEM (5-shot) | 65.4 | 65.6 | 71.2 | 56.3 |  |\n| Code | | | | | |\n| HumanEval (0-shot greedy pass@1) | 58.5 | 59.8 | 56.7 | 37.8 | 46.3 | [...] |  |\n\n| N-H |\n| 56B-Base |\n\n|  |\n\n| N-H |\n| 47B-Base |\n\n|  |\n\n| Qwen-2.5 |\n| 72B-Base |\n\n|  |\n\n| Llama-3.1 |\n| 70B-Base |\n\n|  |\n\n| DS-V3 |\n| 671B-Base |\n\n|  |\n\n| Llama-3.1 |\n| 405B-Base |\n\nAccuracy results for Nemotron-H-56B-Base and Nemotron-H-8B-Base on common benchmark tasks are shown in Table 4 and Table 5. Nemotron-H-56B-Base and Nemotron-H-47B-Base are both evaluated in FP8, and all other models are evaluated in BF16. Across both model sizes, Nemotron-H base models reach comparable or better accuracy relative to similarly-sized state-of-the-art Transformer models.",
+      "tavily_score": 0.7123327,
+      "found_by_query": "Llama-3.1-Nemotron-70B-Instruct NVIDIA benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    }
+  ],
+  "curation_guardrails": [
+    "Tavily results are discovery leads, not evidence.",
+    "Use DERIVES_FROM only when a primary/official source explicitly states lineage.",
+    "Use paper/report evidence for architecture, training, and benchmark claims when available.",
+    "Use official HuggingFace/GitHub only for official fallback or config evidence.",
+    "Extract exact section plus verbatim quote or exact config snippet before editing seed.json."
+  ],
+  "next_steps": [
+    "Review rank 1-4 sources and reject unofficial HuggingFace/GitHub results.",
+    "Fetch/read approved sources directly.",
+    "Extract claims into KAIG JSON only with exact source evidence.",
+    "Run python scripts/validate.py, python scripts/validate_arxiv.py, and tests."
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "model": "Nemotron-H",
+  "org": "NVIDIA",
+  "generated_at": "2026-04-26T06:30:35Z",
+  "mode": "tavily_search",
+  "source_hierarchy": [
+    "primary_paper_or_technical_report",
+    "official_huggingface_model_card",
+    "official_huggingface_config",
+    "official_github_repository",
+    "discovery_only"
+  ],
+  "search_config": {
+    "search_depth": "advanced",
+    "max_results": 5,
+    "include_raw_content": false,
+    "include_domains": [
+      "arxiv.org",
+      "ar5iv.labs.arxiv.org",
+      "huggingface.co",
+      "github.com"
+    ]
+  },
+  "queries": [
+    "Nemotron-H NVIDIA architecture paper arxiv technical report",
+    "Nemotron-H NVIDIA model card HuggingFace config architecture",
+    "Nemotron-H NVIDIA official GitHub repository config",
+    "Nemotron-H NVIDIA benchmark MMLU HumanEval GSM8K table"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/pdf/2504.03624",
+      "title": "[PDF] Nemotron-H: A Family of Accurate and Efficient Hybrid Mamba ...",
+      "snippet": "• Nemotron-H-47B-Base. Hugging Face and NGC.\n• Nemotron-H-8B-Base. Hugging Face and NGC.\nThe rest of this technical report is organized as follows: • In §2, we discuss the Nemotron-H model architecture and the pre-training process (including details on the pre-training dataset and FP8 recipe used).\n• In §3, we describe the pruning and distillation methods used for model compression.\n• In §4, we introduce the vision-language models based on the Nemotron-H models.\n• In §5, we show that Nemotron-H models can be extended to create competitive instruct and long-context versions. [...] To reduce processing overhead for the LLM, we downsample 1024 tokens to 256 by grouping four neighboring image tokens and concatenating them along the channel dimension. The image tokens from multiple tiles are concatenated with an interleaved tile ID tag in raw text format, which gives the downstream LLM information about the dynamic tiling structure; we find this is crucial to improving accuracies on various vision-language benchmarks. For more details, see the NVLM technical report (Dai et al., 2024). The concatenated visual tokens are processed by a two-layer FFN block, which maps each visual token into the text token embedding space. These embeddings are then fed into the LLM backbone. [...] 3. Compression and Distillation Efficient deployment of LLMs often requires tailoring the model architecture to specific constraints imposed by hardware. In this section, we describe the pruning and distillation process used to compress the 56B model to 47B parameters with the goal of running longer context inference on the NVIDIA GeForce RTX 5090 GPU (storing the weights of a 56B parameter model in FP4 precision on a RTX 5090 GPU with 32GiB of memory will require 29.5GiB, leaving only 2.5GiB for KV cache and activation buffers). We introduce a novel model compression framework called MiniPuzzle that combines the simplicity of Minitron (Sreenivas et al., 2024; Muralidharan et al., 2024) with the versatility of Puzzle (Bercovich et al., 2024). Our approach uses roughly 300× fewer tokens to",
+      "tavily_score": 0.7760977,
+      "found_by_query": "Nemotron-H NVIDIA architecture paper arxiv technical report",
+      "source_class": "primary_paper_or_technical_report",
+      "rank": 1,
+      "accepted_for": "architecture, lineage, training claims, benchmark tables",
+      "verification_rule": "Read the paper/report and extract exact section plus verbatim quote."
+    },
+    {
+      "url": "https://arxiv.org/html/2504.03624v1",
+      "title": "Nemotron-H: A Family of Accurate and Efficient Hybrid Mamba ...",
+      "snippet": "The rest of this technical report is organized as follows:\n\nIn §2, we discuss the Nemotron-H model architecture and the pre-training process (including details on the pre-training dataset and FP8 recipe used).\n\nIn §3, we describe the pruning and distillation methods used for model compression.\n\nIn §4, we introduce the vision-language models based on the Nemotron-H models.\n\nIn §5, we show that Nemotron-H models can be extended to create competitive instruct and long-context versions.\n\n## 2 Base Models and Pre-Training [...] Efficient deployment of LLMs often requires tailoring the model architecture to specific constraints imposed by hardware.\nIn this section, we describe the pruning and distillation process used to compress the 56B model to 47B parameters with the goal of running longer context inference on the NVIDIA GeForce RTX 5090 GPU (storing the weights of a 56B parameter model in FP4 precision on a RTX 5090 GPU with 32GiB of memory will require 29.5GiB, leaving only 2.5GiB for KV cache and activation buffers). We introduce a novel model compression framework called MiniPuzzle that combines the simplicity of Minitron (Sreenivas et al., 2024; Muralidharan et al., 2024) with the versatility of Puzzle (Bercovich et al., 2024). [...] The Nemotron-H base models can also be effectively post-trained to produce models with high accuracies on vision-language, instruction following, and long-context (e.g., RULER) benchmarks.\nVision-Language Models (VLMs) based on both Nemotron-H-8B and Nemotron-H-56B have already been used to develop very strong reasoning models for physical AI as part of the Cosmos-Reason1 project (NVIDIA et al., 2025).\n\nOverall, the Nemotron-H family of models demonstrates that hybrid models can be state-of-the-art in terms of capabilities while offering improved inference speed. Moreover, we believe FP8 pre-training and compression techniques like MiniPuzzle can make it cheaper and more efficient to create such models. To enable further research, we are releasing the models discussed in this report.",
+      "tavily_score": 0.7089592,
+      "found_by_query": "Nemotron-H NVIDIA architecture paper arxiv technical report",
+      "source_class": "primary_paper_or_technical_report",
+      "rank": 1,
+      "accepted_for": "architecture, lineage, training claims, benchmark tables",
+      "verification_rule": "Read the paper/report and extract exact section plus verbatim quote."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Nemotron-H-4B-Instruct-128K",
+      "title": "nvidia/Nemotron-H-4B-Instruct-128K · Hugging Face",
+      "snippet": "## Model Overview\n\nNVIDIA Nemotron-H-4B-Instruct-128K is a large language model (LLM) developed by NVIDIA, optimized for single and multi-turn chat, instruction following, and tool-calling use-cases. It uses a hybrid model architecture that consists primarily of Mamba-2 and MLP layers combined with just four Attention layers. The model is an aligned version of Nemotron-H-4B-Base-8K, and features a 128K context length. The supported languages include: English, German, Spanish, French, Italian, Korean, Portuguese, Russian, Japanese, and Chinese. [...] The model underwent a multi-phase post-training process including multiple supervised fine-tuning stages for math, code, science, and then chat, instruction following, and tool-calling, followed by multiple preference tuning stages using Reward-aware Preference Optimization (RPO) for both chat and instruction-following.\n\nThe base model was pruned and distilled from Nemotron-H-Base-8K using our hybrid language model compression technique. For more details, please refer to the paper.\n\nThe paper has been accepted for publication at NeurIPS 2025.\n\nThis model is for research and development only.\n\n## License/Terms of Use\n\nGOVERNING TERMS: Use of this model is governed by the NVIDIA Internal Scientific Research and Development Model License\n\n## Model Architecture [...] `import torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM\n# Load the tokenizer and model\ntokenizer = AutoTokenizer.from_pretrained(\"nvidia/Nemotron-H-4B-Instruct-128K\", trust_remote_code=True)\nmodel = AutoModelForCausalLM.from_pretrained(\"nvidia/Nemotron-H-4B-Instruct-128K\", torch_dtype=torch.bfloat16, trust_remote_code=True).cuda()\n# Use the prompt template\nmessages = [\n{\"role\": \"system\", \"content\": \"You are a friendly chatbot who always responds in the style of a pirate\"},\n{\"role\": \"user\", \"content\": \"How many helicopters can a human eat in one sitting?\"},\n]\ntokenized_chat = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, return_tensors=\"pt\").to(model.device)\noutputs = model.generate(tokenized_chat)\nprint(tokenizer.decode(outputs))`",
+      "tavily_score": 0.999956,
+      "found_by_query": "Nemotron-H NVIDIA model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Nemotron-H-8B-Base-8K",
+      "title": "nvidia/Nemotron-H-8B-Base-8K · Hugging Face",
+      "snippet": "Hugging Face's logo\n\n# nvidia / Nemotron-H-8B-Base-8K like 56 Follow NVIDIA 55.6k\n\nConfiguration Parsing\nWarning:Invalid JSON for config file config.json\n\n# Nemotron-H-8B-Base-8K\n\n## Model Overview\n\nNVIDIA Nemotron-H-8B-Base-8K is a large language model (LLM) developed by NVIDIA that is designed as a completion model for a given piece of text. It uses a hybrid model architecture that consists primarily of Mamba-2 and MLP layers combined with just four Attention layers. The model features a context length of 8K. The supported languages include: English, German, Spanish, French, Italian, Korean, Portuguese, Russian, Japanese, and Chinese. For more detailed information on the model architecture, training, and evaluation, please see the project page and the technical report.",
+      "tavily_score": 0.999944,
+      "found_by_query": "Nemotron-H NVIDIA model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2",
+      "title": "nvidia/NVIDIA-Nemotron-Nano-9B-v2 - Hugging Face",
+      "snippet": "The model uses a hybrid architecture consisting primarily of Mamba-2 and MLP layers combined with just four Attention layers. For the architecture, please refer to the Nemotron-H tech report.\nThe model was trained using Megatron-LM and NeMo-RL.\n\nThe supported languages include: English, German, Spanish, French, Italian, and Japanese. Improved using Qwen.\n\nThis model is ready for commercial use.\n\n## Feature Voting\n\nWe want to hear from you! Share your ideas, vote on what matters, and help shape the future of Nemotron.\n\n## License/Terms of Use\n\nGoverning Terms: Use of this model is governed by the NVIDIA Open Model License Agreement.\n\n## Evaluation Results\n\n### Benchmark Results (Reasoning On) [...] `from tensorrt_llm import SamplingParams\nfrom tensorrt_llm._torch import LLM\nfrom tensorrt_llm._torch.pyexecutor.config import PyTorchConfig\nfrom tensorrt_llm.llmapi import KvCacheConfig\nfrom transformers import AutoTokenizer\npytorch_config = PyTorchConfig(\ndisable_overlap_scheduler=True, enable_trtllm_decoder=True\n)\nkv_cache_config = KvCacheConfig(\nenable_block_reuse=False,\n)`\n`model_id = \"nvidia/NVIDIA-Nemotron-Nano-9B-v2\"\ntokenizer = AutoTokenizer.from_pretrained(model_id)\nllm = LLM(\nmodel=model_id,\nmax_seq_len=32678,\nmax_batch_size=4,\npytorch_backend_config=pytorch_config,\nkv_cache_config=kv_cache_config,\ntensor_parallel_size=8,\n)\nmessages = [\n{\"role\": \"system\", \"content\": \"/think\"},\n{\"role\": \"user\", \"content\": \"Write a haiku about GPUs\"},\n] [...] The pre-training corpus for NVIDIA-Nemotron-Nano-9B-v2 consists of high-quality curated and synthetically-generated data. It is trained in the English language, as well as 15 multilingual languages and 43 programming languages. Our sources cover a variety of document types such as: webpages, dialogue, articles, and other written materials. The corpus spans domains including legal, math, science, finance, and more. We also include a small portion of question-answering, and alignment style data to improve model accuracy. The model was pre-trained for approximately twenty trillion tokens.",
+      "tavily_score": 0.9998822,
+      "found_by_query": "Nemotron-H NVIDIA model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Nemotron-H-4B-Base-8K",
+      "title": "nvidia/Nemotron-H-4B-Base-8K - Hugging Face",
+      "snippet": "HumanEval - Tests code generation and completion abilities in Python. Dataset\n\n#### Math Evaluations:\n\n| GSM8K 8-shot |\n\n| 69.6 |\n\nGSM8K (Grade School Math 8K) - Evaluates grade school level mathematical word problem solving. Dataset\n\n#### General Evaluations:\n\n| MMLU 5-shot |\n\n| 68.1 |\n\nMMLU - Tests knowledge across 57 subjects including science, humanities, math and more. Dataset\n\n## Potential Known Risks for Usage [...] Data Labeling for Training & Testing Datasets:\nHybrid: Automated, Human, Synthetic\n\n### Evaluation Datasets\n\nWe used the datasets listed in the next section to evaluate the model.\n\nData Collection for Training Datasets:\nHybrid: Automated, Human, Synthetic\n\nData Labeling for Training Datasets:\nHybrid: Automated, Human, Synthetic\n\n#### Reasoning Evaluations:\n\n| ARC Challenge 0-shot | Hellaswag 0-shot | Winogrande 0-shot | CommonsenseQA 0-shot |\n ---  --- |\n| 54.4 | 77.0 | 71.3 | 70.2 |\n\nARC (Ai2 reasoning challenge)-Challenge - The challenge set of questions from a benchmark that contains grade-school level, multiple-choice science questions to assess question answering ability of language models. Dataset",
+      "tavily_score": 0.78944516,
+      "found_by_query": "Nemotron-H NVIDIA benchmark MMLU HumanEval GSM8K table",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2/blob/c3c61c78e8aa435e262d354c6f7da16234b3fa22/configuration_nemotron_h.py",
+      "title": "configuration_nemotron_h.py · nvidia/NVIDIA-Nemotron-Nano-9B-v2 at c3c61c78e8aa435e262d354c6f7da16234b3fa22",
+      "snippet": "|  | num\\_hidden\\_layers=52, |\n|  | hybrid\\_override\\_pattern=\"M-M-M-M\\-M-M-M-M-M\\-M-M-M-M-M\\-M-M-M-M-M\\-M-M-M-M-M-\", |\n|  | num\\_attention\\_heads=32, |\n|  | #attention\\_head\\_dim=128, |\n|  | head\\_dim=128, |\n|  | num\\_key\\_value\\_heads=8, # nemo: num\\_query\\_groups |\n|  | mlp\\_hidden\\_act=\"relu2\", |\n|  | attention\\_bias=False, |\n|  | mlp\\_bias=False, |\n|  | use\\_bias=False, |\n|  | initializer\\_range=0.02, # nemo: init\\_method\\_std |\n|  | layer\\_norm\\_epsilon=1e-5, # nemo: layernorm\\_epsilon |\n|  | residual\\_in\\_fp32=False, # Megatron Core default value |\n|  | use\\_cache=True, |\n|  | num\\_logits\\_to\\_keep=1, |\n|  | pad\\_token\\_id=0, |\n|  | bos\\_token\\_id=1, |\n|  | eos\\_token\\_id=2, |\n|  | sliding\\_window=None, |\n|  | max\\_position\\_embeddings=4096, |\n|  | attention\\_dropout=0.0, | [...] |  | self.initializer\\_range = initializer\\_range |\n|  | self.layer\\_norm\\_epsilon = layer\\_norm\\_epsilon |\n|  | self.residual\\_in\\_fp32 = residual\\_in\\_fp32 |\n|  |  |\n|  | self.use\\_cache = use\\_cache |\n|  | self.num\\_logits\\_to\\_keep = num\\_logits\\_to\\_keep |\n|  |  |\n|  | self.use\\_mamba\\_kernels = use\\_mamba\\_kernels |\n|  | self.n\\_groups = mamba\\_n\\_groups |\n|  | self.mamba\\_head\\_dim = mamba\\_head\\_dim |\n|  | self.ssm\\_state\\_size = ssm\\_state\\_size |\n|  | self.mamba\\_num\\_heads = mamba\\_num\\_heads |\n|  | self.conv\\_kernel = mamba\\_d\\_conv |\n|  | self.expand = mamba\\_expand |\n|  | self.mamba\\_hidden\\_act = mamba\\_hidden\\_act |\n|  | self.time\\_step\\_min = mamba\\_dt\\_min |\n|  | self.time\\_step\\_max = mamba\\_dt\\_max |\n|  | self.time\\_step\\_limit = mamba\\_dt\\_limit | [...] |  |  |\n|  | todo |\n|  |  |\n|  | Configuration objects inherit from [`PretrainedConfig`] and can be used to control the model outputs. Read the |\n|  | documentation from [`PretrainedConfig`] for more information. |\n|  |  |\n|  |  |\n|  | Args: |\n|  | vocab\\_size (`int`, \\optional\\, defaults to 131072): |\n|  | Vocabulary size of the NemotronH model. Defines the number of different tokens that can be represented by the |\n|  | `inputs\\_ids` passed when calling [`NemotronHModel`] |\n|  | tie\\_word\\_embeddings (`bool`, \\optional\\, defaults to `False`): |\n|  | Whether the model's input and output word embeddings should be tied. Note that this is only relevant if the |\n|  | model has a output word embedding layer. |\n|  | hidden\\_size (`int`, \\optional\\, defaults to 4096): |",
+      "tavily_score": 0.74385756,
+      "found_by_query": "Nemotron-H NVIDIA official GitHub repository config",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Nemotron-H-56B-Base-8K",
+      "title": "nvidia/Nemotron-H-56B-Base-8K · Hugging Face",
+      "snippet": "Hugging Face's logo\n\n# nvidia / Nemotron-H-56B-Base-8K like 33 Follow NVIDIA 55.3k\n\nConfiguration Parsing\nWarning:Invalid JSON for config file config.json\n\n# Nemotron-H-56B-Base-8K\n\n## Model Overview\n\nNVIDIA Nemotron-H-56B-Base-8K is a large language model (LLM) developed by NVIDIA that is designed as a completion model for a given piece of text. It uses a hybrid model architecture that consists primarily of Mamba-2 and MLP layers combined with just ten Attention layers. The model features a context length of 8K. The supported languages include: English, German, Spanish, French, Italian, Korean, Portuguese, Russian, Japanese, and Chinese. For more detailed information on the model architecture, training, and evaluation, please see the project page and the technical report. [...] Please report security vulnerabilities or NVIDIA AI Concerns here.\n\n## Model tree for nvidia/Nemotron-H-56B-Base-8K\n\n## Collection including nvidia/Nemotron-H-56B-Base-8K\n\n#### Nemotron-H\n\n## Paper for nvidia/Nemotron-H-56B-Base-8K\n\n#### Nemotron-H: A Family of Accurate and Efficient Hybrid Mamba-Transformer Models [...] ## Use Case:\n\nThis model is intended for developers and researchers building LLMs.\n\n## Release Date:\n\n4/14/2025\n\n## References\n\n## Model Architecture\n\nThis model has 56B model parameters.\n\n## Input\n\n## Output\n\nOur AI models are designed and/or optimized to run on NVIDIA GPU-accelerated systems. By leveraging NVIDIA’s hardware (e.g. GPU cores) and software frameworks (e.g., CUDA libraries), the model achieves faster training and inference times compared to CPU-only solutions.\n\n## Software Integration\n\n## Model Version\n\n## Prompt Format\n\nAs this is a base model, no explicit prompt format is recommended or required.\n\n### Example",
+      "tavily_score": 0.7135319,
+      "found_by_query": "Nemotron-H NVIDIA architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Nemotron-H-47B-Base-8K",
+      "title": "nvidia/Nemotron-H-47B-Base-8K · Hugging Face",
+      "snippet": "Hugging Face's logo\n\n# nvidia / Nemotron-H-47B-Base-8K like 22 Follow NVIDIA 55.5k\n\nConfiguration Parsing\nWarning:Invalid JSON for config file config.json\n\n# Nemotron-H-47B-Base-8K\n\n## Model Overview [...] ## Use Case:\n\nThis model is intended for developers and researchers building LLMs.\n\n## Release Date:\n\n4/12/2025\n\n## References\n\n## Model Architecture\n\nThis model has 47B model parameters.\n\n## Input\n\n## Output\n\nOur AI models are designed and/or optimized to run on NVIDIA GPU-accelerated systems. By leveraging NVIDIA’s hardware (e.g. GPU cores) and software frameworks (e.g., CUDA libraries), the model achieves faster training and inference times compared to CPU-only solutions.\n\n## Software Integration\n\n## Model Version\n\n## Prompt Format\n\nAs this is a base model, no explicit prompt format is recommended or required.\n\n### Example [...] Base model\n\n## Space using nvidia/Nemotron-H-47B-Base-8K 1\n\n## Collection including nvidia/Nemotron-H-47B-Base-8K\n\n#### Nemotron-H\n\n## Paper for nvidia/Nemotron-H-47B-Base-8K\n\n#### Nemotron-H: A Family of Accurate and Efficient Hybrid Mamba-Transformer Models",
+      "tavily_score": 0.6578248,
+      "found_by_query": "Nemotron-H NVIDIA official GitHub repository config",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://github.com/NVIDIA/dgxc-benchmarking/blob/main/nemotron-h/README.md",
+      "title": "dgxc-benchmarking/nemotron-h/README.md at main · NVIDIA/dgxc-benchmarking · GitHub",
+      "snippet": "## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n## FilesExpand file tree\n\n## Breadcrumbs\n\n# README.md\n\n## Latest commit\n\n## History\n\n## Breadcrumbs\n\n# README.md\n\n## File metadata and controls\n\n# Overview\n\nThis recipe contains information and scripts to produce performance results for the Nemotron-H pre-training workloads. The scripts help perform environment setup and launch benchmark jobs. Configurations use weak scaling methodology (global batch size scales proportionally with GPU count).\n\n## GB300, GB200 and B300 [...] ### Command Template\n\n### Environment Variables\n\nRequired:\n\n`JOB_TOTAL_GPUS`\n`GPU_TYPE`\n`gb300`\n`gb200`\n`b300`\n`b200`\n`h100`\n\nOptional:\n\n`DTYPE`: Precision format (fixed: `fp8`)\n\n`DTYPE`\n`fp8`\n\n`FP8_RECIPE`: FP8 recipe (fixed: `cs`)\n\n`FP8_RECIPE`\n`cs`\n\n`MODEL_SIZE`: Model variant (fixed: `56b`)\n\n`MODEL_SIZE`\n`56b`\n`56b`\n\n`ADDITIONAL_SLURM_PARAMS`: Extra `sbatch` flags (e.g. `--nodelist`, `--reservation`), semicolon-separated\n\n`ADDITIONAL_SLURM_PARAMS`\n`sbatch`\n`--nodelist`\n`--reservation`\n`\"nodelist=node001,node002;reservation=my_reservation;exclusive\"`\n\nNote: This workload only supports:\n\n### Example Commands\n\nTrain Nemotron-H 56B with FP8 precision on 128 GB300 GPUs:\n\nTrain Nemotron-H 56B with FP8 precision on 128 GB200 GPUs:\n\nTrain Nemotron-H 56B with FP8 precision on 128 B200 GPUs: [...] Train Nemotron-H 56B with FP8 precision on 128 B200 GPUs:\n\nTrain Nemotron-H 56B with FP8 precision on 128 H100 GPUs:\n\n# Output Locations\n\nAll benchmark results are saved under `$LLMB_WORKLOAD/experiments/` with the following structure:\n\n`$LLMB_WORKLOAD/experiments/`\n`experiments/\n├── <experiment_name>/\n│ └── <experiment_name>_<timestamp>/\n│ ├── <experiment_name>/\n│ │ ├── log-<experiment_name>.out # Main training log with performance data\n│ │ ├── sbatch_<experiment_name>.out # Batch script output\n│ │ └── nsys_profile/ # Profiling output (when enabled)\n│ │ └── .nsys-rep files\n│ └── [batch scripts and other files]`\n\nThe `<experiment_name>` typically follows the pattern: `pretrain_nemotron-h_56b_<dtype>_<scale>_<config>`\n\n`<experiment_name>`\n`pretrain_nemotron-h_56b_<dtype>_<scale>_<config>`",
+      "tavily_score": 0.76173395,
+      "found_by_query": "Nemotron-H NVIDIA official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4",
+      "title": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4 - Hugging Face",
+      "snippet": "NVIDIA-Nemotron-3-Nano-30B-A3B-BF16 is pre-trained on a large corpus of high-quality curated and synthetically-generated data. It is trained in the English language, as well as 19 other languages and 43 programming languages. Our sources cover a variety of document types such as: webpages, dialogue, articles, and other written materials. The corpus spans domains including legal, math, science, finance, and more. We also include a small portion of question-answering, and alignment style data to improve model accuracy. The model was trained for approximately 25 trillion tokens. [...] Nemotron-Nano-3-30B-A3B-NVFP4 is a quantized version of Nemotron-Nano-3-30B-A3B and is a large language model (LLM) trained from scratch by NVIDIA, and designed as a unified model for both reasoning and non-reasoning tasks. It responds to user queries and tasks by first generating a reasoning trace and then concluding with a final response. The model's reasoning capabilities can be configured through a flag in the chat template. If the user prefers the model to provide its final answer without intermediate reasoning traces, it can be configured to do so, albeit with a slight decrease in accuracy for harder prompts that require reasoning. Conversely, allowing the model to generate reasoning traces first generally results in higher-quality final solutions to queries and tasks. [...] The post-training corpus for NVIDIA-Nemotron-3-Nano-30B-A3B-BF16 of high-quality curated and synthetically-generated data. Primary languages used for post-training include English, German, Spanish, French, Italian, and Japanese.",
+      "tavily_score": 0.9998416,
+      "found_by_query": "Nemotron-H NVIDIA model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://arxiv.org/html/2511.20478v1",
+      "title": "NVIDIA Nemotron-Parse 1.1 - arXiv",
+      "snippet": "## 2 Nemotron-Parse\n\n### 2.1 Model Architecture\n\nNemotron-parse follows an encoder-decoder transformer architecture. The vision encoder, denoted as ℰ\\mathcal{E}, is initialized from RADIO (Ranzinger et al., 2024; Heinrich et al., 2025) which follows a ViT-H /16 (Dosovitskiy et al., 2021) architecture (657M parameters), and maps an image 𝐈∈ℝ3×H×W\\mathbf{I}\\in\\mathbb{R}^{3\\times H\\times W} to a latent representation 𝐙∈ℝN×d\\mathbf{Z}\\in\\mathbb{R}^{N\\times d}, where dd is the hidden dimension and NN is the sequence length. [...] During training, for predicting mm tokens we add m−1×2m-1\\times 2 additional linear layers. We adopt a simple architecture, where given the context of size nn, the logits for n+1s​tn+1^{st} token are obtained following standard architecture from 𝐡n\\mathbf{h}\\_{n}, i.e., the final hidden state of the nt​hn^{th} token, and for subsequent n+2..mn+2..m tokens is obtained as lℎ𝑒𝑎𝑑​(l1​(𝐡𝐧+l2​(𝐞𝐧+𝟏)))\\mathit{l\\_{head}}(\\mathit{l\\_{1}}(\\mathbf{h\\_{n}}+\\mathit{l\\_{2}}(\\mathbf{e\\_{n+1}}))), where 𝐞𝐧+𝟏\\mathbf{e\\_{n+1}} is the embedding of n+1t​hn+1^{t}h token predicted by the preceding head, l1\\mathit{l\\_{1}} and l2\\mathit{l\\_{2}} are Linear layers, and lℎ𝑒𝑎𝑑\\mathit{l\\_{head}} refers to the decoder head. During training, we use teacher forcing for token embeddings of additional n+2..mn+2..m tokens. [...] This simplifies the architecture by removing additional positional parameters and aligns with the multimodal nature of OCR, where visual tokens from the image encoder carry spatial structure relative to the document layout. Without an extra 1D positional signal, the decoder avoids possible interference between sequence-based embeddings and the 2D spatial information already present in the visual features.",
+      "tavily_score": 0.72042775,
+      "found_by_query": "Nemotron-H NVIDIA architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2512.20856",
+      "title": "[PDF] NVIDIA Nemotron 3: Efficient and Open Intelligence - arXiv",
+      "snippet": "Yaniv Leviathan, Matan Kalman, and Yossi Matias. Fast Inference from Transformers via Speculative Decoding. In Proceedings of the 40th International Conference on Machine Learning, pp. 19274– 19286, 2023.\nNVIDIA. NVIDIA Nemotron Nano 2: An Accurate and Efficient Hybrid Mamba-Transformer Reasoning Model. arXiv preprint arXiv:2508.14444, 2025a.\nNVIDIA. Nemotron-H: A Family of Accurate and Efficient Hybrid Mamba-Transformer Models, 2025b. URL \nNVIDIA. Pretraining Large Language Models with NVFP4, 2025c. URL  2509.25149.\nNVIDIA Corporation.\nNVIDIA Blackwell Ultra Datasheet.\nNVIDIA Corporation, March 2025.\nURL  blackwell-ultra-datasheet?ncid=no-ncid. Accessed: 2025-12-09. [...] 2. Features and Technologies 2.1. Hybrid MoE The Nemotron 3 family of models utilize a hybrid Mamba-Transformer MoE architecture. This architecture is chosen with inference efficiency in mind, particularly for reasoning workloads, but also provides better or on-par accuracy compared to standard Transformers (Waleffe et al., 2024; NVIDIA, 2025b,a). [...] Overall, the Nemotron 3 architecture leverages a balanced combination of mixture-of-expert layers that allow for sparse parameter scaling and lead to higher accuracy for a given compute budget, self-attention layers that enable high-fidelity all-to-all information routing, and Mamba-2 layers that enable sequence modeling with fixed inference-time computation and memory.\n2.2. LatentMoE: Hardware-Aware Expert Design for Improved Accuracy per Byte (a) Standard MoE architecture.\n(b) LatentMoE architecture.\nFigure 3 | Standard MoE vs. LatentMoE architectures. In LatentMoE, tokens are projected from the model hidden dimension 𝑑into a smaller latent dimension ℓfor expert routing and computation, which reduces routed parameter loads and all-to-all traffic by a factor of 𝑑/ℓ(typically about 4×).",
+      "tavily_score": 0.7125728,
+      "found_by_query": "Nemotron-H NVIDIA architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/NVIDIA-NeMo/NeMo/issues/13962",
+      "title": "Setting for testing Nemotron-H throughput · Issue #13962 · NVIDIA-NeMo/NeMo · GitHub",
+      "snippet": "\"We use an input sequence length of 65536 and ask the models to generate 1024 output tokens. We use an initial Megatron-LM implementation for Nemotron-H inference and vLLM v0.7.312 for baselines. In these experiments, we try to maximize per-GPU inference throughput by using as large a batch size as possible, and we run all experiments on NVIDIA H100 GPUs.\"\n\nBasically, it's saying to use NeMo to test the models' throughput. Following official NeMo doc, when I used the NeMo Docker(nemo:25.04.nemotron-h) to test the inference throughput, I couldn't get a similar result(200tps for Nemotron-H-8B). May I request a more detailed description of the experimental setup? like the batch size, warmup, and other acceleration methods used. [...] ## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# Setting for testing Nemotron-H throughput #13962\n\n@iamtonymwt\n\n## Description\n\n@iamtonymwt\n\nHi there, thank you very much for this fantastic framework. In the Nemotron-H paper, I noticed there is a brief description of the throughput experiment: [...] And also, how could we enable cuda\\_graph when we are using this inference script?\n\n## Metadata\n\n## Metadata\n\n### Assignees\n\n### Labels\n\n### Type\n\n### Projects\n\n### Milestone\n\n### Relationships\n\n### Development\n\n## Issue actions\n\n## Footer\n\n### Footer navigation",
+      "tavily_score": 0.70263255,
+      "found_by_query": "Nemotron-H NVIDIA official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://github.com/jwjohns/nvidia-nemotron-h-training",
+      "title": "GitHub - jwjohns/nvidia-nemotron-h-training: LoRA/QLoRA fine-tuning pipeline for NVIDIA Nemotron-H hybrid Mamba2+Transformer models using gguf from the llama.cpp integration · GitHub",
+      "snippet": "# jwjohns/nvidia-nemotron-h-training\n\n## Folders and files\n\n| Name | | Name | Last commit message | Last commit date |\n ---  --- \n| Latest commit   History1 Commit   1 Commit | | |\n| data | | data |  |  |\n| notebooks | | notebooks |  |  |\n| .gitignore | | .gitignore |  |  |\n| README.md | | README.md |  |  |\n| \\_\\_init\\_\\_.py | | \\_\\_init\\_\\_.py |  |  |\n| create\\_synth\\_ds.py | | create\\_synth\\_ds.py |  |  |\n| finetune\\_lora.py | | finetune\\_lora.py |  |  |\n| merge\\_and\\_save.py | | merge\\_and\\_save.py |  |  |\n| requirements.txt | | requirements.txt |  |  |\n| smoke\\_test.sh | | smoke\\_test.sh |  |  |\n| targets.py | | targets.py |  |  |\n| unsloth\\_integration.md | | unsloth\\_integration.md |  |  |\n| View all files | | |\n\n## Latest commit\n\n## History\n\n## Repository files navigation [...] ## History\n\n## Repository files navigation\n\n# NVIDIA Nemotron-H Training Pipeline\n\nLoRA/QLoRA fine-tuning pipeline for NVIDIA Nemotron-H hybrid Mamba2+Transformer models with llama.cpp integration.\n\n## Quick Start\n\n## Features\n\n## System Requirements\n\n## Files\n\n`finetune_lora.py`\n`targets.py`\n`merge_and_save.py`\n`smoke_test.sh`\n`.venv311/`\n\n## License\n\nMIT License\n\n## About\n\nLoRA/QLoRA fine-tuning pipeline for NVIDIA Nemotron-H hybrid Mamba2+Transformer models using gguf from the llama.cpp integration\n\n### Resources\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n### Stars\n\n### Watchers\n\n### Forks\n\n## Releases\n\n## Packages 0\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page. [...] ## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# jwjohns/nvidia-nemotron-h-training\n\n## Folders and files",
+      "tavily_score": 0.69697046,
+      "found_by_query": "Nemotron-H NVIDIA official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://arxiv.org/html/2406.11704v1",
+      "title": "Nemotron-4 340B Technical Report - arXiv",
+      "snippet": "|  |  |  |  |  |  |\n ---  ---  --- |\n| CodeSFT | +General SFT | +DPO | +RPO | +RPO | +RPO |\n| MT-Bench (GPT-4-Turbo) | 6.79 | 7.99 | 7.90 | 8.21 | 8.31 | 8.22 |\n| MMLU | 0-shot | 72.2 | 78.3 | 78.4 | 78.5 | 78.6 | 78.7 |\n| GSM8K | 0-shot | 77.6 | 87.9 | 88.5 | 91.1 | 91.8 | 92.3 |\n| HumanEval | 0-shot | 70.7 | 66.5 | 67.1 | 70.7 | 68.3 | 73.2 |\n| IFEval | Prompt-Strict-Acc | 46.4 | 61.4 | 61.7 | 78.2 | 79.9 | 79.9 |\n| Instruction-Strict-Acc | 53.8 | 71.9 | 72.7 | 84.5 | 86.1 | 86.1 |\n\nTable 6: Evaluation results of each intermediate model in the alignment process, where the last column corresponds to our Nemotron-4-340B-Instruct.\n\n#### 3.4.2 Human Evaluation [...] | MT-Bench (GPT-4-Turbo)444MT-Bench evaluated by GPT-4-Turbo, see details in (Wang et al., 2024). | 8.22 | 8.16 | 7.63 | 8.26 | 8.79 | 7.80 | 7.82 |\n| MMLU | 0-shot | 78.7 | 77.2 | — | — | — | — | — |\n| GSM8K | 0-shot | 92.3 | 89.5 | — | — | — | — | 92.3 |\n| HumanEval | 0-shot | 73.2 | 81.7666Score reported in Llama-3 blog. | 76.2555Scores reported on EvalPlus Leaderboard (Liu et al., 2023). | 86.0 | 85.4555Scores reported on EvalPlus Leaderboard (Liu et al., 2023). | 69.5555Scores reported on EvalPlus Leaderboard (Liu et al., 2023). | 73.0 | [...] Multi-turn conversation: MT-Bench (GPT-4-Turbo) (Wang et al., 2024). Note that this is a corrected version of original MT-Bench (Zheng et al., 2024a), the scores are on average 0.8 point lower than original MT-Bench scores. Specifically, we find that 13 out 30 reference answers in reasoning, math, coding categories are incorrect, substantially influencing accurate assessment. The corrected answers are included in .\n •\n\n  Popular aggregated benchmark: MMLU (0-shot) (Hendrycks et al., 2020).\n •\n\n  Math: GSM8K (0-shot) (Cobbe et al., 2021).\n •\n\n  Code: Pass@1 scores on HumanEval (0-shot) (Chen et al., 2021a) and MBPP (0-shot) (Austin et al., 2021).\n •\n\n  Instruction following: IFEval (Zhou et al., 2023).\n •\n\n  Topic following: TFEval (Sreedhar et al., 2024).",
+      "tavily_score": 0.683948,
+      "found_by_query": "Nemotron-H NVIDIA benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    }
+  ],
+  "curation_guardrails": [
+    "Tavily results are discovery leads, not evidence.",
+    "Use DERIVES_FROM only when a primary/official source explicitly states lineage.",
+    "Use paper/report evidence for architecture, training, and benchmark claims when available.",
+    "Use official HuggingFace/GitHub only for official fallback or config evidence.",
+    "Extract exact section plus verbatim quote or exact config snippet before editing seed.json."
+  ],
+  "next_steps": [
+    "Review rank 1-4 sources and reject unofficial HuggingFace/GitHub results.",
+    "Fetch/read approved sources directly.",
+    "Extract claims into KAIG JSON only with exact source evidence.",
+    "Run python scripts/validate.py, python scripts/validate_arxiv.py, and tests."
+  ]
+}

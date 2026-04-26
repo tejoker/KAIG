@@ -1,0 +1,232 @@
+{
+  "model": "Falcon-40B",
+  "org": "TII",
+  "generated_at": "2026-04-25T22:44:31Z",
+  "mode": "tavily_search",
+  "source_hierarchy": [
+    "primary_paper_or_technical_report",
+    "official_huggingface_model_card",
+    "official_huggingface_config",
+    "official_github_repository",
+    "discovery_only"
+  ],
+  "search_config": {
+    "search_depth": "advanced",
+    "max_results": 5,
+    "include_raw_content": false,
+    "include_domains": [
+      "arxiv.org",
+      "ar5iv.labs.arxiv.org",
+      "huggingface.co",
+      "github.com"
+    ]
+  },
+  "queries": [
+    "Falcon-40B TII architecture paper arxiv technical report",
+    "Falcon-40B TII model card HuggingFace config architecture",
+    "Falcon-40B TII official GitHub repository config",
+    "Falcon-40B TII benchmark MMLU HumanEval GSM8K table"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/tiiuae/falcon-40b",
+      "title": "tiiuae/falcon-40b · Hugging Face",
+      "snippet": "#### Training Hyperparameters\n\n| Hyperparameter | Value | Comment |\n --- \n| Precision | `bfloat16` |  |\n| Optimizer | AdamW |  |\n| Learning rate | 1.85e-4 | 4B tokens warm-up, cosine decay to 1.85e-5 |\n| Weight decay | 1e-1 |  |\n| Z-loss | 1e-4 |  |\n| Batch size | 1152 | 100B tokens ramp-up |\n\n`bfloat16`\n\n#### Speeds, Sizes, Times\n\nTraining started in December 2022 and took two months.\n\n## Evaluation\n\nPaper coming soon.\n\nSee the OpenLLM Leaderboard for early results.\n\n## Technical Specifications\n\n### Model Architecture and Objective\n\nFalcon-40B is a causal decoder-only model trained on a causal language modeling task (i.e., predict the next token).\n\nThe architecture is broadly adapted from the GPT-3 paper (Brown et al., 2020), with the following differences: [...] Hugging Face's logo\n\n# tiiuae / falcon-40b like 2.44k Follow Technology Innovation Institute 2k\n\n# 🚀 Falcon-40B\n\nFalcon-40B is a 40B parameters causal decoder-only model built by TII and trained on 1,000B tokens of RefinedWeb enhanced with curated corpora. It is made available under the Apache 2.0 license.\n\nPaper coming soon 😊.\n\n🤗 To get started with Falcon (inference, finetuning, quantization, etc.), we recommend reading this great blogpost fron HF!\n\n## Why use Falcon-40B?\n\n💸 Looking for a smaller, less expensive model? Falcon-7B is Falcon-40B's little brother! [...] For multiquery, we are using an internal variant which uses independent key and values per tensor parallel degree.\n\n| Hyperparameter | Value | Comment |\n --- \n| Layers | 60 |  |\n| `d_model` | 8192 |  |\n| `head_dim` | 64 | Reduced to optimise for FlashAttention |\n| Vocabulary | 65024 |  |\n| Sequence length | 2048 |  |\n\n`d_model`\n`head_dim`\n\n### Compute Infrastructure\n\n#### Hardware\n\nFalcon-40B was trained on AWS SageMaker, on 384 A100 40GB GPUs in P4d instances.\n\n#### Software\n\nFalcon-40B was trained a custom distributed training codebase, Gigatron. It uses a 3D parallelism approach combined with ZeRO and high-performance Triton kernels (FlashAttention, etc.)\n\n## Citation\n\nPaper coming soon 😊. In the meanwhile, you can use the following information to cite:",
+      "tavily_score": 0.77751994,
+      "found_by_query": "Falcon-40B TII architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/tiiuae/falcon-40b-instruct",
+      "title": "tiiuae/falcon-40b-instruct · Hugging Face",
+      "snippet": "## Training Details\n\n### Training Data\n\nFalcon-40B-Instruct was finetuned on a 150M tokens from Bai ze mixed with 5% of RefinedWeb data.\n\nThe data was tokenized with the Falcon-7B/40B tokenizer.\n\n## Evaluation\n\nPaper coming soon.\n\nSee the OpenLLM Leaderboard for early results.\n\n## Technical Specifications\n\nFor more information about pretraining, see Falcon-40B.\n\n### Model Architecture and Objective\n\nFalcon-40B is a causal decoder-only model trained on a causal language modeling task (i.e., predict the next token).\n\nThe architecture is broadly adapted from the GPT-3 paper (Brown et al., 2020), with the following differences:\n\nFor multiquery, we are using an internal variant which uses independent key and values per tensor parallel degree. [...] | Hyperparameter | Value | Comment |\n --- \n| Layers | 60 |  |\n| `d_model` | 8192 |  |\n| `head_dim` | 64 | Reduced to optimise for FlashAttention |\n| Vocabulary | 65024 |  |\n| Sequence length | 2048 |  |\n\n`d_model`\n`head_dim`\n\n### Compute Infrastructure\n\n#### Hardware\n\nFalcon-40B-Instruct was trained on AWS SageMaker, on 64 A100 40GB GPUs in P4d instances.\n\n#### Software\n\nFalcon-40B-Instruct was trained a custom distributed training codebase, Gigatron. It uses a 3D parallelism approach combined with ZeRO and high-performance Triton kernels (FlashAttention, etc.)\n\n## Citation\n\nPaper coming soon 😊. In the meanwhile, you can use the following information to cite: [...] Hugging Face's logo\n\n# tiiuae / falcon-40b-instruct like 1.18k Follow Technology Innovation Institute 1.98k\n\n# ✨ Falcon-40B-Instruct\n\nFalcon-40B-Instruct is a 40B parameters causal decoder-only model built by TII based on Falcon-40B and finetuned on a mixture of Baize. It is made available under the Apache 2.0 license.\n\nPaper coming soon 😊.\n\n🤗 To get started with Falcon (inference, finetuning, quantization, etc.), we recommend reading this great blogpost fron HF!\n\n## Why use Falcon-40B-Instruct?\n\n💬 This is an instruct model, which may not be ideal for further finetuning. If you are interested in building your own instruct/chat model, we recommend starting from Falcon-40B.\n\n💸 Looking for a smaller, less expensive model? Falcon-7B-Instruct is Falcon-40B-Instruct's little brother!",
+      "tavily_score": 0.70726365,
+      "found_by_query": "Falcon-40B TII architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/maddes8cht/tiiuae-falcon-40b-gguf",
+      "title": "maddes8cht/tiiuae-falcon-40b-gguf · Hugging Face",
+      "snippet": "#### Training Hyperparameters\n\n| Hyperparameter | Value | Comment |\n --- \n| Precision | `bfloat16` |  |\n| Optimizer | AdamW |  |\n| Learning rate | 1.85e-4 | 4B tokens warm-up, cosine decay to 1.85e-5 |\n| Weight decay | 1e-1 |  |\n| Z-loss | 1e-4 |  |\n| Batch size | 1152 | 100B tokens ramp-up |\n\n`bfloat16`\n\n#### Speeds, Sizes, Times\n\nTraining started in December 2022 and took two months.\n\n## Evaluation\n\nPaper coming soon.\n\nSee the OpenLLM Leaderboard for early results.\n\n## Technical Specifications\n\n### Model Architecture and Objective\n\nFalcon-40B is a causal decoder-only model trained on a causal language modeling task (i.e., predict the next token).\n\nThe architecture is broadly adapted from the GPT-3 paper (Brown et al., 2020), with the following differences: [...] # Original Model Card:\n\n# 🚀 Falcon-40B\n\nFalcon-40B is a 40B parameters causal decoder-only model built by TII and trained on 1,000B tokens of RefinedWeb enhanced with curated corpora. It is made available under the Apache 2.0 license.\n\nPaper coming soon 😊.\n\n🤗 To get started with Falcon (inference, finetuning, quantization, etc.), we recommend reading this great blogpost fron HF!\n\n## Why use Falcon-40B?\n\n💸 Looking for a smaller, less expensive model? Falcon-7B is Falcon-40B's little brother! [...] 💥 Falcon LLMs require PyTorch 2.0 for use with `transformers`!\n\n`transformers`\n\nFor fast inference with Falcon, check-out Text Generation Inference! Read more in this blogpost.\n\nYou will need at least 85-100GB of memory to swiftly run inference with Falcon-40B.\n\n# Model Card for Falcon-40B\n\n## Model Details\n\n### Model Description\n\n### Model Source\n\n## Uses\n\n### Direct Use\n\nResearch on large language models; as a foundation for further specialization and finetuning for specific usecases (e.g., summarization, text generation, chatbot, etc.)\n\n### Out-of-Scope Use\n\nProduction use without adequate assessment of risks and mitigation; any use cases which may be considered irresponsible or harmful.\n\n## Bias, Risks, and Limitations",
+      "tavily_score": 0.8449346,
+      "found_by_query": "Falcon-40B TII model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://github.com/Decentralised-AI/falcon-40b",
+      "title": "Decentralised-AI/falcon-40b - GitHub",
+      "snippet": "Falcon-40B is a 40B parameters causal decoder-only model built by TII and trained on 1,000B tokens of RefinedWeb enhanced with curated corpora.",
+      "tavily_score": 0.80771893,
+      "found_by_query": "Falcon-40B TII official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://huggingface.co/blog/falcon",
+      "title": "The Falcon has landed in the Hugging Face ecosystem",
+      "snippet": "tgi-hfe-screenshot.png\n\nText Generation Inference is now integrated inside Hugging Face's Inference Endpoints. To deploy a Falcon model, go to\nthe model page and click on the\nDeploy -> Inference Endpoints widget.\n\nFor 7B models, we advise you to select \"GPU [medium] - 1x Nvidia A10G\".\n\nFor 40B models, you will need to deploy on \"GPU [xlarge] - 1x Nvidia A100\" and activate quantization:\nAdvanced configuration -> Serving Container -> Int-8 Quantization. Note: You might need to request a quota upgrade via email to api-enterprise@huggingface.co\n\n## Evaluation [...] Falcon is a new family of state-of-the-art language models created by the Technology Innovation Institute in Abu Dhabi, and released under the Apache 2.0 license. Notably, Falcon-40B is the first “truly open” model with capabilities rivaling many current closed-source models. This is fantastic news for practitioners, enthusiasts, and industry, as it opens the door for many exciting use cases.\n\nNote: Few months after this release, the Falcon team released a larger model of 180 billion parameters.\n\nIn this blog, we will be taking a deep dive into the Falcon models: first discussing what makes them unique and then showcasing how easy it is to build on top of them (inference, quantization, finetuning, and more) with tools from the Hugging Face ecosystem.\n\n## Table of Contents [...] `torch.float16`\n`torch.bfloat16`\n\nIf you have multiple cards and `accelerate` installed, you can take advantage of `device_map=\"auto\"` to automatically distribute the model layers across various cards. It can even offload some layers to the CPU if necessary, but this will impact inference speed.\n\n`accelerate`\n`device_map=\"auto\"`\n\nThere's also the possibility to use 4-bit loading using the latest version of `bitsandbytes`, `transformers` and `accelerate`. In this case, the 40B model takes ~27 GB of RAM to run. Unfortunately, this is slightly more than the memory available in cards such as 3090 or 4090, but it's enough to run on 30 or 40 GB cards.\n\n`bitsandbytes`\n`transformers`\n`accelerate`\n\n### Text Generation Inference",
+      "tavily_score": 0.77913743,
+      "found_by_query": "Falcon-40B TII model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2404.01322",
+      "title": "[PDF] arXiv:2404.01322v1 [cs.CL] 28 Mar 2024",
+      "snippet": "4.8 Falcon-7B, 40B In May 2023, Abu Dhabi’s Technology Innovation Institute (TII) announced Falcon, a series of open sourced LLMs comprised of Falcon-7B, Falcon-40B, Falcon-7B-Instruct and Falcon-40B-Instruct. All models were released under the Apache 2.0 license. Falcon-7B-Instruct and Falcon-40B-Instruct are spe-cialised versions of Falcon-7B and Falcon-40B models, which have been fine-tuned on instruction and conversational data so that they can be leveraged for chatbot style tasks. Falcon enables the use of their LLMs for unrestricted com-mercial purposes without any usage costs or royalties, facilitating widespread adoption. This means the LLMs can be fine-tuned with various datasets for different application purposes. [...] It is reported that a minimum of 320GB of memory is required for optimal operation of Falcon-180B, whereas Falcon-40B requires 40GB of memory, and Falcon-7B requires 15GB making it accessible to the open source community for inference and fine-tuning on modest hardware. The imposed significant burden of Falcon-180B on resources contradicts one of the major advantages of open-source models, having the ability to run open-sourced models on consumer level hardware which allows for accessibility [60, 62]. [...] The architecture of the Falcon models is transformer-based, incorporating the use of the MQA mechanism for efficient handling of large-scale tasks, allow-ing for enhanced scalability of inference by reducing memory consumption and enabling faster processing. Similar to LLaMA, Falcon utilises RoPE to maintain positional understanding and minimise computational resources. Another no-table feature in Falcon models is Flash Attention, an algorithm that optimises for speed and memory-efficiency in transformers which is achieved through tiling and re-computation to minimise the number of memory read/writes between levels of GPU high bandwidth memory (HBM) and GPU. This results in faster training of transformers and enables longer context, leading to higher quality models and improved",
+      "tavily_score": 0.751375,
+      "found_by_query": "Falcon-40B TII architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm/blob/main/vllm/transformers_utils/configs/__init__.py",
+      "title": "vllm/vllm/transformers_utils/configs/__init__.py at main · vllm-project/vllm · GitHub",
+      "snippet": "\"IsaacConfig\": \"vllm.transformers\\_utils.configs.isaac\",\n\n# RWConfig is for the original tiiuae/falcon-40b(-instruct) and\n\n# tiiuae/falcon-7b(-instruct) models. Newer Falcon models will use the\n\n# `FalconConfig` class from the official HuggingFace transformers library.\n\n\"RWConfig\": \"vllm.transformers\\_utils.configs.falcon\",\n\n\"JAISConfig\": \"vllm.transformers\\_utils.configs.jais\",\n\n\"Lfm2MoeConfig\": \"vllm.transformers\\_utils.configs.lfm2\\_moe\",\n\n\"MedusaConfig\": \"vllm.transformers\\_utils.configs.medusa\",\n\n\"MiDashengLMConfig\": \"vllm.transformers\\_utils.configs.midashenglm\",\n\n\"MLPSpeculatorConfig\": \"vllm.transformers\\_utils.configs.mlp\\_speculator\",\n\n\"MoonViTConfig\": \"vllm.transformers\\_utils.configs.moonvit\",\n\n\"KimiLinearConfig\": \"vllm.transformers\\_utils.configs.kimi\\_linear\", [...] \"EAGLEConfig\": \"vllm.transformers\\_utils.configs.eagle\",\n\n\"FireRedLIDConfig\": \"vllm.transformers\\_utils.configs.fireredlid\",\n\n\"FlexOlmoConfig\": \"vllm.transformers\\_utils.configs.flex\\_olmo\",\n\n\"FunAudioChatConfig\": \"vllm.transformers\\_utils.configs.funaudiochat\",\n\n\"FunAudioChatAudioEncoderConfig\": \"vllm.transformers\\_utils.configs.funaudiochat\",\n\n\"Granite4VisionConfig\": \"vllm.transformers\\_utils.configs.granite4\\_vision\",\n\n\"HunYuanVLConfig\": \"vllm.transformers\\_utils.configs.hunyuan\\_vl\",\n\n\"HunYuanVLTextConfig\": \"vllm.transformers\\_utils.configs.hunyuan\\_vl\",\n\n\"HunYuanVLVisionConfig\": \"vllm.transformers\\_utils.configs.hunyuan\\_vl\",\n\n\"HYV3Config\": \"vllm.transformers\\_utils.configs.hy\\_v3\",\n\n\"HyperCLOVAXConfig\": \"vllm.transformers\\_utils.configs.hyperclovax\", [...] \"AXK1Config\",\n\n\"BagelConfig\",\n\n\"CheersConfig\",\n\n\"ChatGLMConfig\",\n\n\"ColModernVBertConfig\",\n\n\"ColPaliConfig\",\n\n\"ColQwen3Config\",\n\n\"OpsColQwen3Config\",\n\n\"Qwen3VLNemotronEmbedConfig\",\n\n\"DeepseekVLV2Config\",\n\n\"DeepseekV3Config\",\n\n\"DotsOCRConfig\",\n\n\"EAGLEConfig\",\n\n\"FlexOlmoConfig\",\n\n\"FireRedLIDConfig\",\n\n\"FunAudioChatConfig\",\n\n\"FunAudioChatAudioEncoderConfig\",\n\n\"Granite4VisionConfig\",\n\n\"HunYuanVLConfig\",\n\n\"HunYuanVLTextConfig\",\n\n\"HunYuanVLVisionConfig\",\n\n\"HYV3Config\",\n\n\"HyperCLOVAXConfig\",\n\n\"IsaacConfig\",\n\n\"RWConfig\",\n\n\"JAISConfig\",\n\n\"Lfm2MoeConfig\",\n\n\"MedusaConfig\",\n\n\"MiDashengLMConfig\",\n\n\"MLPSpeculatorConfig\",\n\n\"MoonViTConfig\",\n\n\"KimiLinearConfig\",\n\n\"KimiVLConfig\",\n\n\"KimiK25Config\",\n\n\"NemotronConfig\",\n\n\"NemotronHConfig\",\n\n\"OlmoHybridConfig\",\n\n\"OvisConfig\",\n\n\"PixelShuffleSiglip2VisionConfig\",",
+      "tavily_score": 0.7154444,
+      "found_by_query": "Falcon-40B TII official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://github.com/camenduru/falcon-40b-instruct-lambda",
+      "title": "GitHub - camenduru/falcon-40b-instruct-lambda · GitHub",
+      "snippet": "## History\n\n## Repository files navigation\n\n|  |  |\n --- |\n| sdk | gradio |\n| sdk\\_version | 3.32.0 |\n| app\\_file | app.py |\n\n## 🚦 WIP 🚦\n\n## Links\n\n🐣 Please follow me for new updates    \n🔥 Please join our discord server    \n🥳 Please join my patreon community \n\n### Main Repo\n\n### Models\n\nH100 (80 GB)   \n (Thanks to tiiuae ❤)\n\n### License:\n\n## About\n\n### Resources\n\n### License\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n### Stars\n\n### Watchers\n\n### Forks\n\n## Releases\n\n## Packages 0\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page. [...] ## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# camenduru/falcon-40b-instruct-lambda\n\n## Folders and files\n\n| Name | | Name | Last commit message | Last commit date |\n ---  --- \n| Latest commit   History23 Commits   23 Commits | | |\n| LICENSE | | LICENSE |  |  |\n| README.md | | README.md |  |  |\n| app.py | | app.py |  |  |\n| run.ipynb | | run.ipynb |  |  |\n| run.py | | run.py |  |  |\n| View all files | | |\n\n## Latest commit\n\n## History\n\n## Repository files navigation [...] There was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n## Contributors\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n## Languages\n\n## Footer\n\n### Footer navigation",
+      "tavily_score": 0.7045877,
+      "found_by_query": "Falcon-40B TII official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://huggingface.co/maddes8cht/tiiuae-falcon-40b-instruct-gguf",
+      "title": "maddes8cht/tiiuae-falcon-40b-instruct-gguf · Hugging Face",
+      "snippet": "## Training Details\n\n### Training Data\n\nFalcon-40B-Instruct was finetuned on a 150M tokens from Bai ze mixed with 5% of RefinedWeb data.\n\nThe data was tokenized with the Falcon-7B/40B tokenizer.\n\n## Evaluation\n\nPaper coming soon.\n\nSee the OpenLLM Leaderboard for early results.\n\n## Technical Specifications\n\nFor more information about pretraining, see Falcon-40B.\n\n### Model Architecture and Objective\n\nFalcon-40B is a causal decoder-only model trained on a causal language modeling task (i.e., predict the next token).\n\nThe architecture is broadly adapted from the GPT-3 paper (Brown et al., 2020), with the following differences:\n\nFor multiquery, we are using an internal variant which uses independent key and values per tensor parallel degree. [...] | Hyperparameter | Value | Comment |\n --- \n| Layers | 60 |  |\n| `d_model` | 8192 |  |\n| `head_dim` | 64 | Reduced to optimise for FlashAttention |\n| Vocabulary | 65024 |  |\n| Sequence length | 2048 |  |\n\n`d_model`\n`head_dim`\n\n### Compute Infrastructure\n\n#### Hardware\n\nFalcon-40B-Instruct was trained on AWS SageMaker, on 64 A100 40GB GPUs in P4d instances.\n\n#### Software\n\nFalcon-40B-Instruct was trained a custom distributed training codebase, Gigatron. It uses a 3D parallelism approach combined with ZeRO and high-performance Triton kernels (FlashAttention, etc.)\n\n## Citation\n\nPaper coming soon 😊. In the meanwhile, you can use the following information to cite: [...] `@article{falcon40b,\ntitle={{Falcon-40B}: an open large language model with state-of-the-art performance},\nauthor={Almazrouei, Ebtesam and Alobeidli, Hamza and Alshamsi, Abdulaziz and Cappelli, Alessandro and Cojocaru, Ruxandra and Debbah, Merouane and Goffinet, Etienne and Heslow, Daniel and Launay, Julien and Malartic, Quentin and Noune, Badreddine and Pannier, Baptiste and Penedo, Guilherme},\nyear={2023}\n}`\n\nTo learn more about the pretraining dataset, see the 📓 RefinedWeb paper.",
+      "tavily_score": 0.7001783,
+      "found_by_query": "Falcon-40B TII architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://huggingface.co/TheBloke/falcon-40b-instruct-GGML",
+      "title": "TheBloke/falcon-40b-instruct-GGML · Hugging Face",
+      "snippet": "## Training Details\n\n### Training Data\n\nFalcon-40B-Instruct was finetuned on a 150M tokens from Bai ze mixed with 5% of RefinedWeb data.\n\nThe data was tokenized with the Falcon-7B/40B tokenizer.\n\n## Evaluation\n\nPaper coming soon.\n\nSee the OpenLLM Leaderboard for early results.\n\n## Technical Specifications\n\nFor more information about pretraining, see Falcon-40B.\n\n### Model Architecture and Objective\n\nFalcon-40B is a causal decoder-only model trained on a causal language modeling task (i.e., predict the next token).\n\nThe architecture is broadly adapted from the GPT-3 paper (Brown et al., 2020), with the following differences:\n\nFor multiquery, we are using an internal variant which uses independent key and values per tensor parallel degree.",
+      "tavily_score": 0.629889,
+      "found_by_query": "Falcon-40B TII architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2404.09937",
+      "title": "[PDF] arXiv:2404.09937v2 [cs.CL] 19 Aug 2024",
+      "snippet": "0.7 0.8 Deepseek-llm-67b Deepseek-llm-7b Deepseek-math-7b Falcon-40b Falcon-7b Llama-1-13b Llama-1-30b Llama-1-65b Llama-1-7b Llama-2-13b Llama-2-70b Llama-2-7b Mistral-7b Mixtral-8x7b Qwen-14b Qwen-72b Qwen-7b Yi-34b Yi-6b Jamba-52b Mathematical Reasoning : -0.953 e: 0.031 Outlier 0.40 0.45 0.50 0.55 0.0 0.5 GSM8K : -0.922 e: 0.068 0.40 0.45 0.50 0.55 0.0 0.5 MATH : -0.899 e: 0.033 0.40 0.45 0.50 0.55 0.0 0.5 SAT-Math : -0.933 e: 0.044 Bits per character Average Accuracy Figure 4: Left: Correlation between average benchmark scores and BPC in the mathematical reasoning area. Right: The correlation on GSM8K, MATH, and SAT-Math. Results on MMLU-Math is in Figure 9(c). BPC is computed on a collection of ArXiv papers with “math” tag. Outliers denote the models are likely overfitting the [...] 19 Published as a conference paper at COLM 2024 Model GSM8K MATH SAT-Math MMLU-Math Average BPC on ArXiv-Math (↓) 6-7B Parameter Model Deepseek-llm-7b 17.2 4.5 31.8 37.8 22.8 0.500 Deepseek-math-7b 59.2 28.0 60.0 50.5 49.4 0.420 Falcon-7b 3.9 1.0 29.5 34.7 17.3 0.541 Llama-1-7b 10.7 3.0 26.4 36.1 19.0 0.510 Llama-2-7b 13.7 3.5 28.6 39.5 21.3 0.500 Llemma-7b 31.7 14.9 52.7 39.6 34.7 0.431 Mistral-7b 33.4 11.8 48.6 46.1 35.0 0.443 Qwen-7b 42.8 13.4 43.6 41.3 35.3 0.483 Yi-6b 31.1 6.5 33.6 40.8 28.0 0.483 13-15B Paramter Model Llama-1-13b 13.6 4.1 28.6 39.0 21.3 0.487 Llama-2-13b 21.9 5.3 31.4 42.8 25.3 0.475 Qwen-14b 55.7 26.1 57.3 47.1 46.5 0.450 30-40B Parameter Model Falcon-40b 23.0 4.0 31.8 43.0 25.5 0.482 Llama-1-30b 32.1 6.6 36.4 44.9 30.0 0.456 Llemma-34b 46.2 20.3 54.5 48.0 42.3 [...] 3 Published as a conference paper at COLM 2024 Ability Source # Character Time Period Benchmark Knowledge and commonsense Common Crawl 131M 23/09-23/10 NQ (Kwiatkowski et al., 2019), TQA (Joshi et al., 2017), ARC-C (Clark et al., 2018), HellaSwag (Zellers et al., 2019), MMLU (Hendrycks et al., 2021a) Coding GitHub 98M 23/06-23/09 HumanEval (Chen et al., 2021), MBPP (Austin et al., 2021), DS-1000 (Lai et al., 2023) Mathematical reasoning ArXiv 101M 23/09-23/10 GSM8K (Cobbe et al., 2021), MATH (Hendrycks et al., 2021b), SAT-Math (Zhong et al., 2023), MMLU-Math Table 1: Overview of the compression corpora and benchmarks. “Time Period” refers to the start and end dates of the collected data – we use the latest data at the time of the experiments to mitigate data leakage. NQ, TQA, and ARC-C",
+      "tavily_score": 0.6152965,
+      "found_by_query": "Falcon-40B TII benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://gist.github.com/mahmoudajawad/97bd3365676f7f71b50f8adb325d71e4",
+      "title": "Run falcon-40b-instruct in conversational mode · GitHub",
+      "snippet": "|  |  |\n --- |\n|  | import torch |\n|  | import transformers |\n|  | from transformers import AutoTokenizer, AutoModelForCausalLM |\n|  |  |\n|  |  |\n|  | model = \"tiiuae/falcon-40b-instruct\" |\n|  |  |\n|  | tokenizer = AutoTokenizer.from\\_pretrained(model, padding\\_side=\"left\") |\n|  |  |\n|  | pipeline = transformers.pipeline( |\n|  | \"conversational\", |\n|  | model=model, |\n|  | tokenizer=tokenizer, |\n|  | torch\\_dtype=torch.bfloat16, |\n|  | trust\\_remote\\_code=True, |\n|  | device\\_map=\"auto\", |\n|  | ) |\n|  |  |\n|  | # Without setting newline as bad word, the model sometimes would answer a question, |\n|  | # then generate a question, and answer it as well, all withen the same response from |\n|  | # the model for one user question. While this is a workaround, as this means model | [...] |  | \"Is red one of the colours used for the buildings?\", |\n|  | ]: |\n|  | print(f\"[USER]: {msg}\") |\n|  | conversation.add\\_user\\_input(msg) |\n|  | conversation = pipeline( |\n|  | conversation, |\n|  | top\\_k=10, |\n|  | temperature=0.2, |\n|  | # Limit is bound to number of questions; Adding more questions require |\n|  | # increasing this value |\n|  | max\\_length=400, |\n|  | bad\\_words\\_ids=bad\\_list.input\\_ids, |\n|  | ) |\n|  | print(f\"[ AI ]: {conversation.generated\\_responses[-1]}\") | [...] |  | [ AI ]: The total number of flats in the new neighborhood is 1,920. (80 buildings \\ 24 flats per building) |\n|  | [USER]: What colours are the building? |\n|  | [ AI ]: The buildings are of the colours brown, orange, and off-white. |\n|  | [USER]: Is red one of the colours used for the buildings? |\n|  | [ AI ]: The article does not mention red as one of the colours used for the buildings. |",
+      "tavily_score": 0.61251885,
+      "found_by_query": "Falcon-40B TII official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2503.16167",
+      "title": "[PDF] arXiv:2503.16167v1 [cs.SE] 20 Mar 2025",
+      "snippet": "May 25, 2023 tiiuae/falcon-40b-instruct Table 7: List of benchmarked models. [...] 32.0B LG AI Dec 9, 2024 LGAI-EXAONE/EXAONE-3.5-32B-Instruct ≤72B CodeLlama-70b-Instruct-hf 69.0B Meta Mar 14, 2024 meta-llama/CodeLlama-70b-Instruct-hf Llama-3.1-70B-Instruct 70.6B Meta Jul 16, 2024 meta-llama/Llama-3.1-70B-Instruct Llama-3.3-70B-Instruct 70.6B Meta Nov 26, 2024 meta-llama/Llama-3.3-70B-Instruct Qwen2.5-72B-Instruct 72.7B Alibaba Sep 16, 2024 Qwen/Qwen2.5-72B-Instruct deepseek-llm-67b-chat 67.0B DeepSeek Nov 29, 2023 deepseek-ai/deepseek-llm-67b-chat DeepSeek-R1-Distill-Llama-70B 70.6B DeepSeek Jan 20, 2025 deepseek-ai/DeepSeek-R1-Distill-Llama-70B WizardLM-70B-V1.0 70.0B WizardLM Team Aug 9, 2023 WizardLMTeam/WizardLM-70B-V1.0 K2-Chat 65.3B LLM360 May 28, 2024 LLM360/K2-Chat falcon-40b-instruct 40.0B TII UAE May 25, 2023 tiiuae/falcon-40b-instruct Table 7: List of [...] 74.0 (+49.0) 8.0 9.0 14.0 10.0 13.0 17.0 31.0 16.0 11.0 14.3 Llama-3.1-70B-Instruct 94.3 (+69.3) 72.0 68.0 74.0 81.0 73.0 78.0 82.0 74.0 70.0 74.7 Llama-3.3-70B-Instruct 94.3 (+69.3) 65.0 68.0 76.0 80.0 76.0 78.0 82.0 73.0 72.0 74.4 Qwen2.5-72B-Instruct 91.7 (+66.7) 46.0 53.0 71.0 74.0 64.0 69.0 73.0 63.0 65.0 64.2 deepseek-llm-67b-chat 80.6 (+55.6) 36.0 28.0 47.0 44.0 49.0 38.0 60.0 45.0 35.0 42.4 DeepSeek-R1-Distill-Llama-70B 83.5 (+58.5) 45.0 44.0 62.0 51.0 53.0 57.0 71.0 55.0 57.0 55.0 WizardLM-70B-V1.0 75.2 (+50.2) 25.0 16.0 25.0 24.0 30.0 19.0 30.0 29.0 22.0 24.4 K2-Chat 81.6 (+56.6) 39.0 31.0 45.0 45.0 43.0 37.0 59.0 50.0 31.0 42.2 falcon-40b-instruct 37.4 (+12.4) 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 PPA: Proportion of Plurarity Agreement, Best Score Overall, Best Score within",
+      "tavily_score": 0.5372119,
+      "found_by_query": "Falcon-40B TII benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2306.09212v2",
+      "title": "CMMLU: Measuring massive multitask language understanding in Chinese",
+      "snippet": "Report issue for preceding element\n\nare GPT models developed by OpenAI and fine-tuned using reinforcement learning from human feedback (RLHF). As commercial products, specific details about the model size, training data, and training process remain undisclosed.\n\nReport issue for preceding element\n\n#### Falcon\n\nReport issue for preceding element\n\nis a decoder-only model created by TII and trained on 1,000B tokens of RefinedWeb (Penedo et al., 2023) data. Due to the high quality of its training data, Falcon-40B performs competitively with LLaMA-65B on various benchmarks.\n\nReport issue for preceding element\n\n#### LLaMA\n\nReport issue for preceding element [...] Model State STEM Humanities Social Science Other China-specific Overall\nGPT4 Chat 63.13 69.19 70.26 73.16 63.47 68.89\nChatGPT Chat 44.80 53.61 54.22 59.95 49.74 53.22\nLLaMA2-70BBase 40.23 53.41 50.10 52.91 45.16 48.87\nBLOOMZ-7B Chat 33.03 45.74 45.74 46.25 41.58 42.80\nFalcon-40B Base 31.11 41.30 40.87 40.61 36.05 38.50\nLLaMA2-13BChat 31.57 37.89 38.10 39.00 35.44 36.60\nLLaMA-65B Base 31.09 34.45 36.05 37.94 32.89 34.88\nBX LLaMA LLaMA{}_{\\text{LLaMA}}start_FLOATSUBSCRIPT LLaMA end_FLOATSUBSCRIPT-30B Chat 28.79 32.61 31.65 34.22 31.47 31.69\nLLaMA-30B Base 30.02 31.87 31.51 32.90 29.64 31.54\nBX LLaMA LLaMA{}_{\\text{LLaMA}}start_FLOATSUBSCRIPT LLaMA end_FLOATSUBSCRIPT-13B Chat 26.46 29.36 31.81 31.55 29.17 30.06\nBaichuan2-13BBase 47.59 65.57 65.24 65.47 62.10 60.88 [...] Model State STEM Humanities Social Science Other China-specific Average\nGPT4 Chat 65.23 72.11 72.06 74.79 66.12 70.95\nChatGPT Chat 47.81 55.68 56.50 62.66 50.69 55.51\nLLaMA2-70BBase 44.11 57.05 55.63 56.65 48.01 53.21\nFalcon-40B Base 33.33 43.46 44.28 44.75 39.46 41.45\nLLaMA-65B Base 34.47 40.24 41.55 42.88 37.00 39.80\nLLaMA2-13BBase 33.04 39.73 38.45 42.54 35.67 38.24\nBLOOMZ-7B Chat 30.56 39.10 38.59 40.32 37.15 37.04\nLLaMA-30B Base 29.69 33.68 34.08 37.40 30.68 33.63\nLLaMA2-7BBase 30.03 34.76 33.72 33.62 30.12 32.96\nZH LLaMA LLaMA{}_{\\text{LLaMA}}start_FLOATSUBSCRIPT LLaMA end_FLOATSUBSCRIPT-13B Chat 27.12 33.18 34.87 35.10 32.97 32.63\nBX LLaMA LLaMA{}_{\\text{LLaMA}}start_FLOATSUBSCRIPT LLaMA end_FLOATSUBSCRIPT-13B Chat 27.50 32.47 32.33 35.77 31.64 31.90",
+      "tavily_score": 0.45406118,
+      "found_by_query": "Falcon-40B TII benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2407.14885v1",
+      "title": "Falcon2-11B Technical Report - arXiv",
+      "snippet": "Model\nGT\nHS-0\nHS-10\nARC-E-0\nWG-5\nARC-C-0\nARC-C-25\nTQA-0\nMMLU-5\nGSM8K-5\n\nFalcon 7B\n1500\n76.3176.3176.3176.31\n78.178.178.178.1\n74.7474.7474.7474.74\n67.1767.1767.1767.17\n43.4343.4343.4343.43\n47.8647.8647.8647.86\n34.334.334.334.3\n35353535\n4.624.624.624.62\n\nFalcon 40B\n1000\n82,82\n85.28\n81.86\n76.476.476.476.4\n54.69\n61.86\n41.6541.6541.6541.65\n56.8956.8956.8956.89\n21.4621.4621.4621.46\n\nFalcon2-11B stage 1\n500\n75.5175.5175.5175.51\n77.7577.7577.7577.75\n75.4675.4675.4675.46\n69.6969.6969.6969.69\n44.0344.0344.0344.03\n48.3748.3748.3748.37\n36.1236.1236.1236.12\n35.8335.8335.8335.83\n–\n\n1000\n76.5176.5176.5176.51\n79.1979.1979.1979.19\n76.8176.8176.8176.81\n–\n45.3945.3945.3945.39\n52.6452.6452.6452.64\n40.7440.7440.7440.74\n45.5645.5645.5645.56\n– [...] #### Code generation\n\nWe report in Table 8 the evaluation of the Falcon family of models on Python code generation. Their capabilities are evaluated through pass@1 accuracy on the HumanEval (0-shot) benchmark (Chen et al.,, 2021). The temperature is set to 0.20.20.20.2 and the decoding strategy is nucleus sampling with top-p=0.95top-p0.95\\text{top-p}=0.95top-p = 0.95. The maximum output length is 512512512512 and 50 completions are produced for each prompt777Settings are used for code generation from .\n\n| Model | pass@1 |\n --- |\n| Falcon-7B | 10 |\n| Falcon-40B | 23.1 |\n| Falcon-180B | 35.3 |\n| Falcon2-11B stage 1 | 15 |\n| Falcon2-11B stage 2 | 18.1 |\n| Falcon2-11B stage 3 | 17.9 |\n| Falcon2-11B stage 4 | 29.6 |\n\n## 3 Multimodal Extension: Falcon2-11B VLM [...] |  | Italian (it) | 45.6 | 70.83 | 38.05 | 47.14 | 50.42 |\n|  | Dutch (nl) | 41.7 | 69.05 | 38.29 | 48.81 | 49.47 |\n|  | Romanian (ro) | 42.4 | 66.24 | 38.01 | 45.53 | 48.04 |\n| Falcon-40B | German (de) | 45.08 | 68.33 | 36.18 | 39.84 | 47.35 |\n|  | Spanish (es) | 48.46 | 73.94 | 37.2 | 38.96 | 49.64 |\n|  | French (fr) | 47.64 | 72.86 | 37.3 | 38.49 | 49.07 |\n|  | Italian (it) | 46.27 | 70.21 | 36.36 | 40.67 | 48.37 |\n|  | Dutch (nl) | 42.85 | 68.39 | 36.48 | 40.85 | 47.14 |\n|  | Romanian (ro) | 43.18 | 66 | 35.67 | 39.81 | 46.2 |",
+      "tavily_score": 0.45348024,
+      "found_by_query": "Falcon-40B TII benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/LAION-AI/Open-Assistant/issues/3234",
+      "title": "SFT of tiiuae/falcon-40b · Issue #3234 · LAION-AI/Open-Assistant · GitHub",
+      "snippet": "## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# SFT of tiiuae/falcon-40b #3234\n\ndraganjovanovich\njordiclive\n@andreaskoepf\n\n## Description\n\n@andreaskoepf\n\nA new LLM with semi-permissive license was released: tiiuae/falcon-40b. It dethroned LLaMA on the HuggingFaceH4/open\\_llm\\_leaderboard.\n\nTasks:\n\n## Metadata\n\n## Metadata\n\n### Assignees\n\n@draganjovanovich\n@jordiclive\n\n### Labels\n\n### Type\n\n### Projects\n\n### Milestone\n\n### Relationships\n\n### Development\n\n## Issue actions\n\n## Footer\n\n### Footer navigation",
+      "tavily_score": 0.41663104,
+      "found_by_query": "Falcon-40B TII official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2311.16867",
+      "title": "[PDF] The Falcon Series of Open Language Models - arXiv",
+      "snippet": "Web Curated web Curated Total Books Tech.\nCode Conv.\nEpochs GPT-3 60 % 22 % 18 % 16 % 2 % 0 % 0 % 2.4 300B The Pile 18 % 10 % 72 % 15 % 40 % 7 % 10 % 1.8 340B MT-NLG 38 % 29 % 33 % 16 % 9 % 2 % 6 % 2 270B Gopher 58 % 10 % 32 % 27 % 2 % 3 % 0 % ∼1 300B LaMDA 25 % 0 % 75 % 0 % 25 % 0 % 50 % 340B PaLM 27 % 1 % 72 % 13 % 4 % 5 % 50 % 780B Chinchilla 55 % 10 % 35 % 30 % 1 % 4 % 0 % 1.1 1400B LLaMA 82 % 0 % 18 % 5 % 7 % 4 % 2 % 1.7 1400B Falcon 84 % 0 % 16 % 6 % 2 % 3 % 5 % 1 3500B 8 102 103 104 105 106 Compute [PF-days] 103 104 Pretraining data [tokens] Clean data available in CommonCrawl Pre-Chinchilla trend Post-Chinchilla trend GPT-4 Falcon-180B Falcon-40B LLaMA 2 Chinchilla Gopher PaLM-2 PaLM GPT-3 LaMDA MT-NLG MPT GPT-NeoX-20B Pre-Chinchilla Post-Chinchilla 7B params.\n40B params. [...] Typical large language models will be deployed as a chatbot/virtual assistant. This is an extremely challenging use case to quantify: it requires appropriate style and chattiness, wide world knowledge, and often reasoning/code abilities. Such deployments should also ideally be harmless and honest on top of being helpful (Bai et al., 2022a), further complexifying evaluation and tradeoffs. Notably, classical NLP recipes translate poorly into better chatbots: we illustrate this in Fig. 12, where we evaluate variants of Falcon-40B on the popular SuperGLUE benchmark (Wang et al., 2019), and on a set of 250 prompts with completions rated by human annotators. The popular FLAN recipe (Longpre et al., 2023) results in the model with the best zero-shot performance on SuperGLUE; however, such a [...] 12 Table 8: Multiquery/group schemes significantly reduces the size of the K,V-cache for inference.\nAssuming TP=1 for Falcon-7B and TP=8 for Falcon-40/180B, sequence length 2,048.",
+      "tavily_score": 0.3408586,
+      "found_by_query": "Falcon-40B TII benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    }
+  ],
+  "curation_guardrails": [
+    "Tavily results are discovery leads, not evidence.",
+    "Use DERIVES_FROM only when a primary/official source explicitly states lineage.",
+    "Use paper/report evidence for architecture, training, and benchmark claims when available.",
+    "Use official HuggingFace/GitHub only for official fallback or config evidence.",
+    "Extract exact section plus verbatim quote or exact config snippet before editing seed.json."
+  ],
+  "next_steps": [
+    "Review rank 1-4 sources and reject unofficial HuggingFace/GitHub results.",
+    "Fetch/read approved sources directly.",
+    "Extract claims into KAIG JSON only with exact source evidence.",
+    "Run python scripts/validate.py, python scripts/validate_arxiv.py, and tests."
+  ]
+}

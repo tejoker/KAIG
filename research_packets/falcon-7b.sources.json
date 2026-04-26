@@ -1,0 +1,221 @@
+{
+  "model": "Falcon-7B",
+  "org": "TII",
+  "generated_at": "2026-04-25T22:44:34Z",
+  "mode": "tavily_search",
+  "source_hierarchy": [
+    "primary_paper_or_technical_report",
+    "official_huggingface_model_card",
+    "official_huggingface_config",
+    "official_github_repository",
+    "discovery_only"
+  ],
+  "search_config": {
+    "search_depth": "advanced",
+    "max_results": 5,
+    "include_raw_content": false,
+    "include_domains": [
+      "arxiv.org",
+      "ar5iv.labs.arxiv.org",
+      "huggingface.co",
+      "github.com"
+    ]
+  },
+  "queries": [
+    "Falcon-7B TII architecture paper arxiv technical report",
+    "Falcon-7B TII model card HuggingFace config architecture",
+    "Falcon-7B TII official GitHub repository config",
+    "Falcon-7B TII benchmark MMLU HumanEval GSM8K table"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/tiiuae/falcon-rw-7b",
+      "title": "tiiuae/falcon-rw-7b · Hugging Face",
+      "snippet": "`bfloat16`\n\n#### Speeds, Sizes, Times\n\nTraining happened in early January 2023 and took about five days.\n\n## Evaluation\n\nSee the 📓 paper on arXiv for in-depth evaluation results.\n\n## Technical Specifications\n\n### Model Architecture and Objective\n\nFalcon-RW-7B is a causal decoder-only model trained on a causal language modeling task (i.e., predict the next token).\n\nThe architecture is adapted from the GPT-3 paper (Brown et al., 2020), but uses ALiBi (Ofir et al., 2021) and FlashAttention (Dao et al., 2022).\n\n| Hyperparameter | Value | Comment |\n --- \n| Layers | 36 | Increased due to a config error when switching from a multi-query architecture |\n| `d_model` | 4096 |  |\n| `head_dim` | 64 | Reduced to optimise for FlashAttention |\n| Vocabulary | 65024 |  |\n| Sequence length | 2048 |  | [...] Hugging Face's logo\n\n# tiiuae / falcon-rw-7b like 18 Follow Technology Innovation Institute 1.99k\n\n# Falcon-RW-7B\n\nFalcon-RW-7B is a 7B parameters causal decoder-only model built by TII and trained on 350B tokens of RefinedWeb. It is made available under the Apache 2.0 license.\n\nSee the 📓 paper on arXiv for more details.\n\nRefinedWeb is a high-quality web dataset built by leveraging stringent filtering and large-scale deduplication. Falcon-RW-7B, trained on RefinedWeb only, matches or outperforms comparable models trained on curated data. [...] ⚠️ Falcon is now available as a core model in the `transformers` library! To use the in-library version, please install the latest version of `transformers` with `pip install git+ huggingface/transformers.git`, then simply remove the `trust_remote_code=True` argument from `from_pretrained()`.\n\n`transformers`\n`transformers`\n`pip install git+ huggingface/transformers.git`\n`trust_remote_code=True`\n`from_pretrained()`\n\n⚠️ This model is intended for use as a research artifact, to study the influence of training on web data alone. If you are interested in state-of-the-art models, we recommend using Falcon-7B/40B, both trained on >1,000 billion tokens.",
+      "tavily_score": 0.8080827,
+      "found_by_query": "Falcon-7B TII model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/tiiuae/falcon-7b-instruct",
+      "title": "tiiuae/falcon-7b-instruct · Hugging Face",
+      "snippet": "The architecture is broadly adapted from the GPT-3 paper (Brown et al., 2020), with the following differences:\n\n| Hyperparameter | Value | Comment |\n --- \n| Layers | 32 |  |\n| `d_model` | 4544 | Increased to compensate for multiquery |\n| `head_dim` | 64 | Reduced to optimise for FlashAttention |\n| Vocabulary | 65024 |  |\n| Sequence length | 2048 |  |\n\n`d_model`\n`head_dim`\n\n### Compute Infrastructure\n\n#### Hardware\n\nFalcon-7B-Instruct was trained on AWS SageMaker, on 32 A100 40GB GPUs in P4d instances.\n\n#### Software\n\nFalcon-7B-Instruct was trained a custom distributed training codebase, Gigatron. It uses a 3D parallelism approach combined with ZeRO and high-performance Triton kernels (FlashAttention, etc.)\n\n## Citation [...] ## Training Details\n\n### Training Data\n\nFalcon-7B-Instruct was finetuned on a 250M tokens mixture of instruct/chat datasets.\n\n| Data source | Fraction | Tokens | Description |\n ---  --- |\n| Bai ze | 65% | 164M | chat |\n| GPT4All | 25% | 62M | instruct |\n| GPTeacher | 5% | 11M | instruct |\n| RefinedWeb-English | 5% | 13M | massive web crawl |\n\nThe data was tokenized with the Falcon-7B/40B tokenizer.\n\n## Evaluation\n\nPaper coming soon.\n\nSee the OpenLLM Leaderboard for early results.\n\nNote that this model variant is not optimized for NLP benchmarks.\n\n## Technical Specifications\n\nFor more information about pretraining, see Falcon-7B.\n\n### Model Architecture and Objective\n\nFalcon-7B is a causal decoder-only model trained on a causal language modeling task (i.e., predict the next token). [...] Hugging Face's logo\n\n# tiiuae / falcon-7b-instruct like 1.03k Follow Technology Innovation Institute 2k\n\n# ✨ Falcon-7B-Instruct\n\nFalcon-7B-Instruct is a 7B parameters causal decoder-only model built by TII based on Falcon-7B and finetuned on a mixture of chat/instruct datasets. It is made available under the Apache 2.0 license.\n\nPaper coming soon 😊.\n\n🤗 To get started with Falcon (inference, finetuning, quantization, etc.), we recommend reading this great blogpost fron HF!\n\n## Why use Falcon-7B-Instruct?\n\n💬 This is an instruct model, which may not be ideal for further finetuning. If you are interested in building your own instruct/chat model, we recommend starting from Falcon-7B.\n\n🔥 Looking for an even more powerful model? Falcon-40B-Instruct is Falcon-7B-Instruct's big brother!",
+      "tavily_score": 0.61695945,
+      "found_by_query": "Falcon-7B TII architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/tiiuae/falcon-mamba-7b",
+      "title": "tiiuae/falcon-mamba-7b · Hugging Face",
+      "snippet": "## Compute Infrastructure\n\n### Hardware\n\nFalcon-Mamba-7B was trained on AWS SageMaker, using on average 256 H100 80GB GPUs in 32 p5 instances.\n\n### Software\n\nFalcon-Mamba-7B was trained on an internal distributed training codebase, Gigatron. It uses a 3D parallelism approach combined with ZeRO, high-performance Triton kernels.\n\n# Citation\n\nYou can use the following bibtex citation:\n\n`@misc{zuo2024falconmambacompetitiveattentionfree,\ntitle={Falcon Mamba: The First Competitive Attention-free 7B Language Model},\nauthor={Jingwei Zuo and Maksim Velikanov and Dhia Eddine Rhaiem and Ilyas Chahed and Younes Belkada and Guillaume Kunsch and Hakim Hacid},\nyear={2024},\neprint={2410.05355},\narchivePrefix={arXiv},\nprimaryClass={cs.CL},\nurl={\n}`\n\n# Open LLM Leaderboard Evaluation Results [...] `pip install \"causal-conv1d>=1.4.0\" mamba-ssm`\n\nRefer to our FalconMamba blogpost for more details about performance evaluation.\n\n# Technical Specifications\n\n## Model Architecture and Objective\n\nFalcon-Mamba-7B is a causal decoder-only model trained on a causal language modeling task (i.e., predict the next token).\n\nThe model is based on the Mamba architecture (Gu et al., 2023).\n\n| Hyperparameter | Value | Comment |\n --- \n| Layers | 64 | Number of layers |\n| `d_model` | 4096 | Hidden dimension |\n| `d_state` | 16 | The SSM state dimension |\n| Vocabulary | 65024 | Vocabulary Size |\n| Sequence length | 8192 | During the last training stages |\n\n`d_model`\n`d_state`\n\n## Compute Infrastructure\n\n### Hardware [...] Overall, the data sources included RefinedWeb-English, high quality technical data, code data and math data extracted from public sources.\nIn particular, we used samples coming from Fineweb-edu during our last training stage.\n\nThe data was tokenized with the Falcon-7B/11B tokenizer.\n\n## Training Procedure\n\nFalcon-Mamba-7B was trained on 256 H100 80GB GPUs for the majority of the training, using a 3D parallelism strategy (TP=1, PP=1, DP=256) combined with ZeRO.\n\n### Training Hyperparameters\n\n| Hyperparameter | Value | Comment |\n --- \n| Precision | `bfloat16` |  |\n| Optimizer | AdamW |  |\n| Max learning rate | 6.4e-4 | Following a WSD (warmup-stable-decay) learning rate schedule |\n| Weight decay | 1e-1 |  |\n| Batch size | 2048 |  |\n\n`bfloat16`",
+      "tavily_score": 0.60498303,
+      "found_by_query": "Falcon-7B TII architecture paper arxiv technical report",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/tiiuae/falcon-7b-instruct/blame/a00b46d9702c7abe4e5d25e01ea2fcca1fb8881a/README.md",
+      "title": "README.md · tiiuae/falcon-7b-instruct at a00b46d9702c7abe4e5d25e01ea2fcca1fb8881a",
+      "snippet": "about pretraining, see Falcon-7B.  ### Model Architecture and Objective  Falcon-7B is a causal decoder-only model trained on a causal language modeling task (i.e., predict the next token).  The architecture is broadly adapted from the GPT-3 paper (Brown et al., 2020), with the following differences:   Positionnal embeddings: rotary (Su et al., 2021);  Attention: multiquery (Shazeer et al., 2019) and FlashAttention (Dao et al., 2022);  Decoder-block: parallel attention/MLP with a single layer norm.  | Hyperparameter | Value | Comment                            | ----------- | Layers             | 32        |                                        | | `d_model`          | 4544      | Increased to compensate for multiquery                                       | | `head_dim`         | 64 [...] Hugging Face's logo\n\n# tiiuae / falcon-7b-instruct like 1.03k Follow Technology Innovation Institute 2k [...] of a Chief Llama Officer?\"     example_title: \"Trendy Jobs\" license: apache-2.0 ---  # ✨ Falcon-7B-Instruct  Falcon-7B-Instruct is a 7B parameters causal decoder-only model built by TII based on Falcon-7B and finetuned on a mixture of chat/instruct datasets. It is made available under the Apache 2.0 license.  Paper coming soon 😊.  🤗 To get started with Falcon (inference, finetuning, quantization, etc.), we recommend reading this great blogpost fron HF!  ## Why use Falcon-7B-Instruct?   You are looking for a ready-to-use chat/instruct model based on Falcon-7B.  Falcon-7B is a strong base model, outperforming comparable open-source models (e.g., MPT-7B, StableLM, RedPajama etc.), thanks to being trained on 1,500B tokens of RefinedWeb enhanced with curated corpora. See the OpenLLM",
+      "tavily_score": 0.6018984,
+      "found_by_query": "Falcon-7B TII official GitHub repository config",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct",
+      "title": "tiiuae/Falcon-H1-7B-Instruct - Hugging Face",
+      "snippet": "| AIME-25 | 13.96 | 19.17 | 9.58 | 18.75 | 0.42 | 6.25 | 5.42 |\n| Science |  |  |  |  |  |  |  |\n| GPQA | 36.33 | 25.84 | 31.79 | 33.98 | 32.72 | 31.21 | 33.39 |\n| GPQA\\_Diamond | 56.9 | 43.1 | 33.0 | 37.71 | 31.31 | 37.21 | 34.68 |\n| MMLU-Pro | 51.75 | 34.64 | 43.23 | 39.88 | 36.42 | 40.73 | 44.05 |\n| MMLU-stem | 77.61 | 66.89 | 69.36 | 66.54 | 59.31 | 67.43 | 70.57 |\n| Code |  |  |  |  |  |  |  |\n| HumanEval | 86.59 | 84.75 | 82.32 | 84.76 | 68.29 | 71.95 | 82.32 |\n| HumanEval+ | 81.1 | 79.27 | 73.78 | 75.61 | 61.59 | 65.85 | 75.0 |\n| MBPP | 80.69 | 71.96 | 79.63 | 85.71 | 68.25 | 77.25 | 73.28 |\n| MBPP+ | 68.78 | 62.7 | 68.25 | 72.22 | 55.03 | 65.87 | 64.02 |\n| LiveCodeBench | 35.03 | 45.6 | 32.68 | 30.92 | 15.85 | 12.72 | 19.77 | [...] | Tasks | Falcon-H1-7B | Qwen3-8B | Qwen2.5-7B | Gemma3-12B | Llama3.1-8B | Falcon3-7B | Falcon3-10B |\n ---  ---  ---  --- |\n| General |  |  |  |  |  |  |  |\n| BBH | 62.28 | 47.47 | 53.76 | 63.36 | 48.58 | 52.12 | 58.09 |\n| ARC-C | 59.98 | 42.06 | 41.38 | 51.96 | 52.39 | 54.35 | 54.44 |\n| TruthfulQA | 59.91 | 53.19 | 62.41 | 61.02 | 52.99 | 55.58 | 55.05 |\n| HellaSwag | 75.92 | 60.56 | 63.4 | 55.63 | 71.28 | 71.81 | 75.57 |\n| MMLU | 76.83 | 71.56 | 73.64 | 72.5 | 68.67 | 70.81 | 74.01 |\n| Math |  |  |  |  |  |  |  |\n| GSM8k | 81.65 | 78.92 | 71.95 | 87.49 | 82.49 | 81.05 | 85.06 |\n| MATH-500 | 73.4 | 83.8 | 75.8 | 86.2 | 45.8 | 69.0 | 68.6 |\n| AMC-23 | 56.72 | 70.78 | 53.91 | 66.88 | 22.81 | 40.0 | 45.78 |\n| AIME-24 | 16.04 | 28.33 | 12.29 | 22.5 | 5.42 | 8.75 | 9.79 | [...] | CRUXEval | 66.51 | 72.7 | 56.9 | 67.67 | 21.57 | 55.0 | 59.57 |\n| Instruction Following |  |  |  |  |  |  |  |\n| IFEval | 85.35 | 83.43 | 75.25 | 81.51 | 77.04 | 76.59 | 78.84 |\n| Alpaca-Eval | 40.23 | 46.13 | 29.48 | 43.55 | 25.48 | 27.56 | 24.31 |\n| MTBench | 8.85 | 8.74 | 8.45 | 8.69 | 8.29 | 8.73 | 8.46 |\n| LiveBench | 45.74 | 56.19 | 37.13 | 49.23 | 31.73 | 32.35 | 34.3 |",
+      "tavily_score": 0.7587435,
+      "found_by_query": "Falcon-7B TII benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://huggingface.co/tiiuae/falcon-mamba-7b-instruct",
+      "title": "tiiuae/falcon-mamba-7b-instruct · Hugging Face",
+      "snippet": "`pip install \"causal-conv1d>=1.4.0\" mamba-ssm`\n\nRefer to our FalconMamba blogpost for more details about performance evaluation.\n\n# Technical Specifications\n\n## Model Architecture and Objective\n\nFalcon-Mamba-7B is a causal decoder-only model trained on a causal language modeling task (i.e., predict the next token).\n\nThe model is based on the Mamba architecture (Gu et al., 2023).\n\n| Hyperparameter | Value | Comment |\n --- \n| Layers | 64 | Number of layers |\n| `d_model` | 4096 | Hidden dimension |\n| `d_state` | 16 | The SSM state dimension |\n| Vocabulary | 65024 | Vocabulary Size |\n| Sequence length | 8192 | During the last training stages |\n\n`d_model`\n`d_state`\n\n## Compute Infrastructure\n\n### Hardware [...] | `model name` | `IFEval` | `BBH` | `MATH LvL5` | `GPQA` | `MUSR` | `MMLU-PRO` | `Average` |\n ---  ---  ---  --- |\n| Pure SSM models |  |  |  |  |  |  |  |\n| `FalconMamba-7B` | 33.36 | 19.88 | 3.63 | 8.05 | 10.86 | 14.47 | 15.04 |\n| `TRI-ML/mamba-7b-rw`\\ | 22.46 | 6.71 | 0.45 | 1.12 | 5.51 | 1.69 | 6.25 |\n| Hybrid SSM-attention models |  |  |  |  |  |  |  |\n| `recurrentgemma-9b` | 30.76 | 14.80 | 4.83 | 4.70 | 6.60 | 17.88 | 13.20 |\n| `Zyphra/Zamba-7B-v1`\\ | 24.06 | 21.12 | 3.32 | 3.03 | 7.74 | 16.02 | 12.55 |\n| Transformer models |  |  |  |  |  |  |  |\n| `Falcon2-11B` | 32.61 | 21.94 | 2.34 | 2.80 | 7.53 | 15.44 | 13.78 |\n| `Meta-Llama-3-8B` | 14.55 | 24.50 | 3.25 | 7.38 | 6.24 | 24.55 | 13.41 |\n| `Meta-Llama-3.1-8B` | 12.70 | 25.29 | 4.61 | 6.15 | 8.98 | 24.95 | 13.78 | [...] | `model name` | `ARC` | `HellaSwag` | `MMLU` | `Winogrande` | `TruthfulQA` | `GSM8K` | `Average` |\n ---  ---  ---  --- |\n| Pure SSM models |  |  |  |  |  |  |  |\n| `FalconMamba-7B`\\ | 62.03 | 80.82 | 62.11 | 73.64 | 53.42 | 52.54 | 64.09 |\n| `TRI-ML/mamba-7b-rw`\\ | 51.25 | 80.85 | 33.41 | 71.11 | 32.08 | 4.70 | 45.52 |\n| Hybrid SSM-attention models |  |  |  |  |  |  |  |\n| `recurrentgemma-9b`\\\\ | 52.00 | 80.40 | 60.50 | 73.60 | 38.60 | 42.60 | 57.95 |\n| `Zyphra/Zamba-7B-v1`\\ | 56.14 | 82.23 | 58.11 | 79.87 | 52.88 | 30.78 | 60.00 |\n| Transformer models |  |  |  |  |  |  |  |\n| `Falcon2-11B` | 59.73 | 82.91 | 58.37 | 78.30 | 52.56 | 53.83 | 64.28 |\n| `Meta-Llama-3-8B` | 60.24 | 82.23 | 66.70 | 78.45 | 42.93 | 45.19 | 62.62 |",
+      "tavily_score": 0.7373288,
+      "found_by_query": "Falcon-7B TII model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://huggingface.co/tiiuae/Falcon-H1-7B-Base",
+      "title": "tiiuae/Falcon-H1-7B-Base · Hugging Face",
+      "snippet": "| MMLU-Pro | 48.38 | 48.25 | 43.55 | 42.72 | 32.71 | 39.23 | 42.45 |\n| MMLU-stem | 77.2 | 78.53 | 71.04 | 68.51 | 55.72 | 67.71 | 70.85 |\n| Code |  |  |  |  |  |  |  |\n| HumanEval | 67.68 | 87.8 | 57.32 | 45.12 | 39.02 | 50.0 | 51.83 |\n| HumanEval+ | 63.41 | 82.32 | 48.78 | 36.59 | 31.71 | 43.29 | 44.51 |\n| MBPP | 78.57 | 75.13 | 76.72 | 73.02 | 61.38 | 67.99 | 73.54 |\n| MBPP+ | 67.2 | 64.02 | 63.49 | 59.79 | 51.32 | 57.14 | 61.38 |",
+      "tavily_score": 0.73299384,
+      "found_by_query": "Falcon-7B TII model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://arxiv.org/html/2410.05355v1",
+      "title": "Falcon Mamba: The First Competitive Attention-free 7B Language Model",
+      "snippet": "In this technical report, we present Falcon Mamba 7B, a new base large language model based on the novel Mamba architecture. Falcon Mamba 7B is trained on 5.8 trillion tokens with carefully selected data mixtures. As a pure Mamba-based model, Falcon Mamba 7B surpasses leading open-weight models based on Transformers, such as Mistral 7B, Llama3.1 8B, and Falcon2 11B. It is on par with Gemma 7B and outperforms models with different architecture designs, such as RecurrentGemma 9B, and RWKV-v6 Finch 7B/14B. Currently, Falcon Mamba 7B is the best-performing Mamba model in the literature at this scale, surpassing both existing Mamba and hybrid Mamba-Transformer models, according to Open LLM Leaderboard (Fourrier et al., 2024). [...] In this technical report, we provide a detailed overview of the model architecture, training recipes and pretraining data preparations for Falcon Mamba 7B. This will be followed by detailed comparisons with LLMs with different architecture designs on popular benchmarks. Finally, we show the broader implications of Falcon Mamba 7B, its limitations and advantages, and conclusions.\n\n## 2 Model Architecture\n\nThe Falcon Mamba 7B model architecture is based on Mamba (Gu & Dao, 2023). The core parameters of the architectures are summarized in Table 1.\n\nParams\nn\\_layers\nd\\_model\nexp. factor E\nvocab\\_size\ntied\\_embedding\nd\\_conv\nΔΔ\\Deltaroman\\_Δ proj. size\nstate dim. (N)\n\n7.27B\n64\n4096\n2\n65024\nFalse\n4\n16\n16 [...] Globally, Falcon-Mamba-7B outperforms models of similar scale, regardless of architecture, including Transformer models (Llama3/3.1-8B (Dubey et al., 2024), Mistral-7B (Jiang et al., 2023)), RWKV-v6-Finch-7B (Peng et al., 2024), and hybrid models like Zamba-7B, as well as Mamba-7B-RW (Mercat et al., 2024). Furthermore, it either outperforms or is comparable to larger models, such as Falcon2-11B (Malartic et al., 2024), RWKV-v6-Finch-14B (Peng et al., 2024), Gemma-7B (8.54B) (Team et al., 2024), RecurrentGemma-9B (Botev et al., 2024), and Mistral-Nemo-12B 333. This positions Falcon-Mamba-7B as the first competitive attention-free 7B model in the community, with promising performance across a variety of tasks. We also report the model’s performance at the pre-decay checkpoint, with a",
+      "tavily_score": 0.6721816,
+      "found_by_query": "Falcon-7B TII architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2311.16867",
+      "title": "[PDF] The Falcon Series of Open Language Models - arXiv",
+      "snippet": "Falcon-7B Falcon-40B Falcon-180B Pretraining [tokens] 1,500B 1,000B 3,500B Compute [PF-days] 730 2,800 43,500 Training [A100s] 384 384 4,096 Availability Apache 2.0 Apache 2.0 Responsible use license Agg. performance (Section 6.5) 60.8 67.1 70.3 Closest model <GPT-3 Chinchilla PaLM-2 Large 2 Contents 1 Introduction 2 2 State-of-the-art: from language modeling to frontier models 5 3 Design philosophy 6 4 Experiments and motivations for data, architecture, and hyperparameters 7 4.1 Setup for small-scale experiments . . . . . . . . . . . . . . . . . . . . . . . . . .\n7 4.2 Data: web vs curated, code and multilinguality impact on English performance . .\n8 4.2.1 Web data alone can outperform curated corpora . . . . . . . . . . . . . . . [...] Table 1: The Falcon series of models covers a wide range of capabilities and inference require-ments, enabled by large-scale web data. Falcon-7B can efficiently run on consumer hardware (e.g., Apple M2), while Falcon-180B typically requires dedicated inference infrastructure (e.g., 8 × A100 80GB ). We report steady zero-shot performance gains across the entire Falcon series. [...] 17 4.5 Wrapping-it up: validating overall dataset and architecture recipes . . . . . . . . .\n18 5 Implementation 19 5.1 The Falcon dataset: predominantly web, with added curated and conversational data 19 5.1.1 The Macrodata Refinement pipeline and the RefinedWeb dataset . . . . . .\n20 5.1.2 The Microdata curated corpora and conversational masking . . . . . . . . .\n21 5.2 The Falcon architecture and recipe for efficient inference and (stable) training . . .\n22 5.2.1 Architectural nitpicks: separate layer norms, tied embeddings, and scaling-up 22 5.2.2 Large language model alchemy: hyperparameters for pretraining . . . . . .\n24 5.3 Large-scale distributed training on cloud infrastructure with Gigatron . . . . . . .",
+      "tavily_score": 0.64639384,
+      "found_by_query": "Falcon-7B TII architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://github.com/e-tweedy/falcon-7b-instruct-chat",
+      "title": "GitHub - e-tweedy/falcon-7b-instruct-chat: Streamlit app for chatting with the Falcon-7B-Instruct model from TII · GitHub",
+      "snippet": "# e-tweedy/falcon-7b-instruct-chat\n\n## Folders and files\n\n| Name | | Name | Last commit message | Last commit date |\n ---  --- \n| Latest commit   History18 Commits   18 Commits | | |\n| .ipynb\\_checkpoints | | .ipynb\\_checkpoints |  |  |\n| img | | img |  |  |\n| .DS\\_Store | | .DS\\_Store |  |  |\n| .gitattributes | | .gitattributes |  |  |\n| .gitignore | | .gitignore |  |  |\n| README.md | | README.md |  |  |\n| app.py | | app.py |  |  |\n| requirements.txt | | requirements.txt |  |  |\n| View all files | | |\n\n## Latest commit\n\n## History\n\n## Repository files navigation\n\n# falcon-7b-instruct-chat\n\nA chatbot app for chatting with the Falcon-7B-Instruct Large Language model, developed and released by the Technology Innovation Institute Thanks to TII for making this model available to the public! [...] ## About\n\nStreamlit app for chatting with the Falcon-7B-Instruct model from TII\n\n### Resources\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n### Stars\n\n### Watchers\n\n### Forks\n\n## Releases\n\n## Packages 0\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n## Contributors\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n## Languages\n\n## Footer\n\n### Footer navigation [...] ## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# e-tweedy/falcon-7b-instruct-chat\n\n## Folders and files",
+      "tavily_score": 0.6429039,
+      "found_by_query": "Falcon-7B TII official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://huggingface.co/tiiuae/Falcon-H1R-7B-GGUF",
+      "title": "tiiuae/Falcon-H1R-7B-GGUF · Hugging Face",
+      "snippet": "Hugging Face's logo\n\n# tiiuae / Falcon-H1R-7B-GGUF like 71 Follow Technology Innovation Institute 2k\n\ndrawing\n\n# Falcon-H1R-7B\n\nThis repository presents Falcon-H1R-7B, a reasoning-specialized model introduced in the paper Falcon-H1R: Pushing the Reasoning Frontiers with a Hybrid Model for Efficient Test-Time Scaling.\n\nBuilt on top of Falcon-H1-7B-Base, it was trained via cold-start supervised fine-tuning with long reasoning traces and further enhanced by scaling RL with GRPO. The model demonstrates outstanding performance across various benchmark evaluations, including mathematics, programming, instruction following, and general logic.\n\n## Model Description\n\n## Training details [...] `@misc{falcon-h1r,\ntitle={Falcon-H1R: Pushing the Reasoning Frontiers with a Hybrid Model for Efficient Test-Time Scaling},\nauthor={Falcon LLM Team and Iheb Chaabane and Puneesh Khanna and Suhail Mohmad and Slim Frikha and Shi Hu and Abdalgader Abubaker and Reda Alami and Mikhail Lubinets and Mohamed El Amine Seddik and Hakim Hacid},\nyear={2026},\neprint={2601.02346},\narchivePrefix={arXiv},\nprimaryClass={cs.AI},\nurl={\n}`\n\nChat template\n\n1-bit\n\n2-bit\n\n3-bit\n\n4-bit\n\n5-bit\n\n6-bit\n\n8-bit\n\n16-bit\n\n32-bit\n\n## Model tree for tiiuae/Falcon-H1R-7B-GGUF\n\nBase model\n\n## Collection including tiiuae/Falcon-H1R-7B-GGUF\n\n#### Falcon-H1R\n\n## Paper for tiiuae/Falcon-H1R-7B-GGUF\n\n#### Falcon-H1R: Pushing the Reasoning Frontiers with a Hybrid Model for Efficient Test-Time Scaling [...] | Category | Benchmark | Falcon-H1R-7B | Qwen3-8B | DeepSeek-R1-0528-Qwen3-8B | Phi-4-Reasoning-Plus-14B | Apriel-1.5-15b-Thinker | GPT-OSS-20B | Qwen3-32B | Nemotron-H-47B-Reasoning |\n ---  ---  ---  ---  --- |\n| MATH | AIME24 | 88.1 | 77.9 | 83.3 | 77.2 | 86.2 | 83.3 | 79.4 | 64.6 |\n| AIME25 | 83.1 | 65.8 | 75.8 | 71.2 | 80.0 | 84.4 | 71.0 | 51.4 |\n| HMMT25 | 64.9 | 41.0 | 54.3 | 47.7 | 61.0 | 64.8 | 49.8 | 34.2 |\n| AMO-BENCH | 36.3 | 14.1 | 23.3 | 15.0 | 22.2 | 26.0 | 21.3 | 7.0 |\n| MATH500 | 97.4 | 97.4 | 96.8 | 95.4 | 97.2 | 94.8 | 96.8 | 91.4 |\n| Code | LCBv5-v6 | 68.6 | 53.0 | 57.2 | 53.1 | 53.0 | 72.0 | 61.0 | 47.4 |\n| SciCode (sub/main) | 28.3 / 3.9 | 28.3 / 6.7 | 22.2 / 2.6 | 29.8 / 7.2 | 31.9 / 8.2 | 34.9 / 6.2 | 36.4 / 9.2 | 26.1 / 4.6 |",
+      "tavily_score": 0.5863576,
+      "found_by_query": "Falcon-7B TII architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://github.com/huggingface/blog/blob/main/falcon.md",
+      "title": "blog/falcon.md at main · huggingface/blog · GitHub",
+      "snippet": "| Model | License | Commercial use? | Pretraining length [tokens] | Pretraining compute [PF-days] | Leaderboard score | K,V-cache size for a 2.048 context |\n ---  ---  --- \n| StableLM-Alpha-7B | CC-BY-SA-4.0 | ✅ | 1,500B | 700 | 34.37 | 800MB |\n| LLaMA-7B | LLaMA license | ❌ | 1,000B | 500 | 45.65 | 1,100MB |\n| MPT-7B | Apache 2.0 | ✅ | 1,000B | 500 | 44.28 | 1,100MB |\n| Falcon-7B | Apache 2.0 | ✅ | 1,500B | 700 | 44.17 | 20MB |\n| LLaMA-33B | LLaMA license | ❌ | 1,500B | 3200  3,300MB |\n| LLaMA-65B | LLaMA license | ❌ | 1,500B | 6300 | 61.19 | 5,400MB |\n| Falcon-40B | Apache 2.0 | ✅ | 1,000B | 2800 | 58.07 | 240MB |\n\n## Demo\n\nYou can easily try the Big Falcon Model (40 billion parameters!) in this Space or in the playground embedded below: [...] tgi-hfe-screenshot.png\n\nText Generation Inference is now integrated inside Hugging Face's Inference Endpoints. To deploy a Falcon model, go to\nthe model page and click on the\nDeploy -> Inference Endpoints widget.\n\nFor 7B models, we advise you to select \"GPU [medium] - 1x Nvidia A10G\".\n\nFor 40B models, you will need to deploy on \"GPU [xlarge] - 1x Nvidia A100\" and activate quantization:\nAdvanced configuration -> Serving Container -> Int-8 Quantization. Note: You might need to request a quota upgrade via email to api-enterprise@huggingface.co\n\n## Evaluation [...] Falcon-7B and Falcon-40B have been trained on 1.5 trillion and 1 trillion tokens respectively, in line with modern models optimising for inference. The key ingredient for the high quality of the Falcon models is their training data, predominantly based (>80%) on RefinedWeb — a novel massive web dataset based on CommonCrawl. Instead of gathering scattered curated sources, TII has focused on scaling and improving the quality of web data, leveraging large-scale deduplication and strict filtering to match the quality of other corpora. The Falcon models still include some curated sources in their training (such as conversational data from Reddit), but significantly less so than has been common for state-of-the-art LLMs like GPT-3 or PaLM. The best part? TII has publicly released a 600 billion",
+      "tavily_score": 0.57780564,
+      "found_by_query": "Falcon-7B TII official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://arxiv.org/html/2503.03862v3",
+      "title": "Not-Just-Scaling Laws: Towards a Better Understanding of the Downstream Impact of Language Model Design Decisions",
+      "snippet": "|  |  |  |  |  |\n ---  --- \n| Benchmark | Setting | Baseline MAE | Scaling Laws MAE | All Features MAE |\n| Accuracy | | | | |\n| Arc Challenge | 25-shot | 13.23% | 4.91% | 3.61% |\n| GSM8k | 5-shot | 15.65% | 11.03% | 5.78% |\n| Hellaswag | 10-shot | 12.26% | 4.29% | 3.14% |\n| Humaneval | 0-shot | 11.79% | 8.61% | 6.80% |\n| Lambada | 0-shot | 16.89% | 9.60% | 6.39% |\n| MMLU (0-shot) | 0-shot | 11.98% | 9.12% | 4.21% |\n| MMLU (5-shot) | 5-shot | 12.25% | 8.39% | 3.05% |\n| TruthfulQA | 0-shot | 3.72% | 3.40% | 2.61% |\n| Winogrande | 5-shot | 10.14% | 3.99% | 3.09% |\n| Brier score (×100) | | | | |\n| XNLI | 0-shot | 7.22 | 4.70 | 4.32 |\n| ANLI | 0-shot | 9.48 | 6.14 | 6.05 |\n| MathQA | 0-shot | 7.57 | 3.89 | 2.95 |\n| LogiQA2 | 0-shot | 12.74 | 8.77 | 8.29 | [...] |  |  |  |  |  |  |  |\n ---  ---  --- \n| Benchmark | Setting | Baseline MAE | Log-Linear MAE | Scaling Laws MAE | All Features MAE | p-val (corrected) |\n| Accuracy | | | | | | |\n| Arc Challenge | 25-shot | 13.23% | 4.91% | 4.36% ±\\pm 0.12% | 3.67% ±\\pm 0.09%∗ | 3.67×10−193.67\\times 10^{-19} |\n| GSM8k | 5-shot | 15.65% | 11.03% | 6.04% ±\\pm 0.21% | 5.10% ±\\pm 0.23%∗ | 5.41×10−145.41\\times 10^{-14} |\n| Hellaswag | 10-shot | 12.26% | 4.29% | 3.93% ±\\pm 0.13% | 3.18% ±\\pm 0.09%∗ | 4.44×10−204.44\\times 10^{-20} |\n| Humaneval | 0-shot | 11.79% | 8.61% | 8.08% ±\\pm 0.22% | 6.93% ±\\pm 0.22%∗ | 4.44×10−204.44\\times 10^{-20} |\n| Lambada | 0-shot | 16.89% | 9.60% | 9.51% ±\\pm 0.33% | 6.85% ±\\pm 0.25%∗ | 2.87×10−222.87\\times 10^{-22} | [...] Certain tasks are more strongly dependent on non-scale features. This pattern of improvements suggests that architectural and training data features may be more informative for predicting performance on certain types of tasks more strongly linked to a particular “genre” of data. Large improvements were observed for both code generation (HumanEval, 15%15\\% improvement) as well as natural-language based reasoning tasks (e.g. Lambada, 28%28\\% improvement). Even tasks with narrower domains, such as mathematical reasoning (GSM8k, +16%) or knowledge-intensive evaluations (MMLU, +11–14%), see consistent, if more moderate, enhancements. The Brier score benchmarks, however, show smaller improvements (around 3–6%). This may be because the Brier score is inherently less sensitive to emergent effects",
+      "tavily_score": 0.5518883,
+      "found_by_query": "Falcon-7B TII benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://huggingface.co/tiiuae/Falcon-H1-1.5B-Instruct",
+      "title": "tiiuae/Falcon-H1-1.5B-Instruct · Hugging Face",
+      "snippet": "| Tasks | Falcon-H1-1.5B | Qwen3-1.7B | Qwen2.5-1.5B | Gemma3-1B | Llama3.2-1B | Falcon3-1B |\n ---  ---  --- \n| General |  |  |  |  |  |  |\n| BBH | 46.47 | 35.18 | 42.41 | 35.86 | 33.21 | 34.47 |\n| ARC-C | 42.06 | 34.81 | 40.53 | 34.13 | 34.64 | 43.09 |\n| TruthfulQA | 45.98 | 49.39 | 47.05 | 42.17 | 42.08 | 42.31 |\n| HellaSwag | 63.33 | 49.27 | 62.23 | 42.24 | 55.3 | 58.53 |\n| MMLU | 62.03 | 57.04 | 59.76 | 40.87 | 45.93 | 46.1 |\n| Math |  |  |  |  |  |  |\n| GSM8k | 74.98 | 69.83 | 57.47 | 42.38 | 44.28 | 44.05 |\n| MATH-500 | 74.0 | 73.0 | 48.4 | 45.4 | 13.2 | 19.8 |\n| AMC-23 | 43.59 | 46.09 | 24.06 | 19.22 | 7.19 | 6.87 |\n| AIME-24 | 11.25 | 12.5 | 2.29 | 0.42 | 1.46 | 0.41 |\n| AIME-25 | 9.58 | 8.12 | 1.25 | 1.25 | 0.0 | 0.21 |\n| Science |  |  |  |  |  |  | [...] | Science |  |  |  |  |  |  |\n| GPQA | 26.34 | 27.68 | 26.26 | 28.19 | 26.59 | 26.76 |\n| GPQA\\_Diamond | 35.19 | 33.33 | 25.59 | 21.55 | 25.08 | 31.31 |\n| MMLU-Pro | 37.8 | 23.54 | 28.35 | 14.46 | 16.2 | 18.49 |\n| MMLU-stem | 64.13 | 54.3 | 54.04 | 35.39 | 39.16 | 39.64 |\n| Code |  |  |  |  |  |  |\n| HumanEval | 68.29 | 67.68 | 56.1 | 40.85 | 34.15 | 22.56 |\n| HumanEval+ | 61.59 | 60.96 | 50.61 | 37.2 | 29.88 | 20.73 |\n| MBPP | 64.81 | 58.73 | 64.81 | 57.67 | 33.6 | 20.63 |\n| MBPP+ | 56.35 | 49.74 | 56.08 | 50.0 | 29.37 | 17.2 |\n| LiveCodeBench | 17.61 | 14.87 | 12.52 | 5.09 | 2.35 | 0.78 |\n| CRUXEval | 39.57 | 18.88 | 34.76 | 12.7 | 0.06 | 15.58 |\n| Instruction Following |  |  |  |  |  |  |\n| IFEval | 80.66 | 70.77 | 45.33 | 61.48 | 55.34 | 54.26 | [...] | IFEval | 80.66 | 70.77 | 45.33 | 61.48 | 55.34 | 54.26 |\n| Alpaca-Eval | 28.18 | 21.89 | 9.54 | 17.87 | 9.38 | 6.98 |\n| MTBench | 8.46 | 7.61 | 7.1 | 7.03 | 6.37 | 6.03 |\n| LiveBench | 34.13 | 40.73 | 21.65 | 18.79 | 14.97 | 14.1 |",
+      "tavily_score": 0.49582586,
+      "found_by_query": "Falcon-7B TII benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://arxiv.org/html/2407.14885v1",
+      "title": "Falcon2-11B Technical Report - arXiv",
+      "snippet": "Model\nGT\nHS-0\nHS-10\nARC-E-0\nWG-5\nARC-C-0\nARC-C-25\nTQA-0\nMMLU-5\nGSM8K-5\n\nFalcon 7B\n1500\n76.3176.3176.3176.31\n78.178.178.178.1\n74.7474.7474.7474.74\n67.1767.1767.1767.17\n43.4343.4343.4343.43\n47.8647.8647.8647.86\n34.334.334.334.3\n35353535\n4.624.624.624.62\n\nFalcon 40B\n1000\n82,82\n85.28\n81.86\n76.476.476.476.4\n54.69\n61.86\n41.6541.6541.6541.65\n56.8956.8956.8956.89\n21.4621.4621.4621.46\n\nFalcon2-11B stage 1\n500\n75.5175.5175.5175.51\n77.7577.7577.7577.75\n75.4675.4675.4675.46\n69.6969.6969.6969.69\n44.0344.0344.0344.03\n48.3748.3748.3748.37\n36.1236.1236.1236.12\n35.8335.8335.8335.83\n–\n\n1000\n76.5176.5176.5176.51\n79.1979.1979.1979.19\n76.8176.8176.8176.81\n–\n45.3945.3945.3945.39\n52.6452.6452.6452.64\n40.7440.7440.7440.74\n45.5645.5645.5645.56\n– [...] |  |  |  |  |  |  |  |\n ---  ---  --- \n| Model | Language | Arc-C-25 | Hellaswag | MMLU-25 | TQA | Average |\n| Mistral-7B | German (de) | 41.23 | 58.73 | 40.46 | 44.86 | 46.32 |\n|  | Spanish (es) | 44.18 | 65.3 | 42.35 | 43.1 | 48.73 |\n|  | French (fr) | 44.91 | 64.42 | 41.92 | 43.04 | 48.57 |\n|  | Italian (it) | 43.19 | 60.88 | 39.71 | 43.14 | 46.73 |\n|  | Dutch (nl) | 40.03 | 57.94 | 41.42 | 43.28 | 45.66 |\n|  | Romanian (ro) | 40.7 | 53.63 | 39.29 | 43.63 | 44.31 |\n| Falcon-7B | French (fr) | 37.29 | 64.08 | 28.37 | 34.03 | 40.94 |\n| Llama-7B | German (de) | 35.1 | 49.9 | 29.9 | 38.3 | 38.3 |\n|  | Spanish (es) | 36.8 | 56.4 | 30.3 | 37 | 40.12 |\n|  | French (fr) | 37.3 | 55.7 | 30.5 | 39.9 | 40.85 |\n|  | Italian (it) | 35.8 | 52 | 29.9 | 39.6 | 39.32 | [...] #### Code generation\n\nWe report in Table 8 the evaluation of the Falcon family of models on Python code generation. Their capabilities are evaluated through pass@1 accuracy on the HumanEval (0-shot) benchmark (Chen et al.,, 2021). The temperature is set to 0.20.20.20.2 and the decoding strategy is nucleus sampling with top-p=0.95top-p0.95\\text{top-p}=0.95top-p = 0.95. The maximum output length is 512512512512 and 50 completions are produced for each prompt777Settings are used for code generation from .\n\n| Model | pass@1 |\n --- |\n| Falcon-7B | 10 |\n| Falcon-40B | 23.1 |\n| Falcon-180B | 35.3 |\n| Falcon2-11B stage 1 | 15 |\n| Falcon2-11B stage 2 | 18.1 |\n| Falcon2-11B stage 3 | 17.9 |\n| Falcon2-11B stage 4 | 29.6 |\n\n## 3 Multimodal Extension: Falcon2-11B VLM",
+      "tavily_score": 0.49143207,
+      "found_by_query": "Falcon-7B TII benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2407.14885",
+      "title": "[PDF] falcon2-11b technical report - arXiv",
+      "snippet": "Model GT HS-0 HS-10 ARC-E-0 WG-5 ARC-C-0 ARC-C-25 TQA-0 MMLU-5 GSM8K-5 Falcon 7B 1500 76.31 78.1 74.74 67.17 43.43 47.86 34.3 35 4.62 Falcon 40B 1000 82,82 85.28 81.86 76.4 54.69 61.86 41.65 56.89 21.46 Falcon2-11B stage 1 500 75.51 77.75 75.46 69.69 44.03 48.37 36.12 35.83 – 1000 76.51 79.19 76.81 – 45.39 52.64 40.74 45.56 – 1500 78.57 81.06 76.85 71.58 47.61 54.18 38.65 52.29 – 2000 78.66 81.23 75.92 72.21 46.92 52.55 38.92 51.88 – 2500 79.66 82.59 78.32 72.53 50.59 55.88 38.92 55.82 – 3000 79.92 83.34 79.16 73.79 51.71 59.47 41.31 57.43 – 3500 80.68 83.79 79.84 75.21 52.3 59.47 42.01 58.42 – 4500 80.74 83.82 78.99 75.69 51.96 59.3 40.89 59.08 – Falcon2-11B stage 2 4750 81.09 83.57 79.92 75.21 53.32 59.04 41.87 56.64 – Falcon2-11B stage 3 5000 81.15 83.69 79.92 78.77 53.32 60.15 41.31 [...] Model Language Arc-C-25 Hellaswag MMLU-25 TQA Average Mistral-7B German (de) 41.23 58.73 40.46 44.86 46.32 Spanish (es) 44.18 65.3 42.35 43.1 48.73 French (fr) 44.91 64.42 41.92 43.04 48.57 Italian (it) 43.19 60.88 39.71 43.14 46.73 Dutch (nl) 40.03 57.94 41.42 43.28 45.66 Romanian (ro) 40.7 53.63 39.29 43.63 44.31 Falcon-7B French (fr) 37.29 64.08 28.37 34.03 40.94 Llama-7B German (de) 35.1 49.9 29.9 38.3 38.3 Spanish (es) 36.8 56.4 30.3 37 40.12 French (fr) 37.3 55.7 30.5 39.9 40.85 Italian (it) 35.8 52 29.9 39.6 39.32 Dutch (nl) 33.6 48.7 29.8 40 38.02 Romanian (ro) 32.4 44.9 29.7 37 36 Bloom-7B German (de) 26.3 32.4 28.1 43.7 32.62 Spanish (es) 38.1 56.7 28.9 40.4 41.02 French (fr) 36.7 56.6 29.9 40.9 41.02 Italian (it) 29 40.8 27.6 43.7 35.27 Dutch (nl) 23.1 31.7 27.5 42.7 31.25 [...] Code generation We report in Table 8 the evaluation of the Falcon family of models on Python code generation.\nTheir capabilities are evaluated through pass@1 accuracy on the HumanEval (0-shot) benchmark (Chen et al., 2021).\n7 Falcon-2-11B LLM and VLM Table 6: HuggingFace open multilingual LLM evaluation leaderboard. In this table, we compare Falcon2-11B (ours) against Falcon-7B, Falcon-40B, Bloom-7B, Llama-7B, and Mistral-7B across different benchmarks. Evaluation scores on more languages are listed in Appendix C.",
+      "tavily_score": 0.45784017,
+      "found_by_query": "Falcon-7B TII benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    }
+  ],
+  "curation_guardrails": [
+    "Tavily results are discovery leads, not evidence.",
+    "Use DERIVES_FROM only when a primary/official source explicitly states lineage.",
+    "Use paper/report evidence for architecture, training, and benchmark claims when available.",
+    "Use official HuggingFace/GitHub only for official fallback or config evidence.",
+    "Extract exact section plus verbatim quote or exact config snippet before editing seed.json."
+  ],
+  "next_steps": [
+    "Review rank 1-4 sources and reject unofficial HuggingFace/GitHub results.",
+    "Fetch/read approved sources directly.",
+    "Extract claims into KAIG JSON only with exact source evidence.",
+    "Run python scripts/validate.py, python scripts/validate_arxiv.py, and tests."
+  ]
+}

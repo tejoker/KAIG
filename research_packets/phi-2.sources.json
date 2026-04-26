@@ -1,0 +1,254 @@
+{
+  "model": "Phi-2",
+  "org": "Microsoft",
+  "generated_at": "2026-04-25T22:35:03Z",
+  "mode": "tavily_search",
+  "source_hierarchy": [
+    "primary_paper_or_technical_report",
+    "official_huggingface_model_card",
+    "official_huggingface_config",
+    "official_github_repository",
+    "discovery_only"
+  ],
+  "search_config": {
+    "search_depth": "advanced",
+    "max_results": 5,
+    "include_raw_content": false,
+    "include_domains": [
+      "arxiv.org",
+      "ar5iv.labs.arxiv.org",
+      "huggingface.co",
+      "github.com"
+    ]
+  },
+  "queries": [
+    "Phi-2 Microsoft architecture paper arxiv technical report",
+    "Phi-2 Microsoft model card HuggingFace config architecture",
+    "Phi-2 Microsoft official GitHub repository config",
+    "Phi-2 Microsoft benchmark MMLU HumanEval GSM8K table"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/microsoft/phi-2",
+      "title": "microsoft/phi-2 · Hugging Face",
+      "snippet": "Verbosity: Phi-2 being a base model often produces irrelevant or extra text and responses following its first answer to user prompts within a single turn. This is due to its training dataset being primarily textbooks, which results in textbook-like responses.\n\n## Training\n\n### Model\n\nArchitecture: a Transformer-based model with next-word prediction objective\n\nContext length: 2048 tokens\n\nDataset size: 250B tokens, combination of NLP synthetic data created by AOAI GPT-3.5 and filtered web data from Falcon RefinedWeb and SlimPajama, which was assessed by AOAI GPT-4.\n\nTraining tokens: 1.4T tokens\n\nGPUs: 96xA100-80G\n\nTraining time: 14 days\n\n### Software\n\nPyTorch\n\nDeepSpeed\n\nFlash-Attention\n\n### License\n\nThe model is licensed under the MIT license.\n\n## Trademarks [...] Hugging Face's logo\n\n# microsoft / phi-2 like 3.45k Follow Microsoft 19.4k\n\n## Model Summary\n\nPhi-2 is a Transformer with 2.7 billion parameters. It was trained using the same data sources as Phi-1.5, augmented with a new data source that consists of various NLP synthetic texts and filtered websites (for safety and educational value). When assessed against benchmarks testing common sense, language understanding, and logical reasoning, Phi-2 showcased a nearly state-of-the-art performance among models with less than 13 billion parameters. [...] Limited Scope for code: Majority of Phi-2 training data is based in Python and use common packages such as \"typing, math, random, collections, datetime, itertools\". If the model generates Python scripts that utilize other packages or scripts in other languages, we strongly recommend users manually verify all API uses.\n\nUnreliable Responses to Instruction: The model has not undergone instruction fine-tuning. As a result, it may struggle or fail to adhere to intricate or nuanced instructions provided by users.\n\nLanguage Limitations: The model is primarily designed to understand standard English. Informal English, slang, or any other languages might pose challenges to its comprehension, leading to potential misinterpretations or errors in response.",
+      "tavily_score": 0.7339103,
+      "found_by_query": "Phi-2 Microsoft model card HuggingFace config architecture",
+      "source_class": "official_huggingface_model_card",
+      "rank": 2,
+      "accepted_for": "release metadata; fallback architecture evidence when no paper exists",
+      "verification_rule": "Confirm the model card is official and maintained by the releasing organization."
+    },
+    {
+      "url": "https://github.com/microsoft/PhiCookBook",
+      "title": "Phi Cookbook: Hands-On Examples with Microsoft's Phi Models",
+      "snippet": "Follow these steps to get started using these resource :\n\n1. Fork the Repository: Click GitHub forks\n2. Clone the Repository: `git clone \n3. Join The Microsoft AI Discord Community and meet experts and fellow developers\n\n### 🌐 Multi-Language Support\n\n#### Supported via GitHub Action (Automated & Always Up-to-Date) [...] Open and use the samples in GitHub Codespaces Open in Dev Containers\n\nGitHub contributors GitHub issues GitHub pull-requests PRs Welcome\n\nGitHub watchers GitHub forks GitHub stars\n\nPhi is a series of open source AI models developed by Microsoft.\n\nPhi is currently the most powerful and cost-effective small language model (SLM), with very good benchmarks in multi-language, reasoning, text/chat generation,coding, images, audio and other scenarios.\n\nYou can deploy Phi to the cloud or to edge devices, and you can easily build generative AI applications with limited computing power.\n\nFollow these steps to get started using these resource : [...] BranchesTags\n\nOpen more actions menu\n\n## Folders and files\n\n| Name | Name | Last commit message | Last commit date |\n ---  --- |\n| Latest commit   History921 Commits 921 Commits |\n| .devcontainer | .devcontainer |  |  |\n| .github | .github |  |  |\n| .vscode | .vscode |  |  |\n| code | code |  |  |\n| imgs | imgs |  |  |\n| md | md |  |  |\n| translated\\_images | translated\\_images |  |  |\n| translations | translations |  |  |\n| .gitignore | .gitignore |  |  |\n| AGENTS.md | AGENTS.md |  |  |\n| CONTRIBUTING.md | CONTRIBUTING.md |  |  |\n| LICENSE | LICENSE |  |  |\n| README.md | README.md |  |  |\n| SECURITY.md | SECURITY.md |  |  |\n|  |\n\n## Repository files navigation\n\n# Phi Cookbook: Hands-On Examples with Microsoft's Phi Models",
+      "tavily_score": 0.99915075,
+      "found_by_query": "Phi-2 Microsoft official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/microsoft/KBLaM/",
+      "title": "GitHub - microsoft/KBLaM: Official Implementation of \"KBLaM: Knowledge Base augmented Language Model\" · GitHub",
+      "snippet": "When you submit a pull request, a CLA bot will automatically determine whether you need to provide\na CLA and decorate the PR appropriately (e.g., status check, comment). Simply follow the instructions\nprovided by the bot. You will only need to do this once across all repos using our CLA.\n\nThis project has adopted the Microsoft Open Source Code of Conduct.\nFor more information see the Code of Conduct FAQ or\ncontact opencode@microsoft.com with any additional questions or comments.\n\n## Trademarks [...] Note in particular the `--use_cached_embed` argument. This should be set to prevent recomputation of embeddings, which can take significant time especially when using APIs such as OpenAI's text embeddings.\nThere are a number of optional arguments in `train.py` that you may want to consult.\n\n`--use_cached_embed`\n`train.py`\n\n## Contributing\n\nThis project welcomes contributions and suggestions. Most contributions require you to agree to a\nContributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us\nthe rights to use your contribution. For details, visit . [...] # microsoft/KBLaM\n\n## Folders and files\n\n| Name | | Name | Last commit message | Last commit date |\n ---  --- \n| Latest commit   History40 Commits   40 Commits | | |\n| .github | | .github |  |  |\n| dataset\\_generation | | dataset\\_generation |  |  |\n| datasets | | datasets |  |  |\n| experiments | | experiments |  |  |\n| src/kblam | | src/kblam |  |  |\n| tests | | tests |  |  |\n| .gitignore | | .gitignore |  |  |\n| CODE\\_OF\\_CONDUCT.md | | CODE\\_OF\\_CONDUCT.md |  |  |\n| LICENSE | | LICENSE |  |  |\n| README.md | | README.md |  |  |\n| SECURITY.md | | SECURITY.md |  |  |\n| SUPPORT.md | | SUPPORT.md |  |  |\n| eval\\_acc.ipynb | | eval\\_acc.ipynb |  |  |\n| pyproject.toml | | pyproject.toml |  |  |\n| View all files | | |\n\n## Latest commit\n\n## History\n\n## Repository files navigation",
+      "tavily_score": 0.8407826,
+      "found_by_query": "Phi-2 Microsoft official GitHub repository config",
+      "source_class": "official_github_repository",
+      "rank": 4,
+      "accepted_for": "implementation/config evidence and release metadata",
+      "verification_rule": "Confirm the repository is official, not a fork or third-party wrapper."
+    },
+    {
+      "url": "https://github.com/alaradirik/finetune-phi-2",
+      "title": "GitHub - alaradirik/finetune-phi-2: Fine tune Phi 2 for persona grounded chat · GitHub",
+      "snippet": "## History\n\n## Repository files navigation\n\n## Fine-tuning Phi 2 for Persona-Grounded Chat\n\nThis project is a tutorial on parameter-efficient fine-tuning (PEFT) and quantization of the Phi 2 model for persona-grounded chat. We use LoRA for PEFT and 4-bit quantization to compress the model, and fine-tune the model on a new persona-based chat dataset - nazlicanto/persona-based-chat. Refer to the dataset page and Hugging Face model page for additional details.\n\n## Usage\n\nStart by cloning the repository, setting up a conda environment and installing the dependencies. We tested our scripts with python 3.9 and CUDA 11.7.\n\n`git clone \ncd finetune-phi-2\nconda create -n llm python=3.9\nconda activate llm\npip install -r requirements.txt` [...] You can finetune the model on chat dataset or another dataset. Note that you will need to have the same features as our dataset and pass in your HF Hub token as an argument if using a private dataset. Fine-tuning takes about 9 hours on a single A40, you can either use the default accelerate settings or configure it to use multiple GPUs. To fine-tune the model:\n\n`accelerate config default\npython finetune_phi.py --dataset=<HF_DATASET_ID_OR_PATH> --base_model=\"microsoft/phi-2\" --model_name=<YOUR_MODEL_NAME> --auth_token=<HF_AUTH_TOKEN> --push_to_hub` [...] One model training is completed, only the fine-tuned (LoRA) parameters are saved, which are loaded to overwrite the corresponding parameters of the base model during testing. To test the fine-tuned model with a random sample selected from the dataset, run `python test.py`.\n\n`python test.py`\n\n## License\n\nThe code and trained model are licensed under the MIT license.\n\n## About\n\nFine tune Phi 2 for persona grounded chat\n\n### Topics\n\n### Resources\n\n### License\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n### Stars\n\n### Watchers\n\n### Forks\n\n## Releases\n\n## Packages 0\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.",
+      "tavily_score": 0.9996345,
+      "found_by_query": "Phi-2 Microsoft official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://github.com/marketplace?type=models",
+      "title": "GitHub Models",
+      "snippet": "Microsoft logo\n\n### Phi-4-multimodal-instruct\n\nby Microsoft\n\nFirst small multimodal model to have 3 modality inputs (text, audio, image), excelling in quality and efficiency\n\nAI21 Labs logo\n\n### AI21 Jamba 1.5 Large\n\nA 398B parameters (94B active) multilingual model, offering a 256K long context window, function calling, structured output, and grounded generation.\n\nMicrosoft logo\n\n### Phi-4-reasoning\n\nState-of-the-art open-weight reasoning model.\n\nMicrosoft logo\n\n### Phi-4-multimodal-instruct\n\nFirst small multimodal model to have 3 modality inputs (text, audio, image), excelling in quality and efficiency\n\nMicrosoft logo\n\n### Phi-4-mini-reasoning\n\nLightweight math reasoning model optimized for multi-step problem solving\n\nMicrosoft logo\n\n### Phi-4-mini-instruct [...] ## Navigation Menu\n\n# Search code, repositories, users, issues, pull requests...\n\n# Provide feedback\n\nWe read every piece of feedback, and take your input very seriously.\n\n# Saved searches\n\n## Use saved searches to filter your results more quickly\n\nTo see all available qualifiers, see our documentation.\n\n# Enhance your workflow with extensions\n\nTools from the community and partners to simplify tasks and automate processes\n\n## Models\n\n## Featured models sort order navigation\n\nAI21 Labs logo\n\n### AI21 Jamba 1.5 Large\n\nby AI21 Labs\n\nA 398B parameters (94B active) multilingual model, offering a 256K long context window, function calling, structured output, and grounded generation.\n\nMicrosoft logo\n\n### Phi-4-reasoning\n\nby Microsoft\n\nState-of-the-art open-weight reasoning model.\n\nMicrosoft logo [...] Microsoft logo\n\n### Phi-4-mini-instruct\n\n3.8B parameters Small Language Model outperforming larger models in reasoning, math, coding, and function-calling\n\nMicrosoft logo\n\n### Phi-4\n\nPhi-4 14B, a highly capable model for low latency scenarios.\n\nOpenAI logo\n\n### OpenAI Text Embedding 3 (small)\n\nText-embedding-3 series models are the latest and most capable embedding model from OpenAI.\n\nOpenAI logo\n\n### OpenAI Text Embedding 3 (large)\n\nText-embedding-3 series models are the latest and most capable embedding model from OpenAI.\n\nOpenAI logo\n\n### OpenAI o4-mini\n\no4-mini includes significant improvements on quality and safety while supporting the existing features of o3-mini and delivering comparable or better performance.\n\nOpenAI logo\n\n### OpenAI o3-mini",
+      "tavily_score": 0.8152325,
+      "found_by_query": "Phi-2 Microsoft official GitHub repository config",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "GitHub owner does not match the expected releasing organization; do not use as official evidence without manual confirmation."
+    },
+    {
+      "url": "https://huggingface.co/SkunkworksAI/phi-2",
+      "title": "SkunkworksAI/phi-2 · Hugging Face",
+      "snippet": "Verbosity: Phi-2 being a base model often produces irrelevant or extra text and responses following its first answer to user prompts within a single turn. This is due to its training dataset being primarily textbooks, which results in textbook-like responses.\n\nTraining:\n\nModel\n\nArchitecture: a Transformer-based model with next-word prediction objective\nDataset size: 250B tokens\nTraining tokens: 1.4T tokens\nGPUs: 96xA100-80G\nTraining time: 14 days\nCombination of NLP synthetic data created by AOAI GPT-3.5 and filtered web data from Falcon RefinedWeb and SlimPajama, which was assessed by AOAI GPT-4.\nSoftware\n\nPyTorch\nDeepSpeed\nflash-attention > 2.0.0\nLicense:\n\nThe model is licensed under the microsoft-research-license. [...] Here is Microsoft's official Phi-2 repo (float16): \n\nThe phi-2 is a language model with 2.7 billion parameters. The phi-2 model was trained using the same data sources as phi-1, augmented with a new data source that consists of various NLP synthetic texts and filtered websites (for safety and educational value). When assessed against benchmarks testing common sense, language understanding, and logical reasoning, the phi-2 showcased a nearly state-of-the-art performance among models with less than 10 billion parameters. [...] Hugging Face's logo\n\n# SkunkworksAI / phi-2 like 132 Follow SkunkworksAI 108\n\n# Microsoft Phi-2 (float32)\n\n(THIS IS MICROSOFT'S ORIGINAL MODEL, UPLOADED HERE ONLY FOR RESEARCH PURPOSES AND ACCESSIBILITY AS THE AI AZURE STUDIO IS NOT CONVENIENT FOR RESEARCH. RESEARCH ONLY. RESEARCH. RESEARCH, PLEASE DONT SUE US MSFT, THIS IS 100% FOR RESEARCH.)\n\nHere is Microsoft's official Phi-2 repo (float16):",
+      "tavily_score": 0.70823324,
+      "found_by_query": "Phi-2 Microsoft model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://huggingface.co/deccan-ai/phi-2-insurance_qa-sft-lora",
+      "title": "deccan-ai/phi-2-insurance_qa-sft-lora · Hugging Face",
+      "snippet": "Hugging Face's logo\n\n# deccan-ai / phi-2-insurance\\_qa-sft-lora like 6 Follow Deccan AI 35\n\n`deccan-ai/phi-2-insurance_qa-sft-lora`\n\n## Model Summary\n\nThis model builds on the architecture of Microsoft's Phi-2, incorporating the LoRA (#1) paradigm for supervised fine-tuning on a high quality question answering dataset in the insurance domain.\nThus, `deccan-ai/phi-2-insurance_qa-sft-lora` serves as a text generation model capable of answering questions around insurance.\n\n`deccan-ai/phi-2-insurance_qa-sft-lora`\n\n## Dataset",
+      "tavily_score": 0.7031221,
+      "found_by_query": "Phi-2 Microsoft model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://huggingface.co/Motif-Technologies/Motif-2.6B/raw/cc0f6eab1c054b89e7222b6ee53856da738b3a20/README.md",
+      "title": "raw - Hugging Face",
+      "snippet": "|Benchmark|Metric|Llama 3 8B|Gemma 2 9B|Motif 2.6B|Improvement(over Llama 3 8B)|Improvement(over Gemma 2 9B)|\n---------\n|MMLU|5-shot|66.6|71.3|57.93|-13.02%|-18.75%|\n|MMLU-pro|5-shot|35.4|44.7|28.4|-19.77%|-36.47%|\n|MMLU-redux|5-shot|61.6|67.9|59.54|-3.34%|-12.31%|\n|BBH|3-shot|57.7|68.2|39.28|-31.92%|-42.40%|\n|ARC-C|25-shot|59.3|68.2|75.08|+26.61%|+10.09%|\n|TruthfulQA|0-shot|44|45.3|41.55|-5.56%|-8.27%|\n|Winogrande|5-shot|77.4|79.5|67.09|-13.32%|-15.61%|\n|HellaSwag|10-shot|82.1|81.9|69.88|-14.88%|-14.68%|\n|GPQA|5-shot|25.8|32.8|29.24|+13.33%|-10.85%|\n|TheoremQA|5-shot|22.1|28.9-\n|MATH|4-shot|20.5|37.7|40.2|+96.10%|+6.63%|\n|MMLU-stem|5-shot|55.3|65.1|52.9|-4.34%|-18.74%|\n|GSM8K|4-shot|55.3|70.7|68.84|+24.48%|-2.63%|\n|HumanEval|0-shot|33.5|37.8|68.3|+103.88%|+80.69%| [...] |Benchmark|Metric|Phi-3 3.8B|Phi-3 7B|Phi-2 2.7B|Motif 2.6B|Improvement(over 3.8B)|Improvement(over 7B)|Improvement(over 2.7B)|\n------------\n|MMLU|5-shot|68.8|75.7|56.3|57.93|-15.80%|-23.47%|+2.90%|\n|HellaSwag|5-shot|76.7|77|53.6|68.97|-10.08%|-10.43%|+28.68%|\n|ANLI|7-shot|52.8|58.1|42.5|47.99|-9.11%|-17.40%|+12.92%|\n|GSM-8K|8-shot, CoT|82.5|89.6|61.1|76.5|-7.27%|-14.62%|+25.20%|\n|MATH|0-shot, CoT|41.3|34.649.68|+20.29%|+43.58%\n|MedQA|2-shot|53.8|65.4|40.9|42.1|-21.75%|-35.63%|+2.93%|\n|AGIEval|0-shot|37.5|45.1|29.8--|\n|TriviaQA|5-shot|64|58.1|45.2|54.97|-14.11%|-5.39%|+21.62%|\n|Arc-C|10-shot|84.9|90.7|75.9|75.17|-11.46%|-17.12%|-0.96%|\n|Arc-E|10-shot|94.6|97|88.5|88.64|-6.30%|-8.62%|+0.16%|\n|PIQA|5-shot|84.2|86.9|60.2|78.29|-7.02%|-9.91%|+30.05%| [...] |GSM8K|5-shot|15.1|51.8|24.3|68.6|67.85|+349.34%|+30.98%|+179.22%|-1.09%|\n|AGIEval|3-5-shot|24.2|44.9|31.5|52.8--\n|DROP|3-shot, F1|48.5|56.3|51.2|69.4|29.33|-39.53%|-47.90%|-42.71%|-57.74%|\n|BBH|3-shot, CoT|35.2|59|41.9|68.2|48.56|37.95%|-17.69%|+15.89%|-28.80%|\n|Winogrande|5-shot|66.8|79|71.3|80.6|67.09|+0.43%|-15.08%|-5.90%|-16.76%|\n|HellaSwag|10-shot|71.7|82.3|72.9|81.9|69.89|-2.52%|-15.08%|-4.13%|-14.66%|\n|MATH|4-shot|11.8|24.3|16|36.6|40.2|+240.88%|+65.43%|+151.25%|+9.84%|\n|ARC-e|0-shot|73.2|81.5|80.6|88|87.21|+19.14%|+7.01%|+8.20%|-0.90%|\n|PIQA|0-shot|77.3|81.2|78.4|81.7|75.95|-1.75%|-6.47%|-3.13%|-7.04%|\n|SIQA|0-shot|49.7|51.8|51.9|53.4|61.97|+24.69%|+19.63%|+19.40%|+16.05%|\n|Boolq|0-shot|69.4|83.2|72.7|84.2|67.76|-2.36%|-18.56%|-6.80%|-19.52%|",
+      "tavily_score": 0.69746524,
+      "found_by_query": "Phi-2 Microsoft benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://huggingface.co/TheBloke/phi-2-GPTQ",
+      "title": "TheBloke/phi-2-GPTQ · Hugging Face",
+      "snippet": "Verbosity: Phi-2 being a base model often produces irrelevant or extra text and responses following its first answer to user prompts within a single turn. This is due to its training dataset being primarily textbooks, which results in textbook-like responses.\n\n## Training\n\n### Model\n\nArchitecture: a Transformer-based model with next-word prediction objective\n\nContext length: 2048 tokens\n\nDataset size: 250B tokens, combination of NLP synthetic data created by AOAI GPT-3.5 and filtered web data from Falcon RefinedWeb and SlimPajama, which was assessed by AOAI GPT-4.\n\nTraining tokens: 1.4T tokens\n\nGPUs: 96xA100-80G\n\nTraining time: 14 days\n\n### Software\n\nPyTorch\n\nDeepSpeed\n\nFlash-Attention\n\n### License\n\nThe model is licensed under the microsoft-research-license.\n\n## Trademarks [...] Thank you to all my generous patrons and donaters!\n\nAnd thank you again to a16z for their generous grant.\n\n# Original model card: Microsoft's Phi 2\n\n## Model Summary\n\nPhi-2 is a Transformer with 2.7 billion parameters. It was trained using the same data sources as Phi-1.5, augmented with a new data source that consists of various NLP synthetic texts and filtered websites (for safety and educational value). When assessed against benchmarks testing common sense, language understanding, and logical reasoning, Phi-2 showcased a nearly state-of-the-art performance among models with less than 13 billion parameters. [...] ## Sample Code\n\nThere are four types of execution mode:\n\n`model = AutoModelForCausalLM.from_pretrained(\"microsoft/phi-2\", torch_dtype=\"auto\", flash_attn=True, flash_rotary=True, fused_dense=True, device_map=\"cuda\", trust_remote_code=True)`\n`model = AutoModelForCausalLM.from_pretrained(\"microsoft/phi-2\", torch_dtype=\"auto\", device_map=\"cuda\", trust_remote_code=True)`\n`model = AutoModelForCausalLM.from_pretrained(\"microsoft/phi-2\", torch_dtype=torch.float32, device_map=\"cuda\", trust_remote_code=True)`\n`model = AutoModelForCausalLM.from_pretrained(\"microsoft/phi-2\", torch_dtype=torch.float32, device_map=\"cpu\", trust_remote_code=True)`\n\nTo ensure the maximum compatibility, we recommend using the second execution mode (FP16 / CUDA), as follows:",
+      "tavily_score": 0.6922474,
+      "found_by_query": "Phi-2 Microsoft model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://huggingface.co/venkycs/phi-2-instruct",
+      "title": "venkycs/phi-2-instruct · Hugging Face",
+      "snippet": "Hugging Face's logo\n\n# venkycs / phi-2-instruct like 33\n\n# phi-2-instruct\n\nThis model is a fine-tuned version of microsoft/phi-2 on the filtered ultrachat200k dataset using the SFT technique.\n\n## Model description\n\nMore information about the model architecture and specific modifications made during fine-tuning is needed.\n\n## Intended uses & limitations\n\nMore information about the intended use cases and any limitations of the model is needed.\n\n## Training and evaluation data\n\nMore information about the datasets used for training and evaluation is needed.\n\n## Training procedure\n\n### Training hyperparameters\n\nThe following hyperparameters were used during training:\n\n### Training results",
+      "tavily_score": 0.6884899,
+      "found_by_query": "Phi-2 Microsoft model card HuggingFace config architecture",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://huggingface.co/Motif-Technologies/Motif-2.6B",
+      "title": "Motif-Technologies/Motif-2.6B · Hugging Face",
+      "snippet": "| Benchmark | Metric | Llama 3.2 1B | Llama 3.2 3B | Motif 2.6B | Improvement(over 1B) | Improvement(over 3B) |\n ---  ---  --- \n| MMLU | 0-shot | 49.3 | 63.4 | 57.6 | +16.75% | -9.21% |\n| Open-rewrite eval\\ | 0-shot, rougeL | 41.6 | 40.1  - \n| TLDR9+ | test, 1-shot, rougeL | 16.8 | 19  - \n| IFEval  59.5 | 77.4 | 74.02 | +24.40% | -4.37% |\n| GSM8K | 8-shot, CoT | 44.4 | 77.7 | 80.21 | +80.65% | +3.23% |\n| MATH | 0-shot, CoT | 30.6 | 48 | 49.68 | +62.35% | +3.50% |\n| ARC Challenge | 0-shot | 59.4 | 78.6 | 74.2 | +24.92% | -5.6% |\n| GPQA | 0-shot | 27.2 | 32.8 | 25.45 | -6.43% | -22.41% |\n| Hellaswag | 0-shot | 41.2 | 69.8 | 61.35 | +48.91% | -12.11% |\n|  |  |  |  | Average | +41.82% | -2.49% |\n\n### Comparison to the Phi series by Microsoft [...] | TheoremQA | 5-shot | 22.1 | 28.9  - \n| MATH | 4-shot | 20.5 | 37.7 | 40.2 | +96.10% | +6.63% |\n| MMLU-stem | 5-shot | 55.3 | 65.1 | 52.9 | -4.34% | -18.74% |\n| GSM8K | 4-shot | 55.3 | 70.7 | 75.2 | +35.99% | +6.36% |\n| HumanEval | 0-shot | 33.5 | 37.8 | 68.3 | +103.88% | +80.69% |\n| HumanEval+ | 0-shot | 29.3 | 30.5 | 62.2 | +112.29% | +103.93% |\n| MBPP | 0-shot | 53.9 | 62.2 | 60.3 | +11.87% | -3.05% |\n| MBPP+ | 0-shot | 44.4 | 50.6 | 50.8 | +14.41% | +0.40% |\n| MultiPL-E | 0-shot | 22.6 | 34.9  - \n|  |  |  |  | Average | +19.27% | +1.68% | [...] | MMLU | 5-shot  59.6 | 57.93  -2.80% |\n| MMLUpro | 5-shot, CoT  29.2  - \n| AGIE | 3-5-shot  42.1  - \n| MATH | 4-shot, CoT  24.2 | 40.2  +66.12% |\n| GSM8K | 8-shot, CoT  38.4 | 80.21  +108.88% |\n| GPQA Diamond | 5-shot, CoT  15 | 31.81  +112.07% |\n| MBPP | 3-shot  46 | 60.3  +31.09% |\n| HumanE | 0-shot  36 | 68.3  +89.72% |\n| IFEval  80.2 | 90.2 | 74.02 | -7.71% | -17.94% |\n|  |  |  |  | Average | +22.04% | +17.29% |",
+      "tavily_score": 0.6742441,
+      "found_by_query": "Phi-2 Microsoft benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace owner does not match the expected releasing organization; treat as a lead unless official ownership is proven."
+    },
+    {
+      "url": "https://huggingface.co/microsoft/Phi-mini-MoE-instruct",
+      "title": "microsoft/Phi-mini-MoE-instruct · Hugging Face",
+      "snippet": "| Model | # Total param | # Act. param | MMLU | MMLU pro | BBH | Arc-C (chat) | Human-eval | GSM8K | MT-bench |\n ---  ---  ---  ---  --- |\n| MoE Models |  |  |  |  |  |  |  |  |  |\n| Phi-3.5-MoE | 42B | 6.6B | 78.36 | 59.38 | 63.93 | 91.38 | 81.70 | 87.87 | 8.34 |\n| Qwen 1.5 MoE | 14B | 2.7B | 60.73 | 26.49 | 42.65 | 67.24 | 46.30 | 53.07 | 6.55 |\n| DeepSeek V2 Lite | 16B | 2.4B | 56.69 | 17.89 | 36.30 | 61.09 | 54.40 | 63.23 | 6.82 |\n| OL-MoE | 7B | 1.3B | 54.27 | 20.87 | 38.00 | 55.63 | 37.80 | 71.49 | 6.60 |\n| Granite 3.0 MoE | 3.4B | 0.8B | 50.06 | 4.82 | 39.65 | 56.06 | 51.80 | 60.12 | 6.91 |\n| Dense Models |  |  |  |  |  |  |  |  |  |\n| LLaMA 3.1 8B | 8B | 8B | 68.71 | 45.28 | 50.86 | 82.42 | 69.50 | 84.84 | 8.03 |",
+      "tavily_score": 0.657297,
+      "found_by_query": "Phi-2 Microsoft benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://arxiv.org/html/2601.14053v2",
+      "title": "LLMOrbit: A Circular Taxonomy of Large Language Models - arXiv",
+      "snippet": "Phi-2  (2023, 2.7B parameters) expanded the paradigm to general reasoning. What: A 2.7B model trained on 1.4T tokens achieving 56.3% on MMLU and 61.1% on GSM8K—matching 7B-13B models. Why: To demonstrate that curriculum learning (starting simple, increasing difficulty) combined with synthetic data enables efficient capability acquisition across multiple domains, not just code. How it differs: Phi-2 introduced multi-stage curriculum: (1) basic facts and reasoning (200B tokens), (2) intermediate problem-solving (400B tokens), (3) advanced reasoning and chain-of-thought (800B tokens). Each stage filtered for clarity and pedagogical structure. The training loss shows unusual non-monotonic behavior as curriculum stages increase difficulty, but final capabilities substantially exceed baseline [...] |  |  |  |  |\n ---  --- |\n|  | ℒMTP=−∑t=1T∑k=1nλk​log⁡pθ​(xt+k|x≤t)\\mathcal{L}\\_{\\text{MTP}}=-\\sum\\_{t=1}^{T}\\sum\\_{k=1}^{n}\\lambda\\_{k}\\log p\\_{\\theta}(x\\_{t+k}|x\\_{\\leq t}) |  | (28) |\n\nwhere nn is prediction horizon, λk\\lambda\\_{k} are weights (typically λ1=1.0,λ2=0.5,λ3=0.25,λ4=0.125\\lambda\\_{1}=1.0,\\lambda\\_{2}=0.5,\\lambda\\_{3}=0.25,\\lambda\\_{4}=0.125—exponential decay). Training efficiency gain:\n\n|  |  |  |  |\n ---  --- |\n|  | Speedup=n⋅(1−overhead)1≈1.3× for ​n=4\\text{Speedup}=\\frac{n\\cdot(1-\\text{overhead})}{1}\\approx 1.3\\times\\text{ for }n=4 |  | (29) |\n\nAchieved 88.5% MMLU and 90.2% HumanEval, matching GPT-4 Turbo at 100× lower cost.",
+      "tavily_score": 0.6016175,
+      "found_by_query": "Phi-2 Microsoft benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2309.05463",
+      "title": "[PDF] Textbooks Are All You Need II: phi-1.5 technical report - arXiv",
+      "snippet": "Textbooks Are All You Need II: phi-1.5 technical report Yuanzhi Li S´ ebastien Bubeck Ronen Eldan Allie Del Giorno Suriya Gunasekar Yin Tat Lee Microsoft Research Abstract We continue the investigation into the power of smaller Transformer-based language models as initiated by TinyStories – a 10 million parameter model that can produce coherent English – and the follow-up work on phi-1, a 1.3 billion parameter model with Python coding performance close to the state-of-the-art. The latter work proposed to use existing Large Language Models (LLMs) to generate “textbook quality” data as a way to enhance the learning process compared to traditional web data. We follow the “Textbooks Are All You Need” approach, focusing this time on common sense reasoning in natural language, and create a new [...] Acknowledgments.\nWe thank the rest of the team at Microsoft Research with whom we had numerous discussions on the direction presented in this work: Adam Tauman Kalai, Adil Salim, Anh Nguyen, Caio C´ esar Teodoro Mendes, Cyril Zhang, Gustavo de Rosa, Harkirat Behl, Jyoti Aneja, Johannes Gehrke, Marah Abdin, Michael Santacroce, Olli Saarikivi, Peter Lee, Philipp Witte, Piero Kauffmann, Rachel Ward, Shital Shah, Sivakanth Gopi, Xin Wang, and Yi Zhang.\nReferences [AON+21] Jacob Austin, Augustus Odena, Maxwell Nye, Maarten Bosma, Henryk Michalewski, David Dohan, Ellen Jiang, Carrie Cai, Michael Terry, Quoc Le, and Charles Sutton. Program synthesis with large language models. arXiv preprint arXiv:2108.07732, 2021. [...] 2.1 Architecture The architecture for phi-1.5 (and its variants) is exactly the same as our previous model phi-1 in [GZA+23]. It is a Transformer [VSP+17] with 24 layers, 32 heads, and each head has dimension 64. We use rotary embedding with rotary dimension 32, and context length 2048. We also use flash-attention [DFE+22, Dao23] for training speed up, and we use the tokenizer of codegen-mono [NPH+22].",
+      "tavily_score": 0.47212428,
+      "found_by_query": "Phi-2 Microsoft architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://huggingface.co/microsoft/Phi-3-small-8k-instruct",
+      "title": "microsoft/Phi-3-small-8k-instruct · Hugging Face",
+      "snippet": "| CommonsenseQA 10-shot | 80.0 | 76.2 | 78.1 | 79.0 | 79.6 | 81.8 | 86.7 |\n| MedQA 2-shot | 65.4 | 49.6 | 62.2 | 60.5 | 63.4 | 58.2 | 83.7 |\n| OpenBookQA 10-shot | 88.0 | 78.6 | 85.8 | 82.6 | 86.0 | 86.4 | 93.4 |\n| PIQA 5-shot | 86.9 | 78.1 | 86.0 | 75.7 | 86.6 | 86.2 | 90.1 |\n| Social IQA 5-shot | 79.2 | 65.5 | 75.9 | 73.9 | 68.3 | 75.4 | 81.7 |\n| TruthfulQA (MC2) 10-shot | 70.2 | 52.1 | 60.1 | 63.2 | 67.7 | 72.6 | 85.2 |\n| WinoGrande 5-shot | 81.5 | 55.6 | 62.0 | 65.0 | 68.8 | 72.2 | 86.7 |\n| TriviaQA 5-shot | 58.1 | 72.3 | 82.2 | 67.7 | 85.8 | 80.2 | 73.3 |\n| GSM8K Chain of Thought 8-shot | 89.6 | 59.8 | 64.7 | 77.4 | 78.1 | 80.4 | 94.2 |\n| HumanEval 0-shot | 61.0 | 34.1 | 37.8 | 60.4 | 62.2 | 64.4 | 79.9 |\n| MBPP 3-shot | 71.7 | 51.5 | 60.2 | 67.7 | 77.8 | 73.2 | 86.7 | [...] | Benchmark | Phi-3-Small-8K-Instruct 7b | Gemma 7B | Mixtral 8x7B | Llama-3-Instruct 8b | GPT-3.5-Turbo version 1106 | Gemini Pro | GPT-4-Turbo version 1106 (Chat) |\n ---  ---  ---  --- |\n| AGI Eval 5-shot | 45.1 | 42.1 | 45.2 | 42.0 | 48.4 | 49.0 | 59.6 |\n| MMLU 5-shot | 75.7 | 63.6 | 70.5 | 66.5 | 71.4 | 66.7 | 84.0 |\n| BigBench Hard 3-shot | 79.1 | 59.6 | 69.7 | 51.5 | 68.3 | 75.6 | 87.7 |\n| ANLI 7-shot | 58.1 | 48.7 | 55.2 | 57.3 | 58.1 | 64.2 | 71.7 |\n| HellaSwag 5-shot | 77.0 | 49.8 | 70.4 | 71.1 | 78.8 | 76.2 | 88.3 |\n| ARC Challenge 10-shot | 90.7 | 78.3 | 87.3 | 82.8 | 87.4 | 88.3 | 95.6 |\n| ARC Easy 10-shot | 97.0 | 91.4 | 95.6 | 93.4 | 96.3 | 96.1 | 98.8 |\n| BoolQ 2-shot | 84.8 | 66.0 | 76.6 | 80.9 | 79.1 | 86.4 | 91.3 | [...] | Benchmark | Phi-3-Small-8K-Instruct 7b | Gemma 7B | Mixtral 8x7B | Llama-3-Instruct 8b | GPT-3.5-Turbo version 1106 | Gemini Pro | GPT-4-Turbo version 1106 (Chat) |\n ---  ---  ---  --- |\n| Popular aggregated benchmark | 71.1 | 59.4 | 66.2 | 59.9 | 67.0 | 67.5 | 80.5 |\n| Reasoning | 82.4 | 69.1 | 77.0 | 75.7 | 78.3 | 80.4 | 89.3 |\n| Language understanding | 70.6 | 58.4 | 64.9 | 65.4 | 70.4 | 75.3 | 81.6 |\n| Code generation | 60.7 | 45.6 | 52.7 | 56.4 | 70.4 | 66.7 | 76.1 |\n| Math | 51.6 | 35.8 | 40.3 | 41.1 | 52.8 | 50.9 | 67.1 |\n| Factual knowledge | 38.6 | 46.7 | 58.6 | 43.1 | 63.4 | 54.6 | 45.9 |\n| Multilingual | 62.5 | 63.2 | 63.4 | 65.0 | 69.1 | 76.5 | 82.0 |\n| Robustness | 72.9 | 38.4 | 51.0 | 64.5 | 69.3 | 69.7 | 84.6 |\n\n## Software\n\n## Hardware",
+      "tavily_score": 0.46628717,
+      "found_by_query": "Phi-2 Microsoft benchmark MMLU HumanEval GSM8K table",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    },
+    {
+      "url": "https://arxiv.org/html/2408.11775v2",
+      "title": "Leveraging Fine-Tuned Retrieval-Augmented Generation with Long-Context Support: For 3GPP Standards",
+      "snippet": "Several small language models have been proposed in the literature, including Microsoft’s Phi-2 with 2.7B parameters and Gemini Nano 2 with 3.2B parameters . The Phi-2 model is currently considered as the state-of-the-art SLM as it is able to match or outperform models up to 25x larger such as Llama-2-70b which has 70B parameters . [...] The remainder of the paper is organized as follows. Section II provides an overview of related works. Section III discusses the proposed fine-tuned Phi-2 RAG system. Section IV provides our experimental results, and Section V concludes the paper and discusses some insightful future research directions.\n\n## II Related Works [...] Since Phi-2 is an SLM, its performance is limited by its small context window, rendering it inefficient for certain tasks such as responding to open-ended or under-specified queries. This limitation is particularly relevant in telecom applications, where users can range from customers to specialized technicians. Therefore, we utilize a new technique, namely SelfExtend , to significantly extend the context window during inference.\n\nFinally, we use Low-Rank Adaptation (LoRA) not only to enhance computational efficiency during training but also because it allows users to effectively fine-tune on small datasets. Our in-depth experiments demonstrate considerable improvements over existing QnA approaches in telecom, contributing to the ongoing advancement of the field.",
+      "tavily_score": 0.36378303,
+      "found_by_query": "Phi-2 Microsoft architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/html/2409.17172v1",
+      "title": "What Would You Ask When You First Saw 𝑎²+𝑏²=𝑐²? Evaluating LLM on Curiosity-Driven Questioning",
+      "snippet": "Phi2 Model Configuration:\nThe Phi2 model from Microsoft was set up with advanced quantization techniques to support efficient processing. The model and tokenizer were loaded from a specific snapshot with settings that enabled high-performance text generation. The generation settings included a controlled temperature for predictability, a sampling strategy to introduce variety, and a repetition penalty to avoid redundant content, making it well-suited for generating diverse and engaging text. [...] Phi-2’s performance is particularly noteworthy. Despite its smaller scale of 2.7 billion parameters, Phi-2 consistently produces relevant and coherent questions in basic to intermediate task levels. This model benefits significantly from high-quality, curated training data that emphasizes \"textbook-quality\" content (Mojan Javaheripi, 2023), enhancing its capability in logical reasoning and common-sense understanding. Additionally, Phi-2’s architecture leverages a scaled knowledge transfer (Mojan Javaheripi, 2023) from its predecessor, Phi-1.5, which improved its performance on benchmark tests. These factors make Phi-2 an exceptional model within the specified tasks, demonstrating that well-planned training and design can yield high performance, challenging the prevailing notion that [...] We examined models ranging from a wide array of sizes: Llama 7b, Llama 13b, Llama 70b (Touvron et al., 2023)\n, Mistral 8x7b (Jiang et al., 2024)\n, Microsoft Phi-2 2.7b, Gemini, GPT 3.5 Turbo (Brown et al., 2020)\n, and GPT-4.\nOur selection was based on practical considerations such as open-source availability and ease of access through APIs. Mistral’s architecture, designed for handling complex queries, and Phi-2.7b’s specialization in Q&A, made them well-suited for CDQG. By choosing models with varying architectures and parameter sizes, we ensured a broad comparison of model capabilities while maintaining accessibility and relevance to the task.",
+      "tavily_score": 0.36276656,
+      "found_by_query": "Phi-2 Microsoft architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2306.11644",
+      "title": "[PDF] arXiv:2306.11644v2 [cs.CL] 2 Oct 2023",
+      "snippet": "\"\"\" valid_letters = [] for letter in word: if letter not in guesses and letter not in valid_letters: valid_letters.append(letter) return valid_letters 6 2.3 Model architecture and training We use a decoder only transformer [VSP+17] model using the FlashAttention implementation of multi-head attention (MHA) [DFE+22]. We also use MHA and MLP layers in parallel configuration following some recent models like CodeGen [NPH+22], PaLM [CND+22], and GPT-NeoX [BBH+22]. The archi-tecture for our 1.3B parameter phi-1 model consists of 24 layers, hidden dimension of 2048, MLP-inner dimension of 8192, and 32 attention heads of dimension 64 each. The smaller 350M parameter phi-1-small model consists of 20 layers, hidden dimension of 1024, MLP-inner dimension of 4096, and 16 attention heads of dimension [...] to follow the logic of the task, while phi-1-small after finetuning understands the logic but does not have enough capacity to learn the correct function calls. [...] emergent capabilities in our phi-1 model that are not observed in phi-1-base (see Section 3).",
+      "tavily_score": 0.35387516,
+      "found_by_query": "Phi-2 Microsoft architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "Arxiv result mentions the model only in body/snippet or not at all; confirm it is the release paper before using."
+    },
+    {
+      "url": "https://huggingface.co/microsoft/Phi-Ground",
+      "title": "microsoft/Phi-Ground · Hugging Face",
+      "snippet": "this model\n\n## Paper for microsoft/Phi-Ground\n\n#### Phi-Ground Tech Report: Advancing Perception in GUI Grounding Paper • 2507.23779 •Published Jul 31, 2025• 46\n\n System theme\n\nCompany\n\nTOSPrivacyAboutCareers[](\n\nWebsite\n\nModelsDatasetsSpacesPricingDocs\n\nInference providers allow you to run inference using different serverless providers. [...] # microsoft/Phi-Ground · Hugging Face\n\nImage 1: Hugging Face's logoHugging Face\n\n   Models\n   Datasets\n   Spaces\n   Buckets new\n   Docs\n   Enterprise\n   Pricing\n    \n   \n  \n\n   Log In\n   Sign Up\n\n# Image 2\n\nmicrosoft\n\n/\n\nPhi-Ground\n\nlike 19\n\nFollow\n\nImage 3Microsoft 19.5k\n\nPyTorchphi3_vGUIAgentGroundingCUAcustom_code\n\narxiv:2507.23779\n\nLicense:mit\n\nModel cardFiles Files and versions xetCommunity 2\n\n   Microsoft Phi-Ground-4B-7C\n       Main results\n\n       Usage\n\n       Input Formats\n\n# : [...] Locate the above described element in the image. The output should be bounding box using relative coordinates multiplying 1000.\n<|image_1|>\n<|end|>\n<|assistant|>\"\"\".format(RE=instriuction)\n\nimage_path = \"<your image path>\"\nimage = process_image(Image.open(image_path))\n```\n\nThen you can use huggingface model or vllm to inference. We also provide End-to-end examples and benchmark results reproduction.\n\nDownloads last month 116\n\nInference ProvidersNEW\n\nThis model isn't deployed by any Inference Provider.🙋Ask for provider support%20to%20be%20supported%20by%20Inference%20Providers.%0A%0A(optional)%20Which%20providers%20are%20you%20interested%20in%3F%20(Novita%2C%20Hyperbolic%2C%20Together%E2%80%A6)%0A)\n\n## Model tree for microsoft/Phi-Ground\n\nthis model\n\n## Paper for microsoft/Phi-Ground",
+      "tavily_score": 0.3344378,
+      "found_by_query": "Phi-2 Microsoft architecture paper arxiv technical report",
+      "source_class": "discovery_only",
+      "rank": 5,
+      "accepted_for": "source discovery only",
+      "verification_rule": "HuggingFace result does not clearly mention the target model."
+    }
+  ],
+  "curation_guardrails": [
+    "Tavily results are discovery leads, not evidence.",
+    "Use DERIVES_FROM only when a primary/official source explicitly states lineage.",
+    "Use paper/report evidence for architecture, training, and benchmark claims when available.",
+    "Use official HuggingFace/GitHub only for official fallback or config evidence.",
+    "Extract exact section plus verbatim quote or exact config snippet before editing seed.json."
+  ],
+  "next_steps": [
+    "Review rank 1-4 sources and reject unofficial HuggingFace/GitHub results.",
+    "Fetch/read approved sources directly.",
+    "Extract claims into KAIG JSON only with exact source evidence.",
+    "Run python scripts/validate.py, python scripts/validate_arxiv.py, and tests."
+  ]
+}
