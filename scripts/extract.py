@@ -1,0 +1,429 @@
+"""
+KAIG claim extraction pipeline.
+
+Fetch an arxiv paper (HTML via ar5iv), call Claude to propose component
+claims with verbatim quotes and section labels, validate every quote
+appears in the fetched source, and write a candidate packet to
+extraction_candidates/. The packet is NOT merged into seed.json; use
+scripts/review.py to accept/reject/edit candidates.
+
+Usage:
+    python scripts/extract.py --arxiv-id 2407.21783 --model LLaMA-3.1-8B
+    python scripts/extract.py --model LLaMA-3.1-8B   # arxiv_id read from seed.json
+    python scripts/extract.py --arxiv-id 2407.21783 --dry-run   # write task packet only
+
+Environment:
+    ANTHROPIC_API_KEY   required unless --dry-run
+    KAIG_EXTRACT_MODEL  override extraction model (default claude-opus-4-5)
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ENV_PATH = ROOT / ".env"
+SEED_PATH = ROOT / "seed" / "seed.json"
+OUTPUT_DIR = ROOT / "extraction_candidates"
+
+AR5IV_URL = "https://ar5iv.labs.arxiv.org/html/{arxiv_id}"
+ARXIV_ABS_URL = "https://arxiv.org/abs/{arxiv_id}"
+
+DEFAULT_MODEL = os.environ.get("KAIG_EXTRACT_MODEL", "claude-opus-4-5")
+MAX_OUTPUT_TOKENS = 8000
+PAPER_MAX_CHARS = 180_000  # cap paper text to keep prompt size sane
+
+ALLOWED_REL = {"INTRODUCES", "REUSES", "MODIFIES", "REMOVES"}
+ALLOWED_VERIFIED_BY = {"ar5iv HTML", "PDF direct download verified"}
+
+
+# ---------- env + seed helpers ----------
+
+def load_env(path: Path = ENV_PATH) -> dict[str, str]:
+    env = dict(os.environ)
+    if not path.exists():
+        return env
+    for raw in path.read_text().splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        env.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+    return env
+
+
+def load_seed() -> dict:
+    return json.loads(SEED_PATH.read_text())
+
+
+def slugify(value: str) -> str:
+    slug = re.sub(r"[^a-zA-Z0-9]+", "-", value.strip().lower()).strip("-")
+    return slug or "model"
+
+
+def find_model(seed: dict, name: str) -> dict | None:
+    for m in seed["models"]:
+        if m["name"].lower() == name.lower():
+            return m
+    return None
+
+
+def known_components(seed: dict) -> list[dict]:
+    return [
+        {"uid": c["uid"], "name": c["name"], "type": c["type"]}
+        for c in seed["components"]
+    ]
+
+
+# ---------- paper fetch ----------
+
+class _TextExtractor(HTMLParser):
+    SKIP_TAGS = {"script", "style", "noscript"}
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._buf: list[str] = []
+        self._skip_depth = 0
+        self._current_section: str | None = None
+        self.sections: list[tuple[str, int]] = []  # (heading, char_offset)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in self.SKIP_TAGS:
+            self._skip_depth += 1
+        if tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+            self._buf.append("\n\n")
+        if tag in {"p", "br", "li", "section", "div", "tr"}:
+            self._buf.append("\n")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in self.SKIP_TAGS and self._skip_depth > 0:
+            self._skip_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self._skip_depth:
+            return
+        self._buf.append(data)
+
+    def get_text(self) -> str:
+        text = "".join(self._buf)
+        text = re.sub(r"[ \t]+", " ", text)
+        text = re.sub(r"\n[ \t]+", "\n", text)
+        text = re.sub(r"\n{3,}", "\n\n", text)
+        return text.strip()
+
+
+def http_get(url: str, *, timeout: int = 30) -> tuple[int, str]:
+    req = urllib.request.Request(url, headers={"User-Agent": "KAIG-extract/0.1"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read().decode("utf-8", errors="replace")
+    except urllib.error.URLError as exc:
+        raise RuntimeError(f"fetch failed for {url}: {exc}") from exc
+
+
+def fetch_paper(arxiv_id: str) -> dict:
+    """Returns {'source': 'ar5iv HTML'|'arxiv abstract', 'url', 'text'}."""
+    url = AR5IV_URL.format(arxiv_id=arxiv_id)
+    code, body = http_get(url)
+    if code == 200 and "<html" in body.lower() and "Could not generate" not in body:
+        parser = _TextExtractor()
+        parser.feed(body)
+        text = parser.get_text()
+        if len(text) > 500:  # sanity threshold
+            return {"source": "ar5iv HTML", "url": url, "text": text}
+
+    # Fallback: abstract only
+    url = ARXIV_ABS_URL.format(arxiv_id=arxiv_id)
+    code, body = http_get(url)
+    parser = _TextExtractor()
+    parser.feed(body)
+    text = parser.get_text()
+    return {"source": "arxiv abstract", "url": url, "text": text}
+
+
+# ---------- prompt construction ----------
+
+EXTRACTION_SYSTEM = """You are a precise extractor of architectural claims from LLM papers.
+You return JSON only. No prose.
+
+Your job: read a paper and identify which architectural components the described model
+introduces, reuses, modifies, or removes relative to prior models. Every claim MUST be
+backed by a verbatim quote from the paper text provided.
+
+Hard rules:
+- Quote must be COPIED VERBATIM from the paper text. Do not paraphrase. Do not invent.
+- If you cannot find an explicit quote for a component, do not claim it.
+- Use component_uid values from the provided vocabulary. If the component is new and
+  not in the vocabulary, set proposed_new_component: true and include name, type, description.
+- section must be the section label as it appears in the paper (e.g. "§2.2", "Section 3.1",
+  "Architecture", "Method"). If unclear, use best-effort label and set confidence to "low".
+- Distinguish:
+    INTRODUCES = first paper to use this component in an LLM, or paper explicitly claims novelty
+    REUSES     = paper explicitly states it adopts a prior component
+    MODIFIES   = paper changes a prior component in a non-trivial way
+    REMOVES    = paper explicitly removes a component the parent had
+- Do NOT claim INTRODUCES unless the paper says "we introduce/propose/we are the first" or similar.
+- If the paper is an instruction-tuned, chat, or domain fine-tune of a base model, prefer
+  REUSES claims for all base components and only add new claims for things the fine-tune adds
+  (e.g. new training objective, new data mix). It is correct to return ZERO claims if the
+  fine-tune adds nothing architectural.
+
+Output schema (JSON only):
+{
+  "model": "<model name>",
+  "arxiv_id": "<arxiv id>",
+  "parent_models": ["<base model name>", ...],  // explicit base/parent models named in paper
+  "training_data": { "tokens_B": <number|null>, "rlhf": <bool|null>, "sources": [<string>, ...] },
+  "context_length": <int|null>,
+  "params_total_B": <number|null>,
+  "params_active_B": <number|null>,
+  "claims": [
+    {
+      "rel": "INTRODUCES|REUSES|MODIFIES|REMOVES",
+      "component_uid": "<uid from vocab, or null if proposed_new_component>",
+      "proposed_new_component": false,
+      "proposed_component": null,  // or {"uid":..., "name":..., "type":..., "description":...}
+      "section": "§N.N or 'Abstract' etc",
+      "quote": "<verbatim substring of paper text>",
+      "confidence": "high|medium|low",
+      "reasoning": "<one sentence why this rel was chosen>"
+    }
+  ],
+  "benchmark_rows": [
+    {
+      "benchmark": "MMLU",
+      "shots": 5,
+      "harness": "reported",
+      "source": "<paper-name> Table N",
+      "score": <number>,
+      "quote": "<verbatim row from the table or surrounding text>"
+    }
+  ],
+  "notes": "<any caveats: missing details, ambiguous wording, paper does not cover X>"
+}
+"""
+
+
+def build_user_prompt(
+    *,
+    model_name: str,
+    arxiv_id: str,
+    paper_source: str,
+    paper_text: str,
+    components: list[dict],
+    parent_hint: str | None = None,
+) -> str:
+    vocab_lines = []
+    by_type: dict[str, list[str]] = {}
+    for c in components:
+        by_type.setdefault(c["type"], []).append(f"{c['uid']} ({c['name']})")
+    for t in sorted(by_type):
+        vocab_lines.append(f"  {t}: {', '.join(sorted(by_type[t]))}")
+    vocab_block = "\n".join(vocab_lines)
+
+    parent_block = f"\nKnown/expected parent model: {parent_hint}" if parent_hint else ""
+
+    return f"""Extract claims for model: {model_name}
+Arxiv ID: {arxiv_id}
+Paper source: {paper_source}{parent_block}
+
+Component vocabulary (use uids from here when possible):
+{vocab_block}
+
+Paper text follows between <<<PAPER>>> markers. Quotes you produce MUST be verbatim
+substrings of this text.
+
+<<<PAPER>>>
+{paper_text[:PAPER_MAX_CHARS]}
+<<<END>>>
+
+Return JSON only, matching the schema in the system prompt.
+"""
+
+
+# ---------- claude call ----------
+
+def call_claude(*, api_key: str, model: str, system: str, user: str) -> dict:
+    import anthropic  # local import so --dry-run works without sdk
+
+    client = anthropic.Anthropic(api_key=api_key)
+    resp = client.messages.create(
+        model=model,
+        max_tokens=MAX_OUTPUT_TOKENS,
+        system=system,
+        messages=[{"role": "user", "content": user}],
+    )
+    raw = "".join(block.text for block in resp.content if block.type == "text")
+    # Strip optional code fences
+    raw = re.sub(r"^```(?:json)?\s*", "", raw.strip())
+    raw = re.sub(r"\s*```$", "", raw)
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"Claude returned non-JSON: {exc}\nRaw: {raw[:500]}") from exc
+
+
+# ---------- validation ----------
+
+_WS_RE = re.compile(r"\s+")
+
+
+def _norm(s: str) -> str:
+    return _WS_RE.sub(" ", s).strip().lower()
+
+
+def quote_in_text(quote: str, text: str) -> bool:
+    if not quote or not text:
+        return False
+    return _norm(quote) in _norm(text)
+
+
+def validate_candidates(candidates: dict, paper_text: str, known_uids: set[str]) -> list[dict]:
+    """Annotate each claim with verification status. Returns updated claims list."""
+    annotated: list[dict] = []
+    for claim in candidates.get("claims", []):
+        issues: list[str] = []
+        if claim.get("rel") not in ALLOWED_REL:
+            issues.append(f"rel '{claim.get('rel')}' not in {sorted(ALLOWED_REL)}")
+        uid = claim.get("component_uid")
+        if not claim.get("proposed_new_component"):
+            if not uid:
+                issues.append("missing component_uid (and proposed_new_component=false)")
+            elif uid not in known_uids:
+                issues.append(f"component_uid '{uid}' not in known vocabulary")
+        if not quote_in_text(claim.get("quote", ""), paper_text):
+            issues.append("quote not found verbatim in fetched paper text")
+        if not claim.get("section"):
+            issues.append("missing section")
+        claim["validation"] = {
+            "passed": not issues,
+            "issues": issues,
+        }
+        annotated.append(claim)
+    return annotated
+
+
+# ---------- main ----------
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Extract candidate KAIG claims from a paper.")
+    parser.add_argument("--arxiv-id", help="Arxiv ID. If absent, read from seed via --model.")
+    parser.add_argument("--model", help="Model name. Used as label; also resolves arxiv_id if --arxiv-id absent.")
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Fetch paper + write prompt packet only. No Claude call. No API key needed.")
+    parser.add_argument("--model-id", default=DEFAULT_MODEL, help="Claude model id for extraction.")
+    args = parser.parse_args()
+
+    env = load_env()
+    seed = load_seed()
+
+    arxiv_id = args.arxiv_id
+    model_name = args.model
+    parent_hint = None
+
+    if model_name:
+        m = find_model(seed, model_name)
+        if m:
+            arxiv_id = arxiv_id or m.get("arxiv_id")
+            if m.get("derives_from"):
+                parent_hint = ", ".join(d["parent"] for d in m["derives_from"])
+        elif not arxiv_id:
+            print(f"Model '{model_name}' not in seed.json and no --arxiv-id given.", file=sys.stderr)
+            return 1
+
+    if not arxiv_id:
+        print("Need --arxiv-id or --model.", file=sys.stderr)
+        return 1
+
+    if not model_name:
+        model_name = arxiv_id
+
+    print(f"Fetching paper for {model_name} (arxiv {arxiv_id})...", file=sys.stderr)
+    paper = fetch_paper(arxiv_id)
+    print(f"  source={paper['source']}  chars={len(paper['text'])}", file=sys.stderr)
+
+    if paper["source"] == "arxiv abstract":
+        print("  WARNING: only abstract retrieved (no ar5iv HTML). Claim extraction will be sparse.",
+              file=sys.stderr)
+
+    components = known_components(seed)
+    known_uids = {c["uid"] for c in components}
+
+    user_prompt = build_user_prompt(
+        model_name=model_name,
+        arxiv_id=arxiv_id,
+        paper_source=paper["source"],
+        paper_text=paper["text"],
+        components=components,
+        parent_hint=parent_hint,
+    )
+
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    slug = slugify(model_name)
+    packet_path = args.output_dir / f"{slug}.candidates.json"
+    prompt_path = args.output_dir / f"{slug}.prompt.txt"
+
+    # Always write the prompt for audit
+    prompt_path.write_text(f"--- SYSTEM ---\n{EXTRACTION_SYSTEM}\n--- USER ---\n{user_prompt}")
+
+    if args.dry_run:
+        # Just save raw paper + prompt for offline processing
+        packet = {
+            "model": model_name,
+            "arxiv_id": arxiv_id,
+            "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "mode": "dry_run",
+            "paper": paper,
+            "prompt_file": str(prompt_path.relative_to(ROOT)),
+            "notes": "No Claude call made. Set ANTHROPIC_API_KEY and re-run without --dry-run.",
+        }
+        packet_path.write_text(json.dumps(packet, indent=2, ensure_ascii=False) + "\n")
+        print(f"Wrote dry-run packet: {packet_path.relative_to(ROOT)}", file=sys.stderr)
+        return 0
+
+    api_key = env.get("ANTHROPIC_API_KEY", "").strip()
+    if not api_key:
+        print("ANTHROPIC_API_KEY missing. Use --dry-run or set the key in .env.", file=sys.stderr)
+        return 1
+
+    print(f"Calling Claude ({args.model_id})...", file=sys.stderr)
+    candidates = call_claude(
+        api_key=api_key,
+        model=args.model_id,
+        system=EXTRACTION_SYSTEM,
+        user=user_prompt,
+    )
+    candidates["claims"] = validate_candidates(candidates, paper["text"], known_uids)
+
+    out = {
+        "model": model_name,
+        "arxiv_id": arxiv_id,
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "extraction_model": args.model_id,
+        "paper_source": paper["source"],
+        "paper_url": paper["url"],
+        "paper_text_chars": len(paper["text"]),
+        "candidates": candidates,
+    }
+    packet_path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+    print(f"Wrote candidates: {packet_path.relative_to(ROOT)}", file=sys.stderr)
+    n_total = len(candidates.get("claims", []))
+    n_pass = sum(1 for c in candidates.get("claims", []) if c["validation"]["passed"])
+    print(f"  {n_pass}/{n_total} claims passed quote-in-source validation", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,90 @@
+{
+  "model": "Phi-3-Small",
+  "arxiv_id": "2404.14219",
+  "generated_at": "2026-05-16T17:12:28Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2404.14219",
+  "paper_text_chars": 28675,
+  "candidates": {
+    "model": "Phi-3-Small",
+    "arxiv_id": "2404.14219",
+    "parent_models": [
+      "Phi-3-mini"
+    ],
+    "training_data": {
+      "tokens_B": 4800,
+      "rlhf": false,
+      "sources": [
+        "heavily filtered web + synthetic — 4.8T tokens"
+      ]
+    },
+    "context_length": 8192,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2",
+        "quote": "transformer decoder architecture",
+        "confidence": "high",
+        "reasoning": "Standard transformer decoder.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "MODIFIES",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2",
+        "quote": "the model also leverages a grouped-query attention",
+        "confidence": "high",
+        "reasoning": "Phi-3-Small uses 4:1 GQA ratio per architecture description.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "sliding-window-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2",
+        "quote": "phi-3-small uses alternative layers of dense attention and a novel blocksparse attention to further optimize on KV cache savings",
+        "confidence": "medium",
+        "reasoning": "Phi-3-Small introduces blocksparse attention as alternating layers.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "synthetic-data-training",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2",
+        "quote": "We try to calibrate the training data to be closer to the",
+        "confidence": "medium",
+        "reasoning": "Phi-3-Small inherits the synthetic-data approach from Phi-3-mini.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Phi-3-Small is the 7B variant; uses 4:1 GQA and a novel blocksparse-attention pattern per §2."
+  }
+}

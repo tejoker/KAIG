@@ -1,0 +1,120 @@
+{
+  "model": "LLaMA-3.1-405B",
+  "arxiv_id": "2407.21783",
+  "generated_at": "2026-05-16T17:01:55Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2407.21783",
+  "paper_text_chars": 237259,
+  "candidates": {
+    "model": "LLaMA-3.1-405B",
+    "arxiv_id": "2407.21783",
+    "parent_models": [
+      "LLaMA-3.1-8B"
+    ],
+    "training_data": {
+      "tokens_B": 15000,
+      "rlhf": true,
+      "sources": [
+        "publicly available data — 15T tokens"
+      ]
+    },
+    "context_length": 131072,
+    "params_total_B": 405.0,
+    "params_active_B": 405.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.2",
+        "quote": "Llama 3 uses a standard, dense Transformer architecture",
+        "confidence": "high",
+        "reasoning": "Standard dense Transformer; same family as Llama and Llama 2.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.2",
+        "quote": "We use grouped query attention (GQA; ainslie2023gqa) with 8 key-value heads to improve inference speed and to reduce the size of key-value caches during decoding.",
+        "confidence": "high",
+        "reasoning": "Table 3 confirms 8 KV heads across all sizes.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "MODIFIES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.2",
+        "quote": "We increase the RoPE base frequency hyperparameter to 500,000.",
+        "confidence": "high",
+        "reasoning": "RoPE base frequency raised to support 128K context.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "tiktoken-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.2",
+        "quote": "Our token vocabulary combines 100K tokens from the tiktoken",
+        "confidence": "high",
+        "reasoning": "Same 128K tiktoken-based vocabulary across all sizes.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Table 3",
+        "quote": "Activation Function SwiGLU",
+        "confidence": "high",
+        "reasoning": "Table 3 lists SwiGLU for all sizes.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "adamw-optimizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.4.1",
+        "quote": "We pre-train Llama 3 405B using AdamW with a peak learning rate of",
+        "confidence": "high",
+        "reasoning": "Paper documents AdamW optimizer for 405B pre-training.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Architectural claims inherit from Llama 3 paper (2407.21783) covering 8B/70B/405B with identical architecture per Table 3. LLaMA-3.1-405B is the 405.0B size variant."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "model": "DeepSeek-Coder-V2-236B",
+  "arxiv_id": "2406.11931",
+  "generated_at": "2026-05-16T17:05:47Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2406.11931",
+  "paper_text_chars": 56786,
+  "candidates": {
+    "model": "DeepSeek-Coder-V2-236B",
+    "arxiv_id": "2406.11931",
+    "parent_models": [
+      "DeepSeek-V2"
+    ],
+    "training_data": {
+      "tokens_B": 10200,
+      "rlhf": true,
+      "sources": [
+        "DeepSeek-V2 intermediate checkpoint + 6T code tokens"
+      ]
+    },
+    "context_length": 131072,
+    "params_total_B": 236.0,
+    "params_active_B": 21.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "an open-source Mixture-of-Experts (MoE) code language model",
+        "confidence": "high",
+        "reasoning": "Paper describes architecture as MoE decoder-only LLM.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "sparse-moe-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "an open-source Mixture-of-Experts (MoE) code language model",
+        "confidence": "high",
+        "reasoning": "Continues DeepSeek-V2 MoE architecture.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "mla-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.2",
+        "quote": "Our architecture aligns with that of DeepSeekV2",
+        "confidence": "high",
+        "reasoning": "Architecture inherited from DeepSeek-V2 which uses MLA attention.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "adamw-optimizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.3",
+        "quote": "we utilize the AdamW optimizer (Loshchilov and Hutter, 2019), configured with",
+        "confidence": "high",
+        "reasoning": "Explicit AdamW usage with documented betas and weight decay.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Architecture inherited from DeepSeek-V2 (2405.04434). FIM training objective is enabled only for the 16B-Lite variant per Table 2; 236B uses Next-Token-Prediction only."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "model": "DeepSeek-LLM-7B-Chat",
+  "arxiv_id": "2401.02954",
+  "generated_at": "2026-05-16T17:11:26Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2401.02954",
+  "paper_text_chars": 117910,
+  "candidates": {
+    "model": "DeepSeek-LLM-7B-Chat",
+    "arxiv_id": "2401.02954",
+    "parent_models": [
+      "DeepSeek-LLM-67B"
+    ],
+    "training_data": {
+      "tokens_B": 2000,
+      "rlhf": true,
+      "sources": [
+        "see parent model"
+      ]
+    },
+    "context_length": 4096,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "multi-head-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Macro design",
+        "quote": "67B model uses Grouped-Query Attention (GQA) (Ainslie et al., 2023) instead of the traditional Multi-Head Attention (MHA)",
+        "confidence": "medium",
+        "reasoning": "Per paper, only the 67B uses GQA; the 7B keeps MHA.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rms-norm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Macro design",
+        "quote": "adopting a Pre-Norm structure with RMSNorm (Zhang and Sennrich, 2019)",
+        "confidence": "high",
+        "reasoning": "Pre-norm RMSNorm.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Macro design",
+        "quote": "using SwiGLU (Shazeer, 2020) as the activation function for the Feed-Forward Network (FFN)",
+        "confidence": "high",
+        "reasoning": "SwiGLU FFN.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "bpe-tokenizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Tokenization",
+        "quote": "we implemented the Byte-level Byte-Pair Encoding (BBPE) algorithm",
+        "confidence": "high",
+        "reasoning": "BBPE tokenizer.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "DeepSeek-LLM 7B-Chat is the chat variant; 7B uses MHA (only 67B uses GQA per paper)."
+  }
+}

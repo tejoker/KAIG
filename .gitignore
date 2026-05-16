@@ -34,3 +34,6 @@ frontend/.env.local
 
 # Discovery scratch files
 research_packets/*.dry-run.json
+
+# extraction pipeline intermediate artifacts
+seed/seed.json.bak

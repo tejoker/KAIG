@@ -1,0 +1,75 @@
+{
+  "model": "CodeLlama-34B",
+  "arxiv_id": "2308.12950",
+  "generated_at": "2026-05-16T17:14:31Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2308.12950",
+  "paper_text_chars": 167385,
+  "candidates": {
+    "model": "CodeLlama-34B",
+    "arxiv_id": "2308.12950",
+    "parent_models": [
+      "LLaMA-2"
+    ],
+    "training_data": {
+      "tokens_B": 500,
+      "rlhf": false,
+      "sources": [
+        "500B code-heavy tokens from public sources"
+      ]
+    },
+    "context_length": 16384,
+    "params_total_B": 34.0,
+    "params_active_B": 34.0,
+    "claims": [
+      {
+        "rel": "MODIFIES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2",
+        "quote": "the rotation frequencies of the rotary position embedding used in the Llama 2 foundation models",
+        "confidence": "high",
+        "reasoning": "Code Llama modifies RoPE base frequency for long context.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "sentencepiece-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2",
+        "quote": "employing the same tokenizer as Llama and Llama 2",
+        "confidence": "high",
+        "reasoning": "Same Llama 2 tokenizer.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "fill-in-the-middle-objective",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.3",
+        "quote": "Code infilling",
+        "confidence": "medium",
+        "reasoning": "Code Llama introduces FIM objective via prefix-suffix-middle training.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Code Llama 34B; derives from Llama 2 with RoPE base frequency modified to support 16K context."
+  }
+}

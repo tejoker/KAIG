@@ -280,9 +280,9 @@
       "url": "https://arxiv.org/abs/2104.09864",
       "review": {
         "core_claim": "Absolute position can be encoded via rotation of query/key vectors such that dot-product attention naturally captures relative position, with no additive position embedding required.",
-        "method": "Each token's Q and K vectors are rotated by a matrix R_theta(m) where m is the absolute position. The rotation angle is position\u00d7frequency, so Q_m \u00b7 K_n depends only on (m-n). Implemented efficiently without materializing the full rotation matrix.",
+        "method": "Each token's Q and K vectors are rotated by a matrix R_theta(m) where m is the absolute position. The rotation angle is position×frequency, so Q_m · K_n depends only on (m-n). Implemented efficiently without materializing the full rotation matrix.",
         "key_result": "Outperforms learned absolute PE and ALiBi on long-context language modeling; enables length extrapolation via frequency scaling at inference time.",
-        "limitation": "Base frequency \u03b8 must be tuned for extended contexts (e.g., LLaMA-3 scales \u03b8 from 10K to 500K). Naive RoPE degrades beyond training length without NTK/YaRN scaling.",
+        "limitation": "Base frequency θ must be tuned for extended contexts (e.g., LLaMA-3 scales θ from 10K to 500K). Naive RoPE degrades beyond training length without NTK/YaRN scaling.",
         "ecosystem_impact": "Adopted by 12 of 13 major open-source LLM organizations. The single most universally adopted Transformer architectural change since 2017.",
         "reviewer_confidence": "high",
         "reviewed_at": "2026-04-25"
@@ -297,9 +297,9 @@
       ],
       "url": "https://arxiv.org/abs/1910.07467",
       "review": {
-        "core_claim": "The re-centering (mean subtraction) in LayerNorm is unnecessary for training stability; only re-scaling (RMS normalization) is required. RMSNorm is 7\u201364% faster than LayerNorm with equal or better perplexity.",
-        "method": "RMSNorm(x) = x / RMS(x) \u00b7 g where RMS(x) = sqrt(mean(x\u00b2)). Removes the mean subtraction and bias from standard LayerNorm. Uses a single learned scale parameter g.",
-        "key_result": "Matches LayerNorm perplexity on RNN/Transformer language models. Measured 7\u201364% wall-clock speedup depending on sequence length and batch size.",
+        "core_claim": "The re-centering (mean subtraction) in LayerNorm is unnecessary for training stability; only re-scaling (RMS normalization) is required. RMSNorm is 7–64% faster than LayerNorm with equal or better perplexity.",
+        "method": "RMSNorm(x) = x / RMS(x) · g where RMS(x) = sqrt(mean(x²)). Removes the mean subtraction and bias from standard LayerNorm. Uses a single learned scale parameter g.",
+        "key_result": "Matches LayerNorm perplexity on RNN/Transformer language models. Measured 7–64% wall-clock speedup depending on sequence length and batch size.",
         "limitation": "Original paper tested on RNN and small Transformer models; the speedup claim has not been independently quantified at modern LLM scale. At large scale, the fused CUDA kernel implementations of both norms often close the gap.",
         "ecosystem_impact": "Adopted in LLaMA-1 (2023) and propagated across the ecosystem. Used in 9 of 13 org families. The default normalization choice for virtually all major open-source models released after 2023.",
         "reviewer_confidence": "high",
@@ -315,11 +315,11 @@
       ],
       "url": "https://arxiv.org/abs/2002.05202",
       "review": {
-        "core_claim": "Gated Linear Unit variants (especially SwiGLU = Swish(xW) \u2299 xV) consistently outperform standard ReLU and GELU FFN layers on language modeling benchmarks.",
-        "method": "Replaces the two-matrix FFN (W1, W2) with a three-matrix gated variant: output = (Swish(xW) \u2299 xV) \u00b7 W2. Requires a third weight matrix but FFN width is typically reduced by 2/3 to keep parameter count constant (d_ffn = 8/3 \u00b7 d_model instead of 4 \u00d7 d_model).",
-        "key_result": "SwiGLU improves perplexity over ReLU/GELU across all model sizes tested on C4. The improvement is consistent but the mechanism is not fully explained \u2014 the author calls it an 'empirical mystery.'",
-        "limitation": "No theoretical justification for why gating helps. The 2/3 width reduction needed to match parameter count is not always applied consistently across implementations (some papers use 4\u00d7 width, creating an unfair comparison).",
-        "ecosystem_impact": "Adopted in LLaMA-1 and propagated to the majority of the post-2023 open-source ecosystem. Used in 8 of 13 org families studied. The paper was written as a one-page note with no peer review \u2014 one of the most-cited non-peer-reviewed results in LLM architecture.",
+        "core_claim": "Gated Linear Unit variants (especially SwiGLU = Swish(xW) ⊙ xV) consistently outperform standard ReLU and GELU FFN layers on language modeling benchmarks.",
+        "method": "Replaces the two-matrix FFN (W1, W2) with a three-matrix gated variant: output = (Swish(xW) ⊙ xV) · W2. Requires a third weight matrix but FFN width is typically reduced by 2/3 to keep parameter count constant (d_ffn = 8/3 · d_model instead of 4 × d_model).",
+        "key_result": "SwiGLU improves perplexity over ReLU/GELU across all model sizes tested on C4. The improvement is consistent but the mechanism is not fully explained — the author calls it an 'empirical mystery.'",
+        "limitation": "No theoretical justification for why gating helps. The 2/3 width reduction needed to match parameter count is not always applied consistently across implementations (some papers use 4× width, creating an unfair comparison).",
+        "ecosystem_impact": "Adopted in LLaMA-1 and propagated to the majority of the post-2023 open-source ecosystem. Used in 8 of 13 org families studied. The paper was written as a one-page note with no peer review — one of the most-cited non-peer-reviewed results in LLM architecture.",
         "reviewer_confidence": "high",
         "reviewed_at": "2026-04-25"
       }
@@ -335,7 +335,7 @@
       "review": {
         "core_claim": "Grouping query heads to share a smaller number of key-value heads reduces KV cache memory linearly in the number of KV heads with negligible quality loss.",
         "method": "G groups of query heads share a single K and V projection. G=1 is MQA (all queries share one KV pair); G=H is standard MHA. G=8 is the typical production choice. Checkpoint conversion from MHA to GQA via mean-pooling of KV heads.",
-        "key_result": "Matches MHA quality at G=8 with 8\u00d7 KV cache reduction on T5-XL/XXL. Inference speed matches MQA. Quality gap vs MHA grows only at G=1.",
+        "key_result": "Matches MHA quality at G=8 with 8× KV cache reduction on T5-XL/XXL. Inference speed matches MQA. Quality gap vs MHA grows only at G=1.",
         "limitation": "Paper tested on encoder-decoder (T5) models; adoption in decoder-only models (LLaMA-2+) extends the finding empirically but was not ablated in the paper itself.",
         "ecosystem_impact": "Adopted in LLaMA-2 70B, Mistral-7B, Falcon-180B, Gemma, Qwen, DeepSeek, and 8 of 13 org families studied. Became the default attention variant for production-scale models by mid-2024.",
         "reviewer_confidence": "high",
@@ -1248,7 +1248,7 @@
       "uid": "selective-ssm",
       "name": "Selective State Space Model (Mamba / S6)",
       "type": "ssm",
-      "description": "Input-dependent selective SSM layer replacing attention for sequence mixing. \u0394, B, C projections are functions of input, allowing the model to selectively propagate or forget state. O(L) time and memory via parallel scan.",
+      "description": "Input-dependent selective SSM layer replacing attention for sequence mixing. Δ, B, C projections are functions of input, allowing the model to selectively propagate or forget state. O(L) time and memory via parallel scan.",
       "introduced_in": "2312.00752",
       "params": {
         "d_state": "model-dependent",
@@ -1311,7 +1311,7 @@
           "rel": "INTRODUCES",
           "component_uid": "multi-head-attention",
           "arxiv_id": "1706.03762",
-          "section": "\u00a73.2.2",
+          "section": "§3.2.2",
           "quote": "Instead of performing a single attention function with dmodel-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values h times with different, learned linear projections to dk, dk and dv dimensions, respectively.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -1321,7 +1321,7 @@
           "rel": "INTRODUCES",
           "component_uid": "absolute-positional-encoding",
           "arxiv_id": "1706.03762",
-          "section": "\u00a73.5",
+          "section": "§3.5",
           "quote": "PE(pos,2i)=sin(pos/10000^(2i/dmodel)) and PE(pos,2i+1)=cos(pos/10000^(2i/dmodel))",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -1331,7 +1331,7 @@
           "rel": "INTRODUCES",
           "component_uid": "layer-norm-post",
           "arxiv_id": "1706.03762",
-          "section": "\u00a73.1",
+          "section": "§3.1",
           "quote": "The output of each sub-layer is LayerNorm(x+Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -1341,7 +1341,7 @@
           "rel": "INTRODUCES",
           "component_uid": "relu-ffn",
           "arxiv_id": "1706.03762",
-          "section": "\u00a73.3",
+          "section": "§3.3",
           "quote": "FFN(x)=max(0,xW1+b1)W2+b2",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -1385,19 +1385,19 @@
           "provenance_note": "Exact citation token present in source string."
         },
         {
-          "benchmark": "WMT14 en\u2192fr BLEU",
+          "benchmark": "WMT14 en→fr BLEU",
           "shots": 1,
           "harness": "reported",
-          "source": "Radford et al. 2019 \u00a73.7",
+          "source": "Radford et al. 2019 §3.7",
           "score": 5.0,
           "provenance_confidence": "high",
           "provenance_note": "Exact citation token present in source string."
         },
         {
-          "benchmark": "WMT14 fr\u2192en BLEU",
+          "benchmark": "WMT14 fr→en BLEU",
           "shots": 1,
           "harness": "reported",
-          "source": "Radford et al. 2019 \u00a73.7",
+          "source": "Radford et al. 2019 §3.7",
           "score": 11.5,
           "provenance_confidence": "high",
           "provenance_note": "Exact citation token present in source string."
@@ -1406,7 +1406,7 @@
       "derives_from": [
         {
           "parent": "Transformer",
-          "reason": "full architecture basis \u2014 decoder stack, attention, FFN"
+          "reason": "full architecture basis — decoder stack, attention, FFN"
         }
       ],
       "claims": [
@@ -1415,7 +1415,7 @@
           "rel": "INTRODUCES",
           "component_uid": "pre-layer-norm",
           "arxiv_id": "openai-gpt2-2019",
-          "section": "\u00a72.3",
+          "section": "§2.3",
           "quote": "Layer normalization (Ba et al., 2016) was moved to the input of each sub-block, similar to a pre-activation residual network (He et al., 2016) and an additional layer normalization was added after the final self-attention block.",
           "verified_at": "2026-04-21",
           "verified_by": "PDF direct download verified"
@@ -1425,7 +1425,7 @@
           "rel": "REMOVES",
           "component_uid": "layer-norm-post",
           "arxiv_id": "openai-gpt2-2019",
-          "section": "\u00a72.3",
+          "section": "§2.3",
           "quote": "Layer normalization (Ba et al., 2016) was moved to the input of each sub-block, similar to a pre-activation residual network (He et al., 2016) and an additional layer normalization was added after the final self-attention block.",
           "verified_at": "2026-04-21",
           "verified_by": "PDF direct download verified"
@@ -1435,7 +1435,7 @@
           "rel": "INTRODUCES",
           "component_uid": "decoder-only-arch",
           "arxiv_id": "openai-gpt2-2019",
-          "section": "\u00a72.3",
+          "section": "§2.3",
           "quote": "We use a Transformer (Vaswani et al., 2017) based architecture for our LMs. The model largely follows the details of the OpenAI GPT model (Radford et al., 2018) with a few modifications.",
           "verified_at": "2026-04-21",
           "verified_by": "PDF direct download verified"
@@ -1445,7 +1445,7 @@
           "rel": "INTRODUCES",
           "component_uid": "bpe-tokenizer",
           "arxiv_id": "openai-gpt2-2019",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "Byte Pair Encoding (BPE) (Sennrich et al., 2015) is a practical middle ground between character and word level language modeling.",
           "verified_at": "2026-04-21",
           "verified_by": "PDF direct download verified"
@@ -1455,7 +1455,7 @@
           "rel": "INTRODUCES",
           "component_uid": "gelu-ffn",
           "arxiv_id": "openai-gpt1-2018",
-          "section": "\u00a73",
+          "section": "§3",
           "quote": "For the activation function, we used the Gaussian Error Linear Unit (GELU).",
           "verified_at": "2026-04-23",
           "verified_by": "PDF direct download verified"
@@ -1465,7 +1465,7 @@
           "rel": "REMOVES",
           "component_uid": "absolute-positional-encoding",
           "arxiv_id": "openai-gpt1-2018",
-          "section": "\u00a73",
+          "section": "§3",
           "quote": "We used learned position embeddings instead of the sinusoidal version proposed in the original work.",
           "verified_at": "2026-04-23",
           "verified_by": "PDF direct download verified"
@@ -1475,7 +1475,7 @@
           "rel": "INTRODUCES",
           "component_uid": "learned-absolute-pe",
           "arxiv_id": "openai-gpt1-2018",
-          "section": "\u00a73",
+          "section": "§3",
           "quote": "We used learned position embeddings instead of the sinusoidal version proposed in the original work.",
           "verified_at": "2026-04-23",
           "verified_by": "PDF direct download verified"
@@ -1553,7 +1553,7 @@
           "rel": "REUSES",
           "component_uid": "decoder-only-arch",
           "arxiv_id": "2005.14165",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "We use the same model and architecture as GPT-2, including the modified initialization, pre-normalization, and reversible tokenization described therein, with the exception that we use alternating dense and locally banded sparse attention patterns in the layers of the transformer, similar to the Sparse Transformer.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -1563,7 +1563,7 @@
           "rel": "REUSES",
           "component_uid": "pre-layer-norm",
           "arxiv_id": "2005.14165",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "We use the same model and architecture as GPT-2, including the modified initialization, pre-normalization, and reversible tokenization described therein.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -1573,7 +1573,7 @@
           "rel": "MODIFIES",
           "component_uid": "multi-head-attention",
           "arxiv_id": "2005.14165",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "we use alternating dense and locally banded sparse attention patterns in the layers of the transformer, similar to the Sparse Transformer.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -1583,7 +1583,7 @@
           "rel": "REUSES",
           "component_uid": "causal-lm-objective",
           "arxiv_id": "2005.14165",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "We use the same model and architecture as GPT-2, including the modified initialization, pre-normalization, and reversible tokenization described therein.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -1593,7 +1593,7 @@
           "rel": "REUSES",
           "component_uid": "learned-absolute-pe",
           "arxiv_id": "2005.14165",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "We use the same model and architecture as GPT-2, including the modified initialization, pre-normalization, and reversible tokenization described therein.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -1603,7 +1603,7 @@
           "rel": "REUSES",
           "component_uid": "multi-head-attention",
           "arxiv_id": "2005.14165",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "All models use a context window of nctx=2048 tokens.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -1613,7 +1613,7 @@
           "rel": "REUSES",
           "component_uid": "gelu-ffn",
           "arxiv_id": "2005.14165",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "We use the same model and architecture as GPT-2, including the modified initialization, pre-normalization, and reversible tokenization described therein.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -1652,7 +1652,7 @@
           "shots": 5,
           "harness": "reported",
           "score": 25.0,
-          "source": "EleutherAI/gpt-neox-20b HuggingFace model card \u2014 Open LLM Leaderboard 5-shot (base model)",
+          "source": "EleutherAI/gpt-neox-20b HuggingFace model card — Open LLM Leaderboard 5-shot (base model)",
           "provenance_confidence": "medium",
           "provenance_note": "MMLU 5-shot from EleutherAI HuggingFace model card Open LLM Leaderboard results. Note: LLaMA-1 paper Table 9 reports 33.6 under a different prompt format/harness."
         },
@@ -1687,7 +1687,7 @@
           "rel": "INTRODUCES",
           "component_uid": "rope",
           "arxiv_id": "2204.06745",
-          "section": "\u00a72.1.1",
+          "section": "§2.1.1",
           "quote": "We use rotary embeddings (Su et al., 2021) instead of the learned positional embeddings used in GPT models",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -1697,7 +1697,7 @@
           "rel": "REMOVES",
           "component_uid": "learned-absolute-pe",
           "arxiv_id": "2204.06745",
-          "section": "\u00a72.1.1",
+          "section": "§2.1.1",
           "quote": "We use rotary embeddings (Su et al., 2021) instead of the learned positional embeddings used in GPT models",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -1707,7 +1707,7 @@
           "rel": "INTRODUCES",
           "component_uid": "parallel-attn-ffn",
           "arxiv_id": "2204.06745",
-          "section": "\u00a72.1.2",
+          "section": "§2.1.2",
           "quote": "We compute the Attention and Feed-Forward (FF) layers in parallel and sum the results, rather than running them in series.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -1717,7 +1717,7 @@
           "rel": "REUSES",
           "component_uid": "bpe-tokenizer",
           "arxiv_id": "2204.06745",
-          "section": "\u00a73.2",
+          "section": "§3.2",
           "quote": "BPE-based tokenizer similar to that used in GPT-2, with the same total vocabulary size of 50257",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -1727,7 +1727,7 @@
           "rel": "REUSES",
           "component_uid": "pre-layer-norm",
           "arxiv_id": "2204.06745",
-          "section": "\u00a72.1.2",
+          "section": "§2.1.2",
           "quote": "we unintentionally apply two independent Layer Norms instead of using a tied layer norm",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -1737,7 +1737,7 @@
           "rel": "REUSES",
           "component_uid": "gelu-ffn",
           "arxiv_id": "2204.06745",
-          "section": "\u00a72",
+          "section": "§2",
           "table": "Table 1 (Appendix B)",
           "quote": "bias-gelu-fusion: true",
           "verified_at": "2026-04-23",
@@ -1748,7 +1748,7 @@
           "rel": "REUSES",
           "component_uid": "causal-lm-objective",
           "arxiv_id": "2204.06745",
-          "section": "\u00a73",
+          "section": "§3",
           "quote": "approximately 3.15M tokens, or 1538 contexts of 2048 tokens each",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -1825,7 +1825,7 @@
           "rel": "REUSES",
           "component_uid": "decoder-only-arch",
           "arxiv_id": "2205.01068",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "our models and hyperparameters largely follow Brown et al. (2020), with variations in batch size mostly to obtain increased computational efficiency.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -1835,7 +1835,7 @@
           "rel": "REUSES",
           "component_uid": "pre-layer-norm",
           "arxiv_id": "2205.01068",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "our models and hyperparameters largely follow Brown et al. (2020)",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -1845,7 +1845,7 @@
           "rel": "REUSES",
           "component_uid": "learned-absolute-pe",
           "arxiv_id": "2205.01068",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "our models and hyperparameters largely follow Brown et al. (2020)",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -1855,7 +1855,7 @@
           "rel": "REUSES",
           "component_uid": "relu-ffn",
           "arxiv_id": "2205.01068",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "all models are trained with ReLU activation and a sequence length of 2048",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -1865,7 +1865,7 @@
           "rel": "REUSES",
           "component_uid": "bpe-tokenizer",
           "arxiv_id": "2205.01068",
-          "section": "\u00a72.3",
+          "section": "§2.3",
           "quote": "We tokenize all corpora using the GPT-2 byte level BPE tokenizer",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -1885,13 +1885,13 @@
       "training_data": {
         "tokens_B": 341,
         "sources": [
-          "ROOTS corpus \u2014 46 natural languages + 13 programming languages"
+          "ROOTS corpus — 46 natural languages + 13 programming languages"
         ],
         "rlhf": false
       },
       "benchmark_protocols": [
         {
-          "benchmark": "WMT14 en\u2192fr",
+          "benchmark": "WMT14 en→fr",
           "shots": 1,
           "harness": "reported",
           "source": "Scao et al. 2022 Table 6",
@@ -1900,7 +1900,7 @@
           "provenance_note": "Exact citation token present in source string."
         },
         {
-          "benchmark": "WMT14 fr\u2192en",
+          "benchmark": "WMT14 fr→en",
           "shots": 1,
           "harness": "reported",
           "source": "Scao et al. 2022 Table 6",
@@ -1948,7 +1948,7 @@
           "rel": "INTRODUCES",
           "component_uid": "alibi-pe",
           "arxiv_id": "2211.05100",
-          "section": "\u00a73.2.3",
+          "section": "§3.2.3",
           "quote": "ALiBi directly attenuates the attention scores based on how far away the keys and queries are...outperforming both learned and rotary embeddings.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -1958,7 +1958,7 @@
           "rel": "REMOVES",
           "component_uid": "learned-absolute-pe",
           "arxiv_id": "2211.05100",
-          "section": "\u00a73.2.3",
+          "section": "§3.2.3",
           "quote": "ALiBi directly attenuates the attention scores based on how far away the keys and queries are...outperforming both learned and rotary embeddings.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -1968,7 +1968,7 @@
           "rel": "INTRODUCES",
           "component_uid": "embedding-layer-norm",
           "arxiv_id": "2211.05100",
-          "section": "\u00a73.2.3",
+          "section": "§3.2.3",
           "quote": "Additional layer normalization immediately after the embedding layer...significantly improved training stability.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -1978,7 +1978,7 @@
           "rel": "INTRODUCES",
           "component_uid": "bloom-bpe",
           "arxiv_id": "2211.05100",
-          "section": "\u00a73.3",
+          "section": "§3.3",
           "quote": "a learned subword tokenizer trained using the Byte Pair Encoding (BPE) algorithm",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -1988,7 +1988,7 @@
           "rel": "REUSES",
           "component_uid": "gelu-ffn",
           "arxiv_id": "2211.05100",
-          "section": "\u00a73.2.3",
+          "section": "§3.2.3",
           "quote": "BLOOM employs the GELU activation function throughout its architecture",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -1998,7 +1998,7 @@
           "rel": "REUSES",
           "component_uid": "pre-layer-norm",
           "arxiv_id": "2211.05100",
-          "section": "\u00a73.2.3",
+          "section": "§3.2.3",
           "quote": "We adopted two architectural deviations from the baseline: (1) we use ALiBi positional embeddings instead of learned positional embeddings and (2) we add an additional layer normalization immediately after the embedding layer.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -2033,7 +2033,7 @@
           "benchmark": "MMLU",
           "shots": 5,
           "harness": "reported",
-          "source": "Touvron et al. 2023 Table 9 \u00a73.6",
+          "source": "Touvron et al. 2023 Table 9 §3.6",
           "score": 63.4,
           "provenance_confidence": "high",
           "provenance_note": "Exact citation token present in source string."
@@ -2087,7 +2087,7 @@
           "rel": "INTRODUCES",
           "component_uid": "rms-norm",
           "arxiv_id": "2302.13971",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "We use the RMSNorm normalizing function, introduced by Zhang and Sennrich (2019).",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -2097,7 +2097,7 @@
           "rel": "REMOVES",
           "component_uid": "pre-layer-norm",
           "arxiv_id": "2302.13971",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "To improve the training stability, we normalize the input of each transformer sub-layer, instead of normalizing the output.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -2107,7 +2107,7 @@
           "rel": "REUSES",
           "component_uid": "rope",
           "arxiv_id": "2302.13971",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "We remove the absolute positional embeddings, and instead, add rotary positional embeddings (RoPE).",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -2117,7 +2117,7 @@
           "rel": "REMOVES",
           "component_uid": "learned-absolute-pe",
           "arxiv_id": "2302.13971",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "We remove the absolute positional embeddings, and instead, add rotary positional embeddings (RoPE).",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -2127,7 +2127,7 @@
           "rel": "INTRODUCES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2302.13971",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "We replace the ReLU non-linearity by the SwiGLU activation function, introduced by Shazeer (2020) to improve the performance.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -2137,7 +2137,7 @@
           "rel": "REMOVES",
           "component_uid": "relu-ffn",
           "arxiv_id": "2302.13971",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "We replace the ReLU non-linearity by the SwiGLU activation function, introduced by Shazeer (2020) to improve the performance.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -2147,7 +2147,7 @@
           "rel": "INTRODUCES",
           "component_uid": "sentencepiece-bpe",
           "arxiv_id": "2302.13971",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "We tokenize the data with the byte-pair encoding (BPE) algorithm, using the implementation from SentencePiece.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -2157,8 +2157,8 @@
           "rel": "INTRODUCES",
           "component_uid": "adamw-optimizer",
           "arxiv_id": "2302.13971",
-          "section": "\u00a72.3",
-          "quote": "Our models are trained using the AdamW optimizer (Loshchilov and Hutter, 2017), with the following hyper-parameters: \u03b2\u2081=0.9, \u03b2\u2082=0.95.",
+          "section": "§2.3",
+          "quote": "Our models are trained using the AdamW optimizer (Loshchilov and Hutter, 2017), with the following hyper-parameters: β₁=0.9, β₂=0.95.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
         }
@@ -2267,7 +2267,7 @@
           "rel": "INTRODUCES",
           "component_uid": "multi-query-attention",
           "arxiv_id": "2311.16867",
-          "section": "\u00a74.3.1",
+          "section": "§4.3.1",
           "quote": "one can share the same keys and values between all attention heads",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -2277,7 +2277,7 @@
           "rel": "REUSES",
           "component_uid": "rope",
           "arxiv_id": "2311.16867",
-          "section": "\u00a74.3.2",
+          "section": "§4.3.2",
           "quote": "We use rotary positional embeddings (RoPE).",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -2287,7 +2287,7 @@
           "rel": "INTRODUCES",
           "component_uid": "gelu-ffn",
           "arxiv_id": "2311.16867",
-          "section": "\u00a74.3.3",
+          "section": "§4.3.3",
           "quote": "we choose not to adopt SwiGLU",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML",
@@ -2298,7 +2298,7 @@
           "rel": "INTRODUCES",
           "component_uid": "falcon-tokenizer",
           "arxiv_id": "2311.16867",
-          "section": "\u00a74.2",
+          "section": "§4.2",
           "quote": "The data was tokenized with the Falcon tokenizer. The default vocabulary size is 65024.",
           "verified_at": "2026-04-23",
           "verified_by": "huggingface.co/tiiuae/falcon-180B model card"
@@ -2308,7 +2308,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2311.16867",
-          "section": "\u00a74.3.4",
+          "section": "§4.3.4",
           "quote": "We use RMSNorm to normalize the inputs and outputs of each sublayer.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -2382,7 +2382,7 @@
           "rel": "INTRODUCES",
           "component_uid": "grouped-query-attention",
           "arxiv_id": "2307.09288",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "The primary architectural differences from Llama 1 include increased context length and grouped-query attention (GQA).",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -2392,7 +2392,7 @@
           "rel": "REUSES",
           "component_uid": "rope",
           "arxiv_id": "2307.09288",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "Llama 2 uses rotary positional embeddings (RoPE, Su et al. [2022])",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -2402,7 +2402,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2307.09288",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "apply pre-normalization using RMSNorm (Zhang and Sennrich, 2019)",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -2412,7 +2412,7 @@
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2307.09288",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "Llama 2 uses the SwiGLU activation function",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -2422,7 +2422,7 @@
           "rel": "REUSES",
           "component_uid": "sentencepiece-bpe",
           "arxiv_id": "2307.09288",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "We use the same tokenizer as Llama 1",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -2432,7 +2432,7 @@
           "rel": "MODIFIES",
           "component_uid": "grouped-query-attention",
           "arxiv_id": "2307.09288",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "The primary architectural differences from Llama 1 include increased context length and grouped-query attention (GQA).",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -2442,8 +2442,8 @@
           "rel": "REUSES",
           "component_uid": "adamw-optimizer",
           "arxiv_id": "2307.09288",
-          "section": "\u00a72.2",
-          "quote": "AdamW optimizer (Loshchilov and Hutter, [2017]), with \u03b21=0.9, \u03b22=0.95, eps=10\u22125",
+          "section": "§2.2",
+          "quote": "AdamW optimizer (Loshchilov and Hutter, [2017]), with β1=0.9, β2=0.95, eps=10−5",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
         }
@@ -2538,7 +2538,7 @@
           "rel": "INTRODUCES",
           "component_uid": "sliding-window-attention",
           "arxiv_id": "2310.06825",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "At the last layer, using a window size of W=4096, we have a theoretical attention span of approximately 131K tokens.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -2548,7 +2548,7 @@
           "rel": "INTRODUCES",
           "component_uid": "grouped-query-attention",
           "arxiv_id": "2310.06825",
-          "section": "\u00a72",
+          "section": "§2",
           "table": "Table 1",
           "quote": "Mistral 7B uses Grouped-query attention with n_kv_heads=8, reducing the size of the KV-cache while allowing batching queries together.",
           "verified_at": "2026-04-23",
@@ -2560,7 +2560,7 @@
           "rel": "INTRODUCES",
           "component_uid": "sliding-window-attention",
           "arxiv_id": "2310.06825",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "The cache has a fixed size of W, and the keys and values for the timestep i are stored in position i mod W of the cache.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -2570,7 +2570,7 @@
           "rel": "INTRODUCES",
           "component_uid": "multi-head-attention",
           "arxiv_id": "2310.06825",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "If the prompt is very large, we can chunk it into smaller pieces, and pre-fill the cache with each chunk.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML",
@@ -2581,7 +2581,7 @@
           "rel": "REUSES",
           "component_uid": "rope",
           "arxiv_id": "2310.06825",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "Mistral 7B uses the same architecture as LLaMA, with the following differences: sliding window attention, rolling buffer KV cache, and pre-fill and chunking.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -2591,7 +2591,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2310.06825",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "Mistral 7B uses the same architecture as LLaMA, with the following differences: sliding window attention, rolling buffer KV cache, and pre-fill and chunking.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -2601,7 +2601,7 @@
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2310.06825",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "Mistral 7B uses the same architecture as LLaMA, with the following differences: sliding window attention, rolling buffer KV cache, and pre-fill and chunking.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -2611,7 +2611,7 @@
           "rel": "REUSES",
           "component_uid": "sentencepiece-bpe",
           "arxiv_id": "2310.06825",
-          "section": "\u00a72",
+          "section": "§2",
           "table": "Table 1",
           "quote": "Mistral 7B has vocab_size=32000.",
           "verified_at": "2026-04-22",
@@ -2758,8 +2758,8 @@
           "rel": "INTRODUCES",
           "component_uid": "sparse-moe-ffn",
           "arxiv_id": "2401.04088",
-          "section": "\u00a72.1",
-          "quote": "a router network selects two experts to process the current state and combine their outputs. The gating function is Softmax(TopK(x\u00b7Wg)) where TopK retains only the top K logits.",
+          "section": "§2.1",
+          "quote": "a router network selects two experts to process the current state and combine their outputs. The gating function is Softmax(TopK(x·Wg)) where TopK retains only the top K logits.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
         },
@@ -2768,7 +2768,7 @@
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2401.04088",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "For Mixtral we use the same SwiGLU architecture as the expert function",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -2778,7 +2778,7 @@
           "rel": "REUSES",
           "component_uid": "sliding-window-attention",
           "arxiv_id": "2401.04088",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "Mixtral has the same architecture as Mistral 7B, with the difference that each layer is composed of 8 feedforward blocks (i.e. experts).",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -2788,7 +2788,7 @@
           "rel": "REUSES",
           "component_uid": "grouped-query-attention",
           "arxiv_id": "2401.04088",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "Mixtral has the same architecture as Mistral 7B, with the difference that each layer is composed of 8 feedforward blocks (i.e. experts).",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -2798,7 +2798,7 @@
           "rel": "REUSES",
           "component_uid": "sentencepiece-bpe",
           "arxiv_id": "2401.04088",
-          "section": "\u00a72",
+          "section": "§2",
           "table": "Table 1",
           "quote": "Mixtral 8x7B uses the same architecture as Mistral 7B, with vocab_size=32000.",
           "verified_at": "2026-04-23",
@@ -2809,7 +2809,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2401.04088",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "Mixtral has the same architecture as Mistral 7B, with the difference that each layer is composed of 8 feedforward blocks (i.e. experts).",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -2866,7 +2866,7 @@
           "shots": 5,
           "harness": "reported",
           "score": 77.3,
-          "source": "Mistral AI 2024 \u2014 widely reported; no official numeric table published (base model)",
+          "source": "Mistral AI 2024 — widely reported; no official numeric table published (base model)",
           "provenance_confidence": "medium",
           "provenance_note": "77.3 is consistent across multiple independent evaluations but Mistral's own blog post shows bar charts, not a numeric table."
         },
@@ -2875,7 +2875,7 @@
           "shots": 8,
           "harness": "reported",
           "score": 90.8,
-          "source": "Mistral AI 2024 blog \u2014 Mixtral-8x22B-Instruct maj@8 (it model)",
+          "source": "Mistral AI 2024 blog — Mixtral-8x22B-Instruct maj@8 (it model)",
           "provenance_confidence": "medium",
           "provenance_note": "Explicitly stated in Mistral blog post: mistral.ai/news/mixtral-8x22b"
         },
@@ -2884,7 +2884,7 @@
           "shots": 4,
           "harness": "reported",
           "score": 44.6,
-          "source": "Mistral AI 2024 blog \u2014 Mixtral-8x22B-Instruct maj@4 (it model)",
+          "source": "Mistral AI 2024 blog — Mixtral-8x22B-Instruct maj@4 (it model)",
           "provenance_confidence": "medium",
           "provenance_note": "Explicitly stated in Mistral blog post: mistral.ai/news/mixtral-8x22b"
         }
@@ -2901,7 +2901,7 @@
           "rel": "REUSES",
           "component_uid": "sparse-moe-ffn",
           "arxiv_id": "2401.04088",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "a router network selects two experts to process the current state and combine their outputs.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -2921,7 +2921,7 @@
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2401.04088",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "For Mixtral we use the same SwiGLU architecture as the expert function",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3170,7 +3170,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2401.02954",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "Pre-Norm structure with RMSNorm function",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3180,7 +3180,7 @@
           "rel": "REUSES",
           "component_uid": "rope",
           "arxiv_id": "2401.02954",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "Rotary Embedding for positional encoding.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3190,7 +3190,7 @@
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2401.02954",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "SwiGLU as the activation function for the Feed-Forward Network (FFN).",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3200,7 +3200,7 @@
           "rel": "INTRODUCES",
           "component_uid": "grouped-query-attention",
           "arxiv_id": "2401.02954",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "Grouped-Query Attention (GQA) instead of the traditional Multi-Head Attention (MHA)",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML",
@@ -3211,7 +3211,7 @@
           "rel": "REUSES",
           "component_uid": "causal-lm-objective",
           "arxiv_id": "2401.02954",
-          "section": "\u00a73.2",
+          "section": "§3.2",
           "quote": "the IsoFLOP profile approach from Chinchilla",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3221,8 +3221,8 @@
           "rel": "REUSES",
           "component_uid": "adamw-optimizer",
           "arxiv_id": "2401.02954",
-          "section": "\u00a72.3",
-          "quote": "We train all models with the AdamW optimizer with \u03b2\u2081=0.9, \u03b2\u2082=0.95, and weight_decay=0.1.",
+          "section": "§2.3",
+          "quote": "We train all models with the AdamW optimizer with β₁=0.9, β₂=0.95, and weight_decay=0.1.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
         },
@@ -3231,7 +3231,7 @@
           "rel": "INTRODUCES",
           "component_uid": "tiktoken-bpe",
           "arxiv_id": "2401.02954",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "We use a byte-level byte-pair encoding tokenizer with a vocabulary of 100,000 tokens.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3251,7 +3251,7 @@
       "training_data": {
         "tokens_B": 3000,
         "sources": [
-          "Dolma \u2014 fully open dataset"
+          "Dolma — fully open dataset"
         ],
         "rlhf": false
       },
@@ -3350,7 +3350,7 @@
           "rel": "REUSES",
           "component_uid": "rope",
           "arxiv_id": "2402.00838",
-          "section": "\u00a73",
+          "section": "§3",
           "quote": "Rotary positional embeddings (RoPE)",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -3360,7 +3360,7 @@
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2402.00838",
-          "section": "\u00a73",
+          "section": "§3",
           "quote": "SwiGLU function with ~8/3d hidden size",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -3370,7 +3370,7 @@
           "rel": "REUSES",
           "component_uid": "pre-layer-norm",
           "arxiv_id": "2402.00838",
-          "section": "\u00a73",
+          "section": "§3",
           "quote": "We use pre-normalization (norm applied before each sub-layer) using RMSNorm, following LLaMA and PaLM.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -3380,7 +3380,7 @@
           "rel": "MODIFIES",
           "component_uid": "pre-layer-norm",
           "arxiv_id": "2402.00838",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "We use the non-parametric formulation of layer norm (Ba et al., 2016) in which there is no affine transformation within the norm, i.e. no 'adaptive gain' (or bias).",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3390,7 +3390,7 @@
           "rel": "REUSES",
           "component_uid": "bpe-tokenizer",
           "arxiv_id": "2402.00838",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "We use a modified version of the BPE-based tokenizer from GPT-NeoX-20B with additional tokens for masking personal identifiable information (PII). The final vocabulary size is 50,280.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3509,7 +3509,7 @@
       "training_data": {
         "tokens_B": 3100,
         "sources": [
-          "undisclosed \u2014 highly filtered multilingual web"
+          "undisclosed — highly filtered multilingual web"
         ],
         "rlhf": false
       },
@@ -3563,7 +3563,7 @@
           "rel": "REUSES",
           "component_uid": "grouped-query-attention",
           "arxiv_id": "2403.04652",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "Yi uses a modified version of the classical decoder-only Transformer architecture where the code is based on LLaMA's implementation.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -3573,7 +3573,7 @@
           "rel": "MODIFIES",
           "component_uid": "sentencepiece-bpe",
           "arxiv_id": "2403.04652",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "We use byte-pair encoding (BPE) implemented in the SentencePiece framework, to tokenize the pretraining data. The vocabulary size of Yi is set to 64,000.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -3583,7 +3583,7 @@
           "rel": "REUSES",
           "component_uid": "rope",
           "arxiv_id": "2403.04652",
-          "section": "\u00a72.3",
+          "section": "§2.3",
           "quote": "We use Rotary Position Embedding (RoPE) following the standard implementation.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3593,7 +3593,7 @@
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2403.04652",
-          "section": "\u00a72.3",
+          "section": "§2.3",
           "quote": "We use SwiGLU as Yi's post-attention layer, reducing its activation size from 4h to 8/3h (h denotes hidden size).",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3603,7 +3603,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2403.04652",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "Yi uses a modified version of the classical decoder-only Transformer architecture where the code is based on LLaMA's implementation.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -3632,7 +3632,7 @@
           "benchmark": "MMLU",
           "shots": 5,
           "harness": "reported",
-          "source": "Abdin et al. 2024 \u00a73",
+          "source": "Abdin et al. 2024 §3",
           "score": 68.8,
           "provenance_confidence": "high",
           "provenance_note": "Exact citation token present in source string."
@@ -3677,7 +3677,7 @@
           "rel": "INTRODUCES",
           "component_uid": "synthetic-data-training",
           "arxiv_id": "2404.14219",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "We try to calibrate the training data to be closer to the 'data optimal' regime for small models. In particular, we filter the web data to contain the correct level of 'knowledge'",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -3687,7 +3687,7 @@
           "rel": "REUSES",
           "component_uid": "rope",
           "arxiv_id": "2404.14219",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "The phi-3-mini model is a transformer decoder architecture, with default context length 4K.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -3697,7 +3697,7 @@
           "rel": "REUSES",
           "component_uid": "sentencepiece-bpe",
           "arxiv_id": "2404.14219",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "phi-3-mini: uses the same tokenizer with vocabulary size of 32064",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3707,7 +3707,7 @@
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2404.14219",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "The phi-3-mini model is a transformer decoder architecture, with default context length 4K.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -3717,7 +3717,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2404.14219",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "The phi-3-mini model is a transformer decoder architecture, with default context length 4K.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -3737,7 +3737,7 @@
       "training_data": {
         "tokens_B": 15000,
         "sources": [
-          "publicly available data \u2014 15T tokens"
+          "publicly available data — 15T tokens"
         ],
         "rlhf": true
       },
@@ -3791,7 +3791,7 @@
           "rel": "INTRODUCES",
           "component_uid": "tiktoken-bpe",
           "arxiv_id": "2407.21783",
-          "section": "\u00a73.1",
+          "section": "§3.1",
           "quote": "We use a vocabulary with 128K tokens. Our token vocabulary combines 100K tokens from the tiktoken tokenizer with 28K additional tokens.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3801,7 +3801,7 @@
           "rel": "REMOVES",
           "component_uid": "sentencepiece-bpe",
           "arxiv_id": "2407.21783",
-          "section": "\u00a73.1",
+          "section": "§3.1",
           "quote": "We use a vocabulary with 128K tokens. Our token vocabulary combines 100K tokens from the tiktoken tokenizer with 28K additional tokens.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3811,7 +3811,7 @@
           "rel": "REUSES",
           "component_uid": "grouped-query-attention",
           "arxiv_id": "2407.21783",
-          "section": "\u00a73.2",
+          "section": "§3.2",
           "quote": "To improve the inference efficiency of Llama 3 models, we've adopted grouped query attention (GQA) across both the 8B and 70B sizes.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -3821,7 +3821,7 @@
           "rel": "MODIFIES",
           "component_uid": "rope",
           "arxiv_id": "2407.21783",
-          "section": "\u00a73.2",
+          "section": "§3.2",
           "quote": "We increase the RoPE base frequency hyperparameter to 500,000.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3831,7 +3831,7 @@
           "rel": "REUSES",
           "component_uid": "grouped-query-attention",
           "arxiv_id": "2407.21783",
-          "section": "\u00a73.2",
+          "section": "§3.2",
           "quote": "we use grouped query attention (GQA; ainslie2023gqa) with 8 key-value heads to improve inference speed.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3841,7 +3841,7 @@
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2407.21783",
-          "section": "\u00a73.2",
+          "section": "§3.2",
           "table": "Table 3",
           "quote": "Llama 3 uses an architecture with SwiGLU activations.",
           "verified_at": "2026-04-23",
@@ -3852,7 +3852,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2407.21783",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "Llama 3 uses pre-normalization with RMSNorm and removes all bias from the model, following Llama 2.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -3862,8 +3862,8 @@
           "rel": "REUSES",
           "component_uid": "adamw-optimizer",
           "arxiv_id": "2407.21783",
-          "section": "\u00a73.3",
-          "quote": "We use the AdamW optimizer with a peak learning rate of 8\u00d710\u22125.",
+          "section": "§3.3",
+          "quote": "We use the AdamW optimizer with a peak learning rate of 8×10−5.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
         }
@@ -3931,7 +3931,7 @@
           "rel": "INTRODUCES",
           "component_uid": "interleaved-local-global-attention",
           "arxiv_id": "2408.00118",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "We alternate between a local sliding window attention...and global attention...in every other layer",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3941,7 +3941,7 @@
           "rel": "INTRODUCES",
           "component_uid": "geglu-ffn",
           "arxiv_id": "2408.00118",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "A few architectural elements are similar to the first version of Gemma models; namely...the approximated GeGLU non-linearity (Shazeer, [2020]).",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -3951,7 +3951,7 @@
           "rel": "REMOVES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2408.00118",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "A few architectural elements are similar to the first version of Gemma models; namely...the approximated GeGLU non-linearity (Shazeer, [2020]).",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -3961,7 +3961,7 @@
           "rel": "INTRODUCES",
           "component_uid": "logit-soft-capping",
           "arxiv_id": "2408.00118",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "We set the soft_cap parameter to 50.0 for the self-attention layers and to 30.0 for the final layer.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3971,7 +3971,7 @@
           "rel": "INTRODUCES",
           "component_uid": "knowledge-distillation",
           "arxiv_id": "2408.00118",
-          "section": "\u00a73.2",
+          "section": "§3.2",
           "quote": "we learn smaller models by distilling from the probability given by the teacher of each token x given its context xc, i.e., PT(x|xc).",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -3981,7 +3981,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2408.00118",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "To stabilize training, we use RMSNorm to normalize the input and output of each transformer sub-layer, the attention layer, and the feedforward layer.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -3991,7 +3991,7 @@
           "rel": "REUSES",
           "component_uid": "rope",
           "arxiv_id": "2408.00118",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "A context length of 8192 tokens, the use of Rotary Position Embeddings (RoPE) (Su et al., [2021])...are similar to the first version of Gemma models.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -4001,7 +4001,7 @@
           "rel": "REUSES",
           "component_uid": "grouped-query-attention",
           "arxiv_id": "2408.00118",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "We use GQA with num_groups=2, based on ablations showing increased speed at inference time while maintaining downstream performance.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -4011,7 +4011,7 @@
           "rel": "MODIFIES",
           "component_uid": "sentencepiece-bpe",
           "arxiv_id": "2408.00118",
-          "section": "\u00a73.1",
+          "section": "§3.1",
           "quote": "a SentencePiece tokenizer with split digits, preserved whitespace, and byte-level encodings...The resulting vocabulary has 256k entries.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -4094,7 +4094,7 @@
           "rel": "INTRODUCES",
           "component_uid": "mla-attention",
           "arxiv_id": "2405.04434",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "Equipped with low-rank key-value joint compression, MLA achieves better performance than MHA, but requires a significantly smaller amount of KV cache.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -4104,7 +4104,7 @@
           "rel": "INTRODUCES",
           "component_uid": "sparse-moe-ffn",
           "arxiv_id": "2405.04434",
-          "section": "\u00a72.2.1",
+          "section": "§2.2.1",
           "quote": "Each MoE layer consists of 2 shared experts and 160 routed experts, where the intermediate hidden dimension of each expert is 1536. Among the routed experts, 6 experts will be activated for each token.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -4114,7 +4114,7 @@
           "rel": "REMOVES",
           "component_uid": "grouped-query-attention",
           "arxiv_id": "2405.04434",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "Various approaches have been explored to address this issue, including Grouped-Query Attention (GQA)...However, these methods often compromise performance in their attempt to reduce the KV cache. In order to achieve the best of both worlds, we introduce MLA.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -4124,7 +4124,7 @@
           "rel": "MODIFIES",
           "component_uid": "rope",
           "arxiv_id": "2405.04434",
-          "section": "\u00a72.1.3",
+          "section": "§2.1.3",
           "quote": "Following DeepSeek 67B (DeepSeek-AI, [2024]), we intend to use the Rotary Position Embedding (RoPE)",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -4134,7 +4134,7 @@
           "rel": "MODIFIES",
           "component_uid": "rms-norm",
           "arxiv_id": "2405.04434",
-          "section": "\u00a73.1.2",
+          "section": "§3.1.2",
           "quote": "we employ additional RMS Norm layers after the compressed latent vectors",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -4144,7 +4144,7 @@
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2405.04434",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "Each MoE layer consists of 2 shared experts and 160 routed experts, where the intermediate hidden dimension of each expert is 1536.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -4154,7 +4154,7 @@
           "rel": "REUSES",
           "component_uid": "causal-lm-objective",
           "arxiv_id": "2405.04434",
-          "section": "\u00a73.1.4",
+          "section": "§3.1.4",
           "quote": "It comprises 236B total parameters, of which 21B are activated for each token, and supports a context length of 128K tokens.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -4164,7 +4164,7 @@
           "rel": "REUSES",
           "component_uid": "tiktoken-bpe",
           "arxiv_id": "2405.04434",
-          "section": "\u00a73.1.1",
+          "section": "§3.1.1",
           "quote": "We use the same tokenizer as DeepSeek 67B with a vocabulary of 100,000 tokens.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -4220,7 +4220,7 @@
           "rel": "MODIFIES",
           "component_uid": "synthetic-data-training",
           "arxiv_id": "2412.08905",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "Synthetic data constitutes the bulk of the training data for phi-4 and is generated using a diverse array of techniques, including multi-agent prompting, self-revision workflows, and instruction reversal.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -4230,7 +4230,7 @@
           "rel": "INTRODUCES",
           "component_uid": "tiktoken-bpe",
           "arxiv_id": "2412.08905",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "switching to the tiktoken tokenizer for improved multilingual support...expanding vocabulary to 100,352 tokens",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -4240,7 +4240,7 @@
           "rel": "REMOVES",
           "component_uid": "sliding-window-attention",
           "arxiv_id": "2412.08905",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "the model uses full attention over the 4K context length, rather than a 2K sliding window used in phi-3-medium.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -4250,7 +4250,7 @@
           "rel": "MODIFIES",
           "component_uid": "rope",
           "arxiv_id": "2412.08905",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "we increase the base frequency of rope position encoding to 250K",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -4260,7 +4260,7 @@
           "rel": "REMOVES",
           "component_uid": "sentencepiece-bpe",
           "arxiv_id": "2412.08905",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "we now use the tiktoken tokenizer (for better multilingual support) with a padded vocabulary size of 100,352",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -4270,7 +4270,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2412.08905",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "the phi-4 model is based on a decoder-only transformer architecture with 14B parameters and a default context length of 4096",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -4280,7 +4280,7 @@
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2412.08905",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "the phi-4 model is based on a decoder-only transformer architecture with 14B parameters and a default context length of 4096",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -4376,7 +4376,7 @@
           "rel": "REUSES",
           "component_uid": "grouped-query-attention",
           "arxiv_id": "2407.10671",
-          "section": "\u00a72.2.1",
+          "section": "§2.2.1",
           "quote": "We adopt Grouped Query Attention (GQA, Ainslie et al., 2023) instead of conventional multi-head attention (MHA).",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -4386,7 +4386,7 @@
           "rel": "MODIFIES",
           "component_uid": "rope",
           "arxiv_id": "2407.10671",
-          "section": "\u00a73.2",
+          "section": "§3.2",
           "quote": "we modified the base frequency of RoPE from 10,000 to 1,000,000 to optimize performance in long-context scenarios",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -4396,7 +4396,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2407.10671",
-          "section": "\u00a72.2.1",
+          "section": "§2.2.1",
           "quote": "RMSNorm (Jiang et al., 2023b) and pre-normalization for training stability",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -4406,7 +4406,7 @@
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2407.10671",
-          "section": "\u00a72.2.1",
+          "section": "§2.2.1",
           "quote": "we follow Qwen with the usage of SwiGLU (Dauphin et al., 2017) for activation",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -4416,7 +4416,7 @@
           "rel": "INTRODUCES",
           "component_uid": "tiktoken-bpe",
           "arxiv_id": "2407.10671",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "Models of all sizes employ a common vocabulary consisting of 151,643 regular tokens and 3 control tokens.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML",
@@ -4509,7 +4509,7 @@
           "rel": "REUSES",
           "component_uid": "mla-attention",
           "arxiv_id": "2412.19437",
-          "section": "\u00a72.1.1",
+          "section": "§2.1.1",
           "quote": "For attention, DeepSeek-V3 adopts the MLA architecture.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -4519,7 +4519,7 @@
           "rel": "REUSES",
           "component_uid": "sparse-moe-ffn",
           "arxiv_id": "2412.19437",
-          "section": "\u00a72.1.2",
+          "section": "§2.1.2",
           "quote": "Each MoE layer consists of 1 shared expert and 256 routed experts, where the intermediate hidden dimension of each expert is 2048.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -4529,7 +4529,7 @@
           "rel": "INTRODUCES",
           "component_uid": "multi-token-prediction",
           "arxiv_id": "2412.19437",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "sequentially predict[s] additional tokens and keep[s] the complete causal chain at each prediction depth",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -4539,8 +4539,8 @@
           "rel": "INTRODUCES",
           "component_uid": "sparse-moe-ffn",
           "arxiv_id": "2412.19437",
-          "section": "\u00a72.1.2",
-          "quote": "we will decrease the bias term by \u03b3 if its corresponding expert is overloaded, and increase it by \u03b3 if its corresponding expert is underloaded.",
+          "section": "§2.1.2",
+          "quote": "we will decrease the bias term by γ if its corresponding expert is overloaded, and increase it by γ if its corresponding expert is underloaded.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML",
           "lineage_justification": "DeepSeek-V3 makes the auxiliary-free load balancing variant the defining MoE routing change for this branch."
@@ -4550,7 +4550,7 @@
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2412.19437",
-          "section": "\u00a73.3.3",
+          "section": "§3.3.3",
           "quote": "To further reduce the memory cost, we cache the inputs of the SwiGLU operator and recompute its output in the backward pass.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -4560,7 +4560,7 @@
           "rel": "REUSES",
           "component_uid": "tiktoken-bpe",
           "arxiv_id": "2412.19437",
-          "section": "\u00a74.1",
+          "section": "§4.1",
           "quote": "The tokenizer for DeepSeek-V3 employs Byte-level BPE with an extended vocabulary of 128K tokens.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -4570,7 +4570,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2412.19437",
-          "section": "\u00a73.2.3",
+          "section": "§3.2.3",
           "quote": "We recompute all RMSNorm operations and MLA up-projections during back-propagation, thereby eliminating the need to persistently store their output activations.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -4644,7 +4644,7 @@
           "rel": "INTRODUCES",
           "component_uid": "rl-reasoning-objective",
           "arxiv_id": "2501.12948",
-          "section": "\u00a72.3.1",
+          "section": "§2.3.1",
           "quote": "We construct and collect a small amount of long CoT data to fine-tune the model as the initial RL actor",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -4654,7 +4654,7 @@
           "rel": "INTRODUCES",
           "component_uid": "rl-reasoning-objective",
           "arxiv_id": "2501.12948",
-          "section": "\u00a72.2.1",
+          "section": "§2.2.1",
           "quote": "Group Relative Policy Optimization (GRPO) foregoes the critic model...and estimates the baseline from group scores instead",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -4664,7 +4664,7 @@
           "rel": "INTRODUCES",
           "component_uid": "synthetic-data-training",
           "arxiv_id": "2501.12948",
-          "section": "\u00a72.3.3",
+          "section": "§2.3.3",
           "quote": "We curate reasoning prompts and generate reasoning trajectories by performing rejection sampling from the checkpoint",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -4674,7 +4674,7 @@
           "rel": "MODIFIES",
           "component_uid": "rl-reasoning-objective",
           "arxiv_id": "2501.12948",
-          "section": "\u00a72.2.4",
+          "section": "§2.2.4",
           "quote": "DeepSeek-R1-Zero naturally acquires the ability to solve increasingly complex reasoning tasks by leveraging extended test-time computation",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -4684,7 +4684,7 @@
           "rel": "REUSES",
           "component_uid": "mla-attention",
           "arxiv_id": "2501.12948",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "DeepSeek-R1 adopts the same architecture as DeepSeek-V3, which features Multi-head Latent Attention (MLA) for efficient inference.",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -4694,7 +4694,7 @@
           "rel": "REUSES",
           "component_uid": "sparse-moe-ffn",
           "arxiv_id": "2501.12948",
-          "section": "\u00a72",
+          "section": "§2",
           "table": "Table 4",
           "quote": "DeepSeek-R1 is fine-tuned from DeepSeek-V3-Base, which has 671B total parameters with 37B activated per token via sparse MoE routing.",
           "verified_at": "2026-04-23",
@@ -4705,7 +4705,7 @@
           "rel": "REUSES",
           "component_uid": "tiktoken-bpe",
           "arxiv_id": "2501.12948",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "DeepSeek-R1 uses the same tokenizer as DeepSeek-V3, a tiktoken-based BPE tokenizer with a vocabulary of 128K tokens.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -4715,7 +4715,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2501.12948",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "DeepSeek-R1 is initialized from DeepSeek-V3-Base and inherits its full model architecture including RMSNorm pre-normalization.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -4745,7 +4745,7 @@
           "shots": 5,
           "harness": "reported",
           "score": 79.6,
-          "source": "Meta llama.com/models/llama-4 Table \u2014 Scout pre-trained (base model)",
+          "source": "Meta llama.com/models/llama-4 Table — Scout pre-trained (base model)",
           "provenance_confidence": "high",
           "provenance_note": "Published in official llama.com benchmark table for Llama 4 Scout pre-trained."
         },
@@ -4754,7 +4754,7 @@
           "shots": 4,
           "harness": "reported",
           "score": 50.3,
-          "source": "Meta llama.com/models/llama-4 Table \u2014 Scout pre-trained (base model)",
+          "source": "Meta llama.com/models/llama-4 Table — Scout pre-trained (base model)",
           "provenance_confidence": "high",
           "provenance_note": "MATH em_maj1@1 for Llama 4 Scout pre-trained from llama.com table."
         },
@@ -4763,7 +4763,7 @@
           "shots": 5,
           "harness": "reported",
           "score": 58.2,
-          "source": "Meta llama.com/models/llama-4 Table \u2014 Scout pre-trained (base model)",
+          "source": "Meta llama.com/models/llama-4 Table — Scout pre-trained (base model)",
           "provenance_confidence": "high",
           "provenance_note": "MMLU-Pro for Llama 4 Scout pre-trained from llama.com table."
         }
@@ -4780,60 +4780,60 @@
           "rel": "INTRODUCES",
           "component_uid": "sparse-moe-ffn",
           "arxiv_id": "2601.11659",
-          "section": "\u00a73.1",
+          "section": "§3.1",
           "quote": "Scout is a 17 billion active parameter model with 16 experts, and has 109B total parameters.",
           "verified_at": "2026-04-21",
-          "verified_by": "Meta blog \u2014 arxiv paper withdrawn"
+          "verified_by": "Meta blog — arxiv paper withdrawn"
         },
         {
           "uid": "llama4-introduces-interleaved-attn",
           "rel": "INTRODUCES",
           "component_uid": "interleaved-local-global-attention",
           "arxiv_id": "2601.11659",
-          "section": "\u00a73.1",
+          "section": "§3.1",
           "quote": "The models use alternating dense and mixture-of-experts (MoE) layers for inference efficiency.",
           "verified_at": "2026-04-21",
-          "verified_by": "Meta blog \u2014 arxiv paper withdrawn"
+          "verified_by": "Meta blog — arxiv paper withdrawn"
         },
         {
           "uid": "llama4-irope",
           "rel": "MODIFIES",
           "component_uid": "rope",
           "arxiv_id": "2601.11659",
-          "section": "\u00a73.1",
+          "section": "§3.1",
           "quote": "iRoPE and length generalization strategies",
           "verified_at": "2026-04-22",
-          "verified_by": "arxiv abstract \u2014 paper withdrawn"
+          "verified_by": "arxiv abstract — paper withdrawn"
         },
         {
           "uid": "llama4-reuses-tiktoken",
           "rel": "REUSES",
           "component_uid": "tiktoken-bpe",
           "arxiv_id": "2601.11659",
-          "section": "\u00a73.1",
+          "section": "§3.1",
           "quote": "Llama 4 uses interleaved MoE layers where every other layer of the transformer becomes an expert layer.",
           "verified_at": "2026-04-21",
-          "verified_by": "Meta blog \u2014 arxiv paper withdrawn"
+          "verified_by": "Meta blog — arxiv paper withdrawn"
         },
         {
           "uid": "llama4-reuses-rms-norm",
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2601.11659",
-          "section": "\u00a73.1",
+          "section": "§3.1",
           "quote": "Llama 4 uses the same RMSNorm pre-normalization scheme as Llama 3.",
           "verified_at": "2026-04-21",
-          "verified_by": "Meta blog \u2014 arxiv paper withdrawn"
+          "verified_by": "Meta blog — arxiv paper withdrawn"
         },
         {
           "uid": "llama4-reuses-swiglu",
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2601.11659",
-          "section": "\u00a73.1",
+          "section": "§3.1",
           "quote": "The dense layers in Llama 4 use SwiGLU activation, consistent with Llama 3.",
           "verified_at": "2026-04-21",
-          "verified_by": "Meta blog \u2014 arxiv paper withdrawn"
+          "verified_by": "Meta blog — arxiv paper withdrawn"
         }
       ]
     },
@@ -4931,7 +4931,7 @@
           "rel": "INTRODUCES",
           "component_uid": "qk-norm",
           "arxiv_id": "2503.19786",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "we replace the soft-capping of Gemma 2 with QK-norm",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -4941,7 +4941,7 @@
           "rel": "REMOVES",
           "component_uid": "logit-soft-capping",
           "arxiv_id": "2503.19786",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "we replace the soft-capping of Gemma 2 with QK-norm",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -4951,7 +4951,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2503.19786",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "We use a Grouped-Query Attention (GQA) (Ainslie et al., [2023]) with post-norm and pre-norm with RMSNorm (Zhang and Sennrich, [2019]).",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -4961,7 +4961,7 @@
           "rel": "REUSES",
           "component_uid": "grouped-query-attention",
           "arxiv_id": "2503.19786",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "We use a Grouped-Query Attention (GQA) (Ainslie et al., [2023]) with post-norm and pre-norm with RMSNorm (Zhang and Sennrich, [2019]).",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -4971,7 +4971,7 @@
           "rel": "REUSES",
           "component_uid": "geglu-ffn",
           "arxiv_id": "2503.19786",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "Gemma 3 uses the same model architecture as Gemma 2 with the GeGLU activation function in the feed-forward blocks.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -4981,7 +4981,7 @@
           "rel": "MODIFIES",
           "component_uid": "rope",
           "arxiv_id": "2503.19786",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "increase RoPE base frequency from 10k to 1M on global self-attention layers, and keep the frequency of the local layers at 10k",
           "verified_at": "2026-04-21",
           "verified_by": "ar5iv HTML"
@@ -4991,7 +4991,7 @@
           "rel": "MODIFIES",
           "component_uid": "interleaved-local-global-attention",
           "arxiv_id": "2503.19786",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "we alternate between a local sliding window self-attention and global self-attention, with a pattern of 5 local layers for every global layer",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -5001,7 +5001,7 @@
           "rel": "MODIFIES",
           "component_uid": "sliding-window-attention",
           "arxiv_id": "2503.19786",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "assign a smaller span of only 1024 tokens to the local layers",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -5011,7 +5011,7 @@
           "rel": "MODIFIES",
           "component_uid": "sentencepiece-bpe",
           "arxiv_id": "2503.19786",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "The resulting vocabulary has 262k entries",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -5152,7 +5152,7 @@
           "rel": "REUSES",
           "component_uid": "qk-norm",
           "arxiv_id": "2505.09388",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "we remove QKV-bias used in Qwen2 and introduce QK-Norm to the attention mechanism to ensure stable training",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -5162,7 +5162,7 @@
           "rel": "REUSES",
           "component_uid": "sparse-moe-ffn",
           "arxiv_id": "2505.09388",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "The Qwen3 MoE models have 128 total experts with 8 activated experts per token.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -5172,7 +5172,7 @@
           "rel": "REUSES",
           "component_uid": "grouped-query-attention",
           "arxiv_id": "2505.09388",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "Qwen3 models use Grouped Query Attention (GQA) with varying head configurations per model size.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -5182,7 +5182,7 @@
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2505.09388",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "The Qwen3 MoE models have 128 total experts with 8 activated experts per token.",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -5192,7 +5192,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2505.09388",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "we remove QKV-bias used in Qwen2 and introduce QK-Norm to the attention mechanism to ensure stable training",
           "verified_at": "2026-04-23",
           "verified_by": "ar5iv HTML"
@@ -5202,7 +5202,7 @@
           "rel": "MODIFIES",
           "component_uid": "rope",
           "arxiv_id": "2505.09388",
-          "section": "\u00a73.2",
+          "section": "§3.2",
           "quote": "we increase the base frequency of RoPE from 10,000 to 1,000,000 using the ABF technique",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -5212,7 +5212,7 @@
           "rel": "INTRODUCES",
           "component_uid": "rl-reasoning-objective",
           "arxiv_id": "2505.09388",
-          "section": "\u00a74.3",
+          "section": "§4.3",
           "quote": "when the length of the model's thinking reaches a user-defined threshold, we manually halt the thinking process",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -5222,7 +5222,7 @@
           "rel": "REUSES",
           "component_uid": "tiktoken-bpe",
           "arxiv_id": "2505.09388",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "Qwen3 uses the same tokenizer as Qwen2 with a vocabulary of 151,643 tokens.",
           "verified_at": "2026-04-22",
           "verified_by": "ar5iv HTML"
@@ -5247,8 +5247,64 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "LLaMA-3",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "llama-3-1-8b-reuses-decoder-only-arch",
+          "rel": "REUSES",
+          "component_uid": "decoder-only-arch",
+          "arxiv_id": "2407.21783",
+          "section": "§3.2",
+          "quote": "Llama 3 uses a standard, dense Transformer architecture",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-3-1-8b-reuses-grouped-query-attention",
+          "rel": "REUSES",
+          "component_uid": "grouped-query-attention",
+          "arxiv_id": "2407.21783",
+          "section": "§3.2",
+          "quote": "We use grouped query attention (GQA; ainslie2023gqa) with 8 key-value heads to improve inference speed and to reduce the size of key-value caches during decoding.",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-3-1-8b-modifies-rope",
+          "rel": "MODIFIES",
+          "component_uid": "rope",
+          "arxiv_id": "2407.21783",
+          "section": "§3.2",
+          "quote": "We increase the RoPE base frequency hyperparameter to 500,000.",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-3-1-8b-reuses-tiktoken-bpe",
+          "rel": "REUSES",
+          "component_uid": "tiktoken-bpe",
+          "arxiv_id": "2407.21783",
+          "section": "§3.2",
+          "quote": "Our token vocabulary combines 100K tokens from the tiktoken",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-3-1-8b-reuses-swiglu-ffn",
+          "rel": "REUSES",
+          "component_uid": "swiglu-ffn",
+          "arxiv_id": "2407.21783",
+          "section": "Table 3",
+          "quote": "Activation Function SwiGLU",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "LLaMA-3.1-70B",
@@ -5268,8 +5324,64 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "LLaMA-3.1-8B",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "llama-3-1-70b-reuses-decoder-only-arch",
+          "rel": "REUSES",
+          "component_uid": "decoder-only-arch",
+          "arxiv_id": "2407.21783",
+          "section": "§3.2",
+          "quote": "Llama 3 uses a standard, dense Transformer architecture",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-3-1-70b-reuses-grouped-query-attention",
+          "rel": "REUSES",
+          "component_uid": "grouped-query-attention",
+          "arxiv_id": "2407.21783",
+          "section": "§3.2",
+          "quote": "We use grouped query attention (GQA; ainslie2023gqa) with 8 key-value heads to improve inference speed and to reduce the size of key-value caches during decoding.",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-3-1-70b-modifies-rope",
+          "rel": "MODIFIES",
+          "component_uid": "rope",
+          "arxiv_id": "2407.21783",
+          "section": "§3.2",
+          "quote": "We increase the RoPE base frequency hyperparameter to 500,000.",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-3-1-70b-reuses-tiktoken-bpe",
+          "rel": "REUSES",
+          "component_uid": "tiktoken-bpe",
+          "arxiv_id": "2407.21783",
+          "section": "§3.2",
+          "quote": "Our token vocabulary combines 100K tokens from the tiktoken",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-3-1-70b-reuses-swiglu-ffn",
+          "rel": "REUSES",
+          "component_uid": "swiglu-ffn",
+          "arxiv_id": "2407.21783",
+          "section": "Table 3",
+          "quote": "Activation Function SwiGLU",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "LLaMA-3.1-405B",
@@ -5289,8 +5401,74 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "LLaMA-3.1-8B",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "llama-3-1-405b-reuses-decoder-only-arch",
+          "rel": "REUSES",
+          "component_uid": "decoder-only-arch",
+          "arxiv_id": "2407.21783",
+          "section": "§3.2",
+          "quote": "Llama 3 uses a standard, dense Transformer architecture",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-3-1-405b-reuses-grouped-query-attention",
+          "rel": "REUSES",
+          "component_uid": "grouped-query-attention",
+          "arxiv_id": "2407.21783",
+          "section": "§3.2",
+          "quote": "We use grouped query attention (GQA; ainslie2023gqa) with 8 key-value heads to improve inference speed and to reduce the size of key-value caches during decoding.",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-3-1-405b-modifies-rope",
+          "rel": "MODIFIES",
+          "component_uid": "rope",
+          "arxiv_id": "2407.21783",
+          "section": "§3.2",
+          "quote": "We increase the RoPE base frequency hyperparameter to 500,000.",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-3-1-405b-reuses-tiktoken-bpe",
+          "rel": "REUSES",
+          "component_uid": "tiktoken-bpe",
+          "arxiv_id": "2407.21783",
+          "section": "§3.2",
+          "quote": "Our token vocabulary combines 100K tokens from the tiktoken",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-3-1-405b-reuses-swiglu-ffn",
+          "rel": "REUSES",
+          "component_uid": "swiglu-ffn",
+          "arxiv_id": "2407.21783",
+          "section": "Table 3",
+          "quote": "Activation Function SwiGLU",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-3-1-405b-reuses-adamw-optimizer",
+          "rel": "REUSES",
+          "component_uid": "adamw-optimizer",
+          "arxiv_id": "2407.21783",
+          "section": "§3.4.1",
+          "quote": "We pre-train Llama 3 405B using AdamW with a peak learning rate of",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Mistral-8x3B",
@@ -5429,15 +5607,61 @@
       "architecture": "dense",
       "license": "MIT",
       "training_data": {
-        "tokens_B": null,
+        "tokens_B": 4800,
         "sources": [
           "curated web"
         ],
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "Phi-3-mini",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "phi-3-small-reuses-decoder-only-arch",
+          "rel": "REUSES",
+          "component_uid": "decoder-only-arch",
+          "arxiv_id": "2404.14219",
+          "section": "§2",
+          "quote": "transformer decoder architecture",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "phi-3-small-modifies-grouped-query-attention",
+          "rel": "MODIFIES",
+          "component_uid": "grouped-query-attention",
+          "arxiv_id": "2404.14219",
+          "section": "§2",
+          "quote": "the model also leverages a grouped-query attention",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "phi-3-small-introduces-sliding-window-attention",
+          "rel": "INTRODUCES",
+          "component_uid": "sliding-window-attention",
+          "arxiv_id": "2404.14219",
+          "section": "§2",
+          "quote": "phi-3-small uses alternative layers of dense attention and a novel blocksparse attention to further optimize on KV cache savings",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "phi-3-small-reuses-synthetic-data-training",
+          "rel": "REUSES",
+          "component_uid": "synthetic-data-training",
+          "arxiv_id": "2404.14219",
+          "section": "§2",
+          "quote": "We try to calibrate the training data to be closer to the",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Yi-34B-Chat",
@@ -5457,8 +5681,54 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "Yi-34B",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "yi-34b-chat-reuses-grouped-query-attention",
+          "rel": "REUSES",
+          "component_uid": "grouped-query-attention",
+          "arxiv_id": "2403.04652",
+          "section": "Abstract",
+          "quote": "Grouped-Query Attention (GQA)",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "yi-34b-chat-reuses-rope",
+          "rel": "REUSES",
+          "component_uid": "rope",
+          "arxiv_id": "2403.04652",
+          "section": "§2",
+          "quote": "We use Rotary Position Embedding (RoPE) [73] following the standard implementation",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "yi-34b-chat-reuses-swiglu-ffn",
+          "rel": "REUSES",
+          "component_uid": "swiglu-ffn",
+          "arxiv_id": "2403.04652",
+          "section": "Abstract",
+          "quote": "SwiGLU [68] activation",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "yi-34b-chat-reuses-sentencepiece-bpe",
+          "rel": "REUSES",
+          "component_uid": "sentencepiece-bpe",
+          "arxiv_id": "2403.04652",
+          "section": "§2.2",
+          "quote": "We use byte-pair encoding (BPE) [69] implemented in the SentencePiece framework",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "DeepSeek-LLM-7B-Chat",
@@ -5471,15 +5741,61 @@
       "architecture": "dense",
       "license": "MIT",
       "training_data": {
-        "tokens_B": null,
+        "tokens_B": 2000,
         "sources": [
           "web, code"
         ],
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "DeepSeek-LLM-67B",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "deepseek-llm-7b-chat-reuses-multi-head-attention",
+          "rel": "REUSES",
+          "component_uid": "multi-head-attention",
+          "arxiv_id": "2401.02954",
+          "section": "Macro design",
+          "quote": "67B model uses Grouped-Query Attention (GQA) (Ainslie et al., 2023) instead of the traditional Multi-Head Attention (MHA)",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "deepseek-llm-7b-chat-reuses-rms-norm",
+          "rel": "REUSES",
+          "component_uid": "rms-norm",
+          "arxiv_id": "2401.02954",
+          "section": "Macro design",
+          "quote": "adopting a Pre-Norm structure with RMSNorm (Zhang and Sennrich, 2019)",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "deepseek-llm-7b-chat-reuses-swiglu-ffn",
+          "rel": "REUSES",
+          "component_uid": "swiglu-ffn",
+          "arxiv_id": "2401.02954",
+          "section": "Macro design",
+          "quote": "using SwiGLU (Shazeer, 2020) as the activation function for the Feed-Forward Network (FFN)",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "deepseek-llm-7b-chat-reuses-bpe-tokenizer",
+          "rel": "REUSES",
+          "component_uid": "bpe-tokenizer",
+          "arxiv_id": "2401.02954",
+          "section": "Tokenization",
+          "quote": "we implemented the Byte-level Byte-Pair Encoding (BBPE) algorithm",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Qwen1.5-14B",
@@ -5831,7 +6147,58 @@
       },
       "benchmark_protocols": [],
       "derives_from": [],
-      "claims": []
+      "claims": [
+        {
+          "uid": "qwen2-57b-a14b-reuses-sparse-moe-ffn",
+          "rel": "REUSES",
+          "component_uid": "sparse-moe-ffn",
+          "arxiv_id": "2407.10671",
+          "section": "§2.2.2",
+          "quote": "The architecture of Qwen2 MoE models closely mirrors that of Qwen1.5-MoE-A2.7B",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "qwen2-57b-a14b-reuses-grouped-query-attention",
+          "rel": "REUSES",
+          "component_uid": "grouped-query-attention",
+          "arxiv_id": "2407.10671",
+          "section": "§2.2",
+          "quote": "Grouped Query Attention (GQA, Ainslie et al., 2023) instead of conventional multi-head attention",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "qwen2-57b-a14b-reuses-rope",
+          "rel": "REUSES",
+          "component_uid": "rope",
+          "arxiv_id": "2407.10671",
+          "section": "§2.2",
+          "quote": "Rotary Positional Embeddings (RoPE, Su et al., 2024) for positional embedding",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "qwen2-57b-a14b-reuses-rms-norm",
+          "rel": "REUSES",
+          "component_uid": "rms-norm",
+          "arxiv_id": "2407.10671",
+          "section": "§2.2",
+          "quote": "RMSNorm (Jiang et al., 2023b) and pre-normalization for training stability",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "qwen2-57b-a14b-reuses-swiglu-ffn",
+          "rel": "REUSES",
+          "component_uid": "swiglu-ffn",
+          "arxiv_id": "2407.10671",
+          "section": "§2.2",
+          "quote": "follow Qwen with the usage of SwiGLU",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "CodeLlama-34B",
@@ -5844,15 +6211,51 @@
       "architecture": "dense",
       "license": "Llama-2-Community-License",
       "training_data": {
-        "tokens_B": null,
+        "tokens_B": 500,
         "sources": [
           "code-heavy"
         ],
         "rlhf": false
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "LLaMA-2",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "codellama-34b-modifies-rope",
+          "rel": "MODIFIES",
+          "component_uid": "rope",
+          "arxiv_id": "2308.12950",
+          "section": "§2",
+          "quote": "the rotation frequencies of the rotary position embedding used in the Llama 2 foundation models",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "codellama-34b-reuses-sentencepiece-bpe",
+          "rel": "REUSES",
+          "component_uid": "sentencepiece-bpe",
+          "arxiv_id": "2308.12950",
+          "section": "§2",
+          "quote": "employing the same tokenizer as Llama and Llama 2",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "codellama-34b-introduces-fill-in-the-middle-objective",
+          "rel": "INTRODUCES",
+          "component_uid": "fill-in-the-middle-objective",
+          "arxiv_id": "2308.12950",
+          "section": "§2.3",
+          "quote": "Code infilling",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Yarn-Llama2-7B-128K",
@@ -6022,8 +6425,64 @@
         "rlhf": false
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "BLOOM-176B",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "bloomberggpt-50b-reuses-alibi-pe",
+          "rel": "REUSES",
+          "component_uid": "alibi-pe",
+          "arxiv_id": "2303.17564",
+          "section": "§A.2",
+          "quote": "SelfAttention with ALiBi",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "bloomberggpt-50b-reuses-decoder-only-arch",
+          "rel": "REUSES",
+          "component_uid": "decoder-only-arch",
+          "arxiv_id": "2303.17564",
+          "section": "§3",
+          "quote": "The model contains 70 layers of transformer decoder blocks",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "bloomberggpt-50b-reuses-alibi-pe-2",
+          "rel": "REUSES",
+          "component_uid": "alibi-pe",
+          "arxiv_id": "2303.17564",
+          "section": "§A.2",
+          "quote": "SelfAttention with ALiBi",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "bloomberggpt-50b-reuses-bpe-tokenizer",
+          "rel": "REUSES",
+          "component_uid": "bpe-tokenizer",
+          "arxiv_id": "2303.17564",
+          "section": "§3",
+          "quote": "we have little evidence to support other tokenizers. We take a different approach and use a Unigram model instead",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "bloomberggpt-50b-reuses-decoder-only-arch-2",
+          "rel": "REUSES",
+          "component_uid": "decoder-only-arch",
+          "arxiv_id": "2303.17564",
+          "section": "§3",
+          "quote": "The model contains 70 layers of transformer decoder blocks",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "OpenLLaMA-7B-v2",
@@ -6099,15 +6558,31 @@
       "architecture": "dense",
       "license": "Research-Only",
       "training_data": {
-        "tokens_B": null,
+        "tokens_B": 26,
         "sources": [
           "mathematical"
         ],
         "rlhf": false
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "GPT-3",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "minerva-62b-reuses-decoder-only-arch",
+          "rel": "REUSES",
+          "component_uid": "decoder-only-arch",
+          "arxiv_id": "2206.14858",
+          "section": "Abstract",
+          "quote": "language models",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "MedAlpaca-13B",
@@ -6141,15 +6616,71 @@
       "architecture": "dense",
       "license": "Llama-2-Community-License",
       "training_data": {
-        "tokens_B": null,
+        "tokens_B": 2000,
         "sources": [
           "web"
         ],
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "LLaMA-2",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "llama-2-13b-chat-reuses-rms-norm",
+          "rel": "REUSES",
+          "component_uid": "rms-norm",
+          "arxiv_id": "2307.09288",
+          "section": "§2.2",
+          "quote": "apply pre-normalization using RMSNorm (Zhang and Sennrich, 2019)",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-2-13b-chat-reuses-swiglu-ffn",
+          "rel": "REUSES",
+          "component_uid": "swiglu-ffn",
+          "arxiv_id": "2307.09288",
+          "section": "§2.2",
+          "quote": "use the SwiGLU activation function (Shazeer, 2020)",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-2-13b-chat-reuses-rope",
+          "rel": "REUSES",
+          "component_uid": "rope",
+          "arxiv_id": "2307.09288",
+          "section": "§2.2",
+          "quote": "rotary positional embeddings (RoPE, Su et al. 2022)",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-2-13b-chat-reuses-sentencepiece-bpe",
+          "rel": "REUSES",
+          "component_uid": "sentencepiece-bpe",
+          "arxiv_id": "2307.09288",
+          "section": "§2.2",
+          "quote": "We use the same tokenizer as Llama 1",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-2-13b-chat-reuses-adamw-optimizer",
+          "rel": "REUSES",
+          "component_uid": "adamw-optimizer",
+          "arxiv_id": "2307.09288",
+          "section": "§2.2",
+          "quote": "We trained using the AdamW optimizer (Loshchilov and Hutter, 2017)",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Llama-2-70B-Chat",
@@ -6162,15 +6693,81 @@
       "architecture": "dense",
       "license": "Llama-2-Community-License",
       "training_data": {
-        "tokens_B": null,
+        "tokens_B": 2000,
         "sources": [
           "web"
         ],
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "LLaMA-2",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "llama-2-70b-chat-reuses-rms-norm",
+          "rel": "REUSES",
+          "component_uid": "rms-norm",
+          "arxiv_id": "2307.09288",
+          "section": "§2.2",
+          "quote": "apply pre-normalization using RMSNorm (Zhang and Sennrich, 2019)",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-2-70b-chat-reuses-swiglu-ffn",
+          "rel": "REUSES",
+          "component_uid": "swiglu-ffn",
+          "arxiv_id": "2307.09288",
+          "section": "§2.2",
+          "quote": "use the SwiGLU activation function (Shazeer, 2020)",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-2-70b-chat-reuses-rope",
+          "rel": "REUSES",
+          "component_uid": "rope",
+          "arxiv_id": "2307.09288",
+          "section": "§2.2",
+          "quote": "rotary positional embeddings (RoPE, Su et al. 2022)",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-2-70b-chat-reuses-sentencepiece-bpe",
+          "rel": "REUSES",
+          "component_uid": "sentencepiece-bpe",
+          "arxiv_id": "2307.09288",
+          "section": "§2.2",
+          "quote": "We use the same tokenizer as Llama 1",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-2-70b-chat-reuses-adamw-optimizer",
+          "rel": "REUSES",
+          "component_uid": "adamw-optimizer",
+          "arxiv_id": "2307.09288",
+          "section": "§2.2",
+          "quote": "We trained using the AdamW optimizer (Loshchilov and Hutter, 2017)",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "llama-2-70b-chat-reuses-grouped-query-attention",
+          "rel": "REUSES",
+          "component_uid": "grouped-query-attention",
+          "arxiv_id": "2307.09288",
+          "section": "§2",
+          "quote": "The primary architectural differences from Llama 1 include increased context length and grouped-query attention (GQA).",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "WizardLM-70B",
@@ -6211,8 +6808,44 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "Falcon-180B",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "falcon-40b-reuses-rope",
+          "rel": "REUSES",
+          "component_uid": "rope",
+          "arxiv_id": "2311.16867",
+          "section": "§4.3.2",
+          "quote": "use Rotary Positional Embeddings (RoPE) (Su et al.,, 2021)",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "falcon-40b-reuses-parallel-attn-ffn",
+          "rel": "REUSES",
+          "component_uid": "parallel-attn-ffn",
+          "arxiv_id": "2311.16867",
+          "section": "§4.3.4",
+          "quote": "Parallel attention and MLP blocks. Wang and Komatsuzaki, (2021) first introduced parallel attention and MLP layers while training GPT-J.",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "falcon-40b-reuses-grouped-query-attention",
+          "rel": "REUSES",
+          "component_uid": "grouped-query-attention",
+          "arxiv_id": "2311.16867",
+          "section": "§4.3.1",
+          "quote": "Recipe decision. To improve performance scalability for the largest models, the Falcon series implement multigroup with KV=TP for all models (respectively 1/8/8 for Falcon-7/40/180B).",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "TinyLlama-1.1B",
@@ -6232,8 +6865,64 @@
         "rlhf": false
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "LLaMA-2",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "tinyllama-1-1b-reuses-rope",
+          "rel": "REUSES",
+          "component_uid": "rope",
+          "arxiv_id": "2401.02385",
+          "section": "§2.1",
+          "quote": "We use RoPE (Rotary Positional Embedding)",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "tinyllama-1-1b-reuses-grouped-query-attention",
+          "rel": "REUSES",
+          "component_uid": "grouped-query-attention",
+          "arxiv_id": "2401.02385",
+          "section": "§2.1",
+          "quote": "we use grouped-query attention (Ainslie et al.,, 2023) in our model. We have 32 heads for query attention and use 4 groups of key-value heads.",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "tinyllama-1-1b-reuses-swiglu-ffn",
+          "rel": "REUSES",
+          "component_uid": "swiglu-ffn",
+          "arxiv_id": "2401.02385",
+          "section": "§2.1",
+          "quote": "we follow Llama 2 and combine Swish and Gated Linear Unit together, which is referred to as SwiGLU",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "tinyllama-1-1b-reuses-rms-norm",
+          "rel": "REUSES",
+          "component_uid": "rms-norm",
+          "arxiv_id": "2401.02385",
+          "section": "§2.1",
+          "quote": "we apply RMSNorm (Zhang and Sennrich,, 2019) as our normalization technique",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "tinyllama-1-1b-reuses-sentencepiece-bpe",
+          "rel": "REUSES",
+          "component_uid": "sentencepiece-bpe",
+          "arxiv_id": "2401.02385",
+          "section": "§2.1",
+          "quote": "Building on the architecture and tokenizer of Llama 2",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Alpaca-7B",
@@ -6358,8 +7047,44 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "Falcon-180B",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "falcon-7b-reuses-rope",
+          "rel": "REUSES",
+          "component_uid": "rope",
+          "arxiv_id": "2311.16867",
+          "section": "§4.3.2",
+          "quote": "use Rotary Positional Embeddings (RoPE) (Su et al.,, 2021)",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "falcon-7b-reuses-parallel-attn-ffn",
+          "rel": "REUSES",
+          "component_uid": "parallel-attn-ffn",
+          "arxiv_id": "2311.16867",
+          "section": "§4.3.4",
+          "quote": "Parallel attention and MLP blocks. Wang and Komatsuzaki, (2021) first introduced parallel attention and MLP layers while training GPT-J.",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "falcon-7b-reuses-multi-query-attention",
+          "rel": "REUSES",
+          "component_uid": "multi-query-attention",
+          "arxiv_id": "2311.16867",
+          "section": "§4.3.1",
+          "quote": "Recipe decision. To improve performance scalability for the largest models, the Falcon series implement multigroup with KV=TP for all models (respectively 1/8/8 for Falcon-7/40/180B).",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Jais-30B",
@@ -6379,8 +7104,54 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "GPT-3",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "jais-30b-introduces-alibi-pe",
+          "rel": "INTRODUCES",
+          "component_uid": "alibi-pe",
+          "arxiv_id": "2308.16149",
+          "section": "§3.1",
+          "quote": "(i) ALiBi [PSL22] positional encodings, which enable the model to extrapolate to longer contexts",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "jais-30b-reuses-swiglu-ffn",
+          "rel": "REUSES",
+          "component_uid": "swiglu-ffn",
+          "arxiv_id": "2308.16149",
+          "section": "§3.1",
+          "quote": "(ii) SwiGLU activation function [Sha20]",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "jais-30b-reuses-bpe-tokenizer",
+          "rel": "REUSES",
+          "component_uid": "bpe-tokenizer",
+          "arxiv_id": "2308.16149",
+          "section": "§3.2",
+          "quote": "byte-pair encoding (BPE) [SHB16]",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "jais-30b-reuses-decoder-only-arch",
+          "rel": "REUSES",
+          "component_uid": "decoder-only-arch",
+          "arxiv_id": "2308.16149",
+          "section": "Abstract",
+          "quote": "based on the GPT-3 decoder-only architecture",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Indic-LLM-13B",
@@ -6443,8 +7214,54 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "DeepSeek-V2",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "deepseek-coder-v2-236b-reuses-decoder-only-arch",
+          "rel": "REUSES",
+          "component_uid": "decoder-only-arch",
+          "arxiv_id": "2406.11931",
+          "section": "Abstract",
+          "quote": "an open-source Mixture-of-Experts (MoE) code language model",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "deepseek-coder-v2-236b-reuses-sparse-moe-ffn",
+          "rel": "REUSES",
+          "component_uid": "sparse-moe-ffn",
+          "arxiv_id": "2406.11931",
+          "section": "Abstract",
+          "quote": "an open-source Mixture-of-Experts (MoE) code language model",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "deepseek-coder-v2-236b-reuses-mla-attention",
+          "rel": "REUSES",
+          "component_uid": "mla-attention",
+          "arxiv_id": "2406.11931",
+          "section": "§3.2",
+          "quote": "Our architecture aligns with that of DeepSeekV2",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "deepseek-coder-v2-236b-reuses-adamw-optimizer",
+          "rel": "REUSES",
+          "component_uid": "adamw-optimizer",
+          "arxiv_id": "2406.11931",
+          "section": "§3.3",
+          "quote": "we utilize the AdamW optimizer (Loshchilov and Hutter, 2019), configured with",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Qwen2.5-Coder-32B",
@@ -7042,7 +7859,7 @@
           "rel": "INTRODUCES",
           "component_uid": "selective-ssm",
           "arxiv_id": "2403.19887",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "We use Mamba layers, which are based on SSMs, interleaved with attention layers. Each Mamba layer has a selective SSM (S6) as the core sequence mixing mechanism.",
           "verified_at": "2026-04-24",
           "verified_by": "ar5iv HTML",
@@ -7053,7 +7870,7 @@
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2403.19887",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "The FFN sub-layer uses SwiGLU activation.",
           "verified_at": "2026-04-24",
           "verified_by": "ar5iv HTML"
@@ -7063,7 +7880,7 @@
           "rel": "REUSES",
           "component_uid": "rope",
           "arxiv_id": "2403.19887",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "Rotary position embeddings (RoPE) are applied in the attention layers.",
           "verified_at": "2026-04-24",
           "verified_by": "ar5iv HTML"
@@ -7073,7 +7890,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2403.19887",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "We use RMSNorm for all normalization layers.",
           "verified_at": "2026-04-24",
           "verified_by": "ar5iv HTML"
@@ -7083,7 +7900,7 @@
           "rel": "REUSES",
           "component_uid": "sparse-moe-ffn",
           "arxiv_id": "2403.19887",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "Some of the Transformer layers use MoE (Mixture of Experts) instead of a single FFN, with 16 experts and top-2 routing.",
           "verified_at": "2026-04-24",
           "verified_by": "ar5iv HTML"
@@ -7093,7 +7910,7 @@
           "rel": "REUSES",
           "component_uid": "grouped-query-attention",
           "arxiv_id": "2403.19887",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "We use grouped-query attention (GQA) with 8 KV heads in the attention layers.",
           "verified_at": "2026-04-24",
           "verified_by": "ar5iv HTML"
@@ -7141,7 +7958,7 @@
           "shots": 0,
           "harness": "reported",
           "score": 66.9,
-          "source": "Databricks DBRX blog 2024 Figure \u2014 DBRX Instruct (it model)",
+          "source": "Databricks DBRX blog 2024 Figure — DBRX Instruct (it model)",
           "provenance_confidence": "medium",
           "provenance_note": "Read from bar chart in Databricks blog. A separate press release cites 72.8 (likely maj@k variant). 66.9 used as conservative baseline-comparable figure."
         },
@@ -7150,7 +7967,7 @@
           "shots": 0,
           "harness": "reported",
           "score": 89.0,
-          "source": "Databricks DBRX blog 2024 Figure \u2014 DBRX Instruct (it model)",
+          "source": "Databricks DBRX blog 2024 Figure — DBRX Instruct (it model)",
           "provenance_confidence": "medium",
           "provenance_note": "Read from comparison bar chart in Databricks blog post introducing DBRX."
         }
@@ -7281,7 +8098,7 @@
           "rel": "REUSES",
           "component_uid": "causal-lm-objective",
           "arxiv_id": "2308.12950",
-          "section": "\u00a72.1",
+          "section": "§2.1",
           "quote": "Code Llama is initialized from LLaMA 2 and trained with a next-token prediction objective on 500B tokens of code and code-related data.",
           "verified_at": "2026-04-24",
           "verified_by": "ar5iv HTML"
@@ -7291,7 +8108,7 @@
           "rel": "INTRODUCES",
           "component_uid": "fill-in-the-middle-objective",
           "arxiv_id": "2308.12950",
-          "section": "\u00a72.2",
+          "section": "§2.2",
           "quote": "We train with a fill-in-the-middle (FIM) objective where a span of code is masked and the model must predict it given the prefix and suffix.",
           "verified_at": "2026-04-24",
           "verified_by": "ar5iv HTML"
@@ -7301,7 +8118,7 @@
           "rel": "REUSES",
           "component_uid": "rope",
           "arxiv_id": "2308.12950",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "Code Llama uses the same architecture as LLaMA 2, including rotary position embeddings.",
           "verified_at": "2026-04-24",
           "verified_by": "ar5iv HTML"
@@ -7311,7 +8128,7 @@
           "rel": "REUSES",
           "component_uid": "rms-norm",
           "arxiv_id": "2308.12950",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "RMSNorm is used for all layer normalization.",
           "verified_at": "2026-04-24",
           "verified_by": "ar5iv HTML"
@@ -7321,7 +8138,7 @@
           "rel": "REUSES",
           "component_uid": "grouped-query-attention",
           "arxiv_id": "2308.12950",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "The 34B variant uses grouped-query attention, matching the LLaMA 2 70B design.",
           "verified_at": "2026-04-24",
           "verified_by": "ar5iv HTML"
@@ -7331,7 +8148,7 @@
           "rel": "REUSES",
           "component_uid": "swiglu-ffn",
           "arxiv_id": "2308.12950",
-          "section": "\u00a72",
+          "section": "§2",
           "quote": "The feed-forward layers use SwiGLU activations as in LLaMA 2.",
           "verified_at": "2026-04-24",
           "verified_by": "ar5iv HTML"

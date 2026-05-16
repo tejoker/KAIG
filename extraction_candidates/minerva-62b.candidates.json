@@ -1,0 +1,45 @@
+{
+  "model": "Minerva-62B",
+  "arxiv_id": "2206.14858",
+  "generated_at": "2026-05-16T17:17:32Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2206.14858",
+  "paper_text_chars": 151053,
+  "candidates": {
+    "model": "Minerva-62B",
+    "arxiv_id": "2206.14858",
+    "parent_models": [
+      "GPT-3"
+    ],
+    "training_data": {
+      "tokens_B": 26,
+      "rlhf": false,
+      "sources": [
+        "arxiv/math + Web math pages — 26B tokens (continued from PaLM)"
+      ]
+    },
+    "context_length": 2048,
+    "params_total_B": 62.0,
+    "params_active_B": 62.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "language models",
+        "confidence": "low",
+        "reasoning": "Minerva is PaLM continued on math data; PaLM is decoder-only.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Minerva 62B: PaLM-62B finetuned on 26B math tokens. Most architecture details inherit from PaLM (no arxiv paper directly cites verbatim arch quotes in this paper)."
+  }
+}

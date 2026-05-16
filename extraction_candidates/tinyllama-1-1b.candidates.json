@@ -1,0 +1,105 @@
+{
+  "model": "TinyLlama-1.1B",
+  "arxiv_id": "2401.02385",
+  "generated_at": "2026-05-16T17:14:31Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2401.02385",
+  "paper_text_chars": 27238,
+  "candidates": {
+    "model": "TinyLlama-1.1B",
+    "arxiv_id": "2401.02385",
+    "parent_models": [
+      "LLaMA-2"
+    ],
+    "training_data": {
+      "tokens_B": 2048,
+      "rlhf": false,
+      "sources": [
+        "SlimPajama + Starcoder — 3T tokens"
+      ]
+    },
+    "context_length": 1.1,
+    "params_total_B": 1.1,
+    "params_active_B": 1.1,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1",
+        "quote": "We use RoPE (Rotary Positional Embedding)",
+        "confidence": "high",
+        "reasoning": "Standard RoPE.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1",
+        "quote": "we use grouped-query attention (Ainslie et al.,, 2023) in our model. We have 32 heads for query attention and use 4 groups of key-value heads.",
+        "confidence": "high",
+        "reasoning": "GQA with 32 query heads / 4 KV groups.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1",
+        "quote": "we follow Llama 2 and combine Swish and Gated Linear Unit together, which is referred to as SwiGLU",
+        "confidence": "high",
+        "reasoning": "SwiGLU activation.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rms-norm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1",
+        "quote": "we apply RMSNorm (Zhang and Sennrich,, 2019) as our normalization technique",
+        "confidence": "high",
+        "reasoning": "RMSNorm pre-normalization.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "sentencepiece-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1",
+        "quote": "Building on the architecture and tokenizer of Llama 2",
+        "confidence": "high",
+        "reasoning": "Same Llama 2 tokenizer.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "TinyLlama 1.1B; built on Llama 2 architecture for 3T-token efficient training."
+  }
+}
