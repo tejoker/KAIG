@@ -1,0 +1,78 @@
+{
+  "model": "Llama-3.2-1B",
+  "arxiv_id": "meta-llama-3-2-2024",
+  "generated_at": "2026-05-16T18:50:25Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "https://huggingface.co/meta-llama/Llama-3.2-1B",
+  "paper_text_chars": 744,
+  "candidates": {
+    "model": "Llama-3.2-1B",
+    "arxiv_id": "meta-llama-3-2-2024",
+    "parent_models": [
+      "LLaMA-3.1-8B"
+    ],
+    "training_data": {
+      "tokens_B": 9000,
+      "rlhf": true,
+      "sources": [
+        "publicly available data — up to 9T tokens"
+      ]
+    },
+    "context_length": 131072,
+    "params_total_B": 1.0,
+    "params_active_B": 1.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Model Architecture",
+        "quote": "Llama 3.2 is an auto-regressive language model that uses an optimized transformer architecture.",
+        "confidence": "high",
+        "reasoning": "Llama 3.2 reuses optimized transformer decoder architecture from Llama 3.1.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Model Architecture",
+        "quote": "All model versions use Grouped-Query Attention (GQA) for improved inference scalability.",
+        "confidence": "high",
+        "reasoning": "All Llama 3.2 model sizes use GQA per model card.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "knowledge-distillation",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Pretraining",
+        "quote": "we incorporated logits from the Llama 3.1 8B and 70B models into the pretraining stage of the model development, where outputs (logits) from these larger models were used as token-level targets.",
+        "confidence": "high",
+        "reasoning": "Llama 3.2 1B and 3B trained via logit distillation from Llama 3.1 8B/70B.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Llama-3.2-1B: text-only 1B model trained via logit distillation from Llama-3.1-8B/70B per the official model card."
+  }
+}

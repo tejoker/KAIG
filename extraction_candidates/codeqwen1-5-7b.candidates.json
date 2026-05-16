@@ -1,0 +1,60 @@
+{
+  "model": "CodeQwen1.5-7B",
+  "arxiv_id": "hf-codeqwen1-5-7b",
+  "generated_at": "2026-05-16T18:52:56Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "see paper entry",
+  "paper_text_chars": 427,
+  "candidates": {
+    "model": "CodeQwen1.5-7B",
+    "arxiv_id": "hf-codeqwen1-5-7b",
+    "parent_models": [
+      "Qwen-2.5"
+    ],
+    "training_data": {
+      "tokens_B": 3000,
+      "rlhf": false,
+      "sources": []
+    },
+    "context_length": 65536,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "transformer-based decoder-only language model pretrained on a large amount of data of codes",
+        "confidence": "high",
+        "reasoning": "Decoder-only Transformer.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "it includes group query attention (GQA) for efficient inference",
+        "confidence": "high",
+        "reasoning": "CodeQwen1.5 includes GQA.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "CodeQwen1.5-7B: code-specialized 7B Qwen1.5 variant with GQA and 64K context per HF model card."
+  }
+}

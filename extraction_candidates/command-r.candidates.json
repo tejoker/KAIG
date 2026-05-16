@@ -1,0 +1,42 @@
+{
+  "model": "Command-R",
+  "arxiv_id": "hf-c4ai-command-r-v01",
+  "generated_at": "2026-05-16T18:52:56Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "see paper entry",
+  "paper_text_chars": 263,
+  "candidates": {
+    "model": "Command-R",
+    "arxiv_id": "hf-c4ai-command-r-v01",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": []
+    },
+    "context_length": 131072,
+    "params_total_B": 35.0,
+    "params_active_B": 35.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "auto-regressive language model that uses an optimized transformer architecture",
+        "confidence": "high",
+        "reasoning": "Auto-regressive transformer per model card.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Command-R: 35B auto-regressive transformer, 128K context per HF model card."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "model": "RT-1",
+  "arxiv_id": "2212.06817",
+  "generated_at": "2026-05-16T18:47:36Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2212.06817",
+  "paper_text_chars": 107090,
+  "candidates": {
+    "model": "RT-1",
+    "arxiv_id": "2212.06817",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "130k+ real robot episodes collected over 17 months"
+      ]
+    },
+    "context_length": 2048,
+    "params_total_B": 0.035,
+    "params_active_B": 0.035,
+    "claims": [
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "action-token-discretization",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "produce discretized action tokens",
+        "confidence": "high",
+        "reasoning": "RT-1 discretizes robot actions (arm 7D + base 3D + control) as tokens emitted by a transformer.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "RT-1 35M: FiLM-conditioned EfficientNet image encoder + 8-layer Transformer; outputs discretized actions. Not a strict LLM (35M params, vision-grounded), included for action-token-discretization provenance."
+  }
+}

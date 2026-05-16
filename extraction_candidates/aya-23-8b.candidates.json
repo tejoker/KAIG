@@ -1,0 +1,44 @@
+{
+  "model": "Aya-23-8B",
+  "arxiv_id": "hf-aya-23-8b",
+  "generated_at": "2026-05-16T18:52:56Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "see paper entry",
+  "paper_text_chars": 255,
+  "candidates": {
+    "model": "Aya-23-8B",
+    "arxiv_id": "hf-aya-23-8b",
+    "parent_models": [
+      "Command-R"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": []
+    },
+    "context_length": 8192,
+    "params_total_B": 8.0,
+    "params_active_B": 8.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "auto-regressive language model that uses an optimized transformer architecture",
+        "confidence": "high",
+        "reasoning": "Aya-23 uses optimized transformer architecture per model card.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Aya-23-8B: 8B multilingual model paired with Cohere Command family base + Aya instruction collection."
+  }
+}

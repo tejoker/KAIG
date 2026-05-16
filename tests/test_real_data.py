@@ -16,9 +16,9 @@ ATLAS_REPORT_SCHEMA = json.loads((ROOT / "schema" / "atlas_report.schema.json").
 
 class RealDataRegressionTests(unittest.TestCase):
     def test_dataset_counts_and_provenance(self):
-        self.assertEqual(len(SEED["models"]), 106)
-        self.assertEqual(len(SEED["components"]), 39)
-        self.assertEqual(len(SEED["papers"]), 90)
+        self.assertEqual(len(SEED["models"]), 86)
+        self.assertEqual(len(SEED["components"]), 45)
+        self.assertEqual(len(SEED["papers"]), 108)
 
         allowed = {
             "ar5iv HTML",
@@ -59,22 +59,10 @@ class RealDataRegressionTests(unittest.TestCase):
             "CodeQwen1.5-7B",
             "Mathstral-7B",
             "BioMistral-7B",
-            "FinGPT-13B",
-            "LegalLlama-13B",
-            "Meditron-70B",
-            "KoLlama-13B",
-            "HyperCLOVA-X-22B",
-            "OpenCALM-7B",
             "Swallow-13B",
-            "ruGPT-3.5-13B",
-            "YaLM-100B",
-            "GigaVerbo-7B",
-            "Tucano-13B",
             "SeaLLM-7B",
-            "Mistral-Saba-24B",
             "LLaVA-1.5-7B",
             "LLaVA-1.5-13B",
-            "LLaVA-NeXT-34B",
             "Qwen-VL-Chat",
             "InstructBLIP-13B",
             "Kosmos-2",
@@ -163,7 +151,7 @@ class RealDataRegressionTests(unittest.TestCase):
                 relaxed_benchmark_protocol=False,
             ),
         )
-        self.assertEqual(len(untouched_text.splitlines()) - 1, 20)
+        self.assertEqual(len(untouched_text.splitlines()) - 1, 22)
         self.assertIn("GPT-2", untouched_text)
         self.assertIn("DeepSeek-V3", untouched_text)
 

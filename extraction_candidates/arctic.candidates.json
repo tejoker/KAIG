@@ -1,0 +1,58 @@
+{
+  "model": "Arctic",
+  "arxiv_id": "hf-snowflake-arctic-instruct",
+  "generated_at": "2026-05-16T18:52:56Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "see paper entry",
+  "paper_text_chars": 272,
+  "candidates": {
+    "model": "Arctic",
+    "arxiv_id": "hf-snowflake-arctic-instruct",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": []
+    },
+    "context_length": 4096,
+    "params_total_B": 480.0,
+    "params_active_B": 17.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "sparse-moe-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "Arctic combines a 10B dense transformer model with a residual 128x3.66B MoE MLP",
+        "confidence": "high",
+        "reasoning": "Hybrid dense+MoE: 128 experts × 3.66B.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "dense-MoE Hybrid transformer architecture",
+        "confidence": "high",
+        "reasoning": "Hybrid transformer.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Snowflake Arctic: dense-MoE hybrid (10B dense + 128×3.66B MoE, top-2 gating); 480B total / 17B active."
+  }
+}

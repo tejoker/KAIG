@@ -1,0 +1,44 @@
+{
+  "model": "Mathstral-7B",
+  "arxiv_id": "hf-mathstral-7b-v01",
+  "generated_at": "2026-05-16T18:52:56Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "see paper entry",
+  "paper_text_chars": 118,
+  "candidates": {
+    "model": "Mathstral-7B",
+    "arxiv_id": "hf-mathstral-7b-v01",
+    "parent_models": [
+      "Mistral-7B"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": []
+    },
+    "context_length": 32768,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Description",
+        "quote": "based on Mistral 7B",
+        "confidence": "high",
+        "reasoning": "Mathstral fine-tune; no arch change from Mistral-7B.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Mathstral 7B: math/science fine-tune of Mistral-7B per HF model card."
+  }
+}

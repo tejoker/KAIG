@@ -1,0 +1,44 @@
+{
+  "model": "SeaLLM-7B",
+  "arxiv_id": "hf-seallm-7b-v2",
+  "generated_at": "2026-05-16T18:52:56Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "see paper entry",
+  "paper_text_chars": 111,
+  "candidates": {
+    "model": "SeaLLM-7B",
+    "arxiv_id": "hf-seallm-7b-v2",
+    "parent_models": [
+      "Mistral-7B"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": []
+    },
+    "context_length": 32768,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Description",
+        "quote": "SeaLLM-7B-v2 is continue-pretrained from Mistral-7B",
+        "confidence": "high",
+        "reasoning": "SeaLLM is continue-pretrained Mistral-7B for SE Asian langs.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "SeaLLM-7B-v2: Mistral-7B continue-pretrained for Southeast Asian languages per HF model card."
+  }
+}

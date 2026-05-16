@@ -1,0 +1,60 @@
+{
+  "model": "LLaVA-1.5-7B",
+  "arxiv_id": "2310.03744",
+  "generated_at": "2026-05-16T18:47:35Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2310.03744",
+  "paper_text_chars": 35281,
+  "candidates": {
+    "model": "LLaVA-1.5-7B",
+    "arxiv_id": "2310.03744",
+    "parent_models": [
+      "LLaMA-2"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": [
+        "558K image-text pairs + 665K visual instructions"
+      ]
+    },
+    "context_length": 4096,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "vit-encoder",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "using CLIP-ViT-L-336px with an MLP projection",
+        "confidence": "high",
+        "reasoning": "LLaVA-1.5 uses pretrained CLIP-ViT-L/336px as image encoder.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "mlp-vision-projector",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "improving the vision-language connector’s representation power with a two-layer MLP can improve LLaVA’s multimodal capabilities",
+        "confidence": "high",
+        "reasoning": "LLaVA-1.5 introduces the two-layer MLP cross-modal connector (vs. LLaVA-1's linear).",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "LLaVA-1.5 7B: Vicuna-7B (Llama-2 base) + CLIP-ViT-L-336px + 2-layer MLP projector. The MLP-projector novelty is the main arch contribution; LLM is reused."
+  }
+}

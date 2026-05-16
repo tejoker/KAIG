@@ -1,0 +1,60 @@
+{
+  "model": "Qwen1.5-7B",
+  "arxiv_id": "hf-qwen1-5",
+  "generated_at": "2026-05-16T18:52:56Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "see paper entry",
+  "paper_text_chars": 302,
+  "candidates": {
+    "model": "Qwen1.5-7B",
+    "arxiv_id": "hf-qwen1-5",
+    "parent_models": [
+      "Qwen-2.5"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": []
+    },
+    "context_length": 32768,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "Transformer architecture with SwiGLU activation",
+        "confidence": "high",
+        "reasoning": "Qwen1.5 uses SwiGLU.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "sliding-window-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "mixture of sliding window attention and full attention",
+        "confidence": "medium",
+        "reasoning": "Qwen1.5 mixes sliding window attention with full attention.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Qwen1.5-7B: Transformer with SwiGLU + QKV bias + mixed sliding/full attention; 32K context per HF model card."
+  }
+}

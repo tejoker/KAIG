@@ -1,0 +1,60 @@
+{
+  "model": "RT-2",
+  "arxiv_id": "2307.15818",
+  "generated_at": "2026-05-16T18:47:36Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2307.15818",
+  "paper_text_chars": 80824,
+  "candidates": {
+    "model": "RT-2",
+    "arxiv_id": "2307.15818",
+    "parent_models": [
+      "RT-1"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "PaLI-X / PaLM-E backbone + RT-1 robot data + web vision-language data"
+      ]
+    },
+    "context_length": 4096,
+    "params_total_B": 55.0,
+    "params_active_B": 55.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "action-token-discretization",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "our action encoding on the discretization proposed by Brohan et al. (2022) for the RT-1 model",
+        "confidence": "high",
+        "reasoning": "RT-2 reuses RT-1's action-token discretization scheme.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "vit-encoder",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "PaLM and ViT models",
+        "confidence": "medium",
+        "reasoning": "RT-2 builds on PaLI-X and PaLM-E which use ViT image encoders.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "RT-2 55B: vision-language-action model built on PaLI-X (55B) and PaLM-E backbones; reuses RT-1's action discretization. Note: model is not open-weights."
+  }
+}

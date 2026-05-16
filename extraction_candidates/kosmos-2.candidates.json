@@ -1,0 +1,58 @@
+{
+  "model": "Kosmos-2",
+  "arxiv_id": "2306.14824",
+  "generated_at": "2026-05-16T18:47:36Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2306.14824",
+  "paper_text_chars": 42427,
+  "candidates": {
+    "model": "Kosmos-2",
+    "arxiv_id": "2306.14824",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "GRIT (Grounded Image-Text dataset)"
+      ]
+    },
+    "context_length": 2048,
+    "params_total_B": 1.6,
+    "params_active_B": 1.6,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "interleaved-vision-language-tokens",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.1",
+        "quote": "we use the same input representations as of Kosmos-1",
+        "confidence": "high",
+        "reasoning": "Kosmos-2 inherits Kosmos-1's interleaved vision-language token format.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "action-token-discretization",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.2",
+        "quote": "We discretize continuous coordinates of bounding boxes into a sequence of location tokens",
+        "confidence": "high",
+        "reasoning": "Kosmos-2 discretizes bounding-box coordinates as text tokens — same pattern reused later by RT-1/RT-2 for actions.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Kosmos-2 1.6B: builds on Kosmos-1 with grounded multimodal pretraining; discretizes bounding boxes as tokens."
+  }
+}

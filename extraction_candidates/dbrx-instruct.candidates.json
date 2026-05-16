@@ -1,0 +1,76 @@
+{
+  "model": "Dbrx-Instruct",
+  "arxiv_id": "databricks-dbrx-2024",
+  "generated_at": "2026-05-16T18:54:57Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "databricks.com blog post verified",
+  "paper_url": "see paper entry",
+  "paper_text_chars": 309,
+  "candidates": {
+    "model": "Dbrx-Instruct",
+    "arxiv_id": "databricks-dbrx-2024",
+    "parent_models": [
+      "DBRX"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": []
+    },
+    "context_length": 32768,
+    "params_total_B": 132.0,
+    "params_active_B": 36.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "sparse-moe-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "fine-grained mixture-of-experts (MoE) architecture",
+        "confidence": "high",
+        "reasoning": "DBRX-Instruct shares DBRX 16-expert MoE structure.",
+        "decision": "accept",
+        "verified_by": "databricks.com blog post verified",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "uses rotary position encodings (RoPE)",
+        "confidence": "high",
+        "reasoning": "RoPE.",
+        "decision": "accept",
+        "verified_by": "databricks.com blog post verified",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "grouped query attention (GQA)",
+        "confidence": "high",
+        "reasoning": "GQA.",
+        "decision": "accept",
+        "verified_by": "databricks.com blog post verified",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "DBRX-Instruct: instruction-tuned variant of DBRX 132B/36B-active MoE."
+  }
+}

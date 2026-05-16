@@ -1,0 +1,44 @@
+{
+  "model": "Qwen1.5-14B",
+  "arxiv_id": "hf-qwen1-5",
+  "generated_at": "2026-05-16T18:52:56Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "see paper entry",
+  "paper_text_chars": 222,
+  "candidates": {
+    "model": "Qwen1.5-14B",
+    "arxiv_id": "hf-qwen1-5",
+    "parent_models": [
+      "Qwen-2.5"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": []
+    },
+    "context_length": 32768,
+    "params_total_B": 14.0,
+    "params_active_B": 14.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "Transformer architecture with SwiGLU activation",
+        "confidence": "high",
+        "reasoning": "Qwen1.5 14B uses SwiGLU.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Qwen1.5-14B: dense variant; same Transformer + SwiGLU + mixed-attention recipe per HF model card."
+  }
+}

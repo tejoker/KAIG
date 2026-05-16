@@ -1,0 +1,60 @@
+{
+  "model": "Qwen-VL-Chat",
+  "arxiv_id": "2308.12966",
+  "generated_at": "2026-05-16T18:47:35Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2308.12966",
+  "paper_text_chars": 63577,
+  "candidates": {
+    "model": "Qwen-VL-Chat",
+    "arxiv_id": "2308.12966",
+    "parent_models": [
+      "Qwen-2.5"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": [
+        "1.4B image-text pairs + visual instruction data"
+      ]
+    },
+    "context_length": 8192,
+    "params_total_B": 9.0,
+    "params_active_B": 9.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "vit-encoder",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "Vision Transformer (ViT) (Dosovitskiy et al., 2021) architecture, initialized with pre-trained weights from Openclip’s ViT-bigG",
+        "confidence": "high",
+        "reasoning": "Qwen-VL uses Openclip ViT-bigG as visual encoder.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "interleaved-vision-language-tokens",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "we allow arbitrary interleaved image-text data as Qwen-VL’s inputs",
+        "confidence": "high",
+        "reasoning": "Qwen-VL supports interleaved image-text input format.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Qwen-VL-Chat: Qwen-7B language model + ViT-bigG visual encoder + cross-attn position-aware adapter; supports interleaved inputs."
+  }
+}

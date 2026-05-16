@@ -1,0 +1,44 @@
+{
+  "model": "OpenLLaMA-7B-v2",
+  "arxiv_id": "hf-open-llama-7b-v2",
+  "generated_at": "2026-05-16T18:52:56Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "see paper entry",
+  "paper_text_chars": 381,
+  "candidates": {
+    "model": "OpenLLaMA-7B-v2",
+    "arxiv_id": "hf-open-llama-7b-v2",
+    "parent_models": [
+      "LLaMA-1"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": []
+    },
+    "context_length": 2048,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Description",
+        "quote": "exactly same preprocessing steps and training hyperparameters as the original LLaMA paper, including model architecture",
+        "confidence": "high",
+        "reasoning": "OpenLLaMA replicates LLaMA-1 architecture exactly.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "OpenLLaMA-7B-v2: open reimplementation of LLaMA-1 7B trained on RefinedWeb+StarCoder+RedPajama per HF model card."
+  }
+}

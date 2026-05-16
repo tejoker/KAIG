@@ -1,0 +1,44 @@
+{
+  "model": "Alpaca-7B",
+  "arxiv_id": "hf-stanford-alpaca-7b",
+  "generated_at": "2026-05-16T18:54:57Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "see paper entry",
+  "paper_text_chars": 151,
+  "candidates": {
+    "model": "Alpaca-7B",
+    "arxiv_id": "hf-stanford-alpaca-7b",
+    "parent_models": [
+      "LLaMA-1"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": []
+    },
+    "context_length": 2048,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Description",
+        "quote": "applied to Meta's LLaMA weights",
+        "confidence": "high",
+        "reasoning": "Alpaca-7B is SFT fine-tune of LLaMA weights; no arch change.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Stanford Alpaca 7B: SFT fine-tune of LLaMA-1 7B on Self-Instruct generated data; no arch changes."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "model": "Swallow-13B",
+  "arxiv_id": "hf-swallow-13b-hf",
+  "generated_at": "2026-05-16T18:54:57Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "see paper entry",
+  "paper_text_chars": 329,
+  "candidates": {
+    "model": "Swallow-13B",
+    "arxiv_id": "hf-swallow-13b-hf",
+    "parent_models": [
+      "LLaMA-2"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": []
+    },
+    "context_length": 4096,
+    "params_total_B": 13.0,
+    "params_active_B": 13.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "continual pre-training from the Llama 2 family",
+        "confidence": "high",
+        "reasoning": "Swallow continues Llama-2 13B pretraining on Japanese data.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "MODIFIES",
+        "component_uid": "sentencepiece-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Tokenizer",
+        "quote": "This model employs a tokenizer that features a broadened vocabulary based on Japanese data",
+        "confidence": "high",
+        "reasoning": "Swallow expands Llama-2 tokenizer with Japanese vocabulary.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Swallow-13B: Llama-2 13B continued-pretrained on Japanese; expanded tokenizer."
+  }
+}

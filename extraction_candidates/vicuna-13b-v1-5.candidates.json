@@ -1,0 +1,44 @@
+{
+  "model": "Vicuna-13B-v1.5",
+  "arxiv_id": "hf-vicuna-13b-v1-5",
+  "generated_at": "2026-05-16T18:52:56Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "see paper entry",
+  "paper_text_chars": 222,
+  "candidates": {
+    "model": "Vicuna-13B-v1.5",
+    "arxiv_id": "hf-vicuna-13b-v1-5",
+    "parent_models": [
+      "LLaMA-2"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": []
+    },
+    "context_length": 4096,
+    "params_total_B": 13.0,
+    "params_active_B": 13.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Description",
+        "quote": "Finetuned from model: Llama 2",
+        "confidence": "high",
+        "reasoning": "Llama-2 SFT fine-tune; no arch changes.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Vicuna-13B-v1.5: Llama-2 13B fine-tuned via SFT on ShareGPT conversations per HF model card."
+  }
+}

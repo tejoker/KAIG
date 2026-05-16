@@ -1,0 +1,44 @@
+{
+  "model": "Command-R-Plus",
+  "arxiv_id": "hf-c4ai-command-r-v01",
+  "generated_at": "2026-05-16T18:52:56Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "see paper entry",
+  "paper_text_chars": 218,
+  "candidates": {
+    "model": "Command-R-Plus",
+    "arxiv_id": "hf-c4ai-command-r-v01",
+    "parent_models": [
+      "Command-R"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": []
+    },
+    "context_length": 131072,
+    "params_total_B": 104.0,
+    "params_active_B": 104.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "auto-regressive language model that uses an optimized transformer architecture",
+        "confidence": "high",
+        "reasoning": "Same family arch as Command-R.",
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Command-R-Plus: larger 104B variant of Command-R family; reuses optimized transformer arch."
+  }
+}

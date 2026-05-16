@@ -17,9 +17,23 @@ SEED_PATH = Path(__file__).parent.parent / "seed" / "seed.json"
 
 # IDs known to use non-standard format (blog posts, model cards)
 KNOWN_NON_ARXIV = {
+    "databricks-dbrx-2024",
+    "hf-aya-23-8b",
+    "hf-c4ai-command-r-v01",
+    "hf-codeqwen1-5-7b",
+    "hf-mathstral-7b-v01",
+    "hf-mistral-large-instruct-2407",
+    "hf-mistral-small-instruct-2409",
+    "hf-open-llama-7b-v2",
+    "hf-qwen1-5",
+    "hf-seallm-7b-v2",
+    "hf-snowflake-arctic-instruct",
+    "hf-stanford-alpaca-7b",
+    "hf-swallow-13b-hf",
+    "hf-vicuna-13b-v1-5",
+    "meta-llama-3-2-2024",
     "openai-gpt1-2018",
     "openai-gpt2-2019",
-    "databricks-dbrx-2024",
 }
 
 ARXIV_RE = re.compile(r"^(\d{2})(\d{2})\.(\d{4,5})$")
