@@ -1,4 +1,4 @@
-.PHONY: test validate atlas-smoke atlas-http-smoke atlas-demo atlas-serve frontend-build frontend-dev dev
+.PHONY: test validate atlas-smoke atlas-http-smoke atlas-demo atlas-serve frontend-build frontend-dev dev novelty
 
 test:
 	python -m unittest discover -s tests
@@ -34,3 +34,6 @@ frontend-dev:
 
 dev:
 	python scripts/dev.py
+
+novelty:
+	.venv/bin/python scripts/novelty.py --format markdown > NOVELTY.md

@@ -126,9 +126,10 @@ python scripts/extract.py --model DeepSeek-Coder-V2-236B --dry-run
 - **No ar5iv HTML.** Some papers (e.g. PMC-LLaMA, Meditron, GigaVerbo) lack an
   ar5iv build. The pipeline falls back to the abstract page; expect very few
   claims to pass validation in that mode.
-- **Wrong arxiv ID in seed.** Some stub model entries were seeded with arxiv
-  IDs that don't actually point at the model's paper. See
-  `docs/SUSPICIOUS_STUBS.md` for the catalog of mismatches.
+- **Wrong arxiv ID in seed.** Some stub model entries were originally seeded
+  with arxiv IDs that did not actually point at the model's paper. The cleanup
+  history is in `docs/STUB_RESOLUTION_LOG.md`; all such mismatches have been
+  resolved (zero stubs remain as of 2026-05-16).
 
 ## What the pipeline does NOT do
 

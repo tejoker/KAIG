@@ -1466,7 +1466,7 @@
     {
       "uid": "vit-encoder",
       "name": "Vision Transformer (ViT) image encoder",
-      "type": "arch",
+      "type": "vision",
       "description": "Pretrained Vision Transformer that produces visual tokens from an image; consumed by a downstream LLM via a cross-modal projector.",
       "introduced_in": "2010.11929",
       "params": {
@@ -1476,7 +1476,7 @@
     {
       "uid": "qformer",
       "name": "Q-Former (Querying Transformer)",
-      "type": "arch",
+      "type": "vision",
       "description": "Cross-modal bottleneck Transformer with learnable query embeddings, introduced in BLIP-2, that extracts a fixed-length set of visual tokens for a frozen LLM.",
       "introduced_in": "2301.12597",
       "params": {
@@ -1486,7 +1486,7 @@
     {
       "uid": "mlp-vision-projector",
       "name": "MLP cross-modal vision projector",
-      "type": "arch",
+      "type": "vision",
       "description": "Two-layer MLP projecting ViT-encoded visual features into the LLM token embedding space; replaces linear projector or Q-Former with simpler design.",
       "introduced_in": "2310.03744",
       "params": {}
@@ -1494,7 +1494,7 @@
     {
       "uid": "linear-vision-projector",
       "name": "Linear cross-modal vision projector",
-      "type": "arch",
+      "type": "vision",
       "description": "Single linear layer projecting visual features to the LLM token embedding space; used in original LLaVA and other early VLMs.",
       "introduced_in": "2304.08485",
       "params": {}
@@ -1502,7 +1502,7 @@
     {
       "uid": "interleaved-vision-language-tokens",
       "name": "Interleaved vision-language tokens",
-      "type": "arch",
+      "type": "multimodal",
       "description": "Visual tokens are interleaved with text tokens in the model input sequence, enabling unified attention over multimodal context.",
       "introduced_in": "2302.14045",
       "params": {}
@@ -5497,7 +5497,53 @@
         ],
         "rlhf": true
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Llama 3 Herd of Models (arxiv 2407.21783) Table 2 — finetuned instruct row",
+          "score": 69.4,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MMLU (5-shot) 69.4 72.3 61.1 83.6 76.9 70.7 87.3 82.6 85.1 89.1 89.9'"
+        },
+        {
+          "benchmark": "HumanEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Llama 3 Herd of Models (arxiv 2407.21783) Table 2 — finetuned instruct row",
+          "score": 72.6,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Code HumanEval (0-shot) 72.6 54.3 40.2 80.5 75.6 68.0 89.0 73.2 86.6 90.2 92.0'"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 8,
+          "harness": "reported",
+          "source": "Llama 3 Herd of Models (arxiv 2407.21783) Table 2 — finetuned instruct row",
+          "score": 84.5,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Math GSM8K (8-shot, CoT) 84.5 76.7 53.2 95.1 88.2 81.6 96.8'"
+        },
+        {
+          "benchmark": "MATH",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Llama 3 Herd of Models (arxiv 2407.21783) Table 2 — finetuned instruct row",
+          "score": 51.9,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MATH (0-shot, CoT) 51.9 44.3 13.0 68.0 54.1 43.1 73.8 41.1 64.5 76.6 71.1'"
+        },
+        {
+          "benchmark": "MMLU-Pro",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Llama 3 Herd of Models (arxiv 2407.21783) Table 2 — finetuned instruct row",
+          "score": 48.3,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MMLU-Pro (5-shot, CoT) 48.3 – 36.9 66.4 56.3 49.2 73.3 62.7 64.8 74.0 77.0'"
+        }
+      ],
       "derives_from": [
         {
           "parent": "LLaMA-3",
@@ -5574,7 +5620,53 @@
         ],
         "rlhf": true
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Llama 3 Herd of Models (arxiv 2407.21783) Table 2 — finetuned instruct row",
+          "score": 83.6,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MMLU (5-shot) 69.4 72.3 61.1 83.6 76.9 70.7 87.3 82.6 85.1 89.1 89.9'"
+        },
+        {
+          "benchmark": "HumanEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Llama 3 Herd of Models (arxiv 2407.21783) Table 2 — finetuned instruct row",
+          "score": 80.5,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Code HumanEval (0-shot) 72.6 54.3 40.2 80.5 75.6 68.0 89.0 73.2 86.6 90.2 92.0'"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 8,
+          "harness": "reported",
+          "source": "Llama 3 Herd of Models (arxiv 2407.21783) Table 2 — finetuned instruct row",
+          "score": 95.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Math GSM8K (8-shot, CoT) 84.5 76.7 53.2 95.1 88.2 81.6 96.8'"
+        },
+        {
+          "benchmark": "MATH",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Llama 3 Herd of Models (arxiv 2407.21783) Table 2 — finetuned instruct row",
+          "score": 68.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MATH (0-shot, CoT) 51.9 44.3 13.0 68.0 54.1 43.1 73.8 41.1 64.5 76.6 71.1'"
+        },
+        {
+          "benchmark": "MMLU-Pro",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Llama 3 Herd of Models (arxiv 2407.21783) Table 2 — finetuned instruct row",
+          "score": 66.4,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MMLU-Pro (5-shot, CoT) 48.3 – 36.9 66.4 56.3 49.2 73.3 62.7 64.8 74.0 77.0'"
+        }
+      ],
       "derives_from": [
         {
           "parent": "LLaMA-3.1-8B",
@@ -5651,7 +5743,53 @@
         ],
         "rlhf": true
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Llama 3 Herd of Models (arxiv 2407.21783) Table 2 — finetuned instruct row",
+          "score": 87.3,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MMLU (5-shot) 69.4 72.3 61.1 83.6 76.9 70.7 87.3 82.6 85.1 89.1 89.9'"
+        },
+        {
+          "benchmark": "HumanEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Llama 3 Herd of Models (arxiv 2407.21783) Table 2 — finetuned instruct row",
+          "score": 89.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Code HumanEval (0-shot) 72.6 54.3 40.2 80.5 75.6 68.0 89.0 73.2 86.6 90.2 92.0'"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 8,
+          "harness": "reported",
+          "source": "Llama 3 Herd of Models (arxiv 2407.21783) Table 2 — finetuned instruct row",
+          "score": 96.8,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Math GSM8K (8-shot, CoT) 84.5 76.7 53.2 95.1 88.2 81.6 96.8'"
+        },
+        {
+          "benchmark": "MATH",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Llama 3 Herd of Models (arxiv 2407.21783) Table 2 — finetuned instruct row",
+          "score": 73.8,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MATH (0-shot, CoT) 51.9 44.3 13.0 68.0 54.1 43.1 73.8 41.1 64.5 76.6 71.1'"
+        },
+        {
+          "benchmark": "MMLU-Pro",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Llama 3 Herd of Models (arxiv 2407.21783) Table 2 — finetuned instruct row",
+          "score": 73.3,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MMLU-Pro (5-shot, CoT) 48.3 – 36.9 66.4 56.3 49.2 73.3 62.7 64.8 74.0 77.0'"
+        }
+      ],
       "derives_from": [
         {
           "parent": "LLaMA-3.1-8B",
@@ -5812,7 +5950,44 @@
         ],
         "rlhf": true
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Phi-3 Technical Report (arxiv 2404.14219) Table on Phi-3-small column",
+          "score": 75.3,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MMLU  (5-Shot) [HBK+21]  68.8 75.3 78.2 56.3 61.7 63.6 66.0 68.4 71.4'"
+        },
+        {
+          "benchmark": "HellaSwag",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Phi-3 Technical Report Table",
+          "score": 78.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'HellaSwag  (5-Shot) [ZHB+19]  76.7 78.7 83.0 53.6 58.5 49.8 69.5 70.4 78.8'"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Phi-3 Technical Report Table (CoT, 0-shot)",
+          "score": 88.9,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'GSM-8K  (0-Shot; CoT) [CKB+21]  82.5 88.9 90.3 61.1 46.4 59.8 77.4 64.7 78.1'"
+        },
+        {
+          "benchmark": "AGIEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Phi-3 Technical Report Table",
+          "score": 45.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'AGIEval  (0-Shot) [ZCG+23]  37.5 45.0 48.4 29.8 35.1 42.1 42.0 45.2 48.4'"
+        }
+      ],
       "derives_from": [
         {
           "parent": "Phi-3-mini",
@@ -5880,54 +6055,9 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [
-        {
-          "parent": "Yi-34B",
-          "reason": "extracted from paper; review reason text"
-        }
-      ],
-      "claims": [
-        {
-          "uid": "yi-34b-chat-reuses-grouped-query-attention",
-          "rel": "REUSES",
-          "component_uid": "grouped-query-attention",
-          "arxiv_id": "2403.04652",
-          "section": "Abstract",
-          "quote": "Grouped-Query Attention (GQA)",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        },
-        {
-          "uid": "yi-34b-chat-reuses-rope",
-          "rel": "REUSES",
-          "component_uid": "rope",
-          "arxiv_id": "2403.04652",
-          "section": "§2",
-          "quote": "We use Rotary Position Embedding (RoPE) [73] following the standard implementation",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        },
-        {
-          "uid": "yi-34b-chat-reuses-swiglu-ffn",
-          "rel": "REUSES",
-          "component_uid": "swiglu-ffn",
-          "arxiv_id": "2403.04652",
-          "section": "Abstract",
-          "quote": "SwiGLU [68] activation",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        },
-        {
-          "uid": "yi-34b-chat-reuses-sentencepiece-bpe",
-          "rel": "REUSES",
-          "component_uid": "sentencepiece-bpe",
-          "arxiv_id": "2403.04652",
-          "section": "§2.2",
-          "quote": "We use byte-pair encoding (BPE) [69] implemented in the SentencePiece framework",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        }
-      ]
+      "derives_from": [],
+      "claims": [],
+      "alias_of": "Yi-34B"
     },
     {
       "name": "DeepSeek-LLM-7B-Chat",
@@ -6014,12 +6144,7 @@
         "rlhf": false
       },
       "benchmark_protocols": [],
-      "derives_from": [
-        {
-          "parent": "Qwen-2.5",
-          "reason": "extracted from paper; review reason text"
-        }
-      ],
+      "derives_from": [],
       "claims": [
         {
           "uid": "qwen1-5-14b-reuses-swiglu-ffn",
@@ -6051,12 +6176,7 @@
         "rlhf": false
       },
       "benchmark_protocols": [],
-      "derives_from": [
-        {
-          "parent": "Qwen-2.5",
-          "reason": "extracted from paper; review reason text"
-        }
-      ],
+      "derives_from": [],
       "claims": [
         {
           "uid": "qwen1-5-72b-reuses-swiglu-ffn",
@@ -6098,44 +6218,9 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [
-        {
-          "parent": "DBRX",
-          "reason": "extracted from paper; review reason text"
-        }
-      ],
-      "claims": [
-        {
-          "uid": "dbrx-instruct-reuses-sparse-moe-ffn",
-          "rel": "REUSES",
-          "component_uid": "sparse-moe-ffn",
-          "arxiv_id": "databricks-dbrx-2024",
-          "section": "Architecture",
-          "quote": "fine-grained mixture-of-experts (MoE) architecture",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        },
-        {
-          "uid": "dbrx-instruct-reuses-rope",
-          "rel": "REUSES",
-          "component_uid": "rope",
-          "arxiv_id": "databricks-dbrx-2024",
-          "section": "Architecture",
-          "quote": "uses rotary position encodings (RoPE)",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        },
-        {
-          "uid": "dbrx-instruct-reuses-grouped-query-attention",
-          "rel": "REUSES",
-          "component_uid": "grouped-query-attention",
-          "arxiv_id": "databricks-dbrx-2024",
-          "section": "Architecture",
-          "quote": "grouped query attention (GQA)",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        }
-      ]
+      "derives_from": [],
+      "claims": [],
+      "alias_of": "DBRX"
     },
     {
       "name": "Nemotron-4-340B-Instruct",
@@ -6578,7 +6663,53 @@
         ],
         "rlhf": false
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Qwen2 Technical Report (arxiv 2407.10671) Table 3 — base 57B-A14B column",
+          "score": 76.5,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MMLU 67.4 71.8 77.1 74.3 76.5'"
+        },
+        {
+          "benchmark": "HellaSwag",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Qwen2 Technical Report Table 3",
+          "score": 85.2,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'HellaSwag 87.1 86.5 85.9 85.0 85.2'"
+        },
+        {
+          "benchmark": "Winogrande",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Qwen2 Technical Report Table 3",
+          "score": 79.5,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Winogrande 82.5 81.9 84.9 81.5 79.5'"
+        },
+        {
+          "benchmark": "ARC-Challenge",
+          "shots": 25,
+          "harness": "reported",
+          "source": "Qwen2 Technical Report Table 3",
+          "score": 64.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'ARC-C 64.4 66.0 65.6 63.6 64.1'"
+        },
+        {
+          "benchmark": "BBH",
+          "shots": 3,
+          "harness": "reported",
+          "source": "Qwen2 Technical Report Table 3",
+          "score": 67.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'BBH 45.4 50.3 76.4 66.8 67.0'"
+        }
+      ],
       "derives_from": [],
       "claims": [
         {
@@ -6832,12 +6963,7 @@
         "rlhf": false
       },
       "benchmark_protocols": [],
-      "derives_from": [
-        {
-          "parent": "Qwen-2.5",
-          "reason": "extracted from paper; review reason text"
-        }
-      ],
+      "derives_from": [],
       "claims": [
         {
           "uid": "qwen1-5-7b-reuses-swiglu-ffn",
@@ -7067,12 +7193,7 @@
         "rlhf": false
       },
       "benchmark_protocols": [],
-      "derives_from": [
-        {
-          "parent": "GPT-3",
-          "reason": "extracted from paper; review reason text"
-        }
-      ],
+      "derives_from": [],
       "claims": [
         {
           "uid": "minerva-62b-reuses-decoder-only-arch",
@@ -7141,64 +7262,9 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [
-        {
-          "parent": "LLaMA-2",
-          "reason": "extracted from paper; review reason text"
-        }
-      ],
-      "claims": [
-        {
-          "uid": "llama-2-13b-chat-reuses-rms-norm",
-          "rel": "REUSES",
-          "component_uid": "rms-norm",
-          "arxiv_id": "2307.09288",
-          "section": "§2.2",
-          "quote": "apply pre-normalization using RMSNorm (Zhang and Sennrich, 2019)",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        },
-        {
-          "uid": "llama-2-13b-chat-reuses-swiglu-ffn",
-          "rel": "REUSES",
-          "component_uid": "swiglu-ffn",
-          "arxiv_id": "2307.09288",
-          "section": "§2.2",
-          "quote": "use the SwiGLU activation function (Shazeer, 2020)",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        },
-        {
-          "uid": "llama-2-13b-chat-reuses-rope",
-          "rel": "REUSES",
-          "component_uid": "rope",
-          "arxiv_id": "2307.09288",
-          "section": "§2.2",
-          "quote": "rotary positional embeddings (RoPE, Su et al. 2022)",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        },
-        {
-          "uid": "llama-2-13b-chat-reuses-sentencepiece-bpe",
-          "rel": "REUSES",
-          "component_uid": "sentencepiece-bpe",
-          "arxiv_id": "2307.09288",
-          "section": "§2.2",
-          "quote": "We use the same tokenizer as Llama 1",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        },
-        {
-          "uid": "llama-2-13b-chat-reuses-adamw-optimizer",
-          "rel": "REUSES",
-          "component_uid": "adamw-optimizer",
-          "arxiv_id": "2307.09288",
-          "section": "§2.2",
-          "quote": "We trained using the AdamW optimizer (Loshchilov and Hutter, 2017)",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        }
-      ]
+      "derives_from": [],
+      "claims": [],
+      "alias_of": "LLaMA-2"
     },
     {
       "name": "Llama-2-70B-Chat",
@@ -7218,74 +7284,9 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [
-        {
-          "parent": "LLaMA-2",
-          "reason": "extracted from paper; review reason text"
-        }
-      ],
-      "claims": [
-        {
-          "uid": "llama-2-70b-chat-reuses-rms-norm",
-          "rel": "REUSES",
-          "component_uid": "rms-norm",
-          "arxiv_id": "2307.09288",
-          "section": "§2.2",
-          "quote": "apply pre-normalization using RMSNorm (Zhang and Sennrich, 2019)",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        },
-        {
-          "uid": "llama-2-70b-chat-reuses-swiglu-ffn",
-          "rel": "REUSES",
-          "component_uid": "swiglu-ffn",
-          "arxiv_id": "2307.09288",
-          "section": "§2.2",
-          "quote": "use the SwiGLU activation function (Shazeer, 2020)",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        },
-        {
-          "uid": "llama-2-70b-chat-reuses-rope",
-          "rel": "REUSES",
-          "component_uid": "rope",
-          "arxiv_id": "2307.09288",
-          "section": "§2.2",
-          "quote": "rotary positional embeddings (RoPE, Su et al. 2022)",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        },
-        {
-          "uid": "llama-2-70b-chat-reuses-sentencepiece-bpe",
-          "rel": "REUSES",
-          "component_uid": "sentencepiece-bpe",
-          "arxiv_id": "2307.09288",
-          "section": "§2.2",
-          "quote": "We use the same tokenizer as Llama 1",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        },
-        {
-          "uid": "llama-2-70b-chat-reuses-adamw-optimizer",
-          "rel": "REUSES",
-          "component_uid": "adamw-optimizer",
-          "arxiv_id": "2307.09288",
-          "section": "§2.2",
-          "quote": "We trained using the AdamW optimizer (Loshchilov and Hutter, 2017)",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        },
-        {
-          "uid": "llama-2-70b-chat-reuses-grouped-query-attention",
-          "rel": "REUSES",
-          "component_uid": "grouped-query-attention",
-          "arxiv_id": "2307.09288",
-          "section": "§2",
-          "quote": "The primary architectural differences from Llama 1 include increased context length and grouped-query attention (GQA).",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        }
-      ]
+      "derives_from": [],
+      "claims": [],
+      "alias_of": "LLaMA-2"
     },
     {
       "name": "WizardLM-70B",
@@ -7902,12 +7903,7 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [
-        {
-          "parent": "Qwen-2.5",
-          "reason": "extracted from paper; review reason text"
-        }
-      ],
+      "derives_from": [],
       "claims": [
         {
           "uid": "codeqwen1-5-7b-reuses-decoder-only-arch",
@@ -8203,12 +8199,7 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [
-        {
-          "parent": "Qwen-2.5",
-          "reason": "extracted from paper; review reason text"
-        }
-      ],
+      "derives_from": [],
       "claims": [
         {
           "uid": "qwen-vl-chat-reuses-vit-encoder",
@@ -8252,8 +8243,8 @@
       "benchmark_protocols": [],
       "derives_from": [
         {
-          "parent": "LLaMA-2",
-          "reason": "extracted from paper; review reason text"
+          "parent": "Vicuna-13B-v1.5",
+          "reason": "InstructBLIP uses Vicuna-13B as frozen LLM backbone with Q-Former bridge."
         }
       ],
       "claims": [

@@ -2104,15 +2104,15 @@ export default function App() {
             <div className="Box">
               <h2>Coverage contract</h2>
               <p>
-                <strong>32 core models</strong> have quote-backed claims and benchmark
-                provenance.
+                <strong>{models.filter((row) => row.has_claims).length} claim-backed models</strong>{" "}
+                have quote-backed claims and benchmark provenance.
               </p>
               <p>
-                <strong>74 stubs</strong> are roadmap nodes only, kept out of claim-backed
-                demo flows.
+                <strong>{metadataOnlyModels.length} metadata-only models</strong>{" "}
+                are roadmap nodes pending claim extraction.
               </p>
               <p>
-                <strong>39 components</strong> track the reusable architecture vocabulary.
+                <strong>{components.length} components</strong> track the reusable architecture vocabulary.
               </p>
             </div>
             <div className="Box">

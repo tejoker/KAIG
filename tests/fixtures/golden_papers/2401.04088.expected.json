@@ -1,0 +1,48 @@
+{
+  "arxiv_id": "2401.04088",
+  "paper_source": "ar5iv HTML",
+  "expected_claims": [
+    {
+      "model": "Mixtral-8x7B",
+      "rel": "REUSES",
+      "component_uid": "swiglu-ffn",
+      "quote_prefix": "For Mixtral we use the same SwiGLU architecture as the exper",
+      "full_quote": "For Mixtral we use the same SwiGLU architecture as the expert function"
+    },
+    {
+      "model": "Mixtral-8x7B",
+      "rel": "REUSES",
+      "component_uid": "sliding-window-attention",
+      "quote_prefix": "Mixtral has the same architecture as Mistral 7B, with the di",
+      "full_quote": "Mixtral has the same architecture as Mistral 7B, with the difference that each layer is composed of 8 feedforward blocks (i.e. experts)."
+    },
+    {
+      "model": "Mixtral-8x7B",
+      "rel": "REUSES",
+      "component_uid": "grouped-query-attention",
+      "quote_prefix": "Mixtral has the same architecture as Mistral 7B, with the di",
+      "full_quote": "Mixtral has the same architecture as Mistral 7B, with the difference that each layer is composed of 8 feedforward blocks (i.e. experts)."
+    },
+    {
+      "model": "Mixtral-8x7B",
+      "rel": "REUSES",
+      "component_uid": "rms-norm",
+      "quote_prefix": "Mixtral has the same architecture as Mistral 7B, with the di",
+      "full_quote": "Mixtral has the same architecture as Mistral 7B, with the difference that each layer is composed of 8 feedforward blocks (i.e. experts)."
+    },
+    {
+      "model": "Mixtral-8x22B",
+      "rel": "REUSES",
+      "component_uid": "sparse-moe-ffn",
+      "quote_prefix": "a router network selects two experts to process the current ",
+      "full_quote": "a router network selects two experts to process the current state and combine their outputs."
+    },
+    {
+      "model": "Mixtral-8x22B",
+      "rel": "REUSES",
+      "component_uid": "swiglu-ffn",
+      "quote_prefix": "For Mixtral we use the same SwiGLU architecture as the exper",
+      "full_quote": "For Mixtral we use the same SwiGLU architecture as the expert function"
+    }
+  ]
+}

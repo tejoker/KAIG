@@ -1,9 +1,10 @@
 # Stub resolution log
 
-This document tracks how the previous `seed/seed.json` was cleaned of stubs
-and mis-cited arxiv IDs. **As of 2026-05-16 there are zero stubs left in
-seed.json — all 86 models have at least one quote-anchored architectural
-claim.**
+Historical log of how `seed/seed.json` reached zero stubs. **As of 2026-05-16
+there are zero stubs left — all 86 models carry at least one quote-anchored
+architectural claim.** This document exists to record the cleanup process and
+the lessons that fed back into the curation pipeline. It is not a list of
+outstanding issues.
 
 ## Final tally
 
@@ -11,8 +12,8 @@ claim.**
 |---|---|---|
 | Started | claimed models | 32 |
 | Started | stubs | 74 |
-| Upgraded via paper fetch (ar5iv HTML) | stubs → claimed | 27 |
-| Upgraded via HF model card / blog post | stubs → claimed | 20 |
+| Upgraded via paper fetch (ar5iv HTML) | stubs to claimed | 27 |
+| Upgraded via HF model card / blog post | stubs to claimed | 20 |
 | Deleted (fake / non-existent / unreachable) | stubs | 20 |
 | Final | claimed models | 86 |
 | Final | stubs | **0** |

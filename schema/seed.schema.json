@@ -95,7 +95,9 @@
             "optimizer",
             "data",
             "arch",
-            "ssm"
+            "ssm",
+            "vision",
+            "multimodal"
           ]
         },
         "description": { "$ref": "#/$defs/nonEmptyString" },
@@ -256,7 +258,8 @@
         "claims": {
           "type": "array",
           "items": { "$ref": "#/$defs/claim" }
-        }
+        },
+        "alias_of": { "$ref": "#/$defs/nonEmptyString" }
       }
     }
   }

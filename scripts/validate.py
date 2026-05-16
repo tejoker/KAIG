@@ -8,11 +8,14 @@ Validates seed.json before ingestion:
 
 import json
 import math
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
+
+ARXIV_RE = re.compile(r"^\d{2}\d{2}\.\d{4,5}$")
 
 SEED_PATH = Path(__file__).parent.parent / "seed" / "seed.json"
 SCHEMA_PATH = Path(__file__).parent.parent / "schema" / "seed.schema.json"
@@ -111,6 +114,87 @@ def _build_ancestor_map(parent_map):
     return ancestors, cycles
 
 
+def _validate_aliases(data, model_names, errors):
+    """Enforce alias_of semantics:
+    - Target model must exist.
+    - Aliases cannot carry their own claims or derives_from edges.
+    - Aliases cannot chain (must point at a real model, not another alias).
+    - Aliases cannot form cycles.
+    """
+    alias_map = {}
+    models_by_name = {}
+    for m in data.get("models", []):
+        name = m.get("name")
+        if _is_non_empty_str(name):
+            models_by_name[name] = m
+            alias_of = m.get("alias_of")
+            if alias_of is not None:
+                alias_map[name] = alias_of
+
+    for name, target in alias_map.items():
+        model = models_by_name[name]
+
+        if not _is_non_empty_str(target):
+            errors.append(f"[{name}] alias_of must be a non-empty string")
+            continue
+
+        if target == name:
+            errors.append(f"[{name}] alias_of self-reference is not allowed")
+
+        if target not in model_names:
+            errors.append(f"[{name}] alias_of '{target}' not found in seed")
+            continue
+
+        if model.get("claims"):
+            errors.append(
+                f"[{name}] alias_of set but claims is non-empty; alias models must declare no architectural claims"
+            )
+        if model.get("derives_from"):
+            errors.append(
+                f"[{name}] alias_of set but derives_from is non-empty; alias models must replace lineage via alias_of"
+            )
+
+        target_model = models_by_name.get(target)
+        if target_model is not None and target_model.get("alias_of"):
+            errors.append(
+                f"[{name}] alias_of '{target}' points at another alias; alias_of must reference a real model with claims"
+            )
+
+        base_arxiv = target_model.get("arxiv_id") if target_model is not None else None
+        own_arxiv = model.get("arxiv_id")
+        if base_arxiv and own_arxiv and own_arxiv != base_arxiv:
+            if ARXIV_RE.match(own_arxiv):
+                errors.append(
+                    f"[{name}] alias_of '{target}': arxiv_id '{own_arxiv}' is an arxiv ID but does not match base model arxiv_id '{base_arxiv}'; alias-specific identifiers must be non-arxiv (e.g. hf-* or org-* slug)"
+                )
+
+    visiting = set()
+    resolved = set()
+    cycle_nodes = set()
+
+    def walk(node, stack):
+        if node in resolved:
+            return
+        if node in stack:
+            cycle_nodes.update(stack[stack.index(node):])
+            cycle_nodes.add(node)
+            return
+        nxt = alias_map.get(node)
+        if nxt is None:
+            resolved.add(node)
+            return
+        stack.append(node)
+        walk(nxt, stack)
+        stack.pop()
+        resolved.add(node)
+
+    for node in alias_map:
+        walk(node, [])
+
+    for cyc in sorted(cycle_nodes):
+        errors.append(f"[alias] cycle detected involving model: {cyc}")
+
+
 def validate():
     with open(SEED_PATH) as f:
         data = json.load(f)
@@ -144,6 +228,8 @@ def validate():
         if name in model_names:
             errors.append(f"[models] duplicate model name: {name}")
         model_names.add(name)
+
+    _validate_aliases(data, model_names, errors)
 
     parent_map = {}
     model_claims = {}

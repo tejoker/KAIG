@@ -1,0 +1,111 @@
+{
+  "arxiv_id": "2307.09288",
+  "paper_source": "ar5iv HTML",
+  "expected_claims": [
+    {
+      "model": "LLaMA-2",
+      "rel": "INTRODUCES",
+      "component_uid": "grouped-query-attention",
+      "quote_prefix": "The primary architectural differences from Llama 1 include i",
+      "full_quote": "The primary architectural differences from Llama 1 include increased context length and grouped-query attention (GQA)."
+    },
+    {
+      "model": "LLaMA-2",
+      "rel": "REUSES",
+      "component_uid": "rms-norm",
+      "quote_prefix": "apply pre-normalization using RMSNorm (Zhang and Sennrich, 2",
+      "full_quote": "apply pre-normalization using RMSNorm (Zhang and Sennrich, 2019)"
+    },
+    {
+      "model": "LLaMA-2",
+      "rel": "REUSES",
+      "component_uid": "sentencepiece-bpe",
+      "quote_prefix": "We use the same tokenizer as Llama 1",
+      "full_quote": "We use the same tokenizer as Llama 1"
+    },
+    {
+      "model": "LLaMA-2",
+      "rel": "MODIFIES",
+      "component_uid": "grouped-query-attention",
+      "quote_prefix": "The primary architectural differences from Llama 1 include i",
+      "full_quote": "The primary architectural differences from Llama 1 include increased context length and grouped-query attention (GQA)."
+    },
+    {
+      "model": "Llama-2-13B-Chat",
+      "rel": "REUSES",
+      "component_uid": "rms-norm",
+      "quote_prefix": "apply pre-normalization using RMSNorm (Zhang and Sennrich, 2",
+      "full_quote": "apply pre-normalization using RMSNorm (Zhang and Sennrich, 2019)"
+    },
+    {
+      "model": "Llama-2-13B-Chat",
+      "rel": "REUSES",
+      "component_uid": "swiglu-ffn",
+      "quote_prefix": "use the SwiGLU activation function (Shazeer, 2020)",
+      "full_quote": "use the SwiGLU activation function (Shazeer, 2020)"
+    },
+    {
+      "model": "Llama-2-13B-Chat",
+      "rel": "REUSES",
+      "component_uid": "rope",
+      "quote_prefix": "rotary positional embeddings (RoPE, Su et al. 2022)",
+      "full_quote": "rotary positional embeddings (RoPE, Su et al. 2022)"
+    },
+    {
+      "model": "Llama-2-13B-Chat",
+      "rel": "REUSES",
+      "component_uid": "sentencepiece-bpe",
+      "quote_prefix": "We use the same tokenizer as Llama 1",
+      "full_quote": "We use the same tokenizer as Llama 1"
+    },
+    {
+      "model": "Llama-2-13B-Chat",
+      "rel": "REUSES",
+      "component_uid": "adamw-optimizer",
+      "quote_prefix": "We trained using the AdamW optimizer (Loshchilov and Hutter,",
+      "full_quote": "We trained using the AdamW optimizer (Loshchilov and Hutter, 2017)"
+    },
+    {
+      "model": "Llama-2-70B-Chat",
+      "rel": "REUSES",
+      "component_uid": "rms-norm",
+      "quote_prefix": "apply pre-normalization using RMSNorm (Zhang and Sennrich, 2",
+      "full_quote": "apply pre-normalization using RMSNorm (Zhang and Sennrich, 2019)"
+    },
+    {
+      "model": "Llama-2-70B-Chat",
+      "rel": "REUSES",
+      "component_uid": "swiglu-ffn",
+      "quote_prefix": "use the SwiGLU activation function (Shazeer, 2020)",
+      "full_quote": "use the SwiGLU activation function (Shazeer, 2020)"
+    },
+    {
+      "model": "Llama-2-70B-Chat",
+      "rel": "REUSES",
+      "component_uid": "rope",
+      "quote_prefix": "rotary positional embeddings (RoPE, Su et al. 2022)",
+      "full_quote": "rotary positional embeddings (RoPE, Su et al. 2022)"
+    },
+    {
+      "model": "Llama-2-70B-Chat",
+      "rel": "REUSES",
+      "component_uid": "sentencepiece-bpe",
+      "quote_prefix": "We use the same tokenizer as Llama 1",
+      "full_quote": "We use the same tokenizer as Llama 1"
+    },
+    {
+      "model": "Llama-2-70B-Chat",
+      "rel": "REUSES",
+      "component_uid": "adamw-optimizer",
+      "quote_prefix": "We trained using the AdamW optimizer (Loshchilov and Hutter,",
+      "full_quote": "We trained using the AdamW optimizer (Loshchilov and Hutter, 2017)"
+    },
+    {
+      "model": "Llama-2-70B-Chat",
+      "rel": "REUSES",
+      "component_uid": "grouped-query-attention",
+      "quote_prefix": "The primary architectural differences from Llama 1 include i",
+      "full_quote": "The primary architectural differences from Llama 1 include increased context length and grouped-query attention (GQA)."
+    }
+  ]
+}

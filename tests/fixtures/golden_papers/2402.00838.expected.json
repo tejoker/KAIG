@@ -1,0 +1,13 @@
+{
+  "arxiv_id": "2402.00838",
+  "paper_source": "ar5iv HTML",
+  "expected_claims": [
+    {
+      "model": "OLMo-7B",
+      "rel": "REUSES",
+      "component_uid": "rope",
+      "quote_prefix": "Rotary positional embeddings (RoPE)",
+      "full_quote": "Rotary positional embeddings (RoPE)"
+    }
+  ]
+}

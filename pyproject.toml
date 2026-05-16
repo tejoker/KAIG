@@ -17,6 +17,12 @@ dev = [
     "ruff>=0.4.0",
 ]
 
+[tool.pytest.ini_options]
+markers = [
+    "network: tests that require network or external API access (skip by default in CI; run with -m network)",
+]
+addopts = "-m 'not network'"
+
 [tool.ruff]
 line-length = 100
 target-version = "py310"
