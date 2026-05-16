@@ -1,0 +1,45 @@
+{
+  "model": "Orca-2-7B",
+  "arxiv_id": "2311.11045",
+  "generated_at": "2026-05-16T17:23:14Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2311.11045",
+  "paper_text_chars": 157345,
+  "candidates": {
+    "model": "Orca-2-7B",
+    "arxiv_id": "2311.11045",
+    "parent_models": [
+      "LLaMA-2"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": [
+        "GPT-4-generated reasoning traces"
+      ]
+    },
+    "context_length": 4096,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "sentencepiece-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "LLaMA Byte Pair Encoding (BPE) tokenizer",
+        "confidence": "high",
+        "reasoning": "Inherits Llama-2 tokenizer.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Orca 2 7B: SFT-only reasoning-distillation of Llama-2 7B; no architectural changes (reuses Llama-2 tokenizer and base)."
+  }
+}

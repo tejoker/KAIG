@@ -6042,7 +6042,48 @@
       },
       "benchmark_protocols": [],
       "derives_from": [],
-      "claims": []
+      "claims": [
+        {
+          "uid": "baichuan2-13b-chat-introduces-alibi-pe",
+          "rel": "INTRODUCES",
+          "component_uid": "alibi-pe",
+          "arxiv_id": "2309.10305",
+          "section": "Table 3",
+          "quote": "Baichuan 2-13B ALiBi",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "baichuan2-13b-chat-reuses-swiglu-ffn",
+          "rel": "REUSES",
+          "component_uid": "swiglu-ffn",
+          "arxiv_id": "2309.10305",
+          "section": "§2.4",
+          "quote": "We use SwiGLU Shazeer (2020) activation function",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "baichuan2-13b-chat-reuses-rms-norm",
+          "rel": "REUSES",
+          "component_uid": "rms-norm",
+          "arxiv_id": "2309.10305",
+          "section": "§2.4",
+          "quote": "we use the RMSNorm implementation introduced by Zhang and Sennrich (2019)",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "baichuan2-13b-chat-reuses-sentencepiece-bpe",
+          "rel": "REUSES",
+          "component_uid": "sentencepiece-bpe",
+          "arxiv_id": "2309.10305",
+          "section": "§2.3",
+          "quote": "We use byte-pair encoding (BPE) Shibata et al. (1999) from SentencePiece",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Baichuan2-53B-Chat",
@@ -6275,8 +6316,24 @@
         "rlhf": false
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "LLaMA-2",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "yarn-llama2-7b-128k-modifies-rope",
+          "rel": "MODIFIES",
+          "component_uid": "rope",
+          "arxiv_id": "2309.00071",
+          "section": "Abstract",
+          "quote": "Rotary Position Embeddings (RoPE) have been shown to effectively encode positional information in transformer-based language models",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Mistral-Nemo-12B",
@@ -6544,8 +6601,24 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "Mistral-7B",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "upstage-solar-10-7b-reuses-decoder-only-arch",
+          "rel": "REUSES",
+          "component_uid": "decoder-only-arch",
+          "arxiv_id": "2312.15166",
+          "section": "Abstract",
+          "quote": "adapted for the LLM architecture",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Minerva-62B",
@@ -6602,8 +6675,24 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "LLaMA-1",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "medalpaca-13b-reuses-decoder-only-arch",
+          "rel": "REUSES",
+          "component_uid": "decoder-only-arch",
+          "arxiv_id": "2304.08247",
+          "section": "Abstract",
+          "quote": "each layer of the Transformer architecture",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Llama-2-13B-Chat",
@@ -6787,8 +6876,24 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "LLaMA-2",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "wizardlm-70b-reuses-decoder-only-arch",
+          "rel": "REUSES",
+          "component_uid": "decoder-only-arch",
+          "arxiv_id": "2304.12244",
+          "section": "§3",
+          "quote": "fine-tune LLaMA",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Falcon-40B",
@@ -6984,8 +7089,24 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "Mistral-7B",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "openchat-3-5-7b-introduces-reward-aware-preference-optimization",
+          "rel": "INTRODUCES",
+          "component_uid": "reward-aware-preference-optimization",
+          "arxiv_id": "2309.11235",
+          "section": "§3",
+          "quote": "We derive C-RLFT based on the KL-regularized RL framework",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Orca-2-7B",
@@ -7005,8 +7126,24 @@
         "rlhf": false
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "LLaMA-2",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "orca-2-7b-reuses-sentencepiece-bpe",
+          "rel": "REUSES",
+          "component_uid": "sentencepiece-bpe",
+          "arxiv_id": "2311.11045",
+          "section": "§3",
+          "quote": "LLaMA Byte Pair Encoding (BPE) tokenizer",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Orca-2-13B",
@@ -7026,8 +7163,24 @@
         "rlhf": false
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "LLaMA-2",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "orca-2-13b-reuses-sentencepiece-bpe",
+          "rel": "REUSES",
+          "component_uid": "sentencepiece-bpe",
+          "arxiv_id": "2311.11045",
+          "section": "§3",
+          "quote": "LLaMA Byte Pair Encoding (BPE) tokenizer",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "Falcon-7B",
@@ -7282,8 +7435,34 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "Qwen-2.5",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "qwen2-5-coder-32b-reuses-decoder-only-arch",
+          "rel": "REUSES",
+          "component_uid": "decoder-only-arch",
+          "arxiv_id": "2409.12186",
+          "section": "Abstract",
+          "quote": "Qwen2.5-Coder is built upon the Qwen2.5 architecture",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "qwen2-5-coder-32b-modifies-rope",
+          "rel": "MODIFIES",
+          "component_uid": "rope",
+          "arxiv_id": "2409.12186",
+          "section": "§3",
+          "quote": "RoPE’s base frequency is adjusted from 10,000 to 1,000,000",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "CodeQwen1.5-7B",
@@ -7348,8 +7527,24 @@
         "rlhf": false
       },
       "benchmark_protocols": [],
-      "derives_from": [],
-      "claims": []
+      "derives_from": [
+        {
+          "parent": "Mistral-7B",
+          "reason": "extracted from paper; review reason text"
+        }
+      ],
+      "claims": [
+        {
+          "uid": "biomistral-7b-reuses-decoder-only-arch",
+          "rel": "REUSES",
+          "component_uid": "decoder-only-arch",
+          "arxiv_id": "2402.10373",
+          "section": "§2",
+          "quote": "decoder-only architecture",
+          "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        }
+      ]
     },
     {
       "name": "FinGPT-13B",

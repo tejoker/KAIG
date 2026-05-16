@@ -1,0 +1,45 @@
+{
+  "model": "Openchat-3.5-7B",
+  "arxiv_id": "2309.11235",
+  "generated_at": "2026-05-16T17:23:14Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2309.11235",
+  "paper_text_chars": 72350,
+  "candidates": {
+    "model": "Openchat-3.5-7B",
+    "arxiv_id": "2309.11235",
+    "parent_models": [
+      "Mistral-7B"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": [
+        "mixed-quality SFT data + C-RLFT"
+      ]
+    },
+    "context_length": 8192,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "reward-aware-preference-optimization",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "We derive C-RLFT based on the KL-regularized RL framework",
+        "confidence": "high",
+        "reasoning": "OpenChat introduces conditioned-RLFT (C-RLFT), a class-conditional fine-tuning method.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "OpenChat 3.5 7B: Mistral-7B fine-tuned with novel C-RLFT method on mixed-quality SFT data."
+  }
+}

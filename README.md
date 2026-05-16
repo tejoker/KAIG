@@ -257,6 +257,22 @@ The script writes a ranked source packet under `research_packets/`. Review the p
 
 Dry runs write `<model>.dry-run.json` instead of `<model>.sources.json`, so they do not overwrite real discovery packets.
 
+## Claim extraction pipeline
+
+End-to-end paper → reviewed claims workflow:
+
+```bash
+# fetch paper, propose claims with quote-anchored extraction
+python scripts/extract.py --model LLaMA-3.1-8B
+
+# interactive accept/reject, then merge to seed.json
+python scripts/review.py extraction_candidates/llama-3-1-8b.candidates.json --interactive --apply
+```
+
+Every proposed quote is re-validated as a verbatim substring of the fetched paper text before it can be applied. Full reference: [docs/EXTRACTION_PIPELINE.md](docs/EXTRACTION_PIPELINE.md).
+
+Stubs with mis-cited or fabricated `arxiv_id` are catalogued in [docs/SUSPICIOUS_STUBS.md](docs/SUSPICIOUS_STUBS.md) for triage (replace with real source or delete).
+
 ## Validate
 
 ```bash

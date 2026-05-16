@@ -1,0 +1,45 @@
+{
+  "model": "Yarn-Llama2-7B-128K",
+  "arxiv_id": "2309.00071",
+  "generated_at": "2026-05-16T17:24:29Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2309.00071",
+  "paper_text_chars": 55792,
+  "candidates": {
+    "model": "Yarn-Llama2-7B-128K",
+    "arxiv_id": "2309.00071",
+    "parent_models": [
+      "LLaMA-2"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "Llama-2 base + YaRN continued pre-training"
+      ]
+    },
+    "context_length": 131072,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "MODIFIES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "Rotary Position Embeddings (RoPE) have been shown to effectively encode positional information in transformer-based language models",
+        "confidence": "high",
+        "reasoning": "Yarn-Llama2 applies YaRN method to extend RoPE base for 128K context.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Yarn-Llama2 7B 128K: Llama-2 7B with YaRN-extended RoPE for 128K context; arch otherwise unchanged."
+  }
+}

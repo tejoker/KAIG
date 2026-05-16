@@ -1,0 +1,45 @@
+{
+  "model": "BioMistral-7B",
+  "arxiv_id": "2402.10373",
+  "generated_at": "2026-05-16T17:24:29Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2402.10373",
+  "paper_text_chars": 87498,
+  "candidates": {
+    "model": "BioMistral-7B",
+    "arxiv_id": "2402.10373",
+    "parent_models": [
+      "Mistral-7B"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": [
+        "PubMed Central + Mistral-7B-Instruct"
+      ]
+    },
+    "context_length": 32768,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2",
+        "quote": "decoder-only architecture",
+        "confidence": "high",
+        "reasoning": "BioMistral is continued-pretrained Mistral-7B-Instruct; no arch changes.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "BioMistral 7B: Mistral-7B-Instruct continued-pretrained on PubMed Central; reuses Mistral architecture."
+  }
+}

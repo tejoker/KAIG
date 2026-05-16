@@ -1,0 +1,45 @@
+{
+  "model": "MedAlpaca-13B",
+  "arxiv_id": "2304.08247",
+  "generated_at": "2026-05-16T17:24:29Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2304.08247",
+  "paper_text_chars": 36307,
+  "candidates": {
+    "model": "MedAlpaca-13B",
+    "arxiv_id": "2304.08247",
+    "parent_models": [
+      "LLaMA-1"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "medical conversations + flashcards"
+      ]
+    },
+    "context_length": 2048,
+    "params_total_B": 13.0,
+    "params_active_B": 13.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "each layer of the Transformer architecture",
+        "confidence": "medium",
+        "reasoning": "MedAlpaca uses LoRA fine-tuning on LLaMA without architectural changes.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "MedAlpaca 13B: LoRA fine-tune of LLaMA-13B with medical conversation data; no architecture changes."
+  }
+}

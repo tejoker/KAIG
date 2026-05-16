@@ -1,0 +1,45 @@
+{
+  "model": "Upstage-Solar-10.7B",
+  "arxiv_id": "2312.15166",
+  "generated_at": "2026-05-16T17:23:14Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2312.15166",
+  "paper_text_chars": 54578,
+  "candidates": {
+    "model": "Upstage-Solar-10.7B",
+    "arxiv_id": "2312.15166",
+    "parent_models": [
+      "Mistral-7B"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": [
+        "Mistral pre-training + DUS"
+      ]
+    },
+    "context_length": 4096,
+    "params_total_B": 10.7,
+    "params_active_B": 10.7,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "adapted for the LLM architecture",
+        "confidence": "medium",
+        "reasoning": "Depth up-scaled (DUS) variant retaining Mistral-7B architecture per §2.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "SOLAR 10.7B: depth up-scaled Mistral-7B (Llama-2 architecture base); DUS replicates layers without new arch components."
+  }
+}

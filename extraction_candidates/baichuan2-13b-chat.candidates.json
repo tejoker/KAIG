@@ -1,0 +1,88 @@
+{
+  "model": "Baichuan2-13B-Chat",
+  "arxiv_id": "2309.10305",
+  "generated_at": "2026-05-16T17:23:13Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2309.10305",
+  "paper_text_chars": 89721,
+  "candidates": {
+    "model": "Baichuan2-13B-Chat",
+    "arxiv_id": "2309.10305",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": 2600,
+      "rlhf": true,
+      "sources": [
+        "2.6T multilingual"
+      ]
+    },
+    "context_length": 4096,
+    "params_total_B": 13.0,
+    "params_active_B": 13.0,
+    "claims": [
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "alibi-pe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Table 3",
+        "quote": "Baichuan 2-13B ALiBi",
+        "confidence": "high",
+        "reasoning": "Baichuan 2 13B uses ALiBi per Table 3 (7B uses RoPE; 13B uses ALiBi).",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.4",
+        "quote": "We use SwiGLU Shazeer (2020) activation function",
+        "confidence": "high",
+        "reasoning": "SwiGLU activation.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rms-norm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.4",
+        "quote": "we use the RMSNorm implementation introduced by Zhang and Sennrich (2019)",
+        "confidence": "high",
+        "reasoning": "RMSNorm normalization.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "sentencepiece-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.3",
+        "quote": "We use byte-pair encoding (BPE) Shibata et al. (1999) from SentencePiece",
+        "confidence": "high",
+        "reasoning": "SentencePiece BPE tokenizer.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Baichuan 2 13B-Chat is chat variant of Baichuan 2 13B; uses ALiBi while 7B uses RoPE."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "model": "Qwen2.5-Coder-32B",
+  "arxiv_id": "2409.12186",
+  "generated_at": "2026-05-16T17:23:15Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2409.12186",
+  "paper_text_chars": 62692,
+  "candidates": {
+    "model": "Qwen2.5-Coder-32B",
+    "arxiv_id": "2409.12186",
+    "parent_models": [
+      "Qwen-2.5"
+    ],
+    "training_data": {
+      "tokens_B": 5500,
+      "rlhf": true,
+      "sources": [
+        "5.5T code-focused tokens"
+      ]
+    },
+    "context_length": 131072,
+    "params_total_B": 32.0,
+    "params_active_B": 32.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "Qwen2.5-Coder is built upon the Qwen2.5 architecture",
+        "confidence": "high",
+        "reasoning": "Built on Qwen2.5 architecture.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "MODIFIES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "RoPE’s base frequency is adjusted from 10,000 to 1,000,000",
+        "confidence": "high",
+        "reasoning": "RoPE base frequency raised to support 128K context.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Qwen2.5-Coder 32B: code-specialized continued pre-training of Qwen2.5 32B with extended context."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "model": "WizardLM-70B",
+  "arxiv_id": "2304.12244",
+  "generated_at": "2026-05-16T17:23:15Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2304.12244",
+  "paper_text_chars": 114010,
+  "candidates": {
+    "model": "WizardLM-70B",
+    "arxiv_id": "2304.12244",
+    "parent_models": [
+      "LLaMA-2"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": [
+        "Evol-Instruct evolved instructions"
+      ]
+    },
+    "context_length": 4096,
+    "params_total_B": 70.0,
+    "params_active_B": 70.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "fine-tune LLaMA",
+        "confidence": "medium",
+        "reasoning": "WizardLM is Evol-Instruct fine-tune of LLaMA-2; reuses LLaMA decoder-only arch.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "WizardLM 70B: Llama-2 70B fine-tuned with Evol-Instruct generated instructions; no arch changes."
+  }
+}
