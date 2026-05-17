@@ -2,24 +2,33 @@ cff-version: "1.2.0"
 message: "If you use KAIG data or methodology in your work, please cite it using the metadata in this file."
 title: "KAIG: Knowledge Artifact Innovation Graph — Quote-anchored provenance for open-source LLM architectures"
 version: "0.9.0"
-date-released: "2026-05-16"
+date-released: "2026-05-17"
 license: "MIT"
 type: dataset
-repository-code: "https://github.com/<owner>/KAIG"
+# TODO(user): replace with your real GitHub user/org slug before publishing
+repository-code: "https://github.com/tejoker/KAIG"
 abstract: >
   KAIG is a component-level diff tracker for open-source large language model architectures.
   Every model release is treated as a commit, every architectural change as a diff, and every
   claim is anchored to a paper section and verbatim quote, validated by CI. The 0.9.0 release
-  ships 116 models (96 claimed plus 20 aliased), 434 claims, 64 components, and 136 source
-  papers under strict provenance validators.
+  ships 116 models (93 claimed plus 23 aliased), 435 claims, 67 components, and 137 source
+  papers under strict provenance validators, with an autonomous extraction pipeline scored
+  at macro F1 0.73 on a 6-paper blind eval.
 authors:
-  - family-names: "Maintainer"
-    given-names: "KAIG"
-    email: "your.email@example.com"
+  # TODO(user): replace ALL three placeholder fields below with your real identity
+  # before publishing. Then delete the TODO comments and this banner.
+  # Quick one-command replace once you decide on values:
+  #   sed -i 's/<YOUR_FAMILY_NAME>/Doe/; s/<YOUR_GIVEN_NAME>/Jane/; s|<YOUR_EMAIL>|jane@example.com|; s|<YOUR_ORCID>|https://orcid.org/0000-0000-0000-0000|' CITATION.cff
+  - family-names: "<YOUR_FAMILY_NAME>"
+    given-names: "<YOUR_GIVEN_NAME>"
+    email: "<YOUR_EMAIL>"
+    orcid: "<YOUR_ORCID>"  # optional; delete this line if you do not have an ORCID
 keywords:
   - "LLM"
   - "knowledge-graph"
   - "architecture"
   - "provenance"
   - "transformer"
+  - "mixture-of-experts"
+  - "state-space-models"
   - "machine-learning"
