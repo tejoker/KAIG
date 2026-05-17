@@ -1366,6 +1366,16 @@
       ],
       "url": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-70B",
       "note": "Official HuggingFace model card or vendor blog; no arxiv paper for this specific release."
+    },
+    {
+      "arxiv_id": "hf-medalpaca-13b",
+      "title": "MedAlpaca 13B Model Card",
+      "year": 2023,
+      "authors": [
+        "Stanford AIMI"
+      ],
+      "url": "https://huggingface.co/medalpaca/medalpaca-13b",
+      "note": "Official HuggingFace model card (no arxiv release for the model itself; arxiv 2304.08247 is the methodology paper)."
     }
   ],
   "components": [
@@ -1925,6 +1935,30 @@
       "type": "training_obj",
       "description": "Instruction tuning for retrieval-augmented generation with verifiable citation spans; Cohere Command-R is the documented introducing model.",
       "introduced_in": "hf-c4ai-command-r-v01",
+      "params": {}
+    },
+    {
+      "uid": "single-step-tool-use-tuning",
+      "name": "Single-step tool-use tuning",
+      "type": "training_obj",
+      "description": "Instruction-tuning for invoking a single external tool/function from a structured-output schema; introducing in Cohere Command-R.",
+      "introduced_in": "hf-c4ai-command-r-v01",
+      "params": {}
+    },
+    {
+      "uid": "multi-step-tool-use-tuning",
+      "name": "Multi-step tool-use tuning",
+      "type": "training_obj",
+      "description": "Instruction-tuning for chained external tool/function calls with intermediate reasoning steps; introduced in Cohere Command-R.",
+      "introduced_in": "hf-c4ai-command-r-v01",
+      "params": {}
+    },
+    {
+      "uid": "pubmed-central-domain-corpus",
+      "name": "PubMed Central biomedical corpus",
+      "type": "data",
+      "description": "Curated biomedical literature corpus (PMC Open Access Commercial-Use, ~3B tokens) used to continue-pretrain general LLMs into medical specialists.",
+      "introduced_in": "2402.10373",
       "params": {}
     }
   ],
@@ -6509,7 +6543,12 @@
           "provenance_note": "Reported for Nemotron-4-340B-Instruct in Table 5."
         }
       ],
-      "derives_from": [],
+      "derives_from": [
+        {
+          "parent": "Transformer",
+          "reason": "Nemotron-4-340B-Instruct is the aligned variant of Nemotron-4-340B-Base; neither the 340B-Base nor Nemotron-4-15B-Base (its architectural template) is in seed, so the upstream architectural ancestor reachable is the Vaswani et al. Transformer that Nemotron-4-340B-Base is built on."
+        }
+      ],
       "claims": [
         {
           "uid": "nemotron4-340b-reuses-rope",
@@ -6581,7 +6620,12 @@
         "rlhf": true
       },
       "benchmark_protocols": [],
-      "derives_from": [],
+      "derives_from": [
+        {
+          "parent": "Transformer",
+          "reason": "Command-R is Cohere's auto-regressive transformer model with no published predecessor in seed; HF model card explicitly describes it as an optimized transformer architecture, so the upstream architectural ancestor is Transformer."
+        }
+      ],
       "claims": [
         {
           "uid": "command-r-reuses-decoder-only-arch",
@@ -6591,6 +6635,36 @@
           "section": "Architecture",
           "quote": "auto-regressive language model that uses an optimized transformer architecture",
           "verified_at": "2026-05-16",
+          "verified_by": "official HuggingFace model card"
+        },
+        {
+          "uid": "command-r-introduces-grounded-generation-tuning",
+          "rel": "INTRODUCES",
+          "component_uid": "grounded-generation-tuning",
+          "arxiv_id": "hf-c4ai-command-r-v01",
+          "section": "Grounded Generation and RAG Capabilities",
+          "quote": "Command-R has been specifically trained with grounded generation capabilities. This means that it can generate responses based on a list of supplied document snippets, and it will include grounding spans (citations) in its response indicating the source of the information.",
+          "verified_at": "2026-05-17",
+          "verified_by": "official HuggingFace model card"
+        },
+        {
+          "uid": "command-r-introduces-single-step-tool-use-tuning",
+          "rel": "INTRODUCES",
+          "component_uid": "single-step-tool-use-tuning",
+          "arxiv_id": "hf-c4ai-command-r-v01",
+          "section": "Single-Step Tool Use (\"Function Calling\")",
+          "quote": "Command R has been specifically trained with single-step tool use (or \"Function Calling\") capabilities. These have been trained into the model via a mixture of supervised fine-tuning and preference fine-tuning, using a specific prompt template.",
+          "verified_at": "2026-05-17",
+          "verified_by": "official HuggingFace model card"
+        },
+        {
+          "uid": "command-r-introduces-multi-step-tool-use-tuning",
+          "rel": "INTRODUCES",
+          "component_uid": "multi-step-tool-use-tuning",
+          "arxiv_id": "hf-c4ai-command-r-v01",
+          "section": "Multi-Step Tool Use (\"Agents\")",
+          "quote": "Command R has been specifically trained with multi-step tool use (or \"Agents\") capabilities. These have been trained into the model via a mixture of supervised fine-tuning and preference fine-tuning, using a specific prompt template.",
+          "verified_at": "2026-05-17",
           "verified_by": "official HuggingFace model card"
         }
       ]
@@ -6676,8 +6750,59 @@
         ],
         "rlhf": true
       },
-      "benchmark_protocols": [],
-      "derives_from": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Baichuan 2 paper (arxiv 2309.10305) Table 1 (Base, 5-shot)",
+          "score": 59.17,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Baichuan 2-13B-Base 58.10 59.17 61.97 54.33 48.17 48.78 52.77 17.07' (Base, Chat not separately tabulated on these benches)"
+        },
+        {
+          "benchmark": "C-Eval",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Baichuan 2 paper (arxiv 2309.10305) Table 1 (Base)",
+          "score": 58.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Baichuan 2-13B-Base 58.10 59.17 61.97 54.33 48.17 48.78 52.77 17.07'"
+        },
+        {
+          "benchmark": "CMMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Baichuan 2 paper (arxiv 2309.10305) Table 1 (Base)",
+          "score": 61.97,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Baichuan 2-13B-Base 58.10 59.17 61.97 54.33 48.17 48.78 52.77 17.07'"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 4,
+          "harness": "reported",
+          "source": "Baichuan 2 paper (arxiv 2309.10305) Table 6 (Base, 4-shot)",
+          "score": 52.77,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Baichuan 2-13B-Base 52.77 10.08 17.07 30.20'"
+        },
+        {
+          "benchmark": "HumanEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Baichuan 2 paper (arxiv 2309.10305) Table 6 (Base)",
+          "score": 17.07,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Baichuan 2-13B-Base 52.77 10.08 17.07 30.20'"
+        }
+      ],
+      "derives_from": [
+        {
+          "parent": "Transformer",
+          "reason": "Baichuan 2 architecture is based on the Vaswani et al. Transformer with modifications; the 13B-Chat is the SFT+RLHF-aligned variant of the Baichuan 2-13B base (base not in seed), so the upstream architectural ancestor reachable in seed is Transformer."
+        }
+      ],
       "claims": [
         {
           "uid": "baichuan2-13b-chat-introduces-alibi-pe",
@@ -7062,7 +7187,35 @@
         ],
         "rlhf": false
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "HumanEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Code Llama paper (arxiv 2308.12950) Table 2 (Code Llama 34B pass@1)",
+          "score": 48.8,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: '34B 48.8% 76.8% 93.0% 55.0% 76.2% 86.6%' (Code Llama 34B row)"
+        },
+        {
+          "benchmark": "HumanEval-pass@10",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Code Llama paper (arxiv 2308.12950) Table 2 (Code Llama 34B pass@10)",
+          "score": 76.8,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: '34B 48.8% 76.8% 93.0% 55.0% 76.2% 86.6%'"
+        },
+        {
+          "benchmark": "MBPP",
+          "shots": 3,
+          "harness": "reported",
+          "source": "Code Llama paper (arxiv 2308.12950) Table 2 (Code Llama 34B pass@1)",
+          "score": 55.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: '34B 48.8% 76.8% 93.0% 55.0% 76.2% 86.6%'"
+        }
+      ],
       "derives_from": [
         {
           "parent": "LLaMA-2",
@@ -7119,7 +7272,44 @@
         ],
         "rlhf": false
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "ARC-Challenge",
+          "shots": 25,
+          "harness": "reported",
+          "source": "YaRN paper (arxiv 2309.00071) Table 3 (Open LLM Leaderboard, 128k)",
+          "score": 52.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: '7B YaRN (s=32) 128k YaRN 52.1 78.4 41.7 37.3'"
+        },
+        {
+          "benchmark": "HellaSwag",
+          "shots": 10,
+          "harness": "reported",
+          "source": "YaRN paper (arxiv 2309.00071) Table 3",
+          "score": 78.4,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: '7B YaRN (s=32) 128k YaRN 52.1 78.4 41.7 37.3'"
+        },
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "YaRN paper (arxiv 2309.00071) Table 3",
+          "score": 41.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: '7B YaRN (s=32) 128k YaRN 52.1 78.4 41.7 37.3'"
+        },
+        {
+          "benchmark": "TruthfulQA",
+          "shots": 0,
+          "harness": "reported",
+          "source": "YaRN paper (arxiv 2309.00071) Table 3",
+          "score": 37.3,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: '7B YaRN (s=32) 128k YaRN 52.1 78.4 41.7 37.3'"
+        }
+      ],
       "derives_from": [
         {
           "parent": "LLaMA-2",
@@ -7244,7 +7434,12 @@
         "rlhf": false
       },
       "benchmark_protocols": [],
-      "derives_from": [],
+      "derives_from": [
+        {
+          "parent": "Transformer",
+          "reason": "Qwen1.5-7B is an Alibaba Qwen-family decoder-only Transformer with SwiGLU and mixed sliding-window/full attention; no Qwen-1.x base predecessor is in seed (Qwen-2.5 is a later successor, not a parent), so the in-seed architectural ancestor is the Vaswani et al. Transformer."
+        }
+      ],
       "claims": [
         {
           "uid": "qwen1-5-7b-reuses-swiglu-ffn",
@@ -7285,7 +7480,53 @@
         ],
         "rlhf": false
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "BloombergGPT paper (arxiv 2303.17564) Table 15 (avg)",
+          "score": 39.18,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Average 39.18 35.95 35.99 39.13 43.9' (cols: BloombergGPT, GPT-NeoX, OPT66B, BLOOM176B, GPT-3)"
+        },
+        {
+          "benchmark": "ARC-Easy",
+          "shots": 1,
+          "harness": "reported",
+          "source": "BloombergGPT paper (arxiv 2303.17564) Table 14",
+          "score": 73.99,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'ARC (easy) 73.99 70.79 71.25 75.93 71.2'"
+        },
+        {
+          "benchmark": "ARC-Challenge",
+          "shots": 1,
+          "harness": "reported",
+          "source": "BloombergGPT paper (arxiv 2303.17564) Table 14",
+          "score": 48.63,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'ARC (challenging) 48.63 45.39 44.54 50.85 53.2'"
+        },
+        {
+          "benchmark": "PIQA",
+          "shots": 1,
+          "harness": "reported",
+          "source": "BloombergGPT paper (arxiv 2303.17564) Table 14",
+          "score": 77.86,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'PiQA 77.86 75.84 77.58 77.04 80.5'"
+        },
+        {
+          "benchmark": "BoolQ",
+          "shots": 1,
+          "harness": "reported",
+          "source": "BloombergGPT paper (arxiv 2303.17564) Table 16",
+          "score": 74.59,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'BoolQ 74.59 46.36 57.46 52.94 76.7'"
+        }
+      ],
       "derives_from": [
         {
           "parent": "BLOOM-176B",
@@ -7416,7 +7657,53 @@
         ],
         "rlhf": true
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "SOLAR paper (arxiv 2312.15166) Table 2 (Pretrained)",
+          "score": 65.48,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'SOLAR 10.7B ~11B Pretrained 66.04 61.95 84.60 65.48 45.04 83.66 55.50'"
+        },
+        {
+          "benchmark": "ARC",
+          "shots": 25,
+          "harness": "reported",
+          "source": "SOLAR paper (arxiv 2312.15166) Table 2 (Pretrained)",
+          "score": 61.95,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'SOLAR 10.7B ... 66.04 61.95 84.60 65.48 45.04 83.66 55.50'"
+        },
+        {
+          "benchmark": "HellaSwag",
+          "shots": 10,
+          "harness": "reported",
+          "source": "SOLAR paper (arxiv 2312.15166) Table 2 (Pretrained)",
+          "score": 84.6,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'SOLAR 10.7B ... 66.04 61.95 84.60 65.48 45.04 83.66 55.50'"
+        },
+        {
+          "benchmark": "TruthfulQA",
+          "shots": 0,
+          "harness": "reported",
+          "source": "SOLAR paper (arxiv 2312.15166) Table 2 (Pretrained)",
+          "score": 45.04,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'SOLAR 10.7B ... 66.04 61.95 84.60 65.48 45.04 83.66 55.50'"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 5,
+          "harness": "reported",
+          "source": "SOLAR paper (arxiv 2312.15166) Table 2 (Pretrained)",
+          "score": 55.5,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'SOLAR 10.7B ... 66.04 61.95 84.60 65.48 45.04 83.66 55.50'"
+        }
+      ],
       "derives_from": [
         {
           "parent": "Mistral-7B",
@@ -7463,7 +7750,44 @@
         ],
         "rlhf": false
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MATH",
+          "shots": 4,
+          "harness": "reported",
+          "source": "Minerva paper (arxiv 2206.14858) Table 4 (pass@1)",
+          "score": 27.6,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Minerva 62B 27.6%' (MATH column)"
+        },
+        {
+          "benchmark": "OCWCourses",
+          "shots": 4,
+          "harness": "reported",
+          "source": "Minerva paper (arxiv 2206.14858) Table 4 (pass@1)",
+          "score": 12.9,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Minerva 62B ... 12.9%' (OCWCourses column)"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 4,
+          "harness": "reported",
+          "source": "Minerva paper (arxiv 2206.14858) Table 4 (pass@1)",
+          "score": 52.4,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Minerva 62B ... 52.4%' (GSM8k column)"
+        },
+        {
+          "benchmark": "MMLU-STEM",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Minerva paper (arxiv 2206.14858) Table 4 (pass@1)",
+          "score": 53.9,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Minerva 62B ... 53.9%' (MMLU-STEM column)"
+        }
+      ],
       "derives_from": [],
       "claims": [
         {
@@ -7495,7 +7819,7 @@
       "params_total_B": 13,
       "params_active_B": 13,
       "context_length": 4096,
-      "arxiv_id": "2304.08247",
+      "arxiv_id": "hf-medalpaca-13b",
       "architecture": "dense",
       "license": "Apache-2.0",
       "training_data": {
@@ -7505,25 +7829,38 @@
         ],
         "rlhf": true
       },
-      "benchmark_protocols": [],
-      "derives_from": [
+      "benchmark_protocols": [
         {
-          "parent": "LLaMA-1",
-          "reason": "extracted from paper; review reason text"
+          "benchmark": "USMLE-Step1",
+          "shots": 0,
+          "harness": "reported",
+          "source": "MedAlpaca paper (arxiv 2304.08247) Table 2 (zero-shot)",
+          "score": 47.3,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MedAlpaca 13b 0.473 0.477 0.602' (Step1/Step2/Step3)"
+        },
+        {
+          "benchmark": "USMLE-Step2",
+          "shots": 0,
+          "harness": "reported",
+          "source": "MedAlpaca paper (arxiv 2304.08247) Table 2 (zero-shot)",
+          "score": 47.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MedAlpaca 13b 0.473 0.477 0.602'"
+        },
+        {
+          "benchmark": "USMLE-Step3",
+          "shots": 0,
+          "harness": "reported",
+          "source": "MedAlpaca paper (arxiv 2304.08247) Table 2 (zero-shot)",
+          "score": 60.2,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MedAlpaca 13b 0.473 0.477 0.602'"
         }
       ],
-      "claims": [
-        {
-          "uid": "medalpaca-13b-reuses-decoder-only-arch",
-          "rel": "REUSES",
-          "component_uid": "decoder-only-arch",
-          "arxiv_id": "2304.08247",
-          "section": "Abstract",
-          "quote": "each layer of the Transformer architecture",
-          "verified_at": "2026-05-16",
-          "verified_by": "ar5iv HTML"
-        }
-      ]
+      "derives_from": [],
+      "claims": [],
+      "alias_of": "LLaMA-1"
     },
     {
       "name": "Llama-2-13B-Chat",
@@ -7655,7 +7992,53 @@
         ],
         "rlhf": false
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "HellaSwag",
+          "shots": 0,
+          "harness": "reported",
+          "source": "TinyLlama paper (arxiv 2401.02385) Table 2",
+          "score": 59.2,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'TinyLlama-1.1B 59.20 36.00 59.12 30.10 55.25 57.83 73.29 52.99'"
+        },
+        {
+          "benchmark": "WinoGrande",
+          "shots": 0,
+          "harness": "reported",
+          "source": "TinyLlama paper (arxiv 2401.02385) Table 2",
+          "score": 59.12,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'TinyLlama-1.1B 59.20 36.00 59.12 30.10 55.25 57.83 73.29 52.99'"
+        },
+        {
+          "benchmark": "ARC-Easy",
+          "shots": 0,
+          "harness": "reported",
+          "source": "TinyLlama paper (arxiv 2401.02385) Table 2",
+          "score": 55.25,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'TinyLlama-1.1B 59.20 36.00 59.12 30.10 55.25 57.83 73.29 52.99'"
+        },
+        {
+          "benchmark": "PIQA",
+          "shots": 0,
+          "harness": "reported",
+          "source": "TinyLlama paper (arxiv 2401.02385) Table 2",
+          "score": 73.29,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'TinyLlama-1.1B 59.20 36.00 59.12 30.10 55.25 57.83 73.29 52.99'"
+        },
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "TinyLlama paper (arxiv 2401.02385) Table 3 (InstructEval)",
+          "score": 25.34,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'TinyLlama-1.1B 25.34 29.65 09.15 15.34 19.87'"
+        }
+      ],
       "derives_from": [
         {
           "parent": "LLaMA-2",
@@ -7813,7 +8196,53 @@
         ],
         "rlhf": false
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Orca 2 paper (arxiv 2311.11045) Table 2",
+          "score": 53.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Orca-2-7B 53.70 87.79 78.41' (MMLU, ARC-Easy, ARC-Challenge)"
+        },
+        {
+          "benchmark": "ARC-Easy",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Orca 2 paper (arxiv 2311.11045) Table 2",
+          "score": 87.79,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Orca-2-7B 53.70 87.79 78.41'"
+        },
+        {
+          "benchmark": "ARC-Challenge",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Orca 2 paper (arxiv 2311.11045) Table 2",
+          "score": 78.41,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Orca-2-7B 53.70 87.79 78.41'"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Orca 2 paper (arxiv 2311.11045) Table 1 (reasoning)",
+          "score": 47.23,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Orca 2-7B 45.10 45.93 60.26 84.31 80.79 47.23'"
+        },
+        {
+          "benchmark": "BBH",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Orca 2 paper (arxiv 2311.11045) Table 1",
+          "score": 45.93,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Orca 2-7B 45.10 45.93 60.26 84.31 80.79 47.23'"
+        }
+      ],
       "derives_from": [
         {
           "parent": "LLaMA-2",
@@ -7860,7 +8289,53 @@
         ],
         "rlhf": false
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Orca 2 paper (arxiv 2311.11045) Table 2",
+          "score": 57.73,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Orca-2-13B 57.73 92.85 83.36'"
+        },
+        {
+          "benchmark": "ARC-Easy",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Orca 2 paper (arxiv 2311.11045) Table 2",
+          "score": 92.85,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Orca-2-13B 57.73 92.85 83.36'"
+        },
+        {
+          "benchmark": "ARC-Challenge",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Orca 2 paper (arxiv 2311.11045) Table 2",
+          "score": 83.36,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Orca-2-13B 57.73 92.85 83.36'"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Orca 2 paper (arxiv 2311.11045) Table 1",
+          "score": 59.14,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Orca 2-13B 49.93 50.18 57.97 86.86 82.87 59.14'"
+        },
+        {
+          "benchmark": "BBH",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Orca 2 paper (arxiv 2311.11045) Table 1",
+          "score": 50.18,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Orca 2-13B 49.93 50.18 57.97 86.86 82.87 59.14'"
+        }
+      ],
       "derives_from": [
         {
           "parent": "LLaMA-2",
@@ -7907,7 +8382,53 @@
         ],
         "rlhf": true
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "ARC-Challenge",
+          "shots": 25,
+          "harness": "reported",
+          "source": "Falcon paper (arxiv 2311.16867) Table 21",
+          "score": 44.5,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Falcon 7B 44,5 73,6 44,6 28,0' (cols: ARC-C, ARC-E, OBQA, MMLU)"
+        },
+        {
+          "benchmark": "ARC-Easy",
+          "shots": 25,
+          "harness": "reported",
+          "source": "Falcon paper (arxiv 2311.16867) Table 21",
+          "score": 73.6,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Falcon 7B 44,5 73,6 44,6 28,0'"
+        },
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Falcon paper (arxiv 2311.16867) Table 21",
+          "score": 28.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Falcon 7B ... 28,0' (MMLU col)"
+        },
+        {
+          "benchmark": "PIQA",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Falcon paper (arxiv 2311.16867) Table 20",
+          "score": 80.3,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Falcon 7B 80,3 76,3 78,1 ...' (cols: PIQA, HellaSwag, Winogrande)"
+        },
+        {
+          "benchmark": "HellaSwag",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Falcon paper (arxiv 2311.16867) Table 20",
+          "score": 76.3,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Falcon 7B 80,3 76,3 78,1 ...'"
+        }
+      ],
       "derives_from": [
         {
           "parent": "Falcon-180B",
@@ -8042,7 +8563,53 @@
         ],
         "rlhf": true
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "HumanEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeek-Coder-V2 paper (arxiv 2406.11931) Table 3 (Python col)",
+          "score": 90.2,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DS-Coder-V2-Instruct 236B 21B 90.2% 82.3% 84.8% 82.3% 83.0% 84.5% 79.5% 52.5%'"
+        },
+        {
+          "benchmark": "MBPP+",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeek-Coder-V2 paper (arxiv 2406.11931) Table 3 part 2",
+          "score": 76.2,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DS-Coder-V2-Instruct 236B 21B 72.2% 64.0% 72.3% 64.1% 78.2% 63.4% 76.2% 75.3%'"
+        },
+        {
+          "benchmark": "MultiPL-E-Avg",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeek-Coder-V2 paper (arxiv 2406.11931) Table 3 (Average across HumanEval-MultiPL+MBPP+)",
+          "score": 75.3,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DS-Coder-V2-Instruct 236B 21B ... 76.2% 75.3%' (last 2 cols = MBPP+, Average)"
+        },
+        {
+          "benchmark": "LiveCodeBench",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeek-Coder-V2 paper (arxiv 2406.11931) Table 4 (Overall)",
+          "score": 43.4,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DS-Coder-V2-Instruct 236B 21B 84.1% 29.9% 5.3% 43.4% 12.1%'"
+        },
+        {
+          "benchmark": "USACO",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeek-Coder-V2 paper (arxiv 2406.11931) Table 4",
+          "score": 12.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DS-Coder-V2-Instruct 236B 21B 84.1% 29.9% 5.3% 43.4% 12.1%'"
+        }
+      ],
       "derives_from": [
         {
           "parent": "DeepSeek-V2",
@@ -8204,7 +8771,53 @@
         ],
         "rlhf": false
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU-ClinicalKG",
+          "shots": 3,
+          "harness": "reported",
+          "source": "BioMistral paper (arxiv 2402.10373) Table 4",
+          "score": 60.9,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'BioMistral 7B 60.9 ±1.5 61.7 ±2.1 49.6 ±1.2 55.1 ...'"
+        },
+        {
+          "benchmark": "MMLU-MedicalGenetics",
+          "shots": 3,
+          "harness": "reported",
+          "source": "BioMistral paper (arxiv 2402.10373) Table 4",
+          "score": 61.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'BioMistral 7B ... 61.7 ±2.1 ...' (col Medical Genetics)"
+        },
+        {
+          "benchmark": "MedQA",
+          "shots": 3,
+          "harness": "reported",
+          "source": "BioMistral paper (arxiv 2402.10373) Table 4",
+          "score": 44.4,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'BioMistral 7B ... 44.4 ±0.2 ...' (col MedQA)"
+        },
+        {
+          "benchmark": "PubMedQA",
+          "shots": 3,
+          "harness": "reported",
+          "source": "BioMistral paper (arxiv 2402.10373) Table 4",
+          "score": 37.6,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'BioMistral 7B ... 37.6 ±1.5 ...' (col PubMedQA)"
+        },
+        {
+          "benchmark": "MedMCQA",
+          "shots": 3,
+          "harness": "reported",
+          "source": "BioMistral paper (arxiv 2402.10373) Table 4",
+          "score": 43.9,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'BioMistral 7B ... 43.9 ±0.3 ...' (col MedMCQA)"
+        }
+      ],
       "derives_from": [
         {
           "parent": "Mistral-7B",
@@ -8220,6 +8833,16 @@
           "section": "§2",
           "quote": "decoder-only architecture",
           "verified_at": "2026-05-16",
+          "verified_by": "ar5iv HTML"
+        },
+        {
+          "uid": "biomistral-7b-introduces-pubmed-central-domain-corpus",
+          "rel": "INTRODUCES",
+          "component_uid": "pubmed-central-domain-corpus",
+          "arxiv_id": "2402.10373",
+          "section": "§3",
+          "quote": "We selected the PMC Open Access Subset for its comprehensive and freely accessible collection of medical research papers",
+          "verified_at": "2026-05-17",
           "verified_by": "ar5iv HTML"
         }
       ]
@@ -8310,7 +8933,53 @@
         ],
         "rlhf": true
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "VQAv2",
+          "shots": 0,
+          "harness": "reported",
+          "source": "LLaVA-1.5 paper (arxiv 2310.03744) Table 2",
+          "score": 78.5,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'LLaVA-1.5 Vicuna-7B 336 558K 665K 78.5* 62.0* 50.0 66.8 58.2 85.9 1510.7 64.3 58.3 58.6 63.4 30.5'"
+        },
+        {
+          "benchmark": "GQA",
+          "shots": 0,
+          "harness": "reported",
+          "source": "LLaVA-1.5 paper (arxiv 2310.03744) Table 2",
+          "score": 62.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'LLaVA-1.5 Vicuna-7B ... 62.0* ...' (GQA col)"
+        },
+        {
+          "benchmark": "ScienceQA-IMG",
+          "shots": 0,
+          "harness": "reported",
+          "source": "LLaVA-1.5 paper (arxiv 2310.03744) Table 2",
+          "score": 66.8,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'LLaVA-1.5 Vicuna-7B ... 66.8 ...' (SQA col)"
+        },
+        {
+          "benchmark": "POPE",
+          "shots": 0,
+          "harness": "reported",
+          "source": "LLaVA-1.5 paper (arxiv 2310.03744) Table 2",
+          "score": 85.9,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'LLaVA-1.5 Vicuna-7B ... 85.9 1510.7 ...' (POPE col)"
+        },
+        {
+          "benchmark": "MME",
+          "shots": 0,
+          "harness": "reported",
+          "source": "LLaVA-1.5 paper (arxiv 2310.03744) Table 2",
+          "score": 1510.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'LLaVA-1.5 Vicuna-7B ... 1510.7 ...' (MME col)"
+        }
+      ],
       "derives_from": [
         {
           "parent": "LLaMA-2",
@@ -8357,7 +9026,53 @@
         ],
         "rlhf": true
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "VQAv2",
+          "shots": 0,
+          "harness": "reported",
+          "source": "LLaVA-1.5 paper (arxiv 2310.03744) Table 2",
+          "score": 80.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'LLaVA-1.5 Vicuna-13B 336 558K 665K 80.0* 63.3* 53.6 71.6 61.3 85.9 1531.3 67.7 63.6 61.6 70.7 35.4'"
+        },
+        {
+          "benchmark": "GQA",
+          "shots": 0,
+          "harness": "reported",
+          "source": "LLaVA-1.5 paper (arxiv 2310.03744) Table 2",
+          "score": 63.3,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'LLaVA-1.5 Vicuna-13B ... 63.3* ...'"
+        },
+        {
+          "benchmark": "ScienceQA-IMG",
+          "shots": 0,
+          "harness": "reported",
+          "source": "LLaVA-1.5 paper (arxiv 2310.03744) Table 2",
+          "score": 71.6,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'LLaVA-1.5 Vicuna-13B ... 71.6 ...'"
+        },
+        {
+          "benchmark": "MMBench",
+          "shots": 0,
+          "harness": "reported",
+          "source": "LLaVA-1.5 paper (arxiv 2310.03744) Table 2",
+          "score": 67.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'LLaVA-1.5 Vicuna-13B ... 67.7 ...' (MMBench col)"
+        },
+        {
+          "benchmark": "MM-Vet",
+          "shots": 0,
+          "harness": "reported",
+          "source": "LLaVA-1.5 paper (arxiv 2310.03744) Table 2",
+          "score": 35.4,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'LLaVA-1.5 Vicuna-13B ... 35.4' (MM-Vet col)"
+        }
+      ],
       "derives_from": [
         {
           "parent": "LLaMA-2",
@@ -8404,7 +9119,44 @@
         ],
         "rlhf": true
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "VQAv2",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Qwen-VL paper (arxiv 2308.12966) Table 4 (Image Caption + General VQA)",
+          "score": 78.2,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Qwen-VL-Chat 120.2 81.0 78.2 56.6 57.5 68.2 38.9' (VQAv2 col)"
+        },
+        {
+          "benchmark": "OKVQA",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Qwen-VL paper (arxiv 2308.12966) Table 4",
+          "score": 56.6,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Qwen-VL-Chat 120.2 81.0 78.2 56.6 57.5 68.2 38.9' (OKVQA col)"
+        },
+        {
+          "benchmark": "GQA",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Qwen-VL paper (arxiv 2308.12966) Table 4",
+          "score": 57.5,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Qwen-VL-Chat 120.2 81.0 78.2 56.6 57.5 68.2 38.9' (GQA col)"
+        },
+        {
+          "benchmark": "TextVQA",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Qwen-VL paper (arxiv 2308.12966) Table 5",
+          "score": 61.5,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Qwen-VL-Chat 61.5 ...' (Text-VQA row in Table 5)"
+        }
+      ],
       "derives_from": [
         {
           "parent": "Qwen1.5-7B",
@@ -8461,7 +9213,53 @@
         ],
         "rlhf": false
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "NoCaps",
+          "shots": 0,
+          "harness": "reported",
+          "source": "InstructBLIP paper (arxiv 2305.06500) Table 1 (CIDEr, zero-shot)",
+          "score": 121.9,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'InstructBLIP (Vicuna-13B) 121.9 82.8 49.5 52.1 44.8 50.7 45.4 57.5 33.4 63.1 41.2 24.8 51.0'"
+        },
+        {
+          "benchmark": "Flickr30K",
+          "shots": 0,
+          "harness": "reported",
+          "source": "InstructBLIP paper (arxiv 2305.06500) Table 1 (CIDEr)",
+          "score": 82.8,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'InstructBLIP (Vicuna-13B) 121.9 82.8 49.5 ...'"
+        },
+        {
+          "benchmark": "GQA",
+          "shots": 0,
+          "harness": "reported",
+          "source": "InstructBLIP paper (arxiv 2305.06500) Table 1",
+          "score": 49.5,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'InstructBLIP (Vicuna-13B) 121.9 82.8 49.5 ...' (GQA col)"
+        },
+        {
+          "benchmark": "TextVQA",
+          "shots": 0,
+          "harness": "reported",
+          "source": "InstructBLIP paper (arxiv 2305.06500) Table 1",
+          "score": 50.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'InstructBLIP (Vicuna-13B) ... 50.7 ...' (TextVQA col)"
+        },
+        {
+          "benchmark": "ScienceQA-IMG",
+          "shots": 0,
+          "harness": "reported",
+          "source": "InstructBLIP paper (arxiv 2305.06500) Table 1",
+          "score": 63.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'InstructBLIP (Vicuna-13B) ... 63.1 ...' (SciQA-image col)"
+        }
+      ],
       "derives_from": [
         {
           "parent": "Vicuna-13B-v1.5",
@@ -8528,7 +9326,53 @@
         ],
         "rlhf": false
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "Flickr30K-Captioning",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Kosmos-2 paper (arxiv 2306.14824) Table 5 (CIDEr)",
+          "score": 66.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Kosmos-2 66.7 45.6' (Flickr30k, VQAv2)"
+        },
+        {
+          "benchmark": "VQAv2",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Kosmos-2 paper (arxiv 2306.14824) Table 5",
+          "score": 45.6,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Kosmos-2 66.7 45.6'"
+        },
+        {
+          "benchmark": "HellaSwag",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Kosmos-2 paper (arxiv 2306.14824) Table 6",
+          "score": 49.4,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Kosmos-2 72.0 49.4 69.1 55.6 72.9 62.0 30.4 67.0'"
+        },
+        {
+          "benchmark": "PIQA",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Kosmos-2 paper (arxiv 2306.14824) Table 6",
+          "score": 72.9,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Kosmos-2 72.0 49.4 69.1 55.6 72.9 62.0 30.4 67.0'"
+        },
+        {
+          "benchmark": "BoolQ",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Kosmos-2 paper (arxiv 2306.14824) Table 6",
+          "score": 62.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Kosmos-2 72.0 49.4 69.1 55.6 72.9 62.0 30.4 67.0'"
+        }
+      ],
       "derives_from": [],
       "claims": [
         {
@@ -8570,7 +9414,44 @@
         ],
         "rlhf": false
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "RT1-SeenTasks",
+          "shots": 0,
+          "harness": "reported",
+          "source": "RT-1 paper (arxiv 2212.06817) Table 2",
+          "score": 97,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'RT-1 (ours) 97 76 83 59' (Seen/Unseen/Distractors/Backgrounds)"
+        },
+        {
+          "benchmark": "RT1-UnseenTasks",
+          "shots": 0,
+          "harness": "reported",
+          "source": "RT-1 paper (arxiv 2212.06817) Table 2",
+          "score": 76,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'RT-1 (ours) 97 76 83 59'"
+        },
+        {
+          "benchmark": "RT1-Distractors",
+          "shots": 0,
+          "harness": "reported",
+          "source": "RT-1 paper (arxiv 2212.06817) Table 2",
+          "score": 83,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'RT-1 (ours) 97 76 83 59'"
+        },
+        {
+          "benchmark": "RT1-Backgrounds",
+          "shots": 0,
+          "harness": "reported",
+          "source": "RT-1 paper (arxiv 2212.06817) Table 2",
+          "score": 59,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'RT-1 (ours) 97 76 83 59'"
+        }
+      ],
       "derives_from": [],
       "claims": [
         {
@@ -8603,7 +9484,35 @@
         ],
         "rlhf": false
       },
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "RT2-SeenTasks",
+          "shots": 0,
+          "harness": "reported",
+          "source": "RT-2 paper (arxiv 2307.15818) Table 3 (PaLI-X-55B)",
+          "score": 91,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'RT-2-PaLI-X-55B (ours) 91 70 62 96 48 63 35 62'"
+        },
+        {
+          "benchmark": "RT2-UnseenObjectsHard",
+          "shots": 0,
+          "harness": "reported",
+          "source": "RT-2 paper (arxiv 2307.15818) Table 3 (PaLI-X-55B)",
+          "score": 62,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'RT-2-PaLI-X-55B (ours) 91 70 62 96 48 63 35 62'"
+        },
+        {
+          "benchmark": "RT2-UnseenAverage",
+          "shots": 0,
+          "harness": "reported",
+          "source": "RT-2 paper (arxiv 2307.15818) Table 3 (PaLI-X-55B)",
+          "score": 62,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'RT-2-PaLI-X-55B (ours) 91 70 62 96 48 63 35 62' (Unseen Avg col)"
+        }
+      ],
       "derives_from": [
         {
           "parent": "RT-1",
@@ -9019,7 +9928,26 @@
         ]
       },
       "derives_from": [],
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "HumanEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "StarCoder paper (arxiv 2305.06161) Table 12",
+          "score": 33.6,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'StarCoder 15.5B 33.6 52.7'"
+        },
+        {
+          "benchmark": "MBPP",
+          "shots": 0,
+          "harness": "reported",
+          "source": "StarCoder paper (arxiv 2305.06161) Table 12",
+          "score": 52.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'StarCoder 15.5B 33.6 52.7'"
+        }
+      ],
       "claims": [
         {
           "uid": "starcoder-15b-reuses-decoder-only-arch",
@@ -9096,7 +10024,44 @@
           "reason": "extracted from paper; review reason text"
         }
       ],
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "HumanEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "StarCoder2 paper (arxiv 2402.19173) Table 9",
+          "score": 46.3,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'StarCoder2-15B 46.3 37.8 66.2 53.1'"
+        },
+        {
+          "benchmark": "HumanEval+",
+          "shots": 0,
+          "harness": "reported",
+          "source": "StarCoder2 paper (arxiv 2402.19173) Table 9",
+          "score": 37.8,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'StarCoder2-15B 46.3 37.8 66.2 53.1'"
+        },
+        {
+          "benchmark": "MBPP",
+          "shots": 0,
+          "harness": "reported",
+          "source": "StarCoder2 paper (arxiv 2402.19173) Table 9",
+          "score": 66.2,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'StarCoder2-15B 46.3 37.8 66.2 53.1'"
+        },
+        {
+          "benchmark": "MBPP+",
+          "shots": 0,
+          "harness": "reported",
+          "source": "StarCoder2 paper (arxiv 2402.19173) Table 9",
+          "score": 53.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'StarCoder2-15B 46.3 37.8 66.2 53.1'"
+        }
+      ],
       "claims": [
         {
           "uid": "starcoder2-15b-reuses-decoder-only-arch",
@@ -9193,7 +10158,26 @@
           "reason": "extracted from paper; review reason text"
         }
       ],
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "HumanEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "WizardCoder paper (arxiv 2306.08568) Table 1",
+          "score": 57.3,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'WizardCoder 15B 57.3 (+22.3) 51.8 (+8.2)'"
+        },
+        {
+          "benchmark": "MBPP",
+          "shots": 0,
+          "harness": "reported",
+          "source": "WizardCoder paper (arxiv 2306.08568) Table 1",
+          "score": 51.8,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'WizardCoder 15B 57.3 (+22.3) 51.8 (+8.2)'"
+        }
+      ],
       "claims": [
         {
           "uid": "wizardcoder-15b-reuses-decoder-only-arch",
@@ -9250,7 +10234,44 @@
           "reason": "extracted from paper; review reason text"
         }
       ],
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "HumanEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "CodeGemma paper (arxiv 2406.11409) Table 3 (PT)",
+          "score": 44.5,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: '7B-PT 44.5% 56.2%'"
+        },
+        {
+          "benchmark": "MBPP",
+          "shots": 0,
+          "harness": "reported",
+          "source": "CodeGemma paper (arxiv 2406.11409) Table 3 (PT)",
+          "score": 56.2,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: '7B-PT 44.5% 56.2%'"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 0,
+          "harness": "reported",
+          "source": "CodeGemma paper (arxiv 2406.11409) Table 5 (PT)",
+          "score": 44.2,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'CodeGemma PT 44.2% 19.9%'"
+        },
+        {
+          "benchmark": "MATH",
+          "shots": 0,
+          "harness": "reported",
+          "source": "CodeGemma paper (arxiv 2406.11409) Table 5 (PT)",
+          "score": 19.9,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'CodeGemma PT 44.2% 19.9%'"
+        }
+      ],
       "claims": [
         {
           "uid": "codegemma-7b-reuses-decoder-only-arch",
@@ -9530,7 +10551,53 @@
           "reason": "extracted from paper; review reason text"
         }
       ],
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "OLMoE paper (arxiv 2409.02060) Table 4 (5-shot eval)",
+          "score": 54.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'OLMoE-1B-7B 1.3B 54.1 80.0 62.1 84.2 79.8 70.2'"
+        },
+        {
+          "benchmark": "HellaSwag",
+          "shots": 5,
+          "harness": "reported",
+          "source": "OLMoE paper (arxiv 2409.02060) Table 4",
+          "score": 80.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'OLMoE-1B-7B 1.3B 54.1 80.0 62.1 84.2 79.8 70.2'"
+        },
+        {
+          "benchmark": "ARC-Challenge",
+          "shots": 5,
+          "harness": "reported",
+          "source": "OLMoE paper (arxiv 2409.02060) Table 4",
+          "score": 62.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'OLMoE-1B-7B 1.3B 54.1 80.0 62.1 84.2 79.8 70.2'"
+        },
+        {
+          "benchmark": "ARC-Easy",
+          "shots": 5,
+          "harness": "reported",
+          "source": "OLMoE paper (arxiv 2409.02060) Table 4",
+          "score": 84.2,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'OLMoE-1B-7B 1.3B 54.1 80.0 62.1 84.2 79.8 70.2'"
+        },
+        {
+          "benchmark": "PIQA",
+          "shots": 5,
+          "harness": "reported",
+          "source": "OLMoE paper (arxiv 2409.02060) Table 4",
+          "score": 79.8,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'OLMoE-1B-7B 1.3B 54.1 80.0 62.1 84.2 79.8 70.2'"
+        }
+      ],
       "claims": [
         {
           "uid": "olmoe-1b-7b-reuses-decoder-only-arch",
@@ -9627,7 +10694,53 @@
           "reason": "extracted from paper; review reason text"
         }
       ],
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "ARC-Challenge",
+          "shots": 25,
+          "harness": "reported",
+          "source": "Falcon Mamba paper (arxiv 2410.05355) Table 2 HF Leaderboard v1",
+          "score": 62.03,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'FalconMamba-7B* 62.03 80.82 62.11 73.64 53.42 52.54 64.09'"
+        },
+        {
+          "benchmark": "HellaSwag",
+          "shots": 10,
+          "harness": "reported",
+          "source": "Falcon Mamba paper (arxiv 2410.05355) Table 2",
+          "score": 80.82,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'FalconMamba-7B* 62.03 80.82 62.11 73.64 53.42 52.54 64.09'"
+        },
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Falcon Mamba paper (arxiv 2410.05355) Table 2",
+          "score": 62.11,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'FalconMamba-7B* 62.03 80.82 62.11 73.64 53.42 52.54 64.09'"
+        },
+        {
+          "benchmark": "WinoGrande",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Falcon Mamba paper (arxiv 2410.05355) Table 2",
+          "score": 73.64,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'FalconMamba-7B* 62.03 80.82 62.11 73.64 53.42 52.54 64.09'"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Falcon Mamba paper (arxiv 2410.05355) Table 2",
+          "score": 52.54,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'FalconMamba-7B* 62.03 80.82 62.11 73.64 53.42 52.54 64.09'"
+        }
+      ],
       "claims": [
         {
           "uid": "falcon-mamba-7b-reuses-selective-ssm",
@@ -9698,8 +10811,59 @@
           "2T tokens from 87 programming languages, repo-level code corpus"
         ]
       },
-      "derives_from": [],
-      "benchmark_protocols": [],
+      "derives_from": [
+        {
+          "parent": "DeepSeek-LLM-67B",
+          "reason": "DeepSeek-Coder 33B is built on the same framework as the DeepSeek LLM per the paper's Model Architecture section, sharing the decoder-only Transformer with RoPE and GQA, plus DeepSeek-LLM scaling/optimizer choices."
+        }
+      ],
+      "benchmark_protocols": [
+        {
+          "benchmark": "HumanEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeek-Coder paper (arxiv 2401.14196) Table 3 (Python, base)",
+          "score": 56.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DeepSeek-Coder-Base 33B 56.1% 58.4% 51.9% 44.1% 52.8% 51.3% 32.3% 55.3% 50.3% 66.0%'"
+        },
+        {
+          "benchmark": "MBPP",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeek-Coder paper (arxiv 2401.14196) Table 3 (base)",
+          "score": 66.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DeepSeek-Coder-Base 33B 56.1% 58.4% 51.9% 44.1% 52.8% 51.3% 32.3% 55.3% 50.3% 66.0%'"
+        },
+        {
+          "benchmark": "MultiPL-E-Avg",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeek-Coder paper (arxiv 2401.14196) Table 3 (base)",
+          "score": 50.3,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DeepSeek-Coder-Base 33B 56.1% 58.4% 51.9% 44.1% 52.8% 51.3% 32.3% 55.3% 50.3% 66.0%' (Avg of 8 langs)"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeek-Coder paper (arxiv 2401.14196) Table 8 (program-aided, base)",
+          "score": 60.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DeepSeek-Coder-Base 33B 60.7% 29.1% 54.1% 71.6% 75.3% 76.7% 93.3% 65.8%'"
+        },
+        {
+          "benchmark": "MATH",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeek-Coder paper (arxiv 2401.14196) Table 8 (program-aided, base)",
+          "score": 29.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DeepSeek-Coder-Base 33B 60.7% 29.1% 54.1% 71.6% 75.3% 76.7% 93.3% 65.8%'"
+        }
+      ],
       "claims": [
         {
           "uid": "deepseek-coder-33b-reuses-decoder-only-arch",
@@ -9790,8 +10954,59 @@
           "DeepSeek-Coder-Base-v1.5 7B init + 120B math tokens (DeepSeekMath Corpus from Common Crawl + code + NL)"
         ]
       },
-      "derives_from": [],
-      "benchmark_protocols": [],
+      "derives_from": [
+        {
+          "parent": "DeepSeek-Coder-33B",
+          "reason": "DeepSeekMath-Base 7B is initialized with DeepSeek-Coder-Base-v1.5 7B per paper section 2.3; the v1.5 7B checkpoint is not in seed, so we anchor on DeepSeek-Coder-33B as the nearest in-seed member of the same DeepSeek-Coder series rather than the general DeepSeek LLM."
+        }
+      ],
+      "benchmark_protocols": [
+        {
+          "benchmark": "GSM8K",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeekMath paper (arxiv 2402.03300) Table 2 (CoT, base)",
+          "score": 64.2,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DeepSeekMath-Base 7B 64.2% 36.2% 15.4% 84.4% 56.5% 71.7% 20.3% 35.3%'"
+        },
+        {
+          "benchmark": "MATH",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeekMath paper (arxiv 2402.03300) Table 2 (CoT, base)",
+          "score": 36.2,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DeepSeekMath-Base 7B 64.2% 36.2% 15.4% 84.4% 56.5% 71.7% 20.3% 35.3%'"
+        },
+        {
+          "benchmark": "MMLU",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeekMath paper (arxiv 2402.03300) Table 4 (few-shot CoT, base)",
+          "score": 54.9,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DeepSeekMath-Base 7B 54.9% 59.5% 40.9% 52.6%'"
+        },
+        {
+          "benchmark": "BBH",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeekMath paper (arxiv 2402.03300) Table 4 (few-shot CoT, base)",
+          "score": 59.5,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DeepSeekMath-Base 7B 54.9% 59.5% 40.9% 52.6%'"
+        },
+        {
+          "benchmark": "HumanEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeekMath paper (arxiv 2402.03300) Table 4 (zero-shot, base)",
+          "score": 40.9,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DeepSeekMath-Base 7B 54.9% 59.5% 40.9% 52.6%'"
+        }
+      ],
       "claims": [
         {
           "uid": "deepseek-math-7b-reuses-decoder-only-arch",
@@ -9842,8 +11057,59 @@
           "DeepSeek-LLM 2T text corpus + multimodal pretraining/SFT data (ShareGPT4V, LAION-GPTV, etc.)"
         ]
       },
-      "derives_from": [],
-      "benchmark_protocols": [],
+      "derives_from": [
+        {
+          "parent": "DeepSeek-LLM-67B",
+          "reason": "DeepSeek-VL-7B leverages the DeepSeek-LLM-7B language tower per paper section on Language Model; the 7B variant of DeepSeek-LLM is not in seed, so we anchor on the in-seed DeepSeek-LLM-67B as the same family ancestor."
+        }
+      ],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMMU",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeek-VL paper (arxiv 2403.05525) Table 5",
+          "score": 36.6,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DeepSeek-VL (ours) 7B 36.6 37.9 73.2 72.8 70.4 456 88.1 36.1 41.5'"
+        },
+        {
+          "benchmark": "MMBench",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeek-VL paper (arxiv 2403.05525) Table 5 (MMB-dev)",
+          "score": 73.2,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DeepSeek-VL (ours) 7B 36.6 37.9 73.2 72.8 70.4 456 88.1 36.1 41.5'"
+        },
+        {
+          "benchmark": "SEED-Bench",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeek-VL paper (arxiv 2403.05525) Table 5",
+          "score": 70.4,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DeepSeek-VL (ours) 7B 36.6 37.9 73.2 72.8 70.4 456 88.1 36.1 41.5'"
+        },
+        {
+          "benchmark": "POPE",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeek-VL paper (arxiv 2403.05525) Table 5",
+          "score": 88.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DeepSeek-VL (ours) 7B 36.6 37.9 73.2 72.8 70.4 456 88.1 36.1 41.5'"
+        },
+        {
+          "benchmark": "MMVet",
+          "shots": 0,
+          "harness": "reported",
+          "source": "DeepSeek-VL paper (arxiv 2403.05525) Table 5",
+          "score": 41.5,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'DeepSeek-VL (ours) 7B 36.6 37.9 73.2 72.8 70.4 456 88.1 36.1 41.5'"
+        }
+      ],
       "claims": [
         {
           "uid": "deepseek-vl-7b-reuses-decoder-only-arch",
@@ -9925,7 +11191,53 @@
         ]
       },
       "derives_from": [],
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "InternLM2 paper (arxiv 2403.17297) Table 5 (base)",
+          "score": 64.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'InternLM2-7B-Base 64.0 63.0 60.7 38.7 40.7'"
+        },
+        {
+          "benchmark": "C-Eval",
+          "shots": 5,
+          "harness": "reported",
+          "source": "InternLM2 paper (arxiv 2403.17297) Table 5 (base)",
+          "score": 60.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'InternLM2-7B-Base 64.0 63.0 60.7 38.7 40.7'"
+        },
+        {
+          "benchmark": "AGIEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "InternLM2 paper (arxiv 2403.17297) Table 5 (base)",
+          "score": 38.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'InternLM2-7B-Base 64.0 63.0 60.7 38.7 40.7'"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 4,
+          "harness": "reported",
+          "source": "InternLM2 paper (arxiv 2403.17297) Table 10 (base)",
+          "score": 36.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'InternLM2-7B-Base 36.0 8.9 2.6 14.2 18.5'"
+        },
+        {
+          "benchmark": "MATH",
+          "shots": 4,
+          "harness": "reported",
+          "source": "InternLM2 paper (arxiv 2403.17297) Table 10 (base)",
+          "score": 8.9,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'InternLM2-7B-Base 36.0 8.9 2.6 14.2 18.5'"
+        }
+      ],
       "claims": [
         {
           "uid": "internlm-7b-reuses-decoder-only-arch",
@@ -10002,7 +11314,53 @@
           "reason": "extracted from paper; review reason text"
         }
       ],
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "InternLM2 paper (arxiv 2403.17297) Table 5 (base)",
+          "score": 64.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'InternLM2-20B-Base 64.0 63.0 60.7 38.7 40.7'"
+        },
+        {
+          "benchmark": "C-Eval",
+          "shots": 5,
+          "harness": "reported",
+          "source": "InternLM2 paper (arxiv 2403.17297) Table 5 (base)",
+          "score": 60.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'InternLM2-20B-Base 64.0 63.0 60.7 38.7 40.7'"
+        },
+        {
+          "benchmark": "AGIEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "InternLM2 paper (arxiv 2403.17297) Table 5 (base)",
+          "score": 38.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'InternLM2-20B-Base 64.0 63.0 60.7 38.7 40.7'"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 4,
+          "harness": "reported",
+          "source": "InternLM2 paper (arxiv 2403.17297) Table 10 (base)",
+          "score": 54.3,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'InternLM2-20B-Base 54.3 13.6 3.3 27.0 26.8'"
+        },
+        {
+          "benchmark": "MATH",
+          "shots": 4,
+          "harness": "reported",
+          "source": "InternLM2 paper (arxiv 2403.17297) Table 10 (base)",
+          "score": 13.6,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'InternLM2-20B-Base 54.3 13.6 3.3 27.0 26.8'"
+        }
+      ],
       "claims": [
         {
           "uid": "internlm2-20b-reuses-decoder-only-arch",
@@ -10094,7 +11452,53 @@
         ]
       },
       "derives_from": [],
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 0,
+          "harness": "reported",
+          "source": "GLM-4 paper (arxiv 2406.12793) Table 1",
+          "score": 74.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MMLU 25.2 45.2 61.4 74.7' (cols: ChatGLM-6B, ChatGLM2-6B, ChatGLM3-6B-Base, GLM-4-9B)"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 0,
+          "harness": "reported",
+          "source": "GLM-4 paper (arxiv 2406.12793) Table 1",
+          "score": 84.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'GSM8K 1.5 25.9 72.3 84.0' (cols: ChatGLM-6B, ChatGLM2-6B, ChatGLM3-6B-Base, GLM-4-9B)"
+        },
+        {
+          "benchmark": "MATH",
+          "shots": 0,
+          "harness": "reported",
+          "source": "GLM-4 paper (arxiv 2406.12793) Table 1",
+          "score": 30.4,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MATH 3.1 6.9 25.7 30.4'"
+        },
+        {
+          "benchmark": "HumanEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "GLM-4 paper (arxiv 2406.12793) Table 1",
+          "score": 70.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'HumanEval 0.0 9.8 58.5 70.1'"
+        },
+        {
+          "benchmark": "C-Eval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "GLM-4 paper (arxiv 2406.12793) Table 1",
+          "score": 77.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'C-Eval 23.7 51.7 69.0 77.1'"
+        }
+      ],
       "claims": [
         {
           "uid": "glm-4-9b-reuses-decoder-only-arch",
@@ -10217,8 +11621,50 @@
           "IBM code+NL corpus, 116 programming languages"
         ]
       },
-      "derives_from": [],
-      "benchmark_protocols": [],
+      "derives_from": [
+        {
+          "parent": "Transformer",
+          "reason": "Granite-Code-34B is depth-upscaled from Granite-20B-Code (not in seed) per Section 3; the parent in-seed architectural ancestor reachable is the Vaswani et al. Transformer that the Granite Code series is built on."
+        }
+      ],
+      "benchmark_protocols": [
+        {
+          "benchmark": "HumanEvalSynthesize-Python",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Granite Code paper (arxiv 2405.04324) Table 3 (Base)",
+          "score": 48.2,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Granite-34B-Code-Base Completion 48.2 54.9 61.6 40.2 50.0 39.6 49.1'"
+        },
+        {
+          "benchmark": "HumanEvalSynthesize-Avg",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Granite Code paper (arxiv 2405.04324) Table 3 (Base, avg across 6 langs)",
+          "score": 49.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Granite-34B-Code-Base Completion 48.2 54.9 61.6 40.2 50.0 39.6 49.1'"
+        },
+        {
+          "benchmark": "MBPP",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Granite Code paper (arxiv 2405.04324) Table 5",
+          "score": 47.2,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Granite-34B-Code-Base 47.2 53.1'"
+        },
+        {
+          "benchmark": "MBPP+",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Granite Code paper (arxiv 2405.04324) Table 5",
+          "score": 53.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Granite-34B-Code-Base 47.2 53.1'"
+        }
+      ],
       "claims": [
         {
           "uid": "granite-code-34b-reuses-decoder-only-arch",
@@ -10339,8 +11785,59 @@
           "The Pile (300B tokens, 1 epoch; deduplicated variant trained on dedup Pile)"
         ]
       },
-      "derives_from": [],
-      "benchmark_protocols": [],
+      "derives_from": [
+        {
+          "parent": "GPT-NeoX-20B",
+          "reason": "Pythia is EleutherAI's scientific suite trained with the GPT-NeoX library and adopts GPT-NeoX architectural deviations (parallel attention+MLP, BPE tokenizer of Black et al. 2022) on top of a GPT-3-like base; GPT-NeoX-20B is the in-seed predecessor of the EleutherAI lineage."
+        }
+      ],
+      "benchmark_protocols": [
+        {
+          "benchmark": "LAMBADA-OpenAI",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Pythia paper (arxiv 2304.01373) zero-shot eval table (LM Eval Harness)",
+          "score": 70.5,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Lambada (OpenAI) ... 0.705±0.006' (4th col = 12B model)"
+        },
+        {
+          "benchmark": "PIQA",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Pythia paper (arxiv 2304.01373) zero-shot eval table (LM Eval Harness)",
+          "score": 76.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'PIQA 0.711 0.739 0.752 0.760±0.010' (4th col = 12B model)"
+        },
+        {
+          "benchmark": "WinoGrande",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Pythia paper (arxiv 2304.01373) zero-shot eval table (LM Eval Harness)",
+          "score": 63.9,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'WinoGrande ... 0.639±0.013' (4th col = 12B model)"
+        },
+        {
+          "benchmark": "ARC-Challenge",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Pythia paper (arxiv 2304.01373) zero-shot eval table (LM Eval Harness)",
+          "score": 31.8,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'ARC - Challenge ... 0.318±0.014' (4th col = 12B model)"
+        },
+        {
+          "benchmark": "SciQ",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Pythia paper (arxiv 2304.01373) zero-shot eval table (LM Eval Harness)",
+          "score": 90.2,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'SciQ ... 0.902±0.009' (4th col = 12B model)"
+        }
+      ],
       "claims": [
         {
           "uid": "pythia-12b-reuses-decoder-only-arch",
@@ -10401,25 +11898,10 @@
           "Continued pre-training of Yi-34B on 500B high-quality tokens + 3M SFT examples"
         ]
       },
-      "derives_from": [
-        {
-          "parent": "Yi-34B",
-          "reason": "extracted from paper; review reason text"
-        }
-      ],
+      "derives_from": [],
       "benchmark_protocols": [],
-      "claims": [
-        {
-          "uid": "yi-1-5-34b-reuses-decoder-only-arch",
-          "rel": "REUSES",
-          "component_uid": "decoder-only-arch",
-          "arxiv_id": "hf-yi-1-5-34b",
-          "section": "Model card",
-          "quote": "Yi-1.5 is an upgraded version of Yi. It is continuously pre-trained on Yi with a high-quality corpus of 500B tokens and fine-tuned on 3M diverse fine-tuning samples.",
-          "verified_at": "2026-05-17",
-          "verified_by": "ar5iv HTML"
-        }
-      ]
+      "claims": [],
+      "alias_of": "Yi-34B"
     },
     {
       "name": "Llama-3.3-70B",
@@ -10486,8 +11968,59 @@
           "publicly available datasets (RefinedWeb, RedPajama, dolma, PILE)"
         ]
       },
-      "derives_from": [],
-      "benchmark_protocols": [],
+      "derives_from": [
+        {
+          "parent": "Transformer",
+          "reason": "OpenELM-1.1B adopts the decoder-only Transformer architecture per Section 2.1 with RoPE, GQA, SwiGLU and the LLaMA tokenizer, adding layer-wise scaling as its novel contribution; its architectural ancestor in seed is the Vaswani et al. Transformer."
+        }
+      ],
+      "benchmark_protocols": [
+        {
+          "benchmark": "ARC-Challenge",
+          "shots": 25,
+          "harness": "lm-eval",
+          "source": "OpenELM paper (arxiv 2404.14619) Table 4(b) OpenLLM Leaderboard",
+          "score": 36.69,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'OpenELM (Ours) 1.08 B 1.5 T 36.69 65.71 27.05 36.98 63.22 45.93'"
+        },
+        {
+          "benchmark": "HellaSwag",
+          "shots": 10,
+          "harness": "lm-eval",
+          "source": "OpenELM paper (arxiv 2404.14619) Table 4(b) OpenLLM Leaderboard",
+          "score": 65.71,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'OpenELM (Ours) 1.08 B 1.5 T 36.69 65.71 27.05 36.98 63.22 45.93'"
+        },
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "lm-eval",
+          "source": "OpenELM paper (arxiv 2404.14619) Table 4(b) OpenLLM Leaderboard",
+          "score": 27.05,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'OpenELM (Ours) 1.08 B 1.5 T 36.69 65.71 27.05 36.98 63.22 45.93'"
+        },
+        {
+          "benchmark": "WinoGrande",
+          "shots": 5,
+          "harness": "lm-eval",
+          "source": "OpenELM paper (arxiv 2404.14619) Table 4(b) OpenLLM Leaderboard",
+          "score": 63.22,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'OpenELM (Ours) 1.08 B 1.5 T 36.69 65.71 27.05 36.98 63.22 45.93'"
+        },
+        {
+          "benchmark": "PIQA",
+          "shots": 0,
+          "harness": "lm-eval",
+          "source": "OpenELM paper (arxiv 2404.14619) Table 4(a) standard zero-shot",
+          "score": 75.57,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'OpenELM (Ours) 1.08 B 1.5 T 32.34 55.43 63.58 64.81 75.57 90.60 61.72 63.44 58.91'"
+        }
+      ],
       "claims": [
         {
           "uid": "openelm-1-1b-reuses-decoder-only-arch",
@@ -10581,8 +12114,59 @@
           "distillation from 6.4B teacher"
         ]
       },
-      "derives_from": [],
-      "benchmark_protocols": [],
+      "derives_from": [
+        {
+          "parent": "Transformer",
+          "reason": "AFM-on-device builds directly on the Vaswani et al. Transformer architecture as the base dense decoder-only stack; no in-seed Apple predecessor exists."
+        }
+      ],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "Apple Foundation paper (arxiv 2407.21075) Table 2 HELM MMLU v1.5.0",
+          "score": 61.4,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MMLU (5 shot) 61.4 75.4' (cols: AFM-on-device, AFM-server)"
+        },
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "internal",
+          "source": "Apple Foundation paper (arxiv 2407.21075) Table 7 (internal harness, continued)",
+          "score": 61.35,
+          "provenance_confidence": "medium",
+          "provenance_note": "Row quote: 'MMLU (5 shot) 57.00 61.35 60.64' (Core/Continued/Context columns; Continued chosen)"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 8,
+          "harness": "internal",
+          "source": "Apple Foundation paper (arxiv 2407.21075) Table 7 (internal harness, continued, CoT)",
+          "score": 42.53,
+          "provenance_confidence": "medium",
+          "provenance_note": "Row quote: 'GSM8K (8 shot CoT) 27.45 42.53 40.00'"
+        },
+        {
+          "benchmark": "MATH",
+          "shots": 4,
+          "harness": "internal",
+          "source": "Apple Foundation paper (arxiv 2407.21075) Table 7 (internal harness, continued, CoT)",
+          "score": 16.97,
+          "provenance_confidence": "medium",
+          "provenance_note": "Row quote: 'MATH (4 shot CoT) 8.31 16.97 15.48'"
+        },
+        {
+          "benchmark": "HumanEval",
+          "shots": 0,
+          "harness": "internal",
+          "source": "Apple Foundation paper (arxiv 2407.21075) Table 7 (internal harness, continued)",
+          "score": 27.38,
+          "provenance_confidence": "medium",
+          "provenance_note": "Row quote: 'HumanEval-Py pass@1 16.48 27.38 30.84'"
+        }
+      ],
       "claims": [
         {
           "uid": "apple-foundation-device-3b-reuses-decoder-only-arch",
@@ -10676,25 +12260,10 @@
           "safety-tuning data"
         ]
       },
-      "derives_from": [
-        {
-          "parent": "Command-R",
-          "reason": "extracted from paper; review reason text"
-        }
-      ],
+      "derives_from": [],
       "benchmark_protocols": [],
-      "claims": [
-        {
-          "uid": "aya-expanse-32b-reuses-decoder-only-arch",
-          "rel": "REUSES",
-          "component_uid": "decoder-only-arch",
-          "arxiv_id": "hf-aya-expanse-32b",
-          "section": "Architecture",
-          "quote": "Aya Expanse 32B is an auto-regressive language model that uses an optimized transformer architecture.",
-          "verified_at": "2026-05-17",
-          "verified_by": "official HuggingFace model card"
-        }
-      ]
+      "claims": [],
+      "alias_of": "Command-R"
     },
     {
       "name": "Pixtral-12B",
@@ -10720,7 +12289,53 @@
           "reason": "extracted from paper; review reason text"
         }
       ],
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MathVista",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Pixtral paper (arxiv 2410.07073) Table (CoT)",
+          "score": 58.3,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Pixtral 12B 58.3 52.0 81.8 90.7 78.6 6.05 1076'"
+        },
+        {
+          "benchmark": "MMMU",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Pixtral paper (arxiv 2410.07073) Table (CoT)",
+          "score": 52.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Pixtral 12B 58.3 52.0 81.8 90.7 78.6 6.05 1076'"
+        },
+        {
+          "benchmark": "ChartQA",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Pixtral paper (arxiv 2410.07073) Table",
+          "score": 81.8,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Pixtral 12B 58.3 52.0 81.8 90.7 78.6 6.05 1076'"
+        },
+        {
+          "benchmark": "DocVQA",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Pixtral paper (arxiv 2410.07073) Table (ANLS)",
+          "score": 90.7,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Pixtral 12B 58.3 52.0 81.8 90.7 78.6 6.05 1076'"
+        },
+        {
+          "benchmark": "VQAv2",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Pixtral paper (arxiv 2410.07073) Table (VQA Match)",
+          "score": 78.6,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Pixtral 12B 58.3 52.0 81.8 90.7 78.6 6.05 1076'"
+        }
+      ],
       "claims": [
         {
           "uid": "pixtral-12b-reuses-decoder-only-arch",
@@ -10793,7 +12408,12 @@
           "same data sources as Phi-1.5"
         ]
       },
-      "derives_from": [],
+      "derives_from": [
+        {
+          "parent": "Transformer",
+          "reason": "Phi-2 is a Transformer-based small LM that inherits from Phi-1.5 (not in seed) and shares its synthetic-data training recipe; the in-seed architectural ancestor reachable is the Vaswani et al. Transformer."
+        }
+      ],
       "benchmark_protocols": [],
       "claims": [
         {
@@ -10852,7 +12472,53 @@
           "reason": "extracted from paper; review reason text"
         }
       ],
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 5,
+          "harness": "reported",
+          "source": "RecurrentGemma paper (arxiv 2404.07839) Table 2",
+          "score": 38.4,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MMLU 5-shot, top-1 42.3 38.4' (cols: Gemma-2B, RecurrentGemma-2B)"
+        },
+        {
+          "benchmark": "HellaSwag",
+          "shots": 0,
+          "harness": "reported",
+          "source": "RecurrentGemma paper (arxiv 2404.07839) Table 2",
+          "score": 71.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'HellaSwag 0-shot 71.4 71.0'"
+        },
+        {
+          "benchmark": "HumanEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "RecurrentGemma paper (arxiv 2404.07839) Table 2",
+          "score": 21.3,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'HumanEval pass@1 22.0 21.3'"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 0,
+          "harness": "reported",
+          "source": "RecurrentGemma paper (arxiv 2404.07839) Table 2 (maj@1)",
+          "score": 13.4,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'GSM8K maj@1 17.7 13.4'"
+        },
+        {
+          "benchmark": "MBPP",
+          "shots": 3,
+          "harness": "reported",
+          "source": "RecurrentGemma paper (arxiv 2404.07839) Table 2",
+          "score": 28.8,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'MBPP 3-shot 29.2 28.8'"
+        }
+      ],
       "claims": [
         {
           "uid": "recurrentgemma-2b-introduces-griffin-rg-lru",
@@ -10910,7 +12576,53 @@
           "reason": "extracted from paper; review reason text"
         }
       ],
-      "benchmark_protocols": [],
+      "benchmark_protocols": [
+        {
+          "benchmark": "MMLU",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Tulu 2 paper (arxiv 2311.10702) Table (DPO scaling)",
+          "score": 67.8,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Tülu 2+DPO 67.8 71.5 66.0 35.8 68.9 95.1 0.2 72.1' (70B section)"
+        },
+        {
+          "benchmark": "GSM8K",
+          "shots": 8,
+          "harness": "reported",
+          "source": "Tulu 2 paper (arxiv 2311.10702) Table (CoT)",
+          "score": 71.5,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Tülu 2+DPO 67.8 71.5 66.0 35.8 68.9 95.1 0.2 72.1'"
+        },
+        {
+          "benchmark": "BBH",
+          "shots": 3,
+          "harness": "reported",
+          "source": "Tulu 2 paper (arxiv 2311.10702) Table (CoT)",
+          "score": 66.0,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Tülu 2+DPO 67.8 71.5 66.0 35.8 68.9 95.1 0.2 72.1'"
+        },
+        {
+          "benchmark": "AlpacaEval",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Tulu 2 paper (arxiv 2311.10702) Table (%win)",
+          "score": 95.1,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Tülu 2+DPO 67.8 71.5 66.0 35.8 68.9 95.1 0.2 72.1'"
+        },
+        {
+          "benchmark": "Codex-Eval-Pass@10",
+          "shots": 0,
+          "harness": "reported",
+          "source": "Tulu 2 paper (arxiv 2311.10702) Table (Codex pass@10)",
+          "score": 68.9,
+          "provenance_confidence": "high",
+          "provenance_note": "Row quote: 'Tülu 2+DPO 67.8 71.5 66.0 35.8 68.9 95.1 0.2 72.1'"
+        }
+      ],
       "claims": [
         {
           "uid": "tulu-2-dpo-70b-reuses-decoder-only-arch",

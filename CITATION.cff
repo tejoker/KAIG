@@ -1,0 +1,25 @@
+cff-version: "1.2.0"
+message: "If you use KAIG data or methodology in your work, please cite it using the metadata in this file."
+title: "KAIG: Knowledge Artifact Innovation Graph — Quote-anchored provenance for open-source LLM architectures"
+version: "0.9.0"
+date-released: "2026-05-16"
+license: "MIT"
+type: dataset
+repository-code: "https://github.com/<owner>/KAIG"
+abstract: >
+  KAIG is a component-level diff tracker for open-source large language model architectures.
+  Every model release is treated as a commit, every architectural change as a diff, and every
+  claim is anchored to a paper section and verbatim quote, validated by CI. The 0.9.0 release
+  ships 116 models (96 claimed plus 20 aliased), 434 claims, 64 components, and 136 source
+  papers under strict provenance validators.
+authors:
+  - family-names: "Maintainer"
+    given-names: "KAIG"
+    email: "your.email@example.com"
+keywords:
+  - "LLM"
+  - "knowledge-graph"
+  - "architecture"
+  - "provenance"
+  - "transformer"
+  - "machine-learning"

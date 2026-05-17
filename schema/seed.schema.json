@@ -156,7 +156,7 @@
         "score": {
           "type": "number",
           "minimum": 0,
-          "maximum": 100
+          "maximum": 3000
         },
         "provenance_confidence": {
           "type": "string",

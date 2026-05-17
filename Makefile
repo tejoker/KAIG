@@ -1,4 +1,4 @@
-.PHONY: test validate atlas-smoke atlas-http-smoke atlas-demo atlas-serve frontend-build frontend-dev dev novelty
+.PHONY: test validate atlas-smoke atlas-http-smoke atlas-demo atlas-serve frontend-build frontend-dev dev novelty release-check stats demo demo-data
 
 test:
 	python -m unittest discover -s tests
@@ -37,3 +37,21 @@ dev:
 
 novelty:
 	.venv/bin/python scripts/novelty.py --format markdown > NOVELTY.md
+
+release-check:
+	python scripts/validate.py
+	python scripts/validate_arxiv.py
+	python scripts/validate_packets.py
+	python scripts/validate_claims.py
+	python -m pytest tests/ -q
+	npm run build --prefix frontend
+
+stats:
+	@python -c "import json; d=json.load(open('seed/seed.json')); m=d.get('models',[]); c=[x for x in m if not x.get('alias_of')]; a=[x for x in m if x.get('alias_of')]; cl=sum(len(x.get('claims',[])) for x in m); print(f'models_total: {len(m)}'); print(f'models_claimed: {len(c)}'); print(f'models_aliased: {len(a)}'); print(f'claims: {cl}'); print(f'components: {len(d.get(\"components\",[]))}'); print(f'papers: {len(d.get(\"papers\",[]))}')"
+
+demo-data:
+	python scripts/build_demo_data.py
+
+demo:
+	@echo "Open http://127.0.0.1:8000/ in your browser (or open demo/index.html directly)."
+	@python -m http.server 8000 --directory demo

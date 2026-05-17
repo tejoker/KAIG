@@ -25,6 +25,7 @@ KNOWN_NON_ARXIV = {
     "hf-hermes-3-70b",
     "hf-llama-3-3-70b",
     "hf-mathstral-7b-v01",
+    "hf-medalpaca-13b",
     "hf-mistral-large-instruct-2407",
     "hf-mistral-small-instruct-2409",
     "hf-mpt-30b",

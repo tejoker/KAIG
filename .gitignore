@@ -37,3 +37,6 @@ research_packets/*.dry-run.json
 
 # extraction pipeline intermediate artifacts
 seed/seed.json.bak
+
+# extraction patch workspaces (active, untracked scratch)
+extraction_candidates/_aaa_*/

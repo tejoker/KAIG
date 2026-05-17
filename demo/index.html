@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>KAIG — Knowledge Artifact Innovation Graph</title>
+<style>
+  :root {
+    --bg: #f8f7f3;
+    --panel: #ffffff;
+    --ink: #1a1a1a;
+    --muted: #5a5a5a;
+    --rule: #d8d4cc;
+    --rule-strong: #1a1a1a;
+    --accent: #7a3b2e;
+    --accent-soft: #efe8df;
+    --intro: #2b5d3b;
+    --modify: #7a5a1a;
+    --remove: #7a2e2e;
+    --reuse: #3a3a3a;
+    --mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+    --serif: "EB Garamond", "Iowan Old Style", "Source Serif Pro", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body { font-family: var(--sans); font-size: 15px; line-height: 1.55; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(122,59,46,0.3); }
+  a:hover { border-bottom-color: var(--accent); }
+  code, .mono { font-family: var(--mono); font-size: 13px; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 28px 80px; }
+
+  header.hero {
+    border-bottom: 2px solid var(--rule-strong);
+    padding-bottom: 28px;
+    margin-bottom: 36px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  h1.title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 48px;
+    line-height: 1.05;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+  }
+  h1.title .ampersand { font-style: italic; color: var(--accent); }
+  p.lede {
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.45;
+    margin: 0 0 22px;
+    max-width: 760px;
+    color: #2a2a2a;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .stat {
+    padding: 14px 14px 14px 0;
+    border-right: 1px solid var(--rule);
+  }
+  .stat:last-child { border-right: 0; padding-right: 0; }
+  .stat .v {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat .k {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  nav.tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  nav.tabs button {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 12px 18px 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    margin-bottom: -1px;
+  }
+  nav.tabs button:hover { color: var(--ink); }
+  nav.tabs button.active {
+    color: var(--ink);
+    border-bottom-color: var(--rule-strong);
+  }
+
+  section.panel { display: none; }
+  section.panel.active { display: block; }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 26px;
+    margin: 8px 0 6px;
+    letter-spacing: -0.005em;
+  }
+  h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 19px;
+    margin: 22px 0 8px;
+  }
+  p.kicker {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 22px;
+    max-width: 760px;
+  }
+
+  /* tables */
+  table.k {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 8px 0 18px;
+  }
+  table.k th, table.k td {
+    border-bottom: 1px solid var(--rule);
+    padding: 9px 10px 9px 0;
+    vertical-align: top;
+    text-align: left;
+  }
+  table.k thead th {
+    border-bottom: 1px solid var(--rule-strong);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  table.k td.mono, table.k th.mono { font-family: var(--mono); font-size: 12px; }
+  table.k tr:hover td { background: rgba(0,0,0,0.02); }
+
+  /* rel pills */
+  .rel {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    text-transform: uppercase;
+    vertical-align: 1px;
+  }
+  .rel.INTRODUCES { color: var(--intro); }
+  .rel.MODIFIES   { color: var(--modify); }
+  .rel.REMOVES    { color: var(--remove); }
+  .rel.REUSES     { color: var(--reuse); opacity: 0.75; }
+
+  /* diff blocks */
+  .diff-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 8px 0 22px;
+  }
+  .diff-col {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 18px 20px;
+  }
+  .diff-col h4 {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 14px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+  }
+  .diff-col h4 .ver {
+    font-family: var(--serif);
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 18px;
+    margin-right: 6px;
+  }
+
+  .change {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .change:last-child { border-bottom: 0; }
+  .change .comp {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .change .meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  blockquote.q {
+    margin: 4px 0 0;
+    padding: 8px 10px 8px 12px;
+    border-left: 2px solid var(--accent);
+    background: var(--accent-soft);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #2a2a2a;
+  }
+  blockquote.q .src {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* recurrence bars */
+  .rec-row {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13px;
+  }
+  .rec-row:first-of-type { border-top: 1px solid var(--rule-strong); }
+  .rec-name { font-family: var(--mono); font-size: 12px; }
+  .rec-type {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-left: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .rec-count {
+    font-family: var(--serif);
+    font-size: 24px;
+    text-align: right;
+    color: var(--ink);
+  }
+  .rec-bar {
+    height: 8px;
+    background: var(--rule);
+    position: relative;
+  }
+  .rec-bar > span {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+  }
+  .rec-orgs {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    word-spacing: 0.05em;
+  }
+
+  /* claim card */
+  .claim-card {
+    background: var(--panel);
+    border: 1px solid var(--rule-strong);
+    padding: 22px 26px;
+    margin: 14px 0 24px;
+  }
+  .claim-card .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: baseline;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .claim-card .head .who {
+    font-family: var(--serif);
+    font-size: 22px;
+  }
+  .claim-card .head .meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .claim-card dl {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 8px 16px;
+    margin: 0;
+    font-size: 13px;
+  }
+  .claim-card dt {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 2px;
+  }
+  .claim-card dd { margin: 0; }
+
+  /* diffusion timeline */
+  .timeline {
+    border-top: 1px solid var(--rule-strong);
+    margin: 6px 0 20px;
+  }
+  .year-block {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 18px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .year-block .y {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .year-block .items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border: 1px solid var(--rule);
+    background: var(--panel);
+    white-space: nowrap;
+  }
+  .chip.MODIFIES { border-color: var(--modify); color: var(--modify); }
+  .chip.INTRODUCES { border-color: var(--intro); color: var(--intro); font-weight: 600; }
+  .chip .org { color: var(--muted); margin-left: 4px; }
+
+  /* footer */
+  footer.foot {
+    margin-top: 60px;
+    padding-top: 22px;
+    border-top: 2px solid var(--rule-strong);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer.foot p { margin: 0 0 8px; }
+  .cmd {
+    font-family: var(--mono);
+    background: var(--ink);
+    color: #f4efe6;
+    padding: 14px 16px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin: 14px 0;
+    overflow-x: auto;
+  }
+  .cmd .c { color: #b9d4a8; }
+  .cmd .a { color: #f0c987; }
+
+  @media (max-width: 720px) {
+    h1.title { font-size: 34px; }
+    .stat-row { grid-template-columns: repeat(2, 1fr); }
+    .diff-grid { grid-template-columns: 1fr; }
+    .claim-card dl { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">KAIG &middot; Knowledge Artifact Innovation Graph</p>
+  <h1 class="title">Every model release is a commit. <span class="ampersand">Every</span> architectural change is a diff.</h1>
+  <p class="lede">
+    KAIG is a component-level diff tracker for open-source LLM architectures.
+    Every claim links to a paper section and verbatim quote, validated in CI.
+    No marketing prose, no synthetic numbers &mdash; only what the papers actually say.
+  </p>
+  <div class="stat-row" id="stats"></div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="diff" class="active">LLaMA-2 &rarr; LLaMA-3 diff</button>
+  <button data-tab="convergence">Convergent core</button>
+  <button data-tab="provenance">One claim, end to end</button>
+  <button data-tab="novelty">Novelty by model</button>
+  <button data-tab="diffusion">RoPE diffusion</button>
+</nav>
+
+<!-- ============================================= -->
+<!-- TAB 1: LLaMA-2 -> LLaMA-3 diff -->
+<!-- ============================================= -->
+<section class="panel active" data-panel="diff">
+  <h2>The diff between LLaMA-2 and LLaMA-3</h2>
+  <p class="kicker">
+    Treat the architecture like a git tree. The component-level changes are
+    derived structurally from <code>seed/seed.json</code>. Each change carries
+    a paper section and the verbatim sentence Meta wrote about it.
+  </p>
+
+  <div class="diff-grid">
+    <div class="diff-col">
+      <h4><span class="ver">LLaMA-2</span> &mdash; 2023, Meta &middot; arXiv:2307.09288</h4>
+      <div id="l2-side"></div>
+    </div>
+    <div class="diff-col">
+      <h4><span class="ver">LLaMA-3</span> &mdash; 2024, Meta &middot; arXiv:2407.21783</h4>
+      <div id="l3-side"></div>
+    </div>
+  </div>
+
+  <h3>What actually changed</h3>
+  <div id="diff-changes"></div>
+</section>
+
+<!-- ============================================= -->
+<!-- TAB 2: Convergence / recurrence -->
+<!-- ============================================= -->
+<section class="panel" data-panel="convergence">
+  <h2>The convergent core</h2>
+  <p class="kicker">
+    Across 34 organizations and 116 models, a small set of components is
+    adopted independently again and again. KAIG counts each component by the
+    number of <em>distinct organizations</em> that ship it &mdash; not by raw model
+    count &mdash; so a single lab releasing twenty variants does not inflate the
+    score. RoPE, RMSNorm, GQA and SwiGLU show up everywhere.
+  </p>
+  <div id="recurrence-list"></div>
+</section>
+
+<!-- ============================================= -->
+<!-- TAB 3: One claim, end to end -->
+<!-- ============================================= -->
+<section class="panel" data-panel="provenance">
+  <h2>One claim, end to end</h2>
+  <p class="kicker">
+    Every architectural assertion in KAIG is a record with eight fields. No
+    free text, no paraphrase. The reviewer must paste the exact sentence from
+    the paper, and CI checks that the quote is a verbatim substring of the
+    fetched source. Here is one claim, in full.
+  </p>
+  <div id="example-claim"></div>
+
+  <h3>What CI enforces on this record</h3>
+  <table class="k">
+    <thead><tr><th>Validator</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">validate.py</td><td>Section non-empty, quote non-empty, <code>verified_at</code> + <code>verified_by</code> set, taxonomy of <code>verified_by</code> values is strict.</td></tr>
+      <tr><td class="mono">validate_arxiv.py</td><td>arxiv_id matches the expected format; <code>--network</code> resolves the ID against arxiv.org.</td></tr>
+      <tr><td class="mono">validate_claims.py</td><td>Quote is a verbatim substring of the fetched paper text. Paraphrase is rejected.</td></tr>
+      <tr><td class="mono">validate.py</td><td>Lineage acyclicity; re-introduced <code>INTRODUCES</code> claims require <code>lineage_justification</code>.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================= -->
+<!-- TAB 4: Novelty by model -->
+<!-- ============================================= -->
+<section class="panel" data-panel="novelty">
+  <h2>Novelty by model</h2>
+  <p class="kicker">
+    For each model below, what it <span class="rel INTRODUCES">INTRODUCES</span>
+    or <span class="rel MODIFIES">MODIFIES</span> &mdash; relative to its parents.
+    <span class="rel REUSES">REUSES</span> claims exist too but are hidden here for clarity.
+    Every cell traces back to a quote.
+  </p>
+  <table class="k" id="novelty-table">
+    <thead>
+      <tr>
+        <th>Model</th><th>Year</th><th>Org</th>
+        <th>Active params</th><th>Introduces / Modifies</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<!-- ============================================= -->
+<!-- TAB 5: RoPE diffusion -->
+<!-- ============================================= -->
+<section class="panel" data-panel="diffusion">
+  <h2>How RoPE spread across labs</h2>
+  <p class="kicker">
+    Rotary position embeddings were introduced by GPT-NeoX-20B in 2022.
+    KAIG records every subsequent adoption with its relation type:
+    <span class="rel REUSES">REUSES</span> (drop-in),
+    <span class="rel MODIFIES">MODIFIES</span> (parameter changed, e.g. base frequency),
+    <span class="rel INTRODUCES">INTRODUCES</span> (first appearance).
+    Each chip below is one claim, sourced from one paper.
+  </p>
+  <div class="timeline" id="rope-timeline"></div>
+</section>
+
+<footer class="foot">
+  <p><strong>This page is a static demo.</strong> Data embedded inline (<a href="demo_data.json">demo_data.json</a>) is a 60&nbsp;KB slice of <code>seed/seed.json</code>. To run the full query layer against the live seed:</p>
+  <div class="cmd">
+<span class="c">pip install -e ".[dev]"</span>
+<span class="c">python scripts/query.py</span> <span class="a">claim --model LLaMA-3</span>
+<span class="c">python scripts/query.py</span> <span class="a">recurrence</span>
+<span class="c">python scripts/atlas.py</span> <span class="a">compare --base LLaMA-2 --target LLaMA-3</span>
+  </div>
+  <p>Source: <a href="https://github.com/tejoker/KAIG">github.com/tejoker/KAIG</a> &middot; license: MIT &middot; every claim in this page is reproducible from <code>seed/seed.json</code>.</p>
+</footer>
+
+</div>
+
+<script>
+(function() {
+  function $ (sel, root) { return (root || document).querySelector(sel); }
+  function $$ (sel, root) { return Array.from((root || document).querySelectorAll(sel)); }
+  function escapeHTML(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function render(DATA) {
+    /* Stats row */
+    var m = DATA.meta;
+    $('#stats').innerHTML = [
+      ['models claimed',     m.total_models],
+      ['claims (quote-backed)', m.total_claims],
+      ['reusable components', m.total_components],
+      ['source papers',      m.total_papers],
+    ].map(function(p){
+      return '<div class="stat"><div class="v">' + p[1] + '</div><div class="k">' + p[0] + '</div></div>';
+    }).join('');
+
+    /* ---- LLaMA-2 / LLaMA-3 side panels ---- */
+    function sideList(modelName) {
+      var rows = DATA.featured_claims
+        .filter(function(c){ return c.model === modelName; })
+        .sort(function(a, b){
+          var order = {INTRODUCES: 0, MODIFIES: 1, REUSES: 2, REMOVES: 3};
+          return (order[a.rel] - order[b.rel]) || a.component_name.localeCompare(b.component_name);
+        });
+      return rows.map(function(c){
+        return '<div class="change">'
+          + '<div class="comp"><span class="rel ' + c.rel + '">' + c.rel + '</span> ' + escapeHTML(c.component_name) + '</div>'
+          + '<div class="meta">' + escapeHTML(c.component_type) + ' &middot; ' + escapeHTML(c.section) + '</div>'
+        + '</div>';
+      }).join('');
+    }
+    $('#l2-side').innerHTML = sideList('LLaMA-2');
+    $('#l3-side').innerHTML = sideList('LLaMA-3');
+
+    /* ---- Diff changes (added / removed / relation_changed) ---- */
+    var diff = DATA.llama2_to_llama3;
+    function changeBlock(label, claim, baseRel) {
+      var rel = claim.rel;
+      return '<div class="change">'
+        + '<div class="comp"><span class="rel ' + rel + '">' + rel + '</span> '
+        + escapeHTML(claim.component_name)
+        + (baseRel ? ' <span style="color:var(--muted);font-family:var(--mono);font-size:11px;">(was ' + baseRel + ' in LLaMA-2)</span>' : '')
+        + '</div>'
+        + '<div class="meta">' + label + ' &middot; ' + escapeHTML(claim.component_type) + ' &middot; ' + escapeHTML(claim.model) + ' ' + escapeHTML(claim.section) + ' &middot; arXiv:' + escapeHTML(claim.arxiv_id) + '</div>'
+        + '<blockquote class="q">' + escapeHTML(claim.quote)
+        + '<span class="src">verified ' + escapeHTML(claim.verified_at) + ' by ' + escapeHTML(claim.verified_by) + ' &middot; <a href="' + escapeHTML(claim.paper_url) + '" target="_blank" rel="noopener">paper</a></span>'
+        + '</blockquote>'
+      + '</div>';
+    }
+    var html = '';
+    diff.added.forEach(function(c){ html += changeBlock('Added in LLaMA-3', c); });
+    diff.removed.forEach(function(c){ html += changeBlock('Removed in LLaMA-3', c); });
+    diff.relation_changed.forEach(function(rc){
+      html += changeBlock('Relation changed', rc.target, rc.base.rel);
+    });
+    $('#diff-changes').innerHTML = html || '<p style="color:var(--muted)">No structural changes detected.</p>';
+
+    /* ---- Recurrence list ---- */
+    var maxOrgs = DATA.recurrence.reduce(function(a, r){ return Math.max(a, r.independent_orgs); }, 1);
+    $('#recurrence-list').innerHTML = DATA.recurrence.map(function(r){
+      var pct = Math.round(100 * r.independent_orgs / maxOrgs);
+      return '<div class="rec-row">'
+        + '<div>'
+        +   '<div class="rec-name">' + escapeHTML(r.component_name) + '<span class="rec-type">' + escapeHTML(r.component_type) + '</span></div>'
+        +   '<div class="rec-orgs">' + escapeHTML(r.orgs.join(', ')) + '</div>'
+        + '</div>'
+        + '<div class="rec-count">' + r.independent_orgs + '</div>'
+        + '<div class="rec-bar"><span style="width:' + pct + '%"></span></div>'
+      + '</div>';
+    }).join('');
+
+    /* ---- Example claim (end to end) ---- */
+    var ex = DATA.featured_claims.filter(function(c){
+      return c.model === 'LLaMA-3' && c.component_uid === 'rope';
+    })[0];
+    if (ex) {
+      $('#example-claim').innerHTML = '<div class="claim-card">'
+        + '<div class="head">'
+        +   '<div class="who">' + escapeHTML(ex.model) + ' &mdash; ' + escapeHTML(ex.component_name) + '</div>'
+        +   '<div class="meta">' + escapeHTML(ex.org) + ' &middot; ' + ex.year + ' &middot; <span class="rel ' + ex.rel + '">' + ex.rel + '</span></div>'
+        + '</div>'
+        + '<dl>'
+        +   '<dt>relation</dt><dd class="mono">' + ex.rel + '</dd>'
+        +   '<dt>component_uid</dt><dd class="mono">' + escapeHTML(ex.component_uid) + '</dd>'
+        +   '<dt>arxiv_id</dt><dd class="mono"><a href="' + escapeHTML(ex.paper_url) + '" target="_blank" rel="noopener">' + escapeHTML(ex.arxiv_id) + '</a></dd>'
+        +   '<dt>section</dt><dd class="mono">' + escapeHTML(ex.section) + '</dd>'
+        +   '<dt>quote</dt><dd><blockquote class="q">' + escapeHTML(ex.quote) + '</blockquote></dd>'
+        +   '<dt>verified_at</dt><dd class="mono">' + escapeHTML(ex.verified_at) + '</dd>'
+        +   '<dt>verified_by</dt><dd class="mono">' + escapeHTML(ex.verified_by) + '</dd>'
+        +   '<dt>paper</dt><dd>' + escapeHTML(ex.paper_title) + '</dd>'
+        + '</dl>'
+      + '</div>';
+    }
+
+    /* ---- Novelty table ---- */
+    var noveltyOrder = ['GPT-NeoX-20B','LLaMA-2','Mistral-7B','Mixtral-8x7B','LLaMA-3','DeepSeek-V2','Gemma-2','OLMo-2-13B'];
+    var modelLookup = {};
+    DATA.featured_models.forEach(function(mm){ modelLookup[mm.name] = mm; });
+
+    var tbody = $('#novelty-table tbody');
+    tbody.innerHTML = noveltyOrder.filter(function(n){ return modelLookup[n]; }).map(function(name){
+      var mm = modelLookup[name];
+      var changes = DATA.featured_claims
+        .filter(function(c){ return c.model === name && (c.rel === 'INTRODUCES' || c.rel === 'MODIFIES'); })
+        .map(function(c){
+          return '<div style="margin-bottom:4px"><span class="rel ' + c.rel + '">' + c.rel + '</span> '
+            + '<span class="mono">' + escapeHTML(c.component_name) + '</span> '
+            + '<span style="color:var(--muted);font-family:var(--mono);font-size:11px">' + escapeHTML(c.section) + '</span>'
+          + '</div>';
+        }).join('');
+      var ap = (mm.params_active_B != null ? mm.params_active_B + ' B' : '&mdash;');
+      return '<tr>'
+        + '<td><strong>' + escapeHTML(mm.name) + '</strong></td>'
+        + '<td>' + mm.year + '</td>'
+        + '<td>' + escapeHTML(mm.org) + '</td>'
+        + '<td class="mono">' + ap + '</td>'
+        + '<td>' + (changes || '<em style="color:var(--muted)">no novelty claims in slice</em>') + '</td>'
+      + '</tr>';
+    }).join('');
+
+    /* ---- RoPE diffusion timeline ---- */
+    var byYear = {};
+    DATA.rope_diffusion.forEach(function(r){
+      (byYear[r.year] = byYear[r.year] || []).push(r);
+    });
+    var years = Object.keys(byYear).sort();
+    $('#rope-timeline').innerHTML = years.map(function(y){
+      var chips = byYear[y].sort(function(a,b){ return a.model.localeCompare(b.model); }).map(function(r){
+        return '<span class="chip ' + r.rel + '">' + escapeHTML(r.model) + '<span class="org">&middot; ' + escapeHTML(r.org) + '</span></span>';
+      }).join('');
+      return '<div class="year-block"><div class="y">' + y + '</div><div class="items">' + chips + '</div></div>';
+    }).join('');
+  }
+
+  /* Tabs */
+  $$('#tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var tab = b.getAttribute('data-tab');
+      $$('#tabs button').forEach(function(x){ x.classList.toggle('active', x === b); });
+      $$('section.panel').forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-panel') === tab); });
+      window.scrollTo({top: 0, behavior: 'instant'});
+    });
+  });
+
+  /* Data: try fetch; if it fails (e.g. file:// scheme blocking it), fall back to inline */
+  function boot(data) {
+    try { render(data); }
+    catch (e) {
+      document.body.innerHTML = '<pre style="padding:30px;color:#7a2e2e">KAIG demo render error:\n' + escapeHTML(e.message || e) + '</pre>';
+    }
+  }
+
+  // Inline data fallback (in case file:// blocks fetch).
+  // Generated from seed/seed.json — keep in sync with demo_data.json.
+  var INLINE = null; // set null; we always try fetch first.
+
+  fetch('demo_data.json', {cache: 'no-store'})
+    .then(function(r){ if (!r.ok) throw new Error('fetch failed: ' + r.status); return r.json(); })
+    .then(boot)
+    .catch(function(err){
+      if (INLINE) { boot(INLINE); return; }
+      document.body.innerHTML = '<div style="font-family:sans-serif;padding:40px;max-width:680px;margin:auto;">'
+        + '<h2 style="font-family:Georgia,serif">KAIG demo &mdash; data file not loaded</h2>'
+        + '<p>This page needs <code>demo_data.json</code> to be served alongside <code>index.html</code>. Opening the file directly with <code>file://</code> may be blocked by your browser&apos;s same-origin policy.</p>'
+        + '<p>Run a local server from the repo root:</p>'
+        + '<pre style="background:#1a1a1a;color:#f4efe6;padding:14px">python -m http.server 8000 --directory demo</pre>'
+        + '<p>Then open <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a>.</p>'
+        + '<p style="color:#888;font-size:13px">Fetch error: ' + escapeHTML(err.message || err) + '</p>'
+      + '</div>';
+    });
+})();
+</script>
+</body>
+</html>

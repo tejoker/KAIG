@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="Georgia, 'EB Garamond', serif">
+  <defs>
+    <style>
+      .bg { fill: #f8f7f3; }
+      .panel { fill: #ffffff; stroke: #d8d4cc; }
+      .rule { stroke: #1a1a1a; stroke-width: 2; }
+      .ink { fill: #1a1a1a; }
+      .muted { fill: #5a5a5a; }
+      .accent { fill: #7a3b2e; }
+      .accentbg { fill: #efe8df; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace; }
+      .intro { fill: #2b5d3b; }
+      .modify { fill: #7a5a1a; }
+      .remove { fill: #7a2e2e; }
+      .reuse { fill: #3a3a3a; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="720"/>
+
+  <!-- HERO -->
+  <text class="muted mono" x="48" y="64" font-size="11" letter-spacing="2">KAIG &#183; KNOWLEDGE ARTIFACT INNOVATION GRAPH</text>
+  <text class="ink" x="48" y="110" font-size="36" font-weight="500">Every model release is a commit.</text>
+  <text class="ink" x="48" y="150" font-size="36" font-weight="500">
+    Every architectural change is a <tspan class="accent" font-style="italic">diff</tspan>.
+  </text>
+  <text class="muted" x="48" y="186" font-size="15" font-style="italic">
+    Component-level diff tracker for open-source LLM architectures. Every claim ships with section and verbatim quote.
+  </text>
+
+  <!-- stats -->
+  <line class="rule" x1="48" y1="206" x2="1152" y2="206"/>
+  <g font-family="Georgia, serif">
+    <text class="ink" x="48"  y="248" font-size="28" font-weight="500">116</text>
+    <text class="muted mono" x="48"  y="268" font-size="10" letter-spacing="2">MODELS</text>
+    <text class="ink" x="324" y="248" font-size="28" font-weight="500">434</text>
+    <text class="muted mono" x="324" y="268" font-size="10" letter-spacing="2">CLAIMS (QUOTE-BACKED)</text>
+    <text class="ink" x="600" y="248" font-size="28" font-weight="500">64</text>
+    <text class="muted mono" x="600" y="268" font-size="10" letter-spacing="2">REUSABLE COMPONENTS</text>
+    <text class="ink" x="876" y="248" font-size="28" font-weight="500">136</text>
+    <text class="muted mono" x="876" y="268" font-size="10" letter-spacing="2">SOURCE PAPERS</text>
+  </g>
+  <line class="rule" x1="48" y1="286" x2="1152" y2="286" stroke-width="1" stroke="#d8d4cc"/>
+
+  <!-- TABS -->
+  <g class="muted mono" font-size="11" letter-spacing="1.4">
+    <text x="48"  y="316" class="ink">LLAMA-2 &#x2192; LLAMA-3 DIFF</text>
+    <line x1="48" y1="326" x2="245" y2="326" class="rule"/>
+    <text x="265" y="316">CONVERGENT CORE</text>
+    <text x="425" y="316">ONE CLAIM, END TO END</text>
+    <text x="635" y="316">NOVELTY BY MODEL</text>
+    <text x="800" y="316">ROPE DIFFUSION</text>
+  </g>
+  <line x1="48" y1="338" x2="1152" y2="338" stroke="#d8d4cc"/>
+
+  <!-- DIFF GRID -->
+  <text class="ink" x="48" y="378" font-size="22" font-weight="500">The diff between LLaMA-2 and LLaMA-3</text>
+
+  <!-- LEFT PANEL: LLaMA-2 -->
+  <rect class="panel" x="48" y="402" width="368" height="282" rx="0"/>
+  <text class="muted mono" x="68" y="428" font-size="10" letter-spacing="1.4">LLAMA-2 &#8212; 2023, META &#183; ARXIV:2307.09288</text>
+  <line x1="68" y1="438" x2="396" y2="438" stroke="#d8d4cc"/>
+  <g font-family="JetBrains Mono, monospace" font-size="11">
+    <text x="68"  y="464"><tspan class="intro">INTRODUCES</tspan>  Grouped-Query Attention</text>
+    <text x="68"  y="488"><tspan class="reuse">REUSES</tspan>      Rotary Positional Embedding</text>
+    <text x="68"  y="512"><tspan class="reuse">REUSES</tspan>      RMSNorm</text>
+    <text x="68"  y="536"><tspan class="reuse">REUSES</tspan>      SwiGLU FFN</text>
+    <text x="68"  y="560"><tspan class="reuse">REUSES</tspan>      SentencePiece BPE</text>
+    <text x="68"  y="584"><tspan class="reuse">REUSES</tspan>      AdamW</text>
+    <text x="68"  y="608"><tspan class="modify">MODIFIES</tspan>    Grouped-Query Attention</text>
+  </g>
+
+  <!-- RIGHT PANEL: LLaMA-3 -->
+  <rect class="panel" x="432" y="402" width="368" height="282"/>
+  <text class="muted mono" x="452" y="428" font-size="10" letter-spacing="1.4">LLAMA-3 &#8212; 2024, META &#183; ARXIV:2407.21783</text>
+  <line x1="452" y1="438" x2="780" y2="438" stroke="#d8d4cc"/>
+  <g font-family="JetBrains Mono, monospace" font-size="11">
+    <text x="452" y="464"><tspan class="intro">INTRODUCES</tspan>  tiktoken BPE</text>
+    <text x="452" y="488"><tspan class="modify">MODIFIES</tspan>    Rotary Positional Embedding</text>
+    <text x="452" y="512"><tspan class="remove">REMOVES</tspan>     SentencePiece BPE</text>
+    <text x="452" y="536"><tspan class="reuse">REUSES</tspan>      Grouped-Query Attention</text>
+    <text x="452" y="560"><tspan class="reuse">REUSES</tspan>      SwiGLU FFN</text>
+    <text x="452" y="584"><tspan class="reuse">REUSES</tspan>      RMSNorm</text>
+    <text x="452" y="608"><tspan class="reuse">REUSES</tspan>      AdamW</text>
+  </g>
+
+  <!-- QUOTE CARD -->
+  <rect class="panel" x="816" y="402" width="336" height="282"/>
+  <text class="muted mono" x="836" y="428" font-size="10" letter-spacing="1.4">CHANGE &#183; ROPE &#183; LLAMA-3 &#167;3.2</text>
+  <line x1="836" y1="438" x2="1132" y2="438" stroke="#d8d4cc"/>
+  <text x="836" y="466" font-family="JetBrains Mono, monospace" font-size="11">
+    <tspan class="modify">MODIFIES</tspan> <tspan class="ink">Rotary Positional Embedding</tspan>
+  </text>
+  <text class="muted mono" x="836" y="484" font-size="10">(was REUSES in LLaMA-2)</text>
+
+  <rect class="accentbg" x="836" y="500" width="296" height="120"/>
+  <line x1="836" y1="500" x2="836" y2="620" class="accent" stroke="#7a3b2e" stroke-width="2"/>
+  <text x="852" y="522" font-style="italic" font-size="13" fill="#2a2a2a">
+    "We increase the RoPE base
+  </text>
+  <text x="852" y="542" font-style="italic" font-size="13" fill="#2a2a2a">
+    frequency hyperparameter to
+  </text>
+  <text x="852" y="562" font-style="italic" font-size="13" fill="#2a2a2a">
+    500,000."
+  </text>
+  <text class="muted mono" x="852" y="600" font-size="9" letter-spacing="1">
+    VERIFIED 2025-04-12 BY AR5IV HTML
+  </text>
+
+  <!-- footer -->
+  <line class="rule" x1="48" y1="700" x2="1152" y2="700" stroke-width="1" stroke="#1a1a1a"/>
+  <text class="muted mono" x="48" y="716" font-size="10">make demo  &#183;  python -m http.server 8000 --directory demo  &#183;  open demo/index.html</text>
+</svg>

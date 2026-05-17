@@ -1,8 +1,12 @@
 # KAIG — Knowledge Artifact Innovation Graph
 
-KAIG is a component-level diff tracker for open-source LLM architectures. Every model release is a commit, every architectural change is a diff, and every claim links back to a paper section and verbatim quote. Current dataset: 116 models (96 claimed + 20 aliased), 434 claims, 64 components, 136 source papers, all under strict provenance validators.
+KAIG is a component-level diff tracker for open-source LLM architectures. Every model release is a commit, every architectural change is a diff, and every claim links back to a paper section and verbatim quote. Current dataset: 116 models (93 claimed + 23 aliased), 435 claims, 67 components, 137 source papers, 80% benchmark coverage, all under strict provenance validators.
 
 ![KAIG Atlas demo (offline-snapshot mode)](frontend/docs/screenshot-home.png)
+
+![KAIG 30-second one-pager (layout preview)](demo/preview.svg)
+
+*Try it yourself:* `make demo`, or open [`demo/index.html`](demo/index.html). The one-pager is self-contained (vanilla HTML + a 60&nbsp;KB slice of `seed/seed.json`), and shows the LLaMA-2 &rarr; LLaMA-3 component diff, the convergent core across organizations, an end-to-end claim record, and the RoPE diffusion timeline. Regenerate the embedded slice with `make demo-data`.
 
 Scope and release boundaries: [docs/SCOPE.md](docs/SCOPE.md). Git-like graph model: [docs/GIT_LIKE_GRAPH.md](docs/GIT_LIKE_GRAPH.md). Novelty diff per model: [NOVELTY.md](NOVELTY.md). Dataset evolution: [CHANGELOG.md](CHANGELOG.md).
 
@@ -96,6 +100,10 @@ python scripts/validate_packets.py    # Tavily packet structure
 See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md). One claim per PR is fine. Every claim requires `section` and verbatim `quote` from the paper. No section, not mergeable. Anonymous PRs accepted — reviewed on evidence quality, not authorship.
 
 Cleanup history (how the seed reached zero stubs): [docs/STUB_RESOLUTION_LOG.md](docs/STUB_RESOLUTION_LOG.md).
+
+## Cite
+
+If you use KAIG data or methodology in your work, cite via the metadata in [CITATION.cff](CITATION.cff).
 
 ## Known limitations
 

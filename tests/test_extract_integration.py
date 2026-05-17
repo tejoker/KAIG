@@ -1,6 +1,6 @@
 """End-to-end smoke test for the extraction pipeline.
 
-Takes a pre-built candidate packet (extraction_candidates/llama-3-1-8b.candidates.json),
+Takes a pre-built candidate packet (extraction_candidates/applied/llama-3-1-8b.candidates.json),
 re-fetches the source paper via the live ar5iv mirror, re-runs validate_candidates,
 and asserts every previously-passing claim still validates against the freshly
 fetched text. Catches drift in either the paper text or the validator.
@@ -25,7 +25,7 @@ from scripts import extract  # noqa: E402
 SEED = json.loads((ROOT / "seed" / "seed.json").read_text())
 KNOWN_UIDS = {c["uid"] for c in SEED["components"]}
 
-PACKET_PATH = ROOT / "extraction_candidates" / "llama-3-1-8b.candidates.json"
+PACKET_PATH = ROOT / "extraction_candidates" / "applied" / "llama-3-1-8b.candidates.json"
 
 
 @pytest.mark.network

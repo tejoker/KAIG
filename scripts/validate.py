@@ -304,9 +304,10 @@ def validate():
 
             if not isinstance(score, (int, float)) or not math.isfinite(score):
                 errors.append(f"[{model_name}] benchmark_protocol '{benchmark}' score must be numeric")
-            elif score < 0 or score > 100:
+            elif score < 0 or score > 3000:
+                # Most benchmarks are percentage (0-100); multimodal MME/NoCaps/etc. use absolute scales up to ~2400.
                 errors.append(
-                    f"[{model_name}] benchmark_protocol '{benchmark}' score out of range [0, 100]: {score}"
+                    f"[{model_name}] benchmark_protocol '{benchmark}' score out of range [0, 3000]: {score}"
                 )
 
         for (benchmark, shots, harness), phases in protocol_phase_by_metric.items():
