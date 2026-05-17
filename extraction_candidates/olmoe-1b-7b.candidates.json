@@ -1,0 +1,135 @@
+{
+  "model": "OLMoE-1B-7B",
+  "arxiv_id": "2409.02060",
+  "generated_at": "2026-05-17T09:00:00Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2409.02060",
+  "paper_text_chars": 182101,
+  "candidates": {
+    "model": "OLMoE-1B-7B",
+    "arxiv_id": "2409.02060",
+    "parent_models": [
+      "OLMo-7B"
+    ],
+    "training_data": {
+      "tokens_B": 5000,
+      "rlhf": true,
+      "sources": [
+        "OLMoE-mix-0924 (5T tokens); SFT + DPO adaptation"
+      ]
+    },
+    "context_length": null,
+    "params_total_B": 6.9,
+    "params_active_B": 1.3,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§6",
+        "quote": "decoder-only training [135], SwiGLU activations [151, 41], RoPE [164], MQA/GQA [150, 3] and RMSNorm [207].",
+        "confidence": "high",
+        "reasoning": "Paper situates OLMoE in the standard decoder-only paradigm shared with Llama 3.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§6",
+        "quote": "SwiGLU activations [151, 41], RoPE [164], MQA/GQA [150, 3] and RMSNorm [207].",
+        "confidence": "high",
+        "reasoning": "OLMoE inherits SwiGLU FFN as part of the standard architectural choices.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§6",
+        "quote": "RoPE [164], MQA/GQA [150, 3] and RMSNorm [207].",
+        "confidence": "high",
+        "reasoning": "OLMoE uses RoPE positional encoding.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rms-norm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§6",
+        "quote": "RoPE [164], MQA/GQA [150, 3] and RMSNorm [207].",
+        "confidence": "high",
+        "reasoning": "OLMoE uses RMSNorm.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "qk-norm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2",
+        "quote": "OLMoE-1B-7B also uses QK-Norm (§4.2.5).",
+        "confidence": "high",
+        "reasoning": "Paper explicitly notes QK-Norm is used in OLMoE-1B-7B.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "sparse-moe-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2",
+        "quote": "we use 1.3B active parameters out of a total of 6.9B, with 8 activated experts out of 64 per layer. We use dropless token choice routing [58]",
+        "confidence": "high",
+        "reasoning": "OLMoE replaces dense FFN with sparse MoE: 64 fine-grained experts, top-8 dropless token-choice routing.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "adamw-optimizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§4.2.6",
+        "quote": "AdamW Epsilon",
+        "confidence": "medium",
+        "reasoning": "OLMoE trains with AdamW (epsilon ablation in §4.2.6 confirms optimizer family).",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "OLMoE-1B-7B is the OLMo line's MoE variant: 7B total / 1.3B active, 64 fine-grained experts, top-8 dropless token choice routing. Adds QK-Norm vs OLMo baseline."
+  }
+}

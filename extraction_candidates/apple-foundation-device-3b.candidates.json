@@ -1,0 +1,143 @@
+{
+  "model": "Apple-Foundation-Device-3B",
+  "arxiv_id": "2407.21075",
+  "generated_at": "2026-05-17T08:34:01Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2407.21075",
+  "paper_text_chars": 111092,
+  "candidates": {
+    "model": "Apple-Foundation-Device-3B",
+    "arxiv_id": "2407.21075",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": 6300,
+      "rlhf": true,
+      "sources": [
+        "publicly available web data",
+        "licensed publisher data",
+        "curated math Q&A and code",
+        "distillation from 6.4B teacher"
+      ]
+    },
+    "context_length": 32768,
+    "params_total_B": 3.0,
+    "params_active_B": 3.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2 Architecture",
+        "quote": "The AFM base models are dense decoder-only models that build on the Transformer architecture",
+        "confidence": "high",
+        "reasoning": "Paper explicitly states dense decoder-only transformer.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rms-norm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2 Architecture",
+        "quote": "Pre-Normalization [Nguyen and Salazar, 2019] with RMSNorm",
+        "confidence": "high",
+        "reasoning": "Pre-norm with RMSNorm reused.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2 Architecture",
+        "quote": "Grouped-query attention (GQA) [Ainslie et al., 2023] with 8 key-value heads",
+        "confidence": "high",
+        "reasoning": "GQA with 8 KV heads reused from Llama-3 design.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2 Architecture",
+        "quote": "The SwiGLU activation [Shazeer, 2020] for higher efficiency.",
+        "confidence": "high",
+        "reasoning": "SwiGLU FFN reused.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "MODIFIES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2 Architecture",
+        "quote": "RoPE [Su et al., 2024] positional embeddings with the base frequency set to 500",
+        "confidence": "high",
+        "reasoning": "RoPE used with base 500k (later raised to 6315089 during context lengthening).",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "sentencepiece-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.1.6 Tokenizer",
+        "quote": "We use a byte-pair encoding (BPE) tokenizer, following the implementation from SentencePiece.",
+        "confidence": "high",
+        "reasoning": "SentencePiece BPE tokenizer reused.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "knowledge-distillation",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.2 AFM-on-device",
+        "quote": "we found that knowledge distillation [Hinton et al., 2015] and structural pruning are effective ways to improve model performance and training efficiency.",
+        "confidence": "high",
+        "reasoning": "AFM-on-device explicitly trained with knowledge distillation from larger teacher.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Apple Foundation on-device (~3B): standard Llama-family arch (decoder-only + RMSNorm + GQA + SwiGLU + RoPE + SentencePiece-BPE) with knowledge-distillation + structural pruning from 6.4B teacher. AFM-server skipped per instructions."
+  }
+}

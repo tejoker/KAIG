@@ -1,0 +1,120 @@
+{
+  "model": "CodeGemma-7B",
+  "arxiv_id": "2406.11409",
+  "generated_at": "2026-05-17T08:48:00Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2406.11409",
+  "paper_text_chars": 29809,
+  "candidates": {
+    "model": "CodeGemma-7B",
+    "arxiv_id": "2406.11409",
+    "parent_models": [
+      "Gemma-2"
+    ],
+    "training_data": {
+      "tokens_B": 1000,
+      "rlhf": true,
+      "sources": [
+        "500-1000B tokens primarily code, continued pretraining from Gemma; instruction SFT + RLHF for 7B-IT"
+      ]
+    },
+    "context_length": 8192,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§1",
+        "quote": "CodeGemma models are further trained on more than 500 to 1000 billion tokens of primarily code, using the same architectures as the Gemma model family.",
+        "confidence": "high",
+        "reasoning": "CodeGemma explicitly states it uses the same architecture as Gemma (decoder-only Transformer).",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§1",
+        "quote": "using the same architectures as the Gemma model family",
+        "confidence": "medium",
+        "reasoning": "RoPE inherited from Gemma architecture per explicit 'same architectures' statement.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rms-norm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§1",
+        "quote": "using the same architectures as the Gemma model family",
+        "confidence": "medium",
+        "reasoning": "RMSNorm inherited from Gemma architecture per explicit 'same architectures' statement.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "geglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§1",
+        "quote": "using the same architectures as the Gemma model family",
+        "confidence": "medium",
+        "reasoning": "Gemma uses GeGLU FFN; CodeGemma keeps same architecture.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "fill-in-the-middle-objective",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.2",
+        "quote": "The pretrained CodeGemma models are trained using a method based on the fill-in-the-middle (FIM) task (Bavarian et al., 2022)",
+        "confidence": "high",
+        "reasoning": "CodeGemma uses FIM training with PSM and SPM modes.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "sentencepiece-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§1",
+        "quote": "using the same architectures as the Gemma model family",
+        "confidence": "medium",
+        "reasoning": "Tokenizer inherited from Gemma (SentencePiece BPE) under stated 'same architectures'.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "CodeGemma is continued pretraining of Gemma on code with FIM. No architectural changes claimed. 7B-IT uses SFT + RLHF."
+  }
+}

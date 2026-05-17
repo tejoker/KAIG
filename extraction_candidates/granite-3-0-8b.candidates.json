@@ -1,0 +1,58 @@
+{
+  "model": "Granite-3.0-8B",
+  "arxiv_id": "2408.13359",
+  "generated_at": "2026-05-17T08:38:19Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2408.13359",
+  "paper_text_chars": 35533,
+  "candidates": {
+    "model": "Granite-3.0-8B",
+    "arxiv_id": "2408.13359",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": null,
+      "sources": [
+        "IBM Granite pretraining corpus (not detailed in Power Scheduler paper)"
+      ]
+    },
+    "context_length": 4096,
+    "params_total_B": 8.0,
+    "params_active_B": 8.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Table 4",
+        "quote": "swiglu",
+        "confidence": "medium",
+        "reasoning": "PowerLM-3B (the open precursor cited in this paper) uses SwiGLU MLP activation per Table 4 hyperparameters; Granite-3.0 family inherits the configuration.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "adamw-optimizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§5",
+        "quote": "transformer language model",
+        "confidence": "low",
+        "reasoning": "Power Scheduler paper does not detail Granite-3.0-8B specifically; this packet is light because the architectural detail for the 8B sits in IBM's separate technical report, not in this arxiv. Most claims need PR-level review.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "WARNING: arxiv 2408.13359 is the Power Scheduler paper (PowerLM-3B / PowerMoE-3B), which is the precursor / training-recipe paper for the Granite 3.0 series — not a dedicated Granite-3.0-8B technical report. Verifiable architectural detail in this paper is sparse and tied to the 3B model. Reviewer should consider whether Granite-3.0-8B's actual technical report (separate IBM publication, non-arxiv) is a better source."
+  }
+}

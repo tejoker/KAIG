@@ -196,7 +196,7 @@ class ApplyToSeedTests(unittest.TestCase):
         # Source seed must NOT be mutated (we deepcopied)
         self.assertEqual(seed["models"][0]["claims"], [])
 
-    def test_unknown_model_returns_warning(self):
+    def test_unknown_model_creates_new_entry(self):
         seed = _seed_with_model("KnownModel", "2307.09288")
         packet = {
             "model": "MissingModel",
@@ -204,8 +204,10 @@ class ApplyToSeedTests(unittest.TestCase):
             "candidates": {"claims": [_claim()], "benchmark_rows": []},
         }
         added, warnings = review.apply_to_seed(packet, seed)
-        self.assertEqual(added, 0)
-        self.assertTrue(any("MissingModel" in w for w in warnings))
+        # New behavior: review.apply_to_seed creates the model rather than warning.
+        self.assertEqual(added, 1)
+        self.assertTrue(any("created new model entry 'MissingModel'" in w for w in warnings))
+        self.assertTrue(any(m["name"] == "MissingModel" for m in seed["models"]))
 
     def test_failed_validation_claims_skipped_with_warning(self):
         seed = _seed_with_model("TestModel-7B", "2307.09288")

@@ -1,0 +1,133 @@
+{
+  "model": "DeepSeek-Coder-33B",
+  "arxiv_id": "2401.14196",
+  "generated_at": "2026-05-17T08:38:19Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2401.14196",
+  "paper_text_chars": 63316,
+  "candidates": {
+    "model": "DeepSeek-Coder-33B",
+    "arxiv_id": "2401.14196",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": 2000,
+      "rlhf": false,
+      "sources": [
+        "2T tokens from 87 programming languages, repo-level code corpus"
+      ]
+    },
+    "context_length": 16384,
+    "params_total_B": 33.0,
+    "params_active_B": 33.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.3",
+        "quote": "Each model is a decoder-only Transformer, incorporating Rotary Position Embedding (RoPE) as described by Su et al. (2023).",
+        "confidence": "high",
+        "reasoning": "Decoder-only Transformer per §3.3.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.3",
+        "quote": "Each model is a decoder-only Transformer, incorporating Rotary Position Embedding (RoPE) as described by Su et al. (2023).",
+        "confidence": "high",
+        "reasoning": "RoPE positional encoding.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.3",
+        "quote": "the DeepSeek 33B model integrates Grouped-Query-Attention (GQA) with a group size of 8",
+        "confidence": "high",
+        "reasoning": "GQA at 33B size only.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Table 2",
+        "quote": "SwiGLU",
+        "confidence": "high",
+        "reasoning": "SwiGLU activation per Table 2.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "adamw-optimizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.3",
+        "quote": "we use AdamW  (Loshchilov and Hutter, 2019) as the optimizer",
+        "confidence": "high",
+        "reasoning": "AdamW optimizer.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "fill-in-the-middle-objective",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.1.2",
+        "quote": "We implement the Fill-in-the-Middle (FIM) method at the document level before the packing process",
+        "confidence": "high",
+        "reasoning": "FIM training objective per §3.1.2.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "bpe-tokenizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.2",
+        "quote": "we employ the HuggingFace Tokenizer library222https://github.com/huggingface/tokenizers to train Byte Pair Encoding (BPE) tokenizers",
+        "confidence": "high",
+        "reasoning": "BPE tokenizer trained on HF Tokenizer library.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Standalone DeepSeek-Coder paper covers 1.3B/6.7B/33B; 33B variant adds GQA. Built on DeepSeek LLM framework but trained from scratch on code. Context extended to 16K via RoPE base 100K + linear scaling."
+  }
+}

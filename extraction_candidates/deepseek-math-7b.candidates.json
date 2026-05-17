@@ -1,0 +1,80 @@
+{
+  "model": "DeepSeek-Math-7B",
+  "arxiv_id": "2402.03300",
+  "generated_at": "2026-05-17T08:38:19Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2402.03300",
+  "paper_text_chars": 96210,
+  "candidates": {
+    "model": "DeepSeek-Math-7B",
+    "arxiv_id": "2402.03300",
+    "parent_models": [
+      "DeepSeek-Coder-Base-v1.5 7B"
+    ],
+    "training_data": {
+      "tokens_B": 500,
+      "rlhf": true,
+      "sources": [
+        "DeepSeek-Coder-Base-v1.5 7B init + 120B math tokens (DeepSeekMath Corpus from Common Crawl + code + NL)"
+      ]
+    },
+    "context_length": 4096,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§1.1",
+        "quote": "DeepSeekMath-Base is initialized with DeepSeek-Coder-Base-v1.5 7B (Guo et al., 2024)",
+        "confidence": "high",
+        "reasoning": "Explicit init from DeepSeek-Coder-Base-v1.5 7B (which itself uses DeepSeek-LLM framework).",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "adamw-optimizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.2",
+        "quote": "we use the AdamW optimizer (Loshchilov and Hutter, 2017) with β1=0.9subscript𝛽10.9\\beta_{1}=0.9, β2=0.95subscript𝛽20.95\\beta_{2}=0.95, and weight​_​decay=0.1weight_decay0.1\\mathrm{weight\\_decay}=0.1",
+        "confidence": "high",
+        "reasoning": "AdamW optimizer per training hyperparameters.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": null,
+        "proposed_new_component": true,
+        "proposed_component": {
+          "uid": "grpo-objective",
+          "name": "Group Relative Policy Optimization (GRPO)",
+          "type": "training_obj",
+          "description": "RL fine-tuning algorithm that replaces PPO's critic model with a group-relative baseline computed from average reward of multiple sampled outputs per question. Adds KL penalty directly to the loss rather than the reward."
+        },
+        "section": "Abstract",
+        "quote": "we introduce Group Relative Policy Optimization (GRPO), a variant of Proximal Policy Optimization (PPO), that enhances mathematical reasoning abilities while concurrently optimizing the memory usage of PPO.",
+        "confidence": "high",
+        "reasoning": "Paper explicitly introduces GRPO as a new RL algorithm; it predates DeepSeek-R1 which is the existing rl-reasoning-objective entry.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "DeepSeek-Math-7B is continued pre-training of DeepSeek-Coder-Base-v1.5 7B (not DeepSeek-LLM-67B as task hint said). Paper introduces GRPO; existing seed `rl-reasoning-objective` cites DeepSeek-R1 (2501.12948) but DeepSeek-Math (2402.03300) is the actual introducing paper for GRPO. Propose new component `grpo-objective` to record introducing-paper provenance, then later re-link rl-reasoning-objective references at review time if desired."
+  }
+}

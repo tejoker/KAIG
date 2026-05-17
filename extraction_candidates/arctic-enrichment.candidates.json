@@ -1,0 +1,44 @@
+{
+  "model": "Arctic",
+  "arxiv_id": "hf-snowflake-arctic-instruct",
+  "generated_at": "2026-05-17T00:00:00Z",
+  "extraction_model": "manual-by-claude-code-agent-enrichment",
+  "paper_source": "official HuggingFace model card (Snowflake/snowflake-arctic-instruct)",
+  "paper_url": "https://huggingface.co/Snowflake/snowflake-arctic-instruct",
+  "paper_text_chars": null,
+  "candidates": {
+    "model": "Arctic",
+    "arxiv_id": "hf-snowflake-arctic-instruct",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": []
+    },
+    "context_length": 4096,
+    "params_total_B": 480,
+    "params_active_B": 17,
+    "claims": [
+      {
+        "rel": "MODIFIES",
+        "component_uid": "sparse-moe-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Model Architecture",
+        "quote": "Arctic combines a 10B dense transformer model with a residual 128x3.66B MoE MLP resulting in 480B total and 17B active parameters chosen using a top-2 gating",
+        "confidence": "high",
+        "reasoning": "Arctic's documented architectural novelty is the dense-MoE hybrid: every block has a dense transformer module plus a residual 128-expert MoE MLP, with top-2 gating. This is a non-trivial MODIFIES of the standard Mixtral-style sparse-moe-ffn (where the FFN is purely sparse). Captured as MODIFIES sparse-moe-ffn.",
+        "decision": "reject",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": false,
+          "issues": [
+            "quote not found verbatim in fetched paper text"
+          ]
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Arctic has no parent in seed (no clear ancestor; trained from scratch by Snowflake). The dense-MoE hybrid is paper/card-introduced architectural novelty. After acceptance the model exits the alias-candidate list."
+  }
+}

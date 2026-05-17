@@ -1,0 +1,5 @@
+{
+  "model": "Mathstral-7B",
+  "alias_of": "Mistral-7B",
+  "reason": "Mathstral-7B-v01 is a continued-pretraining math-domain variant of Mistral-7B with no architectural changes. Same decoder-only stack, GQA, SwiGLU, RoPE, RMSNorm, SentencePiece-BPE. Math corpus is a training-data choice, not an architectural component. Alias is arxiv-valid: arxiv_id is hf-mathstral-7b-v01 (non-arxiv slug)."
+}

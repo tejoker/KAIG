@@ -1,0 +1,5 @@
+{
+  "model": "TinyLlama-1.1B",
+  "alias_of": "LLaMA-2",
+  "reason": "TinyLlama-1.1B is a small-scale (1.1B) reproduction built on the LLaMA-2 architecture (RoPE, RMSNorm, SwiGLU, GQA, SentencePiece-BPE) trained for ~3 epochs on ~1T tokens. The paper's contribution is a compute-and-data scaling experiment (Chinchilla-defying over-training) + FlashAttention-2 integration — both are training-recipe / kernel choices, not architectural primitives. CAVEAT: this alias is NOT arxiv-valid as-is. TinyLlama arxiv_id is 2401.02385 while LLaMA-2 is 2307.09288. To accept the alias, reviewer should change TinyLlama's arxiv_id to a non-arxiv slug (e.g. hf-tinyllama-1-1b). Alternative: leave TinyLlama as REUSES-only and accept it as a flagged alias-candidate that just lacks the same-arxiv property; no architectural novelty to extract."
+}

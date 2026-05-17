@@ -1,0 +1,5 @@
+{
+  "model": "Qwen1.5-14B",
+  "alias_of": "Qwen1.5-7B",
+  "reason": "Qwen1.5-14B is the 14B scale variant within the Qwen1.5 release; identical SwiGLU + RoPE + GQA + RMSNorm decoder-only architecture as the 7B entry, no architectural delta documented in the Qwen1.5 blog/model card. Alias is arxiv-valid: both Qwen1.5-7B and Qwen1.5-14B share the non-arxiv slug hf-qwen1-5."
+}

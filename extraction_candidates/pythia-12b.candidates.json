@@ -1,0 +1,88 @@
+{
+  "model": "Pythia-12B",
+  "arxiv_id": "2304.01373",
+  "generated_at": "2026-05-17T08:38:19Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2304.01373",
+  "paper_text_chars": 129425,
+  "candidates": {
+    "model": "Pythia-12B",
+    "arxiv_id": "2304.01373",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": 300,
+      "rlhf": false,
+      "sources": [
+        "The Pile (300B tokens, 1 epoch; deduplicated variant trained on dedup Pile)"
+      ]
+    },
+    "context_length": 2048,
+    "params_total_B": 12.0,
+    "params_active_B": 12.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2",
+        "quote": "Pythia, a suite of decoder-only autoregressive language models ranging from 70M to 12B parameters",
+        "confidence": "high",
+        "reasoning": "Decoder-only autoregressive architecture.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.3",
+        "quote": "We use rotary embeddings introduced by Su et al. (2021) and now in widespread use",
+        "confidence": "high",
+        "reasoning": "RoPE positional embedding.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "parallel-attn-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.3",
+        "quote": "We use the parallelized attention and feedforward technique and model initialization methods introduced by Wang & Komatsuzaki (2021)",
+        "confidence": "high",
+        "reasoning": "Parallel attention+FFN technique (GPT-J style).",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "bpe-tokenizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.2",
+        "quote": "We use the tokenizer developed by Black et al. (2022), which is a BPE tokenizer that is trained specifically on the Pile.",
+        "confidence": "high",
+        "reasoning": "GPT-NeoX BPE tokenizer trained on the Pile.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Pythia-12B is the largest model in the Pythia suite. Trained with GPT-NeoX library, Adam optimizer (paper says 'Adam', uses ZeRO). 154 checkpoints per model size released for interpretability research. The suite shares architecture/data order across sizes by design."
+  }
+}

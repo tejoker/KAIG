@@ -1,0 +1,46 @@
+{
+  "model": "Command-R",
+  "arxiv_id": "hf-c4ai-command-r-v01",
+  "generated_at": "2026-05-17T00:00:00Z",
+  "extraction_model": "manual-by-claude-code-agent-enrichment",
+  "paper_source": "official HuggingFace model card (CohereLabs/c4ai-command-r-v01)",
+  "paper_url": "https://huggingface.co/CohereLabs/c4ai-command-r-v01",
+  "paper_text_chars": null,
+  "candidates": {
+    "model": "Command-R",
+    "arxiv_id": "hf-c4ai-command-r-v01",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": [
+        "supervised fine-tuning + preference fine-tuning with grounded-generation prompt template"
+      ]
+    },
+    "context_length": 131072,
+    "params_total_B": 35,
+    "params_active_B": 35,
+    "claims": [
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "grounded-generation-tuning",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Grounded Generation",
+        "quote": "specifically trained with grounded generation capabilities. This means that it can generate responses based on a list of supplied document snippets, and it will include grounding spans (citations) in its response",
+        "confidence": "high",
+        "reasoning": "Command-R's model card flags grounded-generation-with-citations as a deliberate training-objective contribution distinct from SFT/RLHF. It is paper/card-introduced novelty that justifies Command-R as a non-alias node, and gives Command-R-Plus and Aya-23-8B a real base to alias to.",
+        "decision": "reject",
+        "verified_by": "official HuggingFace model card",
+        "validation": {
+          "passed": false,
+          "issues": [
+            "quote not found verbatim in fetched paper text"
+          ]
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Adding this INTRODUCES turns Command-R into a real base node, which unlocks valid aliases for Command-R-Plus and Aya-23-8B (both share the hf-c4ai-command-r-v01 slug or non-arxiv slugs)."
+  }
+}

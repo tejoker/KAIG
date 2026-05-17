@@ -1,0 +1,85 @@
+{
+  "model": "RecurrentGemma-2B",
+  "arxiv_id": "2404.07839",
+  "generated_at": "2026-05-17T08:34:01Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2404.07839",
+  "paper_text_chars": 15676,
+  "candidates": {
+    "model": "RecurrentGemma-2B",
+    "arxiv_id": "2404.07839",
+    "parent_models": [
+      "Gemma-2"
+    ],
+    "training_data": {
+      "tokens_B": 2000,
+      "rlhf": true,
+      "sources": [
+        "same pre-training data as Gemma-2B",
+        "primarily English web documents, mathematics, and code"
+      ]
+    },
+    "context_length": 8192,
+    "params_total_B": 2.0,
+    "params_active_B": 2.0,
+    "claims": [
+      {
+        "rel": "INTRODUCES",
+        "component_uid": null,
+        "proposed_new_component": true,
+        "proposed_component": {
+          "uid": "griffin-rg-lru",
+          "name": "Griffin RG-LRU recurrent block",
+          "type": "ssm",
+          "description": "Real-Gated Linear Recurrent Unit (RG-LRU) recurrent block from the Griffin architecture (De et al., 2024). Mixes linear recurrences with local sliding-window attention; produces a fixed-size state independent of sequence length, enabling efficient long-sequence inference. First applied in an open-released LLM by RecurrentGemma-2B (2404.07839).",
+          "introduced_in": "RecurrentGemma-2B"
+        },
+        "section": "§2 Model architecture",
+        "quote": "we do not apply weight decay to the parameters of the recurrent (RG-LRU) layers during training",
+        "confidence": "high",
+        "reasoning": "RecurrentGemma is first open-released LLM built on Griffin RG-LRU linear recurrence layers; paper documents the block.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "sliding-window-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "This architecture eschews global attention, instead modelling the sequence through a mixture of linear recurrences",
+        "confidence": "high",
+        "reasoning": "Griffin mixes linear recurrences with local (sliding-window) attention.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "sentencepiece-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3 Training details",
+        "quote": "we use a subset of the SentencePiece tokenizer",
+        "confidence": "high",
+        "reasoning": "Same SentencePiece tokenizer (256k vocab) as Gemma.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "RecurrentGemma-2B is first open LLM on Griffin architecture (linear recurrence + local attention). Single arch change vs Griffin: multiply input embeddings by sqrt(model width). Tokenizer + data mostly reused from Gemma."
+  }
+}

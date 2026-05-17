@@ -1,0 +1,5 @@
+{
+  "model": "Qwen1.5-72B",
+  "alias_of": "Qwen1.5-7B",
+  "reason": "Qwen1.5-72B is the 72B scale variant within the Qwen1.5 release; identical decoder-only architecture (SwiGLU, RoPE, GQA, RMSNorm) as the 7B entry per the Qwen1.5 model card. No architectural delta documented. Alias is arxiv-valid: both share the non-arxiv slug hf-qwen1-5."
+}

@@ -1,0 +1,44 @@
+{
+  "model": "Minerva-62B",
+  "arxiv_id": "2206.14858",
+  "generated_at": "2026-05-17T00:00:00Z",
+  "extraction_model": "manual-by-claude-code-agent-enrichment",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2206.14858",
+  "paper_text_chars": 151053,
+  "candidates": {
+    "model": "Minerva-62B",
+    "arxiv_id": "2206.14858",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": 164,
+      "rlhf": false,
+      "sources": [
+        "arXiv preprint server",
+        "web pages processed to preserve mathematical content"
+      ]
+    },
+    "context_length": 1024,
+    "params_total_B": 62.5,
+    "params_active_B": 62.5,
+    "claims": [
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "quantitative-reasoning-corpus",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract / §2",
+        "quote": "The data is collected from the arXiv preprint server and from web pages that we carefully process to minimise the loss of mathematical content",
+        "confidence": "high",
+        "reasoning": "Minerva's headline contribution is the math-preserving continued-pretraining corpus + the demonstration that domain continued pretraining unlocks quantitative reasoning. Arch is pure PaLM. Captured as a new data component.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Minerva-62B parent is PaLM, which is not in seed. Even with this enrichment, derives_from cannot point at PaLM until PaLM is seeded. After acceptance the model exits the alias-candidate list (has INTRODUCES claim)."
+  }
+}

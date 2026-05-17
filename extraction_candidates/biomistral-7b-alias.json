@@ -1,0 +1,5 @@
+{
+  "model": "BioMistral-7B",
+  "alias_of": "Mistral-7B",
+  "reason": "BioMistral-7B is a continued-pretraining medical-domain variant of Mistral-7B with no architectural delta. The paper applies existing model-merging techniques (TIES, DARE, SLERP — all citation-borrowed, not BioMistral-introduced) and continues pretraining on PubMed Central; both are training-recipe choices, not architectural primitives. CAVEAT: this alias is NOT arxiv-valid as-is — BioMistral arxiv_id is 2402.10373 while Mistral-7B arxiv_id is 2310.06825. Per validate.py same-arxiv rule, accepting this alias requires either (a) changing BioMistral's arxiv_id to a non-arxiv slug (e.g. hf-biomistral-7b) or (b) keeping BioMistral as REUSES-only. Recommended action: (a). Alternative: leave as-is and accept the alias-candidate flag — no real architectural novelty to extract."
+}

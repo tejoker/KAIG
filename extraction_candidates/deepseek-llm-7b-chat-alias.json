@@ -1,0 +1,5 @@
+{
+  "model": "DeepSeek-LLM-7B-Chat",
+  "alias_of": "DeepSeek-LLM-67B",
+  "reason": "DeepSeek-LLM-7B-Chat is the 7B + chat-aligned variant from the same DeepSeek-LLM paper (arxiv 2401.02954) as the 67B base. Identical decoder-only architecture, RMSNorm, RoPE, SwiGLU, tiktoken-BPE per the macro design section. Chat alignment is SFT/RLHF on top of the same backbone, no architectural delta. Alias is arxiv-valid: arxiv_id matches base (2401.02954 == 2401.02954)."
+}

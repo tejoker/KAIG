@@ -1,0 +1,80 @@
+{
+  "model": "WizardCoder-15B",
+  "arxiv_id": "2306.08568",
+  "generated_at": "2026-05-17T08:45:00Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2306.08568",
+  "paper_text_chars": 42595,
+  "candidates": {
+    "model": "WizardCoder-15B",
+    "arxiv_id": "2306.08568",
+    "parent_models": [
+      "StarCoder-15B"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "Code Alpaca 20K (seed) + Evol-Instruct evolved code instructions"
+      ]
+    },
+    "context_length": 2048,
+    "params_total_B": 15.0,
+    "params_active_B": 15.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "Code Large Language Models (Code LLMs), such as StarCoder, have demonstrated exceptional performance in code-related tasks.",
+        "confidence": "high",
+        "reasoning": "WizardCoder fine-tunes StarCoder which is a decoder-only Transformer; architecture is inherited unchanged.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "multi-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "Code Large Language Models (Code LLMs), such as StarCoder, have demonstrated exceptional performance in code-related tasks.",
+        "confidence": "medium",
+        "reasoning": "WizardCoder uses StarCoder as base; MQA inherited unchanged from StarCoder.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": null,
+        "proposed_new_component": true,
+        "proposed_component": {
+          "uid": "evol-instruct",
+          "name": "Evol-Instruct",
+          "type": "data",
+          "description": "Instruction-data evolution procedure that iteratively rewrites seed instructions into more complex variants via prompted LLM transformations; adapted to code domain with debugging and complexity-constraint operators."
+        },
+        "section": "§3.1",
+        "quote": "Inspired by the Evol-Instruct [29] method proposed by WizardLM, this work also attempts to make code instructions more complex to enhance the fine-tuning effectiveness of code pre-trained large models.",
+        "confidence": "high",
+        "reasoning": "WizardCoder's central contribution is adapting Evol-Instruct to code; no existing component captures this instruction-evolution data procedure.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "WizardCoder is a fine-tune of StarCoder-15B on Evol-Instruct-evolved Code Alpaca data. No architectural changes; all architectural components inherited from StarCoder. Proposed new 'evol-instruct' data component."
+  }
+}

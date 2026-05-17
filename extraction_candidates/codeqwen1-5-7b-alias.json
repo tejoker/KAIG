@@ -1,0 +1,5 @@
+{
+  "model": "CodeQwen1.5-7B",
+  "alias_of": "Qwen1.5-7B",
+  "reason": "CodeQwen1.5-7B is the code-specialised continued-pretraining variant of Qwen1.5-7B with the same decoder-only architecture (GQA, RoPE, SwiGLU, RMSNorm). Code corpus is a training-data choice; CodeQwen1.5 introduces no new architectural component per its HF model card. Alias is arxiv-valid: arxiv_id is hf-codeqwen1-5-7b (non-arxiv slug), parent Qwen1.5-7B is also non-arxiv (hf-qwen1-5)."
+}

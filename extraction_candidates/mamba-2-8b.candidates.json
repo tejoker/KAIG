@@ -1,0 +1,78 @@
+{
+  "model": "Mamba-2.8B",
+  "arxiv_id": "2312.00752",
+  "generated_at": "2026-05-17T08:50:00Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "arxiv abstract",
+  "paper_url": "https://arxiv.org/abs/2312.00752",
+  "paper_text_chars": 5601,
+  "candidates": {
+    "model": "Mamba-2.8B",
+    "arxiv_id": "2312.00752",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "Pretrained on standard language modeling data (Pile-class corpora per paper)"
+      ]
+    },
+    "context_length": null,
+    "params_total_B": 2.8,
+    "params_active_B": 2.8,
+    "claims": [
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "selective-ssm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "simply letting the SSM parameters be functions of the input addresses their weakness with discrete modalities, allowing the model to selectively propagate or forget information along the sequence length dimension depending on the current token",
+        "confidence": "high",
+        "reasoning": "Mamba is the introducing paper for selective state space models (selective-ssm component already exists in vocab pointing here).",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REMOVES",
+        "component_uid": "multi-head-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "We integrate these selective SSMs into a simplified end-to-end neural network architecture without attention or even MLP blocks (Mamba).",
+        "confidence": "high",
+        "reasoning": "Mamba architecture explicitly contains no attention, departing from Transformer baseline.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": null,
+        "proposed_new_component": true,
+        "proposed_component": {
+          "uid": "mamba-block-arch",
+          "name": "Mamba block architecture",
+          "type": "arch",
+          "description": "Attention-free and MLP-free block architecture composed of selective SSM, gated linear projections, and residual connections; serves as the full sequence model backbone in Mamba."
+        },
+        "section": "Abstract",
+        "quote": "We integrate these selective SSMs into a simplified end-to-end neural network architecture without attention or even MLP blocks (Mamba).",
+        "confidence": "high",
+        "reasoning": "Mamba introduces a new block-level architecture distinct from Transformer decoder; selective-ssm only covers the SSM primitive itself.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Only arxiv abstract retrievable (no ar5iv render for 2312.00752). Mamba departs from Transformer: no attention, no MLP. Proposed mamba-block-arch component for the block-level architecture; selective-ssm covers the SSM primitive."
+  }
+}

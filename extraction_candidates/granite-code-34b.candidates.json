@@ -1,0 +1,180 @@
+{
+  "model": "Granite-Code-34B",
+  "arxiv_id": "2405.04324",
+  "generated_at": "2026-05-17T08:38:19Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2405.04324",
+  "paper_text_chars": 95403,
+  "candidates": {
+    "model": "Granite-Code-34B",
+    "arxiv_id": "2405.04324",
+    "parent_models": [
+      "Granite-Code-20B"
+    ],
+    "training_data": {
+      "tokens_B": 1400,
+      "rlhf": false,
+      "sources": [
+        "IBM code+NL corpus, 116 programming languages"
+      ]
+    },
+    "context_length": 8192,
+    "params_total_B": 34.0,
+    "params_active_B": 34.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "We train a series of code models of varying sizes based on the transformer decoder architecture",
+        "confidence": "high",
+        "reasoning": "Transformer decoder architecture.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "pre-layer-norm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "we use pre-normalization (Xiong et al., 2020): normalization applied to the input of attention and MLP blocks.",
+        "confidence": "high",
+        "reasoning": "Pre-norm structure.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "learned-absolute-pe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "The 20B code model is trained with learned absolute position embeddings.",
+        "confidence": "high",
+        "reasoning": "34B is depth-upscaled from 20B which uses learned absolute PE.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "multi-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "We use Multi-Query Attention (Shazeer, 2019) during training for efficient downstream inference.",
+        "confidence": "high",
+        "reasoning": "34B inherits MQA from 20B (depth upscaling preserves attention pattern).",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "gelu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "For the MLP block, we use the GELU activation function (Hendrycks & Gimpel, 2023).",
+        "confidence": "high",
+        "reasoning": "GELU activation in 20B/34B MLP.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "layer-norm-post",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3",
+        "quote": "For normalizing the activations, we use LayerNorm (Ba et al., 2016).",
+        "confidence": "medium",
+        "reasoning": "20B/34B use LayerNorm (not RMSNorm). Note: classified as layer-norm-post in seed is not a perfect match — combined with the pre-normalization claim above, this is LayerNorm under pre-norm placement. Reviewer may want a `layer-norm` (placement-agnostic) component.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "fill-in-the-middle-objective",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§4.2",
+        "quote": "For training of all our models, we use the causal language modeling objective and Fill-In-the-Middle (FIM) (Bavarian et al., 2022) objective.",
+        "confidence": "high",
+        "reasoning": "FIM objective alongside CLM.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "causal-lm-objective",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§4.2",
+        "quote": "For training of all our models, we use the causal language modeling objective and Fill-In-the-Middle (FIM) (Bavarian et al., 2022) objective.",
+        "confidence": "high",
+        "reasoning": "Causal LM objective.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "adamw-optimizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§4.3",
+        "quote": "We use AdamW optimizer (Kingma & Ba, 2017) with β1=0.9,β2=0.95formulae-sequencesubscript𝛽10.9subscript𝛽20.95\\beta_{1}=0.9,\\beta_{2}=0.95 and weight decay of 0.1 for training all our Granite code models.",
+        "confidence": "high",
+        "reasoning": "AdamW optimizer.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "bpe-tokenizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§4.1",
+        "quote": "Data is tokenized via byte pair encoding (BPE, (Sennrich et al., 2015)), employing the same tokenizer as StarCoder",
+        "confidence": "high",
+        "reasoning": "BPE tokenizer (StarCoder tokenizer).",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Granite-34B-Code is depth-upscaled from Granite-20B-Code (duplicate 52-layer 20B, remove final 8 + initial 8, concatenate -> 88 layers). FIM is standard (StarCoder-style PSM/SPM), not a novel masking. 3B/8B variants use RoPE+RMSNorm+SwiGLU; 20B/34B use learned absolute PE + LayerNorm + GELU + MQA."
+  }
+}

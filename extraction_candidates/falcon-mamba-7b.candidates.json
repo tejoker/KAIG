@@ -1,0 +1,105 @@
+{
+  "model": "Falcon-Mamba-7B",
+  "arxiv_id": "2410.05355",
+  "generated_at": "2026-05-17T09:05:00Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2410.05355",
+  "paper_text_chars": 42104,
+  "candidates": {
+    "model": "Falcon-Mamba-7B",
+    "arxiv_id": "2410.05355",
+    "parent_models": [
+      "Falcon-7B"
+    ],
+    "training_data": {
+      "tokens_B": 5800,
+      "rlhf": false,
+      "sources": [
+        "RefinedWeb + curated web/code/math data; 5.8T tokens"
+      ]
+    },
+    "context_length": null,
+    "params_total_B": 7.27,
+    "params_active_B": 7.27,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "selective-ssm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2",
+        "quote": "The Falcon Mamba 7B model architecture is based on Mamba (Gu & Dao, 2023).",
+        "confidence": "high",
+        "reasoning": "Falcon-Mamba uses Mamba's selective SSM as its core sequence-modeling primitive.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REMOVES",
+        "component_uid": "multi-head-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Title",
+        "quote": "Falcon Mamba: The First Competitive Attention-free 7B Language Model",
+        "confidence": "high",
+        "reasoning": "Title and abstract explicitly frame model as attention-free, departing from Falcon's MQA Transformer baseline.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "MODIFIES",
+        "component_uid": "rms-norm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2",
+        "quote": "we add RMSNorm layers after B, C and ΔΔ\\Delta. From our experiments, it appears to bring a more stable training loss",
+        "confidence": "high",
+        "reasoning": "Falcon-Mamba adds RMSNorm layers after the selective-SSM gates B, C, and Delta — a non-trivial change relative to vanilla Mamba.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "falcon-tokenizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.2",
+        "quote": "We adopt the same tokenizer as the Falcon series model (Almazrouei et al., 2023) with no change.",
+        "confidence": "high",
+        "reasoning": "Falcon-Mamba inherits the Falcon tokenizer (vocab 65024) unchanged.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "adamw-optimizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.1",
+        "quote": "The model was trained using the AdamW optimizer with",
+        "confidence": "high",
+        "reasoning": "AdamW optimizer used for pretraining.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Falcon-Mamba 7B is a pure Mamba SSM model (not hybrid). 64 layers, d_model=4096, vocab=65024, untied embeddings. Adds RMSNorm after B/C/Delta to stabilize training. No attention layers."
+  }
+}

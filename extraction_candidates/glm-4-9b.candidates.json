@@ -1,0 +1,118 @@
+{
+  "model": "GLM-4-9B",
+  "arxiv_id": "2406.12793",
+  "generated_at": "2026-05-17T08:38:19Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2406.12793",
+  "paper_text_chars": 65268,
+  "candidates": {
+    "model": "GLM-4-9B",
+    "arxiv_id": "2406.12793",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": 10000,
+      "rlhf": true,
+      "sources": [
+        "~10T multilingual corpus, Chinese+English+24 languages"
+      ]
+    },
+    "context_length": 131072,
+    "params_total_B": 9.0,
+    "params_active_B": 9.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.1",
+        "quote": "GLM-4-9B is pre-trained on approximately ten trillion tokens of multilingual corpus with a context length of 8192 (8K)",
+        "confidence": "medium",
+        "reasoning": "GLM-4 is autoregressive decoder-only (post GLM-130B); evidenced by GLM-4 family description.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rms-norm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "We have adopted RMSNorm and SwiGLU to replace LayerNorm and ReLU, respectively.",
+        "confidence": "high",
+        "reasoning": "RMSNorm replaces LayerNorm in GLM-4.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "We have adopted RMSNorm and SwiGLU to replace LayerNorm and ReLU, respectively.",
+        "confidence": "high",
+        "reasoning": "SwiGLU replaces ReLU in GLM-4 FFN.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "Rotary positional embeddings (RoPE): We have extended the RoPE to a two-dimensional form to accommodate the 2D positional encoding in GLM.",
+        "confidence": "high",
+        "reasoning": "RoPE (extended to 2D form for GLM blank-infilling).",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "We have replaced Multi-Head Attention (MHA) with Group Query Attention (GQA) to cut down on the KV cache size during inference.",
+        "confidence": "high",
+        "reasoning": "GQA replaces MHA in GLM-4.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "tiktoken-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.1",
+        "quote": "we employ the byte-level byte pair encoding (BPE) algorithm [33] to separately learn the Chinese and multilingual tokens merge them with the tokens of the cl100k_base tokenizer in tiktoken",
+        "confidence": "high",
+        "reasoning": "tiktoken cl100k_base merged with Chinese/multilingual BPE.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "GLM-4-9B is part of GLM-4 family from THUDM/Tsinghua. Architecture moves away from GLM-130B's DeepNorm+GeGLU to RMSNorm+SwiGLU; uses GQA and 2D-extended RoPE. 8K base context extended to 128K (and 1M experimental). 2D RoPE could justify a new component but is positioned as an extension of RoPE."
+  }
+}

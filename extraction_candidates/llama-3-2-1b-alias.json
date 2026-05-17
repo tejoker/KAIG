@@ -1,0 +1,5 @@
+{
+  "model": "Llama-3.2-1B",
+  "alias_of": "LLaMA-3.1-8B",
+  "reason": "Llama-3.2-1B is a text-only smaller scale variant (1B) produced by pruning/distilling from the LLaMA-3.1-8B backbone. Same decoder-only arch, RoPE, RMSNorm, SwiGLU, GQA, tiktoken-BPE; differs only in width/depth and the knowledge-distillation training stage (distilled from a larger Llama 3.1 teacher). Distillation is a training-stage choice rather than an architectural delta. Alias is arxiv-valid: arxiv_id is meta-llama-3-2-2024 (non-arxiv slug). Note: choosing alias here erases the knowledge-distillation REUSES-new claim — if the reviewer prefers to preserve that node-level signal, leave as-is."
+}

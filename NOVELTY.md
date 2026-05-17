@@ -2,7 +2,7 @@
 
 Auto-generated from `seed/seed.json`. Regenerate with: `python scripts/novelty.py --format markdown > NOVELTY.md`.
 
-Last generated: 2026-05-16. 86 models / 319 claims.
+Last generated: 2026-05-17. 116 models / 434 claims.
 
 Bucket definitions:
 
@@ -12,7 +12,7 @@ Bucket definitions:
 - **REUSES (new)** -- REUSES of a component no ancestor claimed; effective adoption.
 - **REUSES (carried)** -- REUSES of a component every ancestor in the chain already had.
 
-Architecturally novel models: **46**. Reuse-only (alias candidates): **36**. Already aliased: **4**.
+Architecturally novel models: **71**. Reuse-only (alias candidates): **25**. Already aliased: **20**.
 
 ## Architecturally novel models (INTRODUCES/MODIFIES/REMOVES present)
 
@@ -52,6 +52,11 @@ Architecturally novel models: **46**. Reuse-only (alias candidates): **36**. Alr
 - INTRODUCES: alibi-pe
 - REUSES (new): rms-norm, sentencepiece-bpe, swiglu-ffn
 
+### BloombergGPT-50B (2023) -- Bloomberg
+- parents: BLOOM-176B
+- INTRODUCES: finpile-domain-corpus
+- REUSES (carried): alibi-pe, bpe-tokenizer, decoder-only-arch
+
 ### Code-Llama (2023) -- Meta
 - parents: LLaMA-2
 - INTRODUCES: fill-in-the-middle-objective
@@ -67,6 +72,17 @@ Architecturally novel models: **46**. Reuse-only (alias candidates): **36**. Alr
 - parents: GPT-3
 - INTRODUCES: falcon-tokenizer, gelu-ffn, multi-query-attention
 - REUSES (new): rms-norm, rope
+
+### Falcon-7B (2023) -- TII
+- parents: Falcon-180B
+- MODIFIES: parallel-attn-ffn
+- REUSES (new): parallel-attn-ffn
+- REUSES (carried): multi-query-attention, rope
+
+### InstructBLIP-13B (2023) -- Salesforce
+- parents: Vicuna-13B-v1.5
+- MODIFIES: qformer
+- REUSES (new): linear-vision-projector, qformer, vit-encoder
 
 ### Jais-30B (2023) -- Core42
 - parents: GPT-3
@@ -101,6 +117,11 @@ Architecturally novel models: **46**. Reuse-only (alias candidates): **36**. Alr
 - INTRODUCES: mlp-vision-projector
 - REUSES (new): vit-encoder
 
+### Minerva-62B (2023) -- Google DeepMind
+- parents: (root)
+- INTRODUCES: quantitative-reasoning-corpus
+- REUSES (new): decoder-only-arch
+
 ### Mistral-7B (2023) -- Mistral AI
 - parents: LLaMA-1, LLaMA-2
 - INTRODUCES: grouped-query-attention, multi-head-attention, sliding-window-attention
@@ -109,6 +130,32 @@ Architecturally novel models: **46**. Reuse-only (alias candidates): **36**. Alr
 ### Openchat-3.5-7B (2023) -- OpenChat
 - parents: Mistral-7B
 - INTRODUCES: reward-aware-preference-optimization
+
+### Orca-2-13B (2023) -- Microsoft
+- parents: LLaMA-2
+- INTRODUCES: cautious-reasoning-tuning
+- REUSES (carried): sentencepiece-bpe
+
+### Qwen-VL-Chat (2023) -- Alibaba
+- parents: Qwen1.5-7B
+- INTRODUCES: single-layer-cross-attn-vision-adapter
+- REUSES (new): interleaved-vision-language-tokens, vit-encoder
+
+### RT-2 (2023) -- Google DeepMind
+- parents: RT-1
+- INTRODUCES: vlm-co-fine-tune-vla
+- REUSES (new): vit-encoder
+- REUSES (carried): action-token-discretization
+
+### Upstage-Solar-10.7B (2023) -- Upstage
+- parents: Mistral-7B
+- INTRODUCES: depth-up-scaling
+- REUSES (carried): decoder-only-arch
+
+### WizardLM-70B (2023) -- Microsoft
+- parents: LLaMA-2
+- INTRODUCES: evol-instruct-objective
+- REUSES (carried): decoder-only-arch
 
 ### DBRX (2024) -- Databricks
 - parents: Mixtral-8x7B
@@ -162,6 +209,12 @@ Architecturally novel models: **46**. Reuse-only (alias candidates): **36**. Alr
 - MODIFIES: rope
 - REUSES (carried): decoder-only-arch, grouped-query-attention, swiglu-ffn, tiktoken-bpe
 
+### Llama-3.2-11B (2024) -- Meta
+- parents: LLaMA-3.1-8B
+- INTRODUCES: vit-cross-attention-adapter
+- REUSES (new): vit-encoder
+- REUSES (carried): decoder-only-arch, grouped-query-attention
+
 ### Mistral-Nemo-12B (2024) -- Mistral AI
 - parents: Mistral-7B
 - INTRODUCES: tekken-tokenizer
@@ -212,6 +265,12 @@ Architecturally novel models: **46**. Reuse-only (alias candidates): **36**. Alr
 - parents: (root)
 - INTRODUCES: sliding-window-attention
 - REUSES (new): swiglu-ffn
+
+### Qwen2-57B-A14B (2024) -- Alibaba
+- parents: Qwen-2.5
+- MODIFIES: sparse-moe-ffn
+- REUSES (new): sparse-moe-ffn
+- REUSES (carried): grouped-query-attention, rms-norm, rope, swiglu-ffn
 
 ### Qwen2.5-Coder-32B (2024) -- Alibaba
 - parents: Qwen-2.5
@@ -270,53 +329,133 @@ Architecturally novel models: **46**. Reuse-only (alias candidates): **36**. Alr
 - REUSES (new): qk-norm
 - REUSES (carried): grouped-query-attention, rms-norm, sparse-moe-ffn, swiglu-ffn, tiktoken-bpe
 
+### Apple-Foundation-Device-3B (2026) -- unknown
+- parents: (root)
+- MODIFIES: rope
+- REUSES (new): decoder-only-arch, grouped-query-attention, knowledge-distillation, rms-norm, sentencepiece-bpe, swiglu-ffn
+
+### DeepSeek-Math-7B (2026) -- unknown
+- parents: (root)
+- INTRODUCES: grpo-objective
+- REUSES (new): adamw-optimizer, decoder-only-arch
+
+### Falcon-Mamba-7B (2026) -- unknown
+- parents: Falcon-7B
+- MODIFIES: rms-norm
+- REMOVES: multi-head-attention
+- REUSES (new): adamw-optimizer, selective-ssm
+- REUSES (carried): falcon-tokenizer
+
+### Mamba-2-2.7B (2026) -- unknown
+- parents: Mamba-2.8B
+- INTRODUCES: state-space-duality
+- MODIFIES: selective-ssm
+
+### Mamba-2.8B (2026) -- unknown
+- parents: (root)
+- INTRODUCES: mamba-block-arch, selective-ssm
+- REMOVES: multi-head-attention
+
+### OLMoE-1B-7B (2026) -- unknown
+- parents: OLMo-7B
+- INTRODUCES: sparse-moe-ffn
+- REUSES (new): qk-norm
+- REUSES (carried): adamw-optimizer, decoder-only-arch, rms-norm, rope, swiglu-ffn
+
+### OpenELM-1.1B (2026) -- unknown
+- parents: (root)
+- INTRODUCES: layer-wise-parameter-scaling
+- REUSES (new): decoder-only-arch, grouped-query-attention, rms-norm, rope, sentencepiece-bpe, swiglu-ffn
+
+### Pixtral-12B (2026) -- unknown
+- parents: Mistral-Nemo-12B
+- INTRODUCES: rope-2d
+- REUSES (new): mlp-vision-projector, vit-encoder
+- REUSES (carried): decoder-only-arch, rope
+
+### RWKV-7B (2026) -- unknown
+- parents: (root)
+- INTRODUCES: rwkv-linear-attention, token-shift
+- REMOVES: multi-head-attention
+
+### RecurrentGemma-2B (2026) -- unknown
+- parents: Gemma-2
+- INTRODUCES: griffin-rg-lru
+- REUSES (carried): sentencepiece-bpe, sliding-window-attention
+
+### StarCoder2-15B (2026) -- unknown
+- parents: StarCoder-15B
+- MODIFIES: grouped-query-attention, rope
+- REMOVES: learned-absolute-pe, multi-query-attention
+- REUSES (carried): bpe-tokenizer, decoder-only-arch, fill-in-the-middle-objective
+
+### StripedHyena-7B (2026) -- unknown
+- parents: (root)
+- INTRODUCES: hyena-operator
+- REMOVES: multi-head-attention
+
+### Tulu-2-DPO-70B (2026) -- unknown
+- parents: LLaMA-2
+- INTRODUCES: direct-preference-optimization
+- REUSES (carried): decoder-only-arch
+
+### WizardCoder-15B (2026) -- unknown
+- parents: StarCoder-15B
+- INTRODUCES: evol-instruct-objective
+- REUSES (carried): decoder-only-arch, multi-query-attention
+
 ## Already aliased (alias_of pointer set)
 
 These models declare no independent architectural delta and point at a base model via `alias_of`. They appear here for reference but do not appear in the architecturally-novel or alias-candidate lists below.
 
+- Alpaca-7B -> alias_of LLaMA-1
+- Falcon-40B -> alias_of Falcon-180B
 - Llama-2-13B-Chat -> alias_of LLaMA-2
 - Llama-2-70B-Chat -> alias_of LLaMA-2
+- OpenLLaMA-7B-v2 -> alias_of LLaMA-1
+- Vicuna-13B-v1.5 -> alias_of LLaMA-2
+- Aya-23-8B -> alias_of Command-R
+- CodeQwen1.5-7B -> alias_of Qwen1.5-7B
+- Command-R-Plus -> alias_of Command-R
 - Dbrx-Instruct -> alias_of DBRX
+- DeepSeek-LLM-7B-Chat -> alias_of DeepSeek-LLM-67B
+- Mathstral-7B -> alias_of Mistral-7B
+- Mistral-Large -> alias_of Mistral-7B
+- Mistral-Small -> alias_of Mistral-7B
+- Mixtral-8x22B -> alias_of Mixtral-8x7B
+- Qwen1.5-14B -> alias_of Qwen1.5-7B
+- Qwen1.5-72B -> alias_of Qwen1.5-7B
+- SeaLLM-7B -> alias_of Mistral-7B
 - Yi-34B-Chat -> alias_of Yi-34B
+- Hermes-3-70B -> alias_of LLaMA-3.1-70B
 
 ## Reuse-only models (alias candidates)
 
 These models inherit everything from their parent with no INTRODUCES/MODIFIES/REMOVES. Consider replacing with an `alias_of` pointer or documenting why the separate node exists (weights differ, fine-tune, scaled variant).
 
 - OPT-175B -> GPT-3 (5 REUSES claims all carried forward)
-- Alpaca-7B -> LLaMA-1 (1 REUSES claim all carried forward)
-- BloombergGPT-50B -> BLOOM-176B (3 REUSES claims all carried forward)
-- Falcon-40B -> Falcon-180B (3 REUSES claims (1 carried, 2 new at this node))
-- Falcon-7B -> Falcon-180B (3 REUSES claims (2 carried, 1 new at this node))
-- InstructBLIP-13B -> Vicuna-13B-v1.5 (3 REUSES claims, none inherited from parent)
 - MedAlpaca-13B -> LLaMA-1 (1 REUSES claim all carried forward)
-- Minerva-62B -> (no parent) (1 REUSES claim, none inherited from parent)
-- OpenLLaMA-7B-v2 -> LLaMA-1 (1 REUSES claim all carried forward)
-- Orca-2-13B -> LLaMA-2 (1 REUSES claim all carried forward)
-- Orca-2-7B -> LLaMA-2 (1 REUSES claim all carried forward)
-- Qwen-VL-Chat -> (no parent) (2 REUSES claims, none inherited from parent)
-- RT-2 -> RT-1 (2 REUSES claims (1 carried, 1 new at this node))
-- Upstage-Solar-10.7B -> Mistral-7B (1 REUSES claim all carried forward)
-- Vicuna-13B-v1.5 -> LLaMA-2 (1 REUSES claim all carried forward)
-- WizardLM-70B -> LLaMA-2 (1 REUSES claim all carried forward)
+- Orca-2-7B -> LLaMA-2 (2 REUSES claims (1 carried, 1 new at this node))
 - Arctic -> (no parent) (2 REUSES claims, none inherited from parent)
-- Aya-23-8B -> Command-R (1 REUSES claim all carried forward)
 - BioMistral-7B -> Mistral-7B (1 REUSES claim all carried forward)
-- CodeQwen1.5-7B -> (no parent) (2 REUSES claims, none inherited from parent)
 - Command-R -> (no parent) (1 REUSES claim, none inherited from parent)
-- Command-R-Plus -> Command-R (1 REUSES claim all carried forward)
 - DeepSeek-Coder-V2-236B -> DeepSeek-V2 (4 REUSES claims all carried forward)
-- DeepSeek-LLM-7B-Chat -> DeepSeek-LLM-67B (4 REUSES claims all carried forward)
-- Llama-3.2-11B -> LLaMA-3.1-8B (2 REUSES claims all carried forward)
 - Llama-3.2-1B -> LLaMA-3.1-8B (3 REUSES claims (2 carried, 1 new at this node))
-- Llama-3.2-90B -> LLaMA-3.1-70B (2 REUSES claims all carried forward)
-- Mathstral-7B -> Mistral-7B (1 REUSES claim all carried forward)
-- Mistral-Large -> Mistral-7B (1 REUSES claim all carried forward)
-- Mistral-Small -> Mistral-7B (1 REUSES claim all carried forward)
-- Mixtral-8x22B -> Mixtral-8x7B (6 REUSES claims all carried forward)
-- Qwen1.5-14B -> (no parent) (1 REUSES claim, none inherited from parent)
-- Qwen1.5-72B -> (no parent) (2 REUSES claims, none inherited from parent)
-- Qwen2-57B-A14B -> (no parent) (5 REUSES claims, none inherited from parent)
-- SeaLLM-7B -> Mistral-7B (1 REUSES claim all carried forward)
+- Llama-3.2-90B -> LLaMA-3.1-70B (4 REUSES claims (2 carried, 2 new at this node))
 - TinyLlama-1.1B -> LLaMA-2 (5 REUSES claims all carried forward)
+- Aya-Expanse-32B -> Command-R (1 REUSES claim all carried forward)
+- CodeGemma-7B -> Gemma-2 (6 REUSES claims (5 carried, 1 new at this node))
+- DeepSeek-Coder-33B -> (no parent) (7 REUSES claims, none inherited from parent)
+- DeepSeek-VL-7B -> (no parent) (6 REUSES claims, none inherited from parent)
+- GLM-4-9B -> (no parent) (6 REUSES claims, none inherited from parent)
+- Granite-3.0-8B -> (no parent) (2 REUSES claims, none inherited from parent)
+- Granite-Code-34B -> (no parent) (10 REUSES claims, none inherited from parent)
+- InternLM-7B -> (no parent) (5 REUSES claims, none inherited from parent)
+- InternLM2-20B -> InternLM-7B (7 REUSES claims (5 carried, 2 new at this node))
+- Llama-3.3-70B -> LLaMA-3.1-70B (2 REUSES claims all carried forward)
+- MPT-30B -> (no parent) (3 REUSES claims, none inherited from parent)
+- Phi-2 -> (no parent) (3 REUSES claims, none inherited from parent)
+- Pythia-12B -> (no parent) (4 REUSES claims, none inherited from parent)
+- StarCoder-15B -> (no parent) (5 REUSES claims, none inherited from parent)
+- Yi-1.5-34B -> Yi-34B (1 REUSES claim all carried forward)
 

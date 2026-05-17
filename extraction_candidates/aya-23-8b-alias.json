@@ -1,0 +1,5 @@
+{
+  "model": "Aya-23-8B",
+  "alias_of": "Command-R",
+  "reason": "Aya-23-8B is the multilingual instruction-tuned variant in the Command-R family from Cohere Labs. Same decoder-only architecture as Command-R per HF model card; multilingual coverage and Aya instruction corpus are training-data choices, not architectural deltas. Alias is arxiv-valid: arxiv_id is hf-aya-23-8b (non-arxiv slug), parent Command-R is also non-arxiv (hf-c4ai-command-r-v01). Depends on the Command-R enrichment candidate (grounded-generation-tuning) so the base has claims."
+}

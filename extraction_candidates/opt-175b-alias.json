@@ -1,0 +1,5 @@
+{
+  "model": "OPT-175B",
+  "alias_of": "GPT-3",
+  "reason": "OPT-175B is an explicit open-source replication of GPT-3's architecture and hyperparameters by Meta. Per seed it REUSES decoder-only-arch, pre-layer-norm, learned-absolute-pe, relu-ffn, bpe-tokenizer — every claim is carried-forward from GPT-3. The paper's contribution is reproducibility, training infrastructure (metaseq), and the release itself, not architectural novelty. CAVEAT: this alias is NOT arxiv-valid as-is. OPT arxiv_id is 2205.01068 while GPT-3 is 2005.14165. To accept the alias, reviewer should change OPT's arxiv_id to a non-arxiv slug (e.g. hf-facebook-opt-175b or meta-opt-2022). Alternative: leave OPT as REUSES-only — no architectural novelty to extract; the model is by design an exact replication."
+}

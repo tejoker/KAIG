@@ -1,0 +1,5 @@
+{
+  "model": "MedAlpaca-13B",
+  "alias_of": "LLaMA-1",
+  "reason": "MedAlpaca-13B is a medical-domain SFT (often LoRA) of LLaMA-1 13B with no architectural changes documented in the paper. Same decoder-only stack, tokenizer, normalization, FFN. The contribution is the curated medical-conversational instruction corpus + parameter-efficient tuning — both training-recipe / data choices, not architectural primitives. CAVEAT: not arxiv-valid as-is. MedAlpaca arxiv_id is 2304.08247 while LLaMA-1 is 2302.13971. To accept, reviewer should change MedAlpaca's arxiv_id to a non-arxiv slug (e.g. hf-medalpaca-13b). Alternative: leave as REUSES-only — no architectural novelty to extract."
+}

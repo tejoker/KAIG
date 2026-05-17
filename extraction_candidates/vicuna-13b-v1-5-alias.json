@@ -1,0 +1,5 @@
+{
+  "model": "Vicuna-13B-v1.5",
+  "alias_of": "LLaMA-2",
+  "reason": "Vicuna-13B-v1.5 is a ShareGPT conversation-corpus SFT fine-tune of LLaMA-2 13B with no architectural changes. Same decoder-only stack, RoPE, RMSNorm, SwiGLU, SentencePiece-BPE, GQA. Conversation-corpus SFT is a training-data choice, not an architectural component. Alias is arxiv-valid: Vicuna arxiv_id is hf-vicuna-13b-v1-5 (non-arxiv slug)."
+}

@@ -1,0 +1,5 @@
+{
+  "model": "Mistral-Large",
+  "alias_of": "Mistral-7B",
+  "reason": "Mistral-Large-Instruct-2407 (123B dense) is a scale variant of the Mistral-7B family with identical architectural primitives (GQA, SwiGLU, RoPE, RMSNorm, SentencePiece-BPE) per the HF model card. No documented architectural delta. Alias is arxiv-valid: arxiv_id is hf-mistral-large-instruct-2407 (non-arxiv slug)."
+}

@@ -1,0 +1,69 @@
+{
+  "model": "Tulu-2-DPO-70B",
+  "arxiv_id": "2311.10702",
+  "generated_at": "2026-05-17T08:34:01Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2311.10702",
+  "paper_text_chars": 50237,
+  "candidates": {
+    "model": "Tulu-2-DPO-70B",
+    "arxiv_id": "2311.10702",
+    "parent_models": [
+      "LLaMA-2"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": [
+        "Tulu-V2-mix (326,154 SFT samples)",
+        "filtered and binarized UltraFeedback for DPO"
+      ]
+    },
+    "context_length": 8192,
+    "params_total_B": 70.0,
+    "params_active_B": 70.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2 Improvements over Tulu 1",
+        "quote": "We first switch from using LLaMa-1 models (Touvron et al., 2023a) to Llama-2",
+        "confidence": "high",
+        "reasoning": "Tulu 2 fine-tunes Llama-2 base (decoder-only transformer); no arch change.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": null,
+        "proposed_new_component": true,
+        "proposed_component": {
+          "uid": "direct-preference-optimization",
+          "name": "Direct Preference Optimization (DPO)",
+          "type": "training_obj",
+          "description": "Reference-model-anchored preference-optimization objective that directly optimizes a policy from binary preference data without an explicit reward model or PPO loop (Rafailov et al., 2023). Tulu 2 + DPO 70B (2311.10702) is the first publicly-released DPO-trained model at 70B scale.",
+          "introduced_in": "Tulu-2-DPO-70B"
+        },
+        "section": "§2 RLHF training",
+        "quote": "we use the direct preference optimization (DPO) algorithm",
+        "confidence": "high",
+        "reasoning": "Paper applies DPO as the post-training preference-optimization objective at 70B scale (first such release).",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Tulu-2-DPO-70B: Llama-2 70B SFT on Tulu-V2-mix + DPO on UltraFeedback. First open DPO-trained 70B model. Architecture inherited from Llama-2. DPO proposed as new training_obj component (originally Rafailov et al., 2023; first 70B release here)."
+  }
+}

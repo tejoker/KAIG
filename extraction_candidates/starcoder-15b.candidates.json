@@ -1,0 +1,103 @@
+{
+  "model": "StarCoder-15B",
+  "arxiv_id": "2305.06161",
+  "generated_at": "2026-05-17T08:40:00Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2305.06161",
+  "paper_text_chars": 172570,
+  "candidates": {
+    "model": "StarCoder-15B",
+    "arxiv_id": "2305.06161",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": 1000,
+      "rlhf": false,
+      "sources": [
+        "The Stack (permissively licensed GitHub repositories)"
+      ]
+    },
+    "context_length": 8192,
+    "params_total_B": 15.5,
+    "params_active_B": 15.5,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§5.4",
+        "quote": "It is a decoder-only Transformer with Multi-Query-Attention (MQA; Shazeer, 2019), and learned absolute positional embeddings.",
+        "confidence": "high",
+        "reasoning": "Paper explicitly describes StarCoder as a decoder-only Transformer.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "multi-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§5.4",
+        "quote": "It is a decoder-only Transformer with Multi-Query-Attention (MQA; Shazeer, 2019), and learned absolute positional embeddings.",
+        "confidence": "high",
+        "reasoning": "Paper cites Shazeer 2019 MQA and uses it for fast large-batch inference.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "learned-absolute-pe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§5.4",
+        "quote": "decoder-only Transformer with Multi-Query-Attention (MQA; Shazeer, 2019), and learned absolute positional embeddings",
+        "confidence": "high",
+        "reasoning": "Paper explicitly states learned absolute positional embeddings are used.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "fill-in-the-middle-objective",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§5.4",
+        "quote": "We also apply Fill-in-the-Middle (FIM; Bavarian et al., 2022) transformations to the training data",
+        "confidence": "high",
+        "reasoning": "Paper applies FIM data transformations citing Bavarian et al. 2022.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "bpe-tokenizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§5.3",
+        "quote": "Hugging Face Tokenizers library (MOI et al., 2022) to train a byte-level Byte-Pair-Encoding with a vocabulary size of 49,152 tokens",
+        "confidence": "high",
+        "reasoning": "Custom byte-level BPE tokenizer with 49,152 vocab trained for StarCoder.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Architecture matches SantaCoder scaled to 15.5B. No RLHF. Adam optimizer (not AdamW)."
+  }
+}

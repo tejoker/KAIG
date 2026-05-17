@@ -1,0 +1,44 @@
+{
+  "model": "BloombergGPT-50B",
+  "arxiv_id": "2303.17564",
+  "generated_at": "2026-05-17T00:00:00Z",
+  "extraction_model": "manual-by-claude-code-agent-enrichment",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2303.17564",
+  "paper_text_chars": 234318,
+  "candidates": {
+    "model": "BloombergGPT-50B",
+    "arxiv_id": "2303.17564",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": 708,
+      "rlhf": false,
+      "sources": [
+        "FinPile (363B tokens of Bloomberg financial documents: news, filings, press releases, web, social)",
+        "C4 + The Pile + Wikipedia (345B general-purpose tokens)"
+      ]
+    },
+    "context_length": 2048,
+    "params_total_B": 50.6,
+    "params_active_B": 50.6,
+    "claims": [
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "finpile-domain-corpus",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract / §3",
+        "quote": "we construct “FinPile”, a comprehensive dataset consisting of a range of English financial documents including news, filings, press releases, web-scraped financial documents, and social media drawn from the Bloomberg",
+        "confidence": "high",
+        "reasoning": "BloombergGPT's headline contribution is the financial-domain data mix (FinPile) — the paper's novelty is data, not architecture. The vocabulary today contains only synthetic-data-training (Phi-3) as a 'data' component; a separate FinPile entry captures the distinct contribution. After acceptance the model exits the alias-candidate list.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Alternative: leave as REUSES-only (it is an arch-trivial scale-down of BLOOM-176B). However the FinPile corpus is the paper-introduced primitive most often cited for BloombergGPT and is worth a separate data-type component."
+  }
+}

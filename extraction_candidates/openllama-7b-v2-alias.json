@@ -1,0 +1,5 @@
+{
+  "model": "OpenLLaMA-7B-v2",
+  "alias_of": "LLaMA-1",
+  "reason": "OpenLLaMA-7B-v2 is a clean-room open-data reproduction of LLaMA-1 7B with the same decoder-only architecture, RoPE, RMSNorm, SwiGLU, SentencePiece-BPE tokenizer. Differs only in training corpus (RedPajama + RefinedWeb + StarCoder) and weights — no architectural delta. Alias is arxiv-valid: arxiv_id is hf-open-llama-7b-v2 (non-arxiv slug)."
+}

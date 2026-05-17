@@ -1,0 +1,135 @@
+{
+  "model": "StarCoder2-15B",
+  "arxiv_id": "2402.19173",
+  "generated_at": "2026-05-17T08:42:00Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2402.19173",
+  "paper_text_chars": 201693,
+  "candidates": {
+    "model": "StarCoder2-15B",
+    "arxiv_id": "2402.19173",
+    "parent_models": [
+      "StarCoder-15B"
+    ],
+    "training_data": {
+      "tokens_B": 4300,
+      "rlhf": false,
+      "sources": [
+        "The Stack v2 (permissively licensed GitHub repositories + additional pre-training corpora)"
+      ]
+    },
+    "context_length": 16384,
+    "params_total_B": 15.0,
+    "params_active_B": 15.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§6.1",
+        "quote": "We introduce a few architectural changes compared to StarCoderBase.",
+        "confidence": "high",
+        "reasoning": "StarCoder2 inherits decoder-only Transformer base from StarCoderBase with stated architectural deltas.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "MODIFIES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§6.1",
+        "quote": "we replace learned positional embeddings with Rotary Positional Encodings (RoPE; Su et al., 2021)",
+        "confidence": "high",
+        "reasoning": "StarCoder2 replaces StarCoder's learned positional embeddings with RoPE.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REMOVES",
+        "component_uid": "learned-absolute-pe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§6.1",
+        "quote": "we replace learned positional embeddings with Rotary Positional Encodings",
+        "confidence": "high",
+        "reasoning": "Learned absolute PE removed in favor of RoPE.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "MODIFIES",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§6.1",
+        "quote": "replacing Multi-Query Attention  (MQA; Shazeer, 2019) with Grouped Query Attention (Ainslie et al., 2023, GQA; )",
+        "confidence": "high",
+        "reasoning": "StarCoder used MQA; StarCoder2 switches to GQA.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REMOVES",
+        "component_uid": "multi-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§6.1",
+        "quote": "replacing Multi-Query Attention  (MQA; Shazeer, 2019) with Grouped Query Attention",
+        "confidence": "high",
+        "reasoning": "MQA removed in favor of GQA.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "fill-in-the-middle-objective",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§5",
+        "quote": "we apply the fill-in-the-middle transformation (FIM; Bavarian et al., 2022) to the source code",
+        "confidence": "high",
+        "reasoning": "FIM transformation reused from StarCoder.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "bpe-tokenizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§6.2",
+        "quote": "We follow the procedure of StarCoderBase and train a byte-level Byte-Pair-Encoding tokenizer",
+        "confidence": "high",
+        "reasoning": "Same byte-level BPE approach with vocabulary 49,152 as StarCoder.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Two main architectural deltas vs StarCoder: RoPE replaces learned PE; GQA replaces MQA. Long-context training with 16k window and sliding window 4k. Adam (not AdamW)."
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "model": "Mixtral-8x22B",
+  "alias_of": "Mixtral-8x7B",
+  "reason": "Mixtral-8x22B is the 8x22B scale variant from the same Mixtral paper (arxiv 2401.04088). Identical SMoE design (sparse-moe-ffn, GQA, SwiGLU, RMSNorm, RoPE, SentencePiece-BPE) scaled to 64 experts total with 2 active and 141B total params per the paper. No architectural delta — only expert count, dimensions, and context. Alias is arxiv-valid: arxiv_id matches base (2401.04088)."
+}

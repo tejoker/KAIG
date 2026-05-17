@@ -1,0 +1,103 @@
+{
+  "model": "InternLM-7B",
+  "arxiv_id": "2403.17297",
+  "generated_at": "2026-05-17T08:38:19Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2403.17297",
+  "paper_text_chars": 158809,
+  "candidates": {
+    "model": "InternLM-7B",
+    "arxiv_id": "2403.17297",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "Shanghai AI Lab pretraining corpus (described in InternLM2 paper)"
+      ]
+    },
+    "context_length": 4096,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§4",
+        "quote": "we opt to adhere to the structural design principles of LLaMA",
+        "confidence": "high",
+        "reasoning": "LLaMA-style decoder-only architecture.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rms-norm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§4",
+        "quote": "LLaMA (Touvron et al., 2023a) builds on Transformer architecture by replacing LayerNorm (Ba et al., 2016) with RMSNorm (Zhang & Sennrich, 2019) and setting the activation function to SwiGLU (Shazeer, 2020)",
+        "confidence": "high",
+        "reasoning": "InternLM follows LLaMA which uses RMSNorm.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§4",
+        "quote": "LLaMA (Touvron et al., 2023a) builds on Transformer architecture by replacing LayerNorm (Ba et al., 2016) with RMSNorm (Zhang & Sennrich, 2019) and setting the activation function to SwiGLU (Shazeer, 2020)",
+        "confidence": "high",
+        "reasoning": "InternLM follows LLaMA which uses SwiGLU.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "adamw-optimizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.2.2",
+        "quote": "AdamW (Loshchilov & Hutter, 2019) with β1=0.9,β2=0.95,ϵ=1​e−8formulae-sequencesubscript𝛽10.9formulae-sequencesubscript𝛽20.95italic-ϵ1𝑒8\\beta_{1}=0.9,\\beta_{2}=0.95,\\epsilon=1e-8 and w​e​i​g​h​t​_​d​e​c​a​y=0.1𝑤𝑒𝑖𝑔ℎ𝑡_𝑑𝑒𝑐𝑎𝑦0.1weight\\_decay=0.1 is used to optimize the model.",
+        "confidence": "high",
+        "reasoning": "AdamW optimizer.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "tiktoken-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.2.1",
+        "quote": "We have chosen to utilize the tokenization approach of GPT-4 due to its exceptional efficiency in compressing a wide array of textual content. Our primary reference is the cl100k vocabulary",
+        "confidence": "high",
+        "reasoning": "tiktoken cl100k vocabulary (GPT-4 tokenizer).",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Architecture description in InternLM2 tech report covers the InternLM family; InternLM-7B paper itself isn't separately released. Uses LLaMA-style backbone with RMSNorm + SwiGLU. GQA is mentioned as InternLM2-only optimization; InternLM-7B (v1) likely used MHA — paper doesn't explicitly distinguish."
+  }
+}

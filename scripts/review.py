@@ -145,7 +145,28 @@ def apply_to_seed(packet: dict, seed: dict) -> tuple[int, list[str]]:
     candidates = packet.get("candidates", {})
     model = find_model(seed, model_name)
     if model is None:
-        return 0, [f"model '{model_name}' not in seed.json"]
+        # Create a new model entry with sensible defaults.
+        new_model: dict = {
+            "name": model_name,
+            "year": int(packet.get("generated_at", "2024")[:4]) if str(packet.get("generated_at", ""))[:4].isdigit() else 2024,
+            "org": candidates.get("org") or "unknown",
+            "params_total_B": candidates.get("params_total_B"),
+            "params_active_B": candidates.get("params_active_B"),
+            "context_length": candidates.get("context_length"),
+            "arxiv_id": arxiv_id,
+            "architecture": candidates.get("architecture", "dense"),
+            "license": candidates.get("license", "see model card"),
+            "training_data": candidates.get("training_data") or {"tokens_B": None, "sources": [], "rlhf": False},
+            "derives_from": [
+                {"parent": p, "reason": "extracted from paper; review reason text"}
+                for p in candidates.get("parent_models", [])
+            ],
+            "benchmark_protocols": [],
+            "claims": [],
+        }
+        seed["models"].append(new_model)
+        warnings.append(f"created new model entry '{model_name}'")
+        model = new_model
 
     # Update params/context if currently None and candidate has them
     for key in ("context_length", "params_total_B", "params_active_B"):

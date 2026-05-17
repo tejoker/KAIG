@@ -1,0 +1,63 @@
+{
+  "model": "StripedHyena-7B",
+  "arxiv_id": "2302.10866",
+  "generated_at": "2026-05-17T08:58:00Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "arxiv abstract",
+  "paper_url": "https://arxiv.org/abs/2302.10866",
+  "paper_text_chars": 5349,
+  "candidates": {
+    "model": "StripedHyena-7B",
+    "arxiv_id": "2302.10866",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "WikiText103 and The Pile (per Hyena paper)"
+      ]
+    },
+    "context_length": null,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "INTRODUCES",
+        "component_uid": null,
+        "proposed_new_component": true,
+        "proposed_component": {
+          "uid": "hyena-operator",
+          "name": "Hyena operator",
+          "type": "attention",
+          "description": "Subquadratic drop-in replacement for attention constructed by interleaving implicitly parametrized long convolutions and data-controlled gating; reaches Transformer quality with 20% reduction in training compute at 2K and is 100x faster than optimized attention at 64K."
+        },
+        "section": "Abstract",
+        "quote": "we propose Hyena, a subquadratic drop-in replacement for attention constructed by interleaving implicitly parametrized long convolutions and data-controlled gating.",
+        "confidence": "high",
+        "reasoning": "Hyena operator is the core architectural primitive introduced by this paper and used as the backbone of StripedHyena-7B; not captured by any existing attention/ssm component in vocab.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REMOVES",
+        "component_uid": "multi-head-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "We set a new state-of-the-art for dense-attention-free architectures on language modeling in standard datasets",
+        "confidence": "high",
+        "reasoning": "Hyena is dense-attention-free; replaces softmax attention with long convolution + gating.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "StripedHyena-7B is based on the Hyena operator (2302.10866). Only arxiv abstract retrievable. The 'striped' variant interleaves Hyena and attention layers but the foundational primitive is the Hyena operator introduced here. Proposed new hyena-operator component (attention type)."
+  }
+}

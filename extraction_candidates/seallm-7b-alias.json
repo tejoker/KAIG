@@ -1,0 +1,5 @@
+{
+  "model": "SeaLLM-7B",
+  "alias_of": "Mistral-7B",
+  "reason": "SeaLLM-7B-v2 is a Southeast-Asian multilingual continued-pretrain + SFT variant of Mistral-7B with no architectural changes documented in its HF model card. Same decoder-only stack and Mistral-family primitives. Multilingual corpus is a training-data choice. Alias is arxiv-valid: arxiv_id is hf-seallm-7b-v2 (non-arxiv slug)."
+}

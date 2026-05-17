@@ -1,0 +1,43 @@
+{
+  "model": "Upstage-Solar-10.7B",
+  "arxiv_id": "2312.15166",
+  "generated_at": "2026-05-17T00:00:00Z",
+  "extraction_model": "manual-by-claude-code-agent-enrichment",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2312.15166",
+  "paper_text_chars": 54578,
+  "candidates": {
+    "model": "Upstage-Solar-10.7B",
+    "arxiv_id": "2312.15166",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "continued pretraining corpus on Mistral-7B initialised, depthwise-scaled 48-layer model"
+      ]
+    },
+    "context_length": 4096,
+    "params_total_B": 10.7,
+    "params_active_B": 10.7,
+    "claims": [
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "depth-up-scaling",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract / §2",
+        "quote": "depth up-scaling (DUS), which encompasses depthwise scaling and continued pretraining",
+        "confidence": "high",
+        "reasoning": "SOLAR paper explicitly names DUS as its core contribution and contrasts it with mixture-of-experts up-scaling. Depthwise layer duplication followed by continued pretraining is an architectural transformation distinct from anything currently in the vocabulary (no existing arch component covers width/depth scaling via duplicate-and-stitch).",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "SOLAR's DUS is paper-introduced architectural novelty (not a training-data choice) and is the precursor for later 'merge then continue' style scaling work. After acceptance the model exits the alias-candidate list."
+  }
+}

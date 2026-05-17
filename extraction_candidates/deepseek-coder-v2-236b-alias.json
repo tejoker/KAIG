@@ -1,0 +1,5 @@
+{
+  "model": "DeepSeek-Coder-V2-236B",
+  "alias_of": "DeepSeek-V2",
+  "reason": "DeepSeek-Coder-V2-236B is a 6T-token code-continued-pretraining variant of DeepSeek-V2 with no architectural changes for the 236B size. Same MLA attention, sparse-moe-ffn, RMSNorm, tiktoken-BPE. The Fill-In-the-Middle objective is only applied to the 16B 'Lite' variant ('For DeepSeek-Coder-v2 236B, we only utilize the Next-Token-Prediction objective' — §3.2 of 2406.11931); the 236B model in seed has no new architectural primitive vs DeepSeek-V2. CAVEAT: not arxiv-valid as-is. DeepSeek-Coder-V2 arxiv_id is 2406.11931 while DeepSeek-V2 is 2405.04434. To accept, reviewer should change Coder-V2-236B's arxiv_id to a non-arxiv slug (e.g. hf-deepseek-coder-v2-236b). Alternative: leave as REUSES-only; the only paper-level novelty for the 236B size is the code corpus, not architecture."
+}

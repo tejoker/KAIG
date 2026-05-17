@@ -1,0 +1,43 @@
+{
+  "model": "RT-2",
+  "arxiv_id": "2307.15818",
+  "generated_at": "2026-05-17T00:00:00Z",
+  "extraction_model": "manual-by-claude-code-agent-enrichment",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2307.15818",
+  "paper_text_chars": 80824,
+  "candidates": {
+    "model": "RT-2",
+    "arxiv_id": "2307.15818",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "robot trajectory data + Internet-scale VQA / vision-language tasks"
+      ]
+    },
+    "context_length": null,
+    "params_total_B": null,
+    "params_active_B": null,
+    "claims": [
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "vlm-co-fine-tune-vla",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract / §3",
+        "quote": "we propose to co-fine-tune state-of-the-art vision-language models on both robotic trajectory data and Internet-scale vision-language tasks",
+        "confidence": "high",
+        "reasoning": "RT-2's headline contribution is the VLA training recipe (co-fine-tune VLM on robot + VQA data). Action-token-discretization (RT-1) is reused, but the VLA co-fine-tune is a distinct training objective that is paper-introduced and worth its own component.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "RT-2 already REUSES action-token-discretization + vit-encoder; this adds the paper's flagship contribution (the VLA training recipe). After acceptance the model exits the alias-candidate list."
+  }
+}

@@ -1,8 +1,10 @@
 # KAIG — Knowledge Artifact Innovation Graph
 
-KAIG is a component-level diff tracker for open-source LLM architectures. Every model release is a commit, every architectural change is a diff, and every claim links back to a paper section and verbatim quote. Current dataset: 86 claimed models, 337 claims, 45 components, 108 source papers, all under strict provenance validators.
+KAIG is a component-level diff tracker for open-source LLM architectures. Every model release is a commit, every architectural change is a diff, and every claim links back to a paper section and verbatim quote. Current dataset: 116 models (96 claimed + 20 aliased), 434 claims, 64 components, 136 source papers, all under strict provenance validators.
 
-Scope and release boundaries: [docs/SCOPE.md](docs/SCOPE.md). Git-like graph model: [docs/GIT_LIKE_GRAPH.md](docs/GIT_LIKE_GRAPH.md).
+![KAIG Atlas demo (offline-snapshot mode)](frontend/docs/screenshot-home.png)
+
+Scope and release boundaries: [docs/SCOPE.md](docs/SCOPE.md). Git-like graph model: [docs/GIT_LIKE_GRAPH.md](docs/GIT_LIKE_GRAPH.md). Novelty diff per model: [NOVELTY.md](NOVELTY.md). Dataset evolution: [CHANGELOG.md](CHANGELOG.md).
 
 ## Why KAIG vs HuggingFace model cards or PapersWithCode
 

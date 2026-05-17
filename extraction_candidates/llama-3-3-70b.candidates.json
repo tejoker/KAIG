@@ -1,0 +1,63 @@
+{
+  "model": "Llama-3.3-70B",
+  "arxiv_id": "hf-llama-3-3-70b",
+  "generated_at": "2026-05-17T08:34:01Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
+  "paper_text_chars": 793,
+  "candidates": {
+    "model": "Llama-3.3-70B",
+    "arxiv_id": "hf-llama-3-3-70b",
+    "parent_models": [
+      "LLaMA-3.1-70B"
+    ],
+    "training_data": {
+      "tokens_B": 15000,
+      "rlhf": true,
+      "sources": [
+        "publicly available sources — ~15T tokens",
+        "over 25M synthetically generated instruction examples"
+      ]
+    },
+    "context_length": 131072,
+    "params_total_B": 70.0,
+    "params_active_B": 70.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Model Architecture",
+        "quote": "Llama 3.3 is an auto-regressive language model that uses an optimized transformer architecture.",
+        "confidence": "high",
+        "reasoning": "Same auto-regressive transformer family as Llama 3.1; HF model card explicitly states this.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Model Architecture",
+        "quote": "All model versions use Grouped-Query Attention (GQA) for improved inference scalability.",
+        "confidence": "high",
+        "reasoning": "All Llama 3.x sizes (including 3.3-70B) use GQA per HF model card.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card"
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Llama-3.3-70B: same architecture as Llama-3.1-70B per HF card; difference is updated instruction tuning + 25M synthetic examples. No new architectural claims."
+  }
+}

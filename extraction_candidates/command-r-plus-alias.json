@@ -1,0 +1,5 @@
+{
+  "model": "Command-R-Plus",
+  "alias_of": "Command-R",
+  "reason": "Command-R+ is the 104B scale variant of Command-R with the same documented architecture (decoder-only) and same grounded-generation training recipe per the model card. Differs from Command-R only in width/depth and the addition of multi-step tool use, which is a capability surfaced via the same grounded-generation training template, not an architectural primitive. Alias is arxiv-valid: both share the non-arxiv slug hf-c4ai-command-r-v01. Depends on the Command-R enrichment candidate adding grounded-generation-tuning, so that the alias target Command-R has at least one INTRODUCES claim (validate.py requires the base to have claims)."
+}

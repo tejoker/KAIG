@@ -1,0 +1,5 @@
+{
+  "model": "Mistral-Small",
+  "alias_of": "Mistral-7B",
+  "reason": "Mistral-Small-Instruct-2409 is a scale and instruction-tuned variant of the Mistral-7B family (22B, dense decoder-only) using the same architectural primitives: GQA, SwiGLU, RoPE, RMSNorm, SlidingWindowAttention, SentencePiece-BPE. HF model card does not document any architectural delta versus the Mistral-7B paper. Alias is arxiv-valid: arxiv_id is hf-mistral-small-instruct-2409 (non-arxiv slug)."
+}

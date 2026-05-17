@@ -1,0 +1,49 @@
+{
+  "model": "Aya-Expanse-32B",
+  "arxiv_id": "hf-aya-expanse-32b",
+  "generated_at": "2026-05-17T08:34:01Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "https://huggingface.co/CohereLabs/aya-expanse-32b",
+  "paper_text_chars": 868,
+  "candidates": {
+    "model": "Aya-Expanse-32B",
+    "arxiv_id": "hf-aya-expanse-32b",
+    "parent_models": [
+      "Command-R"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": [
+        "multilingual instruction data",
+        "data arbitrage",
+        "preference training data",
+        "safety-tuning data"
+      ]
+    },
+    "context_length": 131072,
+    "params_total_B": 32.0,
+    "params_active_B": 32.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "Aya Expanse 32B is an auto-regressive language model that uses an optimized transformer architecture.",
+        "confidence": "high",
+        "reasoning": "Aya Expanse reuses the Cohere Command family transformer architecture.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card"
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Aya-Expanse-32B: 32B multilingual model paired with Cohere Command family base. Novelty is data arbitrage + multilingual preference training + model merging, not architecture."
+  }
+}

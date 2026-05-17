@@ -1,0 +1,43 @@
+{
+  "model": "InstructBLIP-13B",
+  "arxiv_id": "2305.06500",
+  "generated_at": "2026-05-17T00:00:00Z",
+  "extraction_model": "manual-by-claude-code-agent-enrichment",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2305.06500",
+  "paper_text_chars": 51293,
+  "candidates": {
+    "model": "InstructBLIP-13B",
+    "arxiv_id": "2305.06500",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "13 held-in vision-language instruction-tuning datasets"
+      ]
+    },
+    "context_length": 2048,
+    "params_total_B": 13.0,
+    "params_active_B": 13.0,
+    "claims": [
+      {
+        "rel": "MODIFIES",
+        "component_uid": "qformer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract / §2",
+        "quote": "we introduce an instruction-aware Query Transformer, which extracts informative features tailored to the given instruction",
+        "confidence": "high",
+        "reasoning": "InstructBLIP modifies the BLIP-2 Q-Former by conditioning its learned queries on the text instruction (instruction-aware), so the visual features it extracts are task-specific rather than fixed. The paper explicitly frames this as the main architectural contribution beyond BLIP-2.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "InstructBLIP's headline novelty is the instruction-aware variant of the Q-Former — captured as MODIFIES qformer (no new component needed). After acceptance the model exits the alias-candidate list."
+  }
+}

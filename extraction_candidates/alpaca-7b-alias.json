@@ -1,0 +1,5 @@
+{
+  "model": "Alpaca-7B",
+  "alias_of": "LLaMA-1",
+  "reason": "Stanford Alpaca is a Self-Instruct SFT fine-tune of LLaMA-1 7B weights with no architectural changes. Identical decoder-only stack, identical tokenizer (SentencePiece-BPE), identical positional encoding (RoPE), identical normalization (RMSNorm). Self-Instruct is a training-data construction method, not an architectural component. Alias is arxiv-valid: Alpaca arxiv_id is the non-arxiv slug hf-stanford-alpaca-7b, satisfying the rule that alias-specific identifiers must be non-arxiv."
+}

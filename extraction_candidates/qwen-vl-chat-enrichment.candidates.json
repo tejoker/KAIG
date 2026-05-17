@@ -1,0 +1,43 @@
+{
+  "model": "Qwen-VL-Chat",
+  "arxiv_id": "2308.12966",
+  "generated_at": "2026-05-17T00:00:00Z",
+  "extraction_model": "manual-by-claude-code-agent-enrichment",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2308.12966",
+  "paper_text_chars": 63577,
+  "candidates": {
+    "model": "Qwen-VL-Chat",
+    "arxiv_id": "2308.12966",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "multilingual multimodal cleaned corpus, region descriptions, bounding-box VQA pairs"
+      ]
+    },
+    "context_length": 8192,
+    "params_total_B": 9.6,
+    "params_active_B": 9.6,
+    "claims": [
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "single-layer-cross-attn-vision-adapter",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.1",
+        "quote": "This adapter comprises a single-layer cross-attention module initialized randomly. The module uses a group of trainable vectors (Embeddings) as query vectors and the image features from the visual encoder as keys for cross-attention operations",
+        "confidence": "high",
+        "reasoning": "Qwen-VL paper documents a specific vision-language adapter design (single cross-attention layer + learned query tokens + fixed output length) that is paper-introduced and distinct from existing vision components in the vocab.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Qwen-VL-Chat already REUSES vit-encoder + interleaved-vision-language-tokens; this adds the missing single-layer cross-attention adapter INTRODUCES. After acceptance the model exits the alias-candidate list."
+  }
+}

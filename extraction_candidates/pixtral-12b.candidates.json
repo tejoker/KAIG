@@ -1,0 +1,117 @@
+{
+  "model": "Pixtral-12B",
+  "arxiv_id": "2410.07073",
+  "generated_at": "2026-05-17T08:34:01Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2410.07073",
+  "paper_text_chars": 55326,
+  "candidates": {
+    "model": "Pixtral-12B",
+    "arxiv_id": "2410.07073",
+    "parent_models": [
+      "Mistral-Nemo-12B"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "vision-language pre-training data",
+        "interleaved image-text corpora"
+      ]
+    },
+    "context_length": 131072,
+    "params_total_B": 12.0,
+    "params_active_B": 12.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1",
+        "quote": "Pixtral 12B is built on top of Mistral Nemo 12B [15], a 12-billion parameter decoder-only language model",
+        "confidence": "high",
+        "reasoning": "Pixtral decoder backbone is Mistral-Nemo-12B decoder-only.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "vit-encoder",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.2 Vision Encoder",
+        "quote": "we build a 400 million parameter vision transformer",
+        "confidence": "high",
+        "reasoning": "Pixtral-ViT is a 400M-param vision transformer encoder.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.3 Complete architecture",
+        "quote": "including RoPE-1D [20] positional encodings for all tokens.",
+        "confidence": "high",
+        "reasoning": "Decoder uses RoPE-1D for all tokens.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": null,
+        "proposed_new_component": true,
+        "proposed_component": {
+          "uid": "rope-2d",
+          "name": "RoPE-2D positional encoding",
+          "type": "pe",
+          "description": "2D rotary position encoding applied to image patches in the vision encoder, replacing learned/absolute position embeddings. Encodes (i,j) patch coordinates so inner products depend only on relative height/width differences. Supports native variable-resolution image processing. Introduced in Pixtral-12B (2410.07073).",
+          "introduced_in": "Pixtral-12B"
+        },
+        "section": "§2.2 Vision Encoder",
+        "quote": "We replace traditional learned and absolute position embeddings for image patches with relative, rotary position encodings",
+        "confidence": "high",
+        "reasoning": "Paper introduces RoPE-2D as a novel position encoding for variable-resolution image patches in the vision transformer.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "mlp-vision-projector",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.3 Complete architecture",
+        "quote": "The Pixtral vision encoder is linked to the multimodal decoder via a two-layer fully connected network.",
+        "confidence": "high",
+        "reasoning": "Two-layer MLP with GeLU between vision encoder and decoder; matches mlp-vision-projector.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Pixtral-12B: Mistral-Nemo-12B decoder + 400M Pixtral-ViT vision encoder with novel RoPE-2D. Two-layer MLP projector with GeLU. RoPE-1D for decoder text+image tokens."
+  }
+}

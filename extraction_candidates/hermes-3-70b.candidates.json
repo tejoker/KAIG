@@ -1,0 +1,46 @@
+{
+  "model": "Hermes-3-70B",
+  "arxiv_id": "hf-hermes-3-70b",
+  "generated_at": "2026-05-17T08:34:01Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-70B",
+  "paper_text_chars": 943,
+  "candidates": {
+    "model": "Hermes-3-70B",
+    "arxiv_id": "hf-hermes-3-70b",
+    "parent_models": [
+      "LLaMA-3.1-70B"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "Nous Research instruction + function-calling + structured-output corpora"
+      ]
+    },
+    "context_length": 131072,
+    "params_total_B": 70.0,
+    "params_active_B": 70.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Model details",
+        "quote": "Base model: meta-llama/Llama-3.1-70B.",
+        "confidence": "high",
+        "reasoning": "Hermes-3-70B is a fine-tune of Llama-3.1-70B; inherits decoder-only Llama-3 architecture.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card"
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Hermes-3-70B: pure instruction fine-tune of Llama-3.1-70B (function calling, structured outputs, ChatML prompt format). No architectural changes. Strong candidate for alias_of: LLaMA-3.1-70B in seed.json instead of a separate claims entry."
+  }
+}

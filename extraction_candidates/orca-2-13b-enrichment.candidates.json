@@ -1,0 +1,43 @@
+{
+  "model": "Orca-2-13B",
+  "arxiv_id": "2311.11045",
+  "generated_at": "2026-05-17T00:00:00Z",
+  "extraction_model": "manual-by-claude-code-agent-enrichment",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2311.11045",
+  "paper_text_chars": 157345,
+  "candidates": {
+    "model": "Orca-2-13B",
+    "arxiv_id": "2311.11045",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "GPT-4-generated reasoning traces with Cautious Reasoning system instructions"
+      ]
+    },
+    "context_length": 4096,
+    "params_total_B": 13.0,
+    "params_active_B": 13.0,
+    "claims": [
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "cautious-reasoning-tuning",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.1",
+        "quote": "We use the term Cautious Reasoning to refer to the act of deciding which solution strategy to choose for a given task",
+        "confidence": "high",
+        "reasoning": "Paper introduces the term Cautious Reasoning and dedicates Sec 3.1 to describing it as Orca-2's training procedure; distinct from generic Explanation Tuning (Orca-1) and from synthetic-data-training (Phi-3). It is paper-specific novelty for the 7B/13B Orca-2 student models.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Orca-2 paper-novelty is the training procedure (Cautious Reasoning + Prompt Erasure), not architectural. After acceptance both Orca-2-7B and Orca-2-13B exit the alias-candidate list."
+  }
+}

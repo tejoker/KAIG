@@ -1,0 +1,77 @@
+{
+  "model": "MPT-30B",
+  "arxiv_id": "hf-mpt-30b",
+  "generated_at": "2026-05-17T08:34:01Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "https://www.databricks.com/blog/mpt-30b",
+  "paper_text_chars": 651,
+  "candidates": {
+    "model": "MPT-30B",
+    "arxiv_id": "hf-mpt-30b",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": 1000,
+      "rlhf": false,
+      "sources": [
+        "1T tokens of pre-training data from ten different open-source text corpora",
+        "increased relative proportion of code by 2.5x"
+      ]
+    },
+    "context_length": 8192,
+    "params_total_B": 30.0,
+    "params_active_B": 30.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "GPT-style decoder-only transformers with several improvements including higher speed, greater stability, and longer context lengths",
+        "confidence": "high",
+        "reasoning": "MPT family is GPT-style decoder-only transformer per Databricks blog post.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "alibi-pe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "MPT-30B was built with support for even longer contexts via ALiBi.",
+        "confidence": "high",
+        "reasoning": "ALiBi positional encoding reused (introduced in original MPT-7B); enables long-context extrapolation.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "bpe-tokenizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Tokenizer",
+        "quote": "We tokenized the text using the EleutherAI GPT-NeoX-20B tokenizer.",
+        "confidence": "high",
+        "reasoning": "GPT-NeoX-20B tokenizer is a byte-level BPE tokenizer.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card"
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "MPT-30B: 30B GPT-style decoder-only with ALiBi + GPT-NeoX-20B tokenizer + FlashAttention. Source URL is the Databricks blog because the HF model card returned 401; the post is the official Databricks/Mosaic announcement. Flash-attention is implementation, not a model component, so omitted."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "model": "RWKV-7B",
+  "arxiv_id": "2305.13048",
+  "generated_at": "2026-05-17T08:55:00Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2305.13048",
+  "paper_text_chars": 103078,
+  "candidates": {
+    "model": "RWKV-7B",
+    "arxiv_id": "2305.13048",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "Pile + multilingual corpora (per paper Section 5/6)"
+      ]
+    },
+    "context_length": 1024,
+    "params_total_B": 7.0,
+    "params_active_B": 7.0,
+    "claims": [
+      {
+        "rel": "INTRODUCES",
+        "component_uid": null,
+        "proposed_new_component": true,
+        "proposed_component": {
+          "uid": "rwkv-linear-attention",
+          "name": "RWKV linear attention (time-mix / channel-mix)",
+          "type": "attention",
+          "description": "Linear attention mechanism with time-mixing and channel-mixing blocks parameterized by R (receptance), W (positional weight decay), K (key), V (value); reformulable as Transformer (parallel training) or RNN (constant-memory inference)."
+        },
+        "section": "Abstract",
+        "quote": "Our approach leverages a linear attention mechanism and allows us to formulate the model as either a Transformer or an RNN, thus parallelizing computations during training and maintains constant computational and memory complexity during inference.",
+        "confidence": "high",
+        "reasoning": "RWKV introduces a novel linear attention variant with WKV state; existing 'attention' components in vocab do not capture this primitive.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": null,
+        "proposed_new_component": true,
+        "proposed_component": {
+          "uid": "token-shift",
+          "name": "Token Shift",
+          "type": "arch",
+          "description": "Linear interpolation between current and previous timestep inputs used to produce R, K, V linear projections in time-mixing and channel-mixing blocks; supplies short-range positional context without explicit positional encoding."
+        },
+        "section": "§3.1.1",
+        "quote": "linear interpolation between current and previous timestep inputs, facilitating a token shift",
+        "confidence": "high",
+        "reasoning": "Token Shift is an explicit architectural element introduced by RWKV with no analog in existing vocab.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept"
+      },
+      {
+        "rel": "REMOVES",
+        "component_uid": "multi-head-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "Our approach leverages a linear attention mechanism and allows us to formulate the model as either a Transformer or an RNN",
+        "confidence": "high",
+        "reasoning": "RWKV replaces softmax multi-head attention with linear attention reformulable as RNN; departure from standard MHA.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "RWKV is a recurrent-Transformer hybrid: linear attention (WKV) + time/channel mixing + token shift. No explicit positional encoding; positional information emerges via W weight decay and token shift. Proposed two new components: rwkv-linear-attention and token-shift."
+  }
+}

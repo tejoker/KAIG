@@ -1,0 +1,5 @@
+{
+  "model": "Falcon-40B",
+  "alias_of": "Falcon-180B",
+  "reason": "Falcon-40B is the 40B-parameter scale variant of the Falcon series, documented in the same series paper as Falcon-180B (2311.16867). Differs from Falcon-180B only in width/depth and tokens trained; same parallel-attn-ffn block with two layer norms (the 'single layer norm' switch happens only for Falcon-7B). No architectural delta beyond scale + GQA reuse. CAVEAT: this alias is NOT arxiv-valid as the seed stands today — Falcon-180B's arxiv_id is 2306.01116 (RefinedWeb paper) while Falcon-40B/7B's arxiv_id is 2311.16867 (Falcon series paper). To accept this alias, the reviewer must first reconcile Falcon-180B's arxiv_id to the series paper 2311.16867, or this alias will fail validate.py's same-arxiv rule. Alternative: leave Falcon-40B as REUSES-only (3 REUSES claims, no node-level arch delta to extract)."
+}

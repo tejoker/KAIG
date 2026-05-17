@@ -1,0 +1,78 @@
+{
+  "model": "Phi-2",
+  "arxiv_id": "hf-phi-2",
+  "generated_at": "2026-05-17T08:34:01Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "https://huggingface.co/microsoft/phi-2",
+  "paper_text_chars": 715,
+  "candidates": {
+    "model": "Phi-2",
+    "arxiv_id": "hf-phi-2",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": 1400,
+      "rlhf": false,
+      "sources": [
+        "NLP synthetic data created by AOAI GPT-3.5",
+        "filtered web data from Falcon RefinedWeb and SlimPajama",
+        "same data sources as Phi-1.5"
+      ]
+    },
+    "context_length": 2048,
+    "params_total_B": 2.7,
+    "params_active_B": 2.7,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "Architecture: a Transformer-based model with next-word prediction objective",
+        "confidence": "high",
+        "reasoning": "Standard decoder-only transformer with causal LM objective per HF model card.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "causal-lm-objective",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Architecture",
+        "quote": "a Transformer-based model with next-word prediction objective",
+        "confidence": "high",
+        "reasoning": "Next-word prediction = causal LM objective.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "synthetic-data-training",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Training Data",
+        "quote": "It was trained using the same data sources as Phi-1.5, augmented with a new data source that consists of various NLP synthetic texts",
+        "confidence": "high",
+        "reasoning": "Phi family core novelty is synthetic data training; carries over to Phi-2.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "official HuggingFace model card"
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Phi-2: 2.7B Transformer with synthetic-data training. HF card does not explicitly name RoPE or LayerNorm components, so those claims omitted to honor verbatim-quote rule. Architecture inherits from Phi-1.5."
+  }
+}

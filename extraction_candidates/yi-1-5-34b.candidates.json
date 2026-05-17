@@ -1,0 +1,45 @@
+{
+  "model": "Yi-1.5-34B",
+  "arxiv_id": "hf-yi-1-5-34b",
+  "generated_at": "2026-05-17T08:38:19Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "official HuggingFace model card",
+  "paper_url": "https://huggingface.co/01-ai/Yi-1.5-34B",
+  "paper_text_chars": 410,
+  "candidates": {
+    "model": "Yi-1.5-34B",
+    "arxiv_id": "hf-yi-1-5-34b",
+    "parent_models": [
+      "Yi-34B"
+    ],
+    "training_data": {
+      "tokens_B": 500,
+      "rlhf": false,
+      "sources": [
+        "Continued pre-training of Yi-34B on 500B high-quality tokens + 3M SFT examples"
+      ]
+    },
+    "context_length": 4096,
+    "params_total_B": 34.0,
+    "params_active_B": 34.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Model card",
+        "quote": "Yi-1.5 is an upgraded version of Yi. It is continuously pre-trained on Yi with a high-quality corpus of 500B tokens and fine-tuned on 3M diverse fine-tuning samples.",
+        "confidence": "high",
+        "reasoning": "Yi-1.5 continues from Yi-34B, inheriting its LLaMA-style decoder-only architecture.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Yi-1.5-34B model card on HuggingFace is sparse — it only verifies (a) parent = Yi-34B and (b) 500B continued pretraining + 3M SFT samples. All architectural components (RoPE, RMSNorm, SwiGLU, GQA, sentencepiece-bpe) are inherited from Yi-34B and not re-described on the card. New non-arxiv paper ID to register: hf-yi-1-5-34b."
+  }
+}

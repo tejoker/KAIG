@@ -16,9 +16,9 @@ ATLAS_REPORT_SCHEMA = json.loads((ROOT / "schema" / "atlas_report.schema.json").
 
 class RealDataRegressionTests(unittest.TestCase):
     def test_dataset_counts_and_provenance(self):
-        self.assertEqual(len(SEED["models"]), 86)
-        self.assertEqual(len(SEED["components"]), 45)
-        self.assertEqual(len(SEED["papers"]), 108)
+        self.assertEqual(len(SEED["models"]), 116)
+        self.assertEqual(len(SEED["components"]), 64)
+        self.assertEqual(len(SEED["papers"]), 136)
 
         allowed = {
             "ar5iv HTML",
@@ -151,7 +151,7 @@ class RealDataRegressionTests(unittest.TestCase):
                 relaxed_benchmark_protocol=False,
             ),
         )
-        self.assertEqual(len(untouched_text.splitlines()) - 1, 22)
+        self.assertEqual(len(untouched_text.splitlines()) - 1, 37)
         self.assertIn("GPT-2", untouched_text)
         self.assertIn("DeepSeek-V3", untouched_text)
 

@@ -1,0 +1,65 @@
+{
+  "model": "Mamba-2-2.7B",
+  "arxiv_id": "2405.21060",
+  "generated_at": "2026-05-17T08:52:00Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "arxiv abstract",
+  "paper_url": "https://arxiv.org/abs/2405.21060",
+  "paper_text_chars": 4695,
+  "candidates": {
+    "model": "Mamba-2-2.7B",
+    "arxiv_id": "2405.21060",
+    "parent_models": [
+      "Mamba-2.8B"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "Standard language modeling pretraining (per paper)"
+      ]
+    },
+    "context_length": null,
+    "params_total_B": 2.7,
+    "params_active_B": 2.7,
+    "claims": [
+      {
+        "rel": "MODIFIES",
+        "component_uid": "selective-ssm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "Our state space duality (SSD) framework allows us to design a new architecture (Mamba-2) whose core layer is an a refinement of Mamba's selective SSM that is 2-8X faster, while continuing to be competitive with Transformers on language modeling.",
+        "confidence": "high",
+        "reasoning": "Mamba-2 explicitly refines Mamba's selective SSM via state space duality framework, 2-8x faster.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": null,
+        "proposed_new_component": true,
+        "proposed_component": {
+          "uid": "state-space-duality",
+          "name": "State Space Duality (SSD)",
+          "type": "ssm",
+          "description": "Theoretical framework connecting SSMs and structured attention via decompositions of semiseparable matrices; yields a refined SSM core layer that is 2-8x faster than Mamba's selective SSM."
+        },
+        "section": "Abstract",
+        "quote": "develop a rich framework of theoretical connections between SSMs and variants of attention, connected through various decompositions of a well-studied class of structured semiseparable matrices. Our state space duality (SSD) framework",
+        "confidence": "high",
+        "reasoning": "SSD is the main contribution; distinct enough from selective-ssm to warrant new ssm-typed component.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Only arxiv abstract available (ar5iv render empty for 2405.21060). Mamba-2 refines Mamba's selective SSM via SSD framework. Proposed new state-space-duality component."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "model": "Falcon-7B",
+  "arxiv_id": "2311.16867",
+  "generated_at": "2026-05-17T00:00:00Z",
+  "extraction_model": "manual-by-claude-code-agent-enrichment",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2311.16867",
+  "paper_text_chars": 211907,
+  "candidates": {
+    "model": "Falcon-7B",
+    "arxiv_id": "2311.16867",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": 1500,
+      "rlhf": false,
+      "sources": [
+        "RefinedWeb (mostly), curated additions"
+      ]
+    },
+    "context_length": 2048,
+    "params_total_B": 7.22,
+    "params_active_B": 7.22,
+    "claims": [
+      {
+        "rel": "MODIFIES",
+        "component_uid": "parallel-attn-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§5.1 / Layer normalization",
+        "quote": "For Falcon-7B (later trained), we switched to a single layer norm",
+        "confidence": "high",
+        "reasoning": "Falcon-7B departs from Falcon-40B/180B by collapsing the parallel-attn-ffn block's two layer norms into a single shared one. This is a node-level architectural change explicitly called out in the Falcon series paper and is captured as MODIFIES parallel-attn-ffn.",
+        "decision": "accept",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Falcon-7B's only documented architectural delta vs Falcon-180B is the single-layer-norm parallel block. After acceptance the model exits the alias-candidate list."
+  }
+}

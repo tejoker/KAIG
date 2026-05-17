@@ -1,0 +1,146 @@
+{
+  "model": "OpenELM-1.1B",
+  "arxiv_id": "2404.14619",
+  "generated_at": "2026-05-17T08:34:01Z",
+  "extraction_model": "manual-by-claude-code-agent",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2404.14619",
+  "paper_text_chars": 43780,
+  "candidates": {
+    "model": "OpenELM-1.1B",
+    "arxiv_id": "2404.14619",
+    "parent_models": [],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": false,
+      "sources": [
+        "publicly available datasets (RefinedWeb, RedPajama, dolma, PILE)"
+      ]
+    },
+    "context_length": 2048,
+    "params_total_B": 1.1,
+    "params_active_B": 1.1,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1",
+        "quote": "We adopt the decoder-only transformer-based architecture.",
+        "confidence": "high",
+        "reasoning": "Paper explicitly adopts decoder-only transformer.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rms-norm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1",
+        "quote": "apply pre-normalization using RMSNorm",
+        "confidence": "high",
+        "reasoning": "Pre-norm with RMSNorm is reused from Llama-family.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1",
+        "quote": "use rotatory positional embedding (ROPE)",
+        "confidence": "high",
+        "reasoning": "RoPE reused for positional information.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1",
+        "quote": "use grouped query attention (GQA)",
+        "confidence": "high",
+        "reasoning": "GQA reused instead of MHA.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1",
+        "quote": "replace the feed forward network (FFN) with SwiGLU FFN",
+        "confidence": "high",
+        "reasoning": "SwiGLU FFN reused from Llama.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "sentencepiece-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1",
+        "quote": "use the same tokenizer as LLama",
+        "confidence": "high",
+        "reasoning": "Llama tokenizer is SentencePiece-BPE.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": null,
+        "proposed_new_component": true,
+        "proposed_component": {
+          "uid": "layer-wise-parameter-scaling",
+          "name": "Layer-wise parameter scaling",
+          "type": "arch",
+          "description": "Non-uniform allocation of parameters across transformer layers by scaling number of attention heads and FFN multiplier per layer. Smaller dimensions near input, gradually widening toward output. Introduced in OpenELM (2404.14619), originally proposed as block-wise scaling.",
+          "introduced_in": "OpenELM-1.1B"
+        },
+        "section": "§2.1",
+        "quote": "each transformer layer in OpenELM has a different configuration (e.g., number of heads and feed forward network dimension), resulting in variable number of parameters in each layer of the model.",
+        "confidence": "high",
+        "reasoning": "Paper introduces layer-wise (block-wise) scaling as core novelty for parameter-efficient allocation.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept",
+        "verified_by": "ar5iv HTML"
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "OpenELM core novelty is layer-wise parameter scaling; all other components reused from Llama-family."
+  }
+}
