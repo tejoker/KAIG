@@ -1,0 +1,10 @@
+{
+  "model": "Phi-3-mini",
+  "arxiv_id": "2404.14219",
+  "generated_at": "2026-05-17T09:40:40Z",
+  "mode": "dry_run",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2404.14219",
+  "paper_text_chars": 28675,
+  "prompt_file": "extraction_candidates/_aaa_pipeline_trial/2404.14219.prompt.txt"
+}

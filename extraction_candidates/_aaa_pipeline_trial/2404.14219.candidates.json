@@ -1,0 +1,132 @@
+{
+  "model": "Phi-3-mini",
+  "arxiv_id": "2404.14219",
+  "generated_at": "2026-05-17T10:59:12.601401+00:00",
+  "extraction_model": "claude-via-subagent-as-blackbox-2026-05-16",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2404.14219",
+  "paper_text_chars": 28760,
+  "candidates": {
+    "model": "Phi-3-mini",
+    "arxiv_id": "2404.14219",
+    "parent_models": [
+      "LLaMA-2"
+    ],
+    "training_data": {
+      "tokens_B": 3300.0,
+      "rlhf": false,
+      "sources": [
+        "heavily filtered web data",
+        "synthetic LLM-generated data"
+      ]
+    },
+    "context_length": 4096,
+    "params_total_B": 3.8,
+    "params_active_B": 3.8,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "2 Technical Specifications",
+        "quote": "The phi-3-mini model is a transformer decoder architecture",
+        "confidence": "high",
+        "reasoning": "Paper explicitly describes phi-3-mini as a transformer decoder architecture, reusing the standard decoder-only design.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "sentencepiece-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "2 Technical Specifications",
+        "quote": "phi-3-mini is built upon a similar block structure as Llama-2 [TLI+23] and uses the same tokenizer with vocabulary size of 32064",
+        "confidence": "high",
+        "reasoning": "Paper states phi-3-mini uses the same tokenizer as Llama-2 (SentencePiece BPE, vocab 32064).",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "direct-preference-optimization",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "2 Technical Specifications",
+        "quote": "Post-training of phi-3-mini went through two stages, including supervised finetuning (SFT) and direct preference optimization (DPO).",
+        "confidence": "high",
+        "reasoning": "Paper explicitly states DPO is used in post-training; no novelty claim, so REUSES.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept"
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "synthetic-data-training",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "2 Technical Specifications",
+        "quote": "Our training data of consists of heavily filtered web data (according to the “educational level”) from various open internet sources, as well as synthetic LLM-generated data.",
+        "confidence": "high",
+        "reasoning": "Paper describes use of synthetic LLM-generated data for pre-training, continuing the phi-2 recipe; no first-time-introduction claim.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        },
+        "decision": "accept"
+      }
+    ],
+    "benchmark_rows": [
+      {
+        "benchmark": "MMLU",
+        "shots": 5,
+        "harness": "reported",
+        "source": "Phi-3 Technical Report Section 3",
+        "score": 68.8,
+        "quote": "MMLU\n\n(5-Shot) [HBK+21]\n\n68.8"
+      },
+      {
+        "benchmark": "HellaSwag",
+        "shots": 5,
+        "harness": "reported",
+        "source": "Phi-3 Technical Report Section 3",
+        "score": 76.7,
+        "quote": "HellaSwag\n\n(5-Shot) [ZHB+19]\n\n76.7"
+      },
+      {
+        "benchmark": "GSM-8K",
+        "shots": 0,
+        "harness": "reported",
+        "source": "Phi-3 Technical Report Section 3",
+        "score": 82.5,
+        "quote": "GSM-8K\n\n(0-Shot; CoT) [CKB+21]\n\n82.5"
+      },
+      {
+        "benchmark": "HumanEval",
+        "shots": 0,
+        "harness": "reported",
+        "source": "Phi-3 Technical Report Section 3",
+        "score": 59.1,
+        "quote": "HumanEval\n\n(0-Shot) [CTJ+21]\n\n59.1"
+      },
+      {
+        "benchmark": "MT-Bench",
+        "shots": 0,
+        "harness": "reported",
+        "source": "Phi-3 Technical Report Section 3",
+        "score": 8.38,
+        "quote": "MT Bench\n\n(2 round ave.) [ZCS+23]\n\n8.38"
+      }
+    ],
+    "notes": "Paper does not explicitly name RoPE, SwiGLU, RMSNorm, or GQA for phi-3-mini; it only says block structure is 'similar to Llama-2'. To avoid fabrication, those components are not claimed. Phi-3-small does mention GQA and tiktoken, but task is Phi-3-mini. Innovation per paper is the dataset, not architecture."
+  }
+}

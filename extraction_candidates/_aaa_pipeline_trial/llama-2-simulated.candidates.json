@@ -1,0 +1,129 @@
+{
+  "model": "LLaMA-2",
+  "arxiv_id": "2307.09288",
+  "generated_at": "2026-05-17T09:38:15Z",
+  "extraction_model": "manual-simulated-as-baseline-2026-05-16",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2307.09288",
+  "paper_text_chars": 180000,
+  "candidates": {
+    "model": "LLaMA-2",
+    "arxiv_id": "2307.09288",
+    "parent_models": [
+      "LLaMA-1"
+    ],
+    "training_data": {
+      "tokens_B": 2000,
+      "rlhf": true,
+      "sources": [
+        "publicly available sources"
+      ]
+    },
+    "context_length": 4096,
+    "params_total_B": 70.0,
+    "params_active_B": 70.0,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "rms-norm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.2",
+        "quote": "apply pre-normalization using RMSNorm (Zhang and Sennrich, 2019)",
+        "confidence": "high",
+        "reasoning": "Paper reuses RMSNorm pre-normalization from Llama 1.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.2",
+        "quote": "use the SwiGLU activation function (Shazeer, 2020)",
+        "confidence": "high",
+        "reasoning": "SwiGLU activation reused from Llama 1.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.2",
+        "quote": "rotary positional embeddings (RoPE, Su et al. 2022)",
+        "confidence": "high",
+        "reasoning": "Rotary positional embeddings reused from Llama 1.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "sentencepiece-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.2",
+        "quote": "We use the same tokenizer as Llama 1",
+        "confidence": "high",
+        "reasoning": "Same tokenizer as Llama 1 (BPE SentencePiece).",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "adamw-optimizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.2",
+        "quote": "We trained using the AdamW optimizer (Loshchilov and Hutter, 2017)",
+        "confidence": "high",
+        "reasoning": "AdamW optimizer reused; standard for Llama-family.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2",
+        "quote": "The primary architectural differences from Llama 1 include increased context length and grouped-query attention (GQA)",
+        "confidence": "high",
+        "reasoning": "Paper introduces GQA into the Llama line for 34B and 70B.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "MODIFIES",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2",
+        "quote": "The primary architectural differences from Llama 1 include increased context length and grouped-query attention (GQA)",
+        "confidence": "high",
+        "reasoning": "GQA reshapes attention from Llama 1 baseline; same quote also justifies the MODIFIES relation.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [],
+    "notes": "Simulated by reading the fetched ar5iv text directly. Mirrors the seed's gold claims so reviewers can see the target shape an autonomous run should hit. extraction_model field tags this as manual-simulated."
+  },
+  "notes": "Simulated baseline. Not the output of an autonomous Claude call. Written so reviewers can see what an autonomous pipeline run SHOULD produce on LLaMA-2 against the seed gold standard."
+}

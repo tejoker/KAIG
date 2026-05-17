@@ -1,0 +1,10 @@
+{
+  "model": "Mistral-7B",
+  "arxiv_id": "2310.06825",
+  "generated_at": "2026-05-17T09:40:40Z",
+  "mode": "dry_run",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2310.06825",
+  "paper_text_chars": 25919,
+  "prompt_file": "extraction_candidates/_aaa_pipeline_trial/2310.06825.prompt.txt"
+}
