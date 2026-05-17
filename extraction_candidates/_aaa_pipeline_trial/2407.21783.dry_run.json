@@ -1,0 +1,10 @@
+{
+  "model": "LLaMA-3",
+  "arxiv_id": "2407.21783",
+  "generated_at": "2026-05-17T12:03:40Z",
+  "mode": "dry_run",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2407.21783",
+  "paper_text_chars": 237259,
+  "prompt_file": "extraction_candidates/_aaa_pipeline_trial/2407.21783.prompt.txt"
+}

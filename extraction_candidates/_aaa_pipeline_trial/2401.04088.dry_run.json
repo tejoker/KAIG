@@ -1,0 +1,10 @@
+{
+  "model": "Mixtral-8x7B",
+  "arxiv_id": "2401.04088",
+  "generated_at": "2026-05-17T12:03:41Z",
+  "mode": "dry_run",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2401.04088",
+  "paper_text_chars": 32682,
+  "prompt_file": "extraction_candidates/_aaa_pipeline_trial/2401.04088.prompt.txt"
+}

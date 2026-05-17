@@ -1,0 +1,167 @@
+{
+  "model": "Mixtral-8x7B",
+  "arxiv_id": "2401.04088",
+  "generated_at": "2026-05-17T12:05:58Z",
+  "extraction_model": "claude-via-subagent-v2-2026-05-17",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2401.04088",
+  "paper_text_chars": 32767,
+  "candidates": {
+    "model": "Mixtral-8x7B",
+    "arxiv_id": "2401.04088",
+    "parent_models": [
+      "Mistral-7B"
+    ],
+    "training_data": {
+      "tokens_B": null,
+      "rlhf": true,
+      "sources": [
+        "multilingual pretraining data",
+        "instruction dataset (SFT)",
+        "paired feedback dataset (DPO)"
+      ]
+    },
+    "context_length": 32768,
+    "params_total_B": 47,
+    "params_active_B": 13,
+    "claims": [
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "sparse-moe-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "We introduce Mixtral 8x7B, a Sparse Mixture of Experts (SMoE) language model.",
+        "confidence": "high",
+        "reasoning": "Paper explicitly uses 'We introduce' novelty wording for Sparse MoE; first major open LLM at this scale to adopt sparse-MoE FFN, matching the worked example in the system prompt.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§1 Introduction",
+        "quote": "It is a decoder-only model where the feedforward block picks from a set of 8 distinct groups of parameters.",
+        "confidence": "high",
+        "reasoning": "Paper explicitly names 'decoder-only', satisfying the rule for adding decoder-only-arch.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "sliding-window-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "Mixtral has the same architecture as Mistral 7B, with the difference that each layer is composed of 8 feedforward blocks (i.e. experts).",
+        "confidence": "high",
+        "reasoning": "INHERITANCE rule: 'same architecture as Mistral 7B' propagates Mistral 7B's SWA to Mixtral as REUSES (the only architectural difference noted is FFN -> MoE).",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "Mixtral has the same architecture as Mistral 7B, with the difference that each layer is composed of 8 feedforward blocks (i.e. experts).",
+        "confidence": "high",
+        "reasoning": "INHERITANCE rule: same architecture as Mistral 7B; GQA inherited (corroborated by Table 1 showing n_heads=32, n_kv_heads=8).",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "Mixtral has the same architecture as Mistral 7B, with the difference that each layer is composed of 8 feedforward blocks (i.e. experts).",
+        "confidence": "high",
+        "reasoning": "INHERITANCE rule: RoPE inherited from Mistral 7B via 'same architecture' statement.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rms-norm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "Mixtral has the same architecture as Mistral 7B, with the difference that each layer is composed of 8 feedforward blocks (i.e. experts).",
+        "confidence": "high",
+        "reasoning": "INHERITANCE rule: RMSNorm inherited from Mistral 7B via 'same architecture' statement.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "sentencepiece-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "Abstract",
+        "quote": "Mixtral has the same architecture as Mistral 7B, with the difference that each layer is composed of 8 feedforward blocks (i.e. experts).",
+        "confidence": "medium",
+        "reasoning": "INHERITANCE rule: tokenizer inherited from Mistral 7B (vocab_size=32000 in Table 1 matches Mistral 7B's SentencePiece BPE).",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1 Sparse Mixture of Experts",
+        "quote": "For Mixtral we use the same SwiGLU architecture as the expert function",
+        "confidence": "high",
+        "reasoning": "Explicit reuse of SwiGLU as the expert FFN function (each of the 8 experts is a SwiGLU block).",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "direct-preference-optimization",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§4 Instruction Fine-tuning",
+        "quote": "supervised fine-tuning (SFT) on an instruction dataset followed by Direct Preference Optimization (DPO)",
+        "confidence": "high",
+        "reasoning": "Mixtral-Instruct uses DPO [Rafailov et al.]; not novel here, so REUSES.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [
+      {
+        "benchmark": "MMLU",
+        "shots": 5,
+        "harness": "reported",
+        "source": "Mixtral 8x7B Table 3",
+        "score": 70.6,
+        "quote": "On MMLU, Mixtral obtains a better performance, despite its significantly smaller capacity (47B tokens compared to 70B)."
+      }
+    ],
+    "notes": "Mixtral 8x7B inherits Mistral 7B architecture (SWA, GQA, RoPE, RMSNorm, SentencePiece-BPE, SwiGLU) and replaces the FFN sub-block with a top-2-of-8 sparse-MoE layer whose experts are SwiGLU blocks. Table 1 architecture: dim=4096, n_layers=32, n_heads=32, n_kv_heads=8, context_len=32768, vocab_size=32000, num_experts=8, top_k_experts=2. Total params 47B, active params 13B. No explicit token-count for pretraining data reported. Instruct variant uses SFT + DPO."
+  }
+}

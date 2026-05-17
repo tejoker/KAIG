@@ -1,0 +1,305 @@
+{
+  "model": "DeepSeek-V3",
+  "arxiv_id": "2412.19437",
+  "generated_at": "2026-05-17T12:07:01Z",
+  "extraction_model": "claude-via-subagent-v2-2026-05-17",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2412.19437",
+  "paper_text_chars": 140205,
+  "candidates": {
+    "model": "DeepSeek-V3",
+    "arxiv_id": "2412.19437",
+    "parent_models": [
+      "DeepSeek-V2"
+    ],
+    "training_data": {
+      "tokens_B": 14800,
+      "rlhf": true,
+      "sources": [
+        "multilingual web corpus",
+        "mathematical samples",
+        "programming samples",
+        "DeepSeek-R1 generated reasoning data",
+        "DeepSeek-V2.5 generated non-reasoning data"
+      ]
+    },
+    "context_length": 128000,
+    "params_total_B": 671,
+    "params_active_B": 37,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "mla-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1",
+        "quote": "Following DeepSeek-V2, we adopt MLA and DeepSeekMoE for efficient inference and economical training.",
+        "confidence": "high",
+        "reasoning": "Inheritance from DeepSeek-V2 explicitly named; MLA was introduced by DeepSeek-V2.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "sparse-moe-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1",
+        "quote": "Following DeepSeek-V2, we adopt MLA and DeepSeekMoE for efficient inference and economical training.",
+        "confidence": "high",
+        "reasoning": "DeepSeekMoE is a sparse Mixture-of-Experts FFN reused from DeepSeek-V2 via the inheritance quote.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1.1",
+        "quote": "is the matrix used to produce the decoupled key that carries Rotary Positional Embedding (RoPE) (Su et al., 2024)",
+        "confidence": "high",
+        "reasoning": "RoPE explicitly applied to decoupled keys/queries in MLA, with citation; reused from prior work.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "rms-norm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§4.2",
+        "quote": "As DeepSeek-V2, DeepSeek-V3 also employs additional RMSNorm layers after the compressed latent vectors",
+        "confidence": "high",
+        "reasoning": "Explicit reuse of RMSNorm following DeepSeek-V2.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§3.3.3",
+        "quote": "Inputs of the SwiGLU operator in MoE.",
+        "confidence": "high",
+        "reasoning": "SwiGLU operator used inside MoE experts; reused FFN activation from DeepSeek-V2 lineage.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "bpe-tokenizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§4.1",
+        "quote": "The tokenizer for DeepSeek-V3 employs Byte-level BPE (Shibata et al., 1999) with an extended vocabulary of 128K tokens.",
+        "confidence": "high",
+        "reasoning": "Byte-level BPE tokenizer used; this is the BPE family already in vocabulary.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "adamw-optimizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§4.2",
+        "quote": "We employ the AdamW optimizer (Loshchilov and Hutter, 2017)",
+        "confidence": "high",
+        "reasoning": "Explicit reuse of AdamW with citation.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "fill-in-the-middle-objective",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§4.1",
+        "quote": "In alignment with DeepSeekCoder-V2, we also incorporate the FIM strategy in the pre-training of DeepSeek-V3.",
+        "confidence": "high",
+        "reasoning": "Explicit reuse of Fill-in-the-Middle objective from DeepSeekCoder-V2.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "grpo-objective",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§5.2.2",
+        "quote": "Similar to DeepSeek-V2 (DeepSeek-AI, 2024c), we adopt Group Relative Policy Optimization (GRPO) (Shao et al., 2024)",
+        "confidence": "high",
+        "reasoning": "Explicit reuse of GRPO from DeepSeek-V2 with citation.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "multi-token-prediction",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.2",
+        "quote": "Inspired by Gloeckle et al. (2024), we investigate and set a Multi-Token Prediction (MTP) objective for DeepSeek-V3, which extends the prediction scope to multiple future tokens at each position.",
+        "confidence": "high",
+        "reasoning": "Explicit novelty wording 'we investigate and set a Multi-Token Prediction (MTP) objective for DeepSeek-V3'; DeepSeek-V3 is the first major LLM release to adopt MTP as a training objective even though Gloeckle et al. introduced the underlying technique.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "knowledge-distillation",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§1",
+        "quote": "We introduce an innovative methodology to distill reasoning capabilities from the long-Chain-of-Thought (CoT) model, specifically from one of the DeepSeek R1 series models, into standard LLMs, particularly DeepSeek-V3.",
+        "confidence": "high",
+        "reasoning": "Explicit 'We introduce an innovative methodology to distill' wording marks this as a novelty for DeepSeek-V3.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": null,
+        "proposed_new_component": true,
+        "proposed_component": {
+          "uid": "auxiliary-loss-free-load-balancing",
+          "name": "Auxiliary-Loss-Free Load Balancing",
+          "type": "training_obj",
+          "description": "Load balancing strategy for sparse MoE that replaces auxiliary loss with a per-expert bias term added to routing affinity scores; the bias is dynamically updated each step to equalize expert load without degrading model performance."
+        },
+        "section": "§2.1.2",
+        "quote": "we pioneer an auxiliary-loss-free load balancing strategy (Wang et al., 2024a) to ensure load balance.",
+        "confidence": "high",
+        "reasoning": "Explicit 'we pioneer' novelty wording for a specifically named technique not present in vocabulary.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": null,
+        "proposed_new_component": true,
+        "proposed_component": {
+          "uid": "fp8-mixed-precision-training",
+          "name": "FP8 Mixed Precision Training Framework",
+          "type": "training_obj",
+          "description": "Fine-grained FP8 mixed precision training framework with tile-wise (1×128) activation and block-wise (128×128) weight quantization, increased-precision FP32 accumulation via promotion to CUDA Cores, and online quantization. First validated at extreme scale (671B MoE)."
+        },
+        "section": "§3.3",
+        "quote": "we introduce an FP8 mixed precision training framework and, for the first time, validate its effectiveness on an extremely large-scale model.",
+        "confidence": "high",
+        "reasoning": "Explicit 'we introduce' and 'for the first time' novelty wording; specifically named technique not in current vocabulary.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "MODIFIES",
+        "component_uid": "sparse-moe-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.1.2",
+        "quote": "Slightly different from DeepSeek-V2, DeepSeek-V3 uses the sigmoid function to compute the affinity scores, and applies a normalization among all selected affinity scores to produce the gating values.",
+        "confidence": "medium",
+        "reasoning": "DeepSeek-V3 modifies the MoE gating from softmax (DeepSeek-V2) to sigmoid with top-K normalization.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [
+      {
+        "benchmark": "MMLU",
+        "shots": 5,
+        "harness": "reported",
+        "source": "DeepSeek-V3 Technical Report Table 3",
+        "score": 87.1,
+        "quote": "MMLU (EM)\n\n5-shot\n78.4\n85.0\n84.4\n87.1"
+      },
+      {
+        "benchmark": "MMLU-Pro",
+        "shots": 5,
+        "harness": "reported",
+        "source": "DeepSeek-V3 Technical Report Table 3",
+        "score": 64.4,
+        "quote": "MMLU-Pro (EM)\n\n5-shot\n51.4\n58.3\n52.8\n64.4"
+      },
+      {
+        "benchmark": "BBH",
+        "shots": 3,
+        "harness": "reported",
+        "source": "DeepSeek-V3 Technical Report Table 3",
+        "score": 87.5,
+        "quote": "BBH (EM)\n\n3-shot\n78.8\n79.8\n82.9\n87.5"
+      },
+      {
+        "benchmark": "DROP",
+        "shots": 3,
+        "harness": "reported",
+        "source": "DeepSeek-V3 Technical Report Table 3",
+        "score": 89.0,
+        "quote": "DROP (F1)\n\n3-shot\n80.4\n80.6\n86.0\n89.0"
+      },
+      {
+        "benchmark": "GSM8K",
+        "shots": 8,
+        "harness": "reported",
+        "source": "DeepSeek-V3 Technical Report Table 3",
+        "score": 89.3,
+        "quote": "GSM8K (EM)\n\n8-shot\n81.6\n88.3\n83.5\n89.3"
+      },
+      {
+        "benchmark": "MATH",
+        "shots": 4,
+        "harness": "reported",
+        "source": "DeepSeek-V3 Technical Report Table 3",
+        "score": 61.6,
+        "quote": "MATH (EM)\n\n4-shot\n43.4\n54.4\n49.0\n61.6"
+      },
+      {
+        "benchmark": "HumanEval",
+        "shots": 0,
+        "harness": "reported",
+        "source": "DeepSeek-V3 Technical Report Table 3",
+        "score": 65.2,
+        "quote": "HumanEval (Pass@1)\n\n0-shot\n43.3\n53.0\n54.9\n65.2"
+      },
+      {
+        "benchmark": "MBPP",
+        "shots": 3,
+        "harness": "reported",
+        "source": "DeepSeek-V3 Technical Report Table 3",
+        "score": 75.4,
+        "quote": "MBPP (Pass@1)\n\n3-shot\n65.0\n72.6\n68.4\n75.4"
+      }
+    ],
+    "notes": "Paper does not say 'decoder-only' or 'autoregressive decoder' explicitly, only that DeepSeek-V3 is 'within the Transformer framework', so decoder-only-arch not claimed per system rules. Auxiliary-loss-free load balancing and FP8 mixed precision training framework are explicitly novel but absent from the provided vocabulary, hence proposed_new_component. DualPipe pipeline parallelism algorithm is novel but a parallelism strategy rather than an architectural component, so not added. MoE gating switched from softmax to sigmoid+normalization, captured as MODIFIES on sparse-moe-ffn."
+  }
+}

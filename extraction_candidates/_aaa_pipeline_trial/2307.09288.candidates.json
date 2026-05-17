@@ -1,8 +1,8 @@
 {
   "model": "LLaMA-2",
   "arxiv_id": "2307.09288",
-  "generated_at": "2026-05-17T10:59:53Z",
-  "extraction_model": "claude-via-subagent-as-blackbox-2026-05-16",
+  "generated_at": "2026-05-17T12:08:28Z",
+  "extraction_model": "claude-via-subagent-v2-2026-05-17",
   "paper_source": "ar5iv HTML",
   "paper_url": "https://ar5iv.labs.arxiv.org/html/2307.09288",
   "paper_text_chars": 180085,
@@ -16,7 +16,7 @@
       "tokens_B": 2000,
       "rlhf": true,
       "sources": [
-        "publicly available online data"
+        "a new mix of publicly available online data"
       ]
     },
     "context_length": 4096,
@@ -25,48 +25,17 @@
     "claims": [
       {
         "rel": "REUSES",
-        "component_uid": "decoder-only-arch",
-        "proposed_new_component": false,
-        "proposed_component": null,
-        "section": "§2.2",
-        "quote": "We use the standard transformer architecture",
-        "confidence": "high",
-        "reasoning": "Paper explicitly states it adopts standard transformer architecture from Vaswani 2017, which is the decoder-only transformer baseline of LLaMA-1.",
-        "validation": {
-          "passed": true,
-          "issues": []
-        },
-        "decision": "accept"
-      },
-      {
-        "rel": "REUSES",
         "component_uid": "rms-norm",
         "proposed_new_component": false,
         "proposed_component": null,
         "section": "§2.2",
-        "quote": "apply pre-normalization using RMSNorm",
+        "quote": "apply pre-normalization using RMSNorm (Zhang and Sennrich, 2019)",
         "confidence": "high",
-        "reasoning": "Paper explicitly states it reuses RMSNorm with pre-normalization, same as LLaMA-1.",
+        "reasoning": "Paper explicitly applies pre-normalization using RMSNorm (Zhang and Sennrich, 2019); inherited from Llama 1.",
         "validation": {
           "passed": true,
           "issues": []
-        },
-        "decision": "accept"
-      },
-      {
-        "rel": "REUSES",
-        "component_uid": "pre-layer-norm",
-        "proposed_new_component": false,
-        "proposed_component": null,
-        "section": "§2.2",
-        "quote": "apply pre-normalization using RMSNorm",
-        "confidence": "high",
-        "reasoning": "Pre-normalization placement reused from LLaMA-1.",
-        "validation": {
-          "passed": true,
-          "issues": []
-        },
-        "decision": "accept"
+        }
       },
       {
         "rel": "REUSES",
@@ -74,14 +43,13 @@
         "proposed_new_component": false,
         "proposed_component": null,
         "section": "§2.2",
-        "quote": "use the SwiGLU activation function",
+        "quote": "use the SwiGLU activation function (Shazeer, 2020)",
         "confidence": "high",
-        "reasoning": "Paper reuses SwiGLU activation in FFN as in LLaMA-1.",
+        "reasoning": "Paper explicitly uses SwiGLU activation (Shazeer, 2020); inherited from Llama 1.",
         "validation": {
           "passed": true,
           "issues": []
-        },
-        "decision": "accept"
+        }
       },
       {
         "rel": "REUSES",
@@ -89,44 +57,13 @@
         "proposed_new_component": false,
         "proposed_component": null,
         "section": "§2.2",
-        "quote": "rotary positional embeddings (RoPE",
+        "quote": "rotary positional embeddings (RoPE, Su et al. 2022)",
         "confidence": "high",
-        "reasoning": "Paper reuses RoPE positional embedding from LLaMA-1.",
+        "reasoning": "Paper explicitly uses rotary positional embeddings (RoPE); inherited from Llama 1.",
         "validation": {
           "passed": true,
           "issues": []
-        },
-        "decision": "accept"
-      },
-      {
-        "rel": "REUSES",
-        "component_uid": "grouped-query-attention",
-        "proposed_new_component": false,
-        "proposed_component": null,
-        "section": "§2.2",
-        "quote": "adopted grouped-query attention",
-        "confidence": "high",
-        "reasoning": "Paper adopts GQA (prior work by Ainslie et al. 2023). New architectural difference vs LLaMA-1 but cites prior; therefore REUSES, not INTRODUCES.",
-        "validation": {
-          "passed": true,
-          "issues": []
-        },
-        "decision": "accept"
-      },
-      {
-        "rel": "REUSES",
-        "component_uid": "adamw-optimizer",
-        "proposed_new_component": false,
-        "proposed_component": null,
-        "section": "§2.2",
-        "quote": "We trained using the AdamW optimizer",
-        "confidence": "high",
-        "reasoning": "Paper explicitly uses AdamW optimizer from Loshchilov and Hutter 2017.",
-        "validation": {
-          "passed": true,
-          "issues": []
-        },
-        "decision": "accept"
+        }
       },
       {
         "rel": "REUSES",
@@ -134,109 +71,41 @@
         "proposed_new_component": false,
         "proposed_component": null,
         "section": "§2.2",
-        "quote": "it employs a bytepair encoding (BPE) algorithm (Sennrich et al., 2016) using the implementation from SentencePiece",
+        "quote": "We use the same tokenizer as Llama 1; it employs a bytepair encoding (BPE) algorithm (Sennrich et al., 2016) using the implementation from SentencePiece (Kudo and Richardson, 2018).",
         "confidence": "high",
-        "reasoning": "Paper reuses SentencePiece BPE tokenizer from LLaMA-1.",
+        "reasoning": "Paper explicitly says it uses the same tokenizer as Llama 1: BPE via SentencePiece.",
         "validation": {
           "passed": true,
           "issues": []
-        },
-        "decision": "accept"
+        }
       },
       {
         "rel": "REUSES",
-        "component_uid": "causal-lm-objective",
+        "component_uid": "adamw-optimizer",
         "proposed_new_component": false,
         "proposed_component": null,
-        "section": "§3.1",
-        "quote": "We utilize an autoregressive objective",
+        "section": "§2.2",
+        "quote": "We trained using the AdamW optimizer (Loshchilov and Hutter, 2017)",
         "confidence": "high",
-        "reasoning": "Standard causal/autoregressive language modeling objective.",
+        "reasoning": "Paper explicitly states AdamW optimizer is used; well-established component used without novelty claim.",
         "validation": {
           "passed": true,
           "issues": []
-        },
-        "decision": "accept"
+        }
       },
       {
         "rel": "INTRODUCES",
-        "component_uid": null,
-        "proposed_new_component": true,
-        "proposed_component": {
-          "uid": "ghost-attention-gatt",
-          "name": "Ghost Attention (GAtt)",
-          "type": "training_obj",
-          "description": "Fine-tuning data hack that synthetically concatenates a persistent instruction to user messages to help attention focus on system message across multi-turn dialogue. Inspired by Context Distillation."
-        },
-        "section": "§3.3",
-        "quote": "we propose\nGhost Attention (GAtt), a very simple method inspired by Context Distillation",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "§2.2",
+        "quote": "The primary architectural differences from Llama 1 include increased context length and grouped-query attention (GQA).",
         "confidence": "high",
-        "reasoning": "Paper explicitly says 'we propose Ghost Attention (GAtt)', so INTRODUCES with a new component.",
+        "reasoning": "Paper names GQA as a primary architectural difference from Llama 1; LLaMA-2 (34B/70B) is the first Llama family release to adopt GQA, matching the KAIG component-in-LLM novelty convention (per the system prompt's GQA-in-Mistral worked example).",
         "validation": {
           "passed": true,
           "issues": []
-        },
-        "decision": "accept"
-      },
-      {
-        "rel": "INTRODUCES",
-        "component_uid": null,
-        "proposed_new_component": true,
-        "proposed_component": {
-          "uid": "rlhf-ppo-rejection-sampling",
-          "name": "Iterative RLHF with PPO + Rejection Sampling",
-          "type": "training_obj",
-          "description": "Iterative RLHF training combining Rejection Sampling fine-tuning (using best-of-K from largest 70B model under reward) followed by PPO with KL penalty against the original policy, applied sequentially. Two separate reward models (Helpfulness RM and Safety RM) used in a piecewise reward function with safety gating threshold 0.15."
-        },
-        "section": "§3.2.3",
-        "quote": "we combined the two sequentially, applying PPO on top of the resulted Rejection Sampling checkpoint before sampling again",
-        "confidence": "medium",
-        "reasoning": "Paper describes a specific RLHF recipe combining iterative Rejection Sampling and PPO with two reward models; not a vanilla RLHF reuse.",
-        "validation": {
-          "passed": true,
-          "issues": []
-        },
-        "decision": "accept"
-      },
-      {
-        "rel": "INTRODUCES",
-        "component_uid": null,
-        "proposed_new_component": true,
-        "proposed_component": {
-          "uid": "dual-reward-model-helpful-safety",
-          "name": "Separate Helpfulness and Safety Reward Models",
-          "type": "training_obj",
-          "description": "Two distinct reward models trained from pretrained chat-model checkpoints — one for helpfulness and one for safety — combined via a piecewise function R_c that switches to the safety reward when prompts are tagged unsafe or when the safety score falls below a 0.15 threshold."
-        },
-        "section": "§3.2.2",
-        "quote": "we train two separate reward models, one optimized for helpfulness (referred to as Helpfulness RM) and another for safety (Safety RM)",
-        "confidence": "high",
-        "reasoning": "Paper explicitly motivates and introduces two separate reward models to handle helpfulness/safety trade-off.",
-        "validation": {
-          "passed": true,
-          "issues": []
-        },
-        "decision": "accept"
-      },
-      {
-        "rel": "INTRODUCES",
-        "component_uid": null,
-        "proposed_new_component": true,
-        "proposed_component": {
-          "uid": "margin-ranking-loss-rm",
-          "name": "Margin-augmented Ranking Loss for Reward Model",
-          "type": "training_obj",
-          "description": "Binary preference ranking loss modified with a discrete margin m(r) that is a function of the four-level preference rating (significantly/better/slightly/negligibly), with larger margin for more separable preference pairs."
-        },
-        "section": "§3.2.2",
-        "quote": "we further add a margin component in the loss",
-        "confidence": "medium",
-        "reasoning": "Paper adds an explicit margin term tied to preference rating granularity beyond the standard Ouyang et al. ranking loss.",
-        "validation": {
-          "passed": true,
-          "issues": []
-        },
-        "decision": "accept"
+        }
       }
     ],
     "benchmark_rows": [
@@ -244,51 +113,43 @@
         "benchmark": "MMLU",
         "shots": 5,
         "harness": "reported",
-        "source": "Llama 2 paper Table 4",
+        "source": "LLaMA-2 paper Table 4 (Llama 2 70B)",
         "score": 68.9,
         "quote": "MMLU (5-shot)\n\n70.0\n86.4\n69.3\n78.3\n68.9"
-      },
-      {
-        "benchmark": "GSM8K",
-        "shots": 8,
-        "harness": "reported",
-        "source": "Llama 2 paper Table 4",
-        "score": 56.8,
-        "quote": "GSM8K (8-shot)\n\n57.1\n92.0\n56.5\n80.7\n56.8"
       },
       {
         "benchmark": "TriviaQA",
         "shots": 1,
         "harness": "reported",
-        "source": "Llama 2 paper Table 4",
+        "source": "LLaMA-2 paper Table 4 (Llama 2 70B)",
         "score": 85.0,
         "quote": "TriviaQA (1-shot)\n–\n–\n81.4\n86.1\n85.0"
+      },
+      {
+        "benchmark": "GSM8K",
+        "shots": 8,
+        "harness": "reported",
+        "source": "LLaMA-2 paper Table 4 (Llama 2 70B)",
+        "score": 56.8,
+        "quote": "GSM8K (8-shot)\n\n57.1\n92.0\n56.5\n80.7\n56.8"
       },
       {
         "benchmark": "HumanEval",
         "shots": 0,
         "harness": "reported",
-        "source": "Llama 2 paper Table 4",
+        "source": "LLaMA-2 paper Table 4 (Llama 2 70B)",
         "score": 29.9,
-        "quote": "HumanEval (0-shot)\n48.1\n67.0"
-      },
-      {
-        "benchmark": "BBH",
-        "shots": 3,
-        "harness": "reported",
-        "source": "Llama 2 paper Table 4",
-        "score": 51.2,
-        "quote": "BIG-Bench Hard (3-shot)\n–\n–\n52.3\n65.7\n51.2"
+        "quote": "HumanEval (0-shot)\n48.1\n67.0\n26.2\n–\n29.9"
       },
       {
         "benchmark": "Natural Questions",
         "shots": 1,
         "harness": "reported",
-        "source": "Llama 2 paper Table 4",
+        "source": "LLaMA-2 paper Table 4 (Llama 2 70B)",
         "score": 33.0,
         "quote": "Natural Questions (1-shot)\n\n–\n–\n29.3\n37.5\n33.0"
       }
     ],
-    "notes": "Two main pretraining changes vs LLaMA-1: doubled context (4k) and GQA on 34B/70B. Chat models trained via novel iterative RLHF recipe (Rejection Sampling -> PPO) with two reward models. GAtt proposed as a multi-turn system-message technique. Paper does not introduce a new tokenizer or new positional encoding."
+    "notes": "Llama-2 family is 7B/13B/34B/70B; only 34B and 70B use GQA per Table 1. Llama-2 inherits the standard transformer / RMSNorm / SwiGLU / RoPE / SentencePiece BPE / AdamW from Llama 1. RLHF (PPO + rejection sampling) and the multi-turn dialogue trick Ghost Attention (GAtt) are used for Llama-2-Chat fine-tuning but are training/data procedures rather than KAIG architectural components, so they are not proposed as new components per the system-prompt anti-overclaim rules. The paper does not use the phrase 'decoder-only', so decoder-only-arch is omitted per the system-prompt rule."
   }
 }

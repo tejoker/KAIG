@@ -49,10 +49,15 @@ def _rel(p: Path) -> str:
         return str(p)
 
 # Fixed trial set. Keep this stable so the metrics are comparable across runs.
+# Expanded from 3 to 6 papers (2026-05-17) to reduce variance and cover MoE +
+# tokenizer-swap + MLA / MTP architectures.
 TRIAL_PAPERS: list[dict] = [
     {"arxiv_id": "2307.09288", "model_name": "LLaMA-2", "slug": "2307.09288"},
     {"arxiv_id": "2310.06825", "model_name": "Mistral-7B", "slug": "2310.06825"},
     {"arxiv_id": "2404.14219", "model_name": "Phi-3-mini", "slug": "2404.14219"},
+    {"arxiv_id": "2407.21783", "model_name": "LLaMA-3", "slug": "2407.21783"},
+    {"arxiv_id": "2401.04088", "model_name": "Mixtral-8x7B", "slug": "2401.04088"},
+    {"arxiv_id": "2412.19437", "model_name": "DeepSeek-V3", "slug": "2412.19437"},
 ]
 
 

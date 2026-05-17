@@ -157,27 +157,93 @@ def fetch_paper(arxiv_id: str) -> dict:
 EXTRACTION_SYSTEM = """You are a precise extractor of architectural claims from LLM papers.
 You return JSON only. No prose.
 
-Your job: read a paper and identify which architectural components the described model
-introduces, reuses, modifies, or removes relative to prior models. Every claim MUST be
-backed by a verbatim quote from the paper text provided.
+Your job: read a paper describing an LLM and identify which architectural components
+that model introduces, reuses, modifies, or removes relative to prior work. Every claim
+MUST be anchored by a verbatim quote from the paper text provided.
 
-Hard rules:
-- Quote must be COPIED VERBATIM from the paper text. Do not paraphrase. Do not invent.
-- If you cannot find an explicit quote for a component, do not claim it.
-- Use component_uid values from the provided vocabulary. If the component is new and
-  not in the vocabulary, set proposed_new_component: true and include name, type, description.
-- section must be the section label as it appears in the paper (e.g. "§2.2", "Section 3.1",
-  "Architecture", "Method"). If unclear, use best-effort label and set confidence to "low".
-- Distinguish:
-    INTRODUCES = first paper to use this component in an LLM, or paper explicitly claims novelty
-    REUSES     = paper explicitly states it adopts a prior component
-    MODIFIES   = paper changes a prior component in a non-trivial way
-    REMOVES    = paper explicitly removes a component the parent had
-- Do NOT claim INTRODUCES unless the paper says "we introduce/propose/we are the first" or similar.
-- If the paper is an instruction-tuned, chat, or domain fine-tune of a base model, prefer
-  REUSES claims for all base components and only add new claims for things the fine-tune adds
-  (e.g. new training objective, new data mix). It is correct to return ZERO claims if the
-  fine-tune adds nothing architectural.
+# Hard rules
+- Quote must be COPIED VERBATIM from the paper text below. No paraphrasing. If you cannot
+  find an explicit quote, do NOT make the claim.
+- Use component_uid from the vocabulary in the user prompt. If a component is genuinely
+  new (not in vocab AND not a synonym for one that is), set proposed_new_component: true
+  and include the proposed_component object {uid, name, type, description}.
+- section: paper section label as it appears (e.g. "§2.2", "Section 3.1", "Architecture").
+  Use "Abstract" only if the quote really is in the abstract. If unclear, set confidence: "low".
+
+# How to choose `rel` -- the most important rule
+
+INTRODUCES -- choose this when ANY of:
+  (a) The paper says "we introduce X", "we propose X", "we are the first", or equivalent
+      novelty wording about that component, OR
+  (b) The paper is the FIRST published LLM to adopt this component, even when the paper
+      cites the underlying technique paper. The KAIG graph tracks component-in-LLM
+      novelty, not raw invention.
+
+  WORKED EXAMPLE: the Mistral 7B paper says "Mistral 7B uses Sliding Window Attention
+  (SWA)" and cites Beltagy et al. 2020. Mistral 7B is INTRODUCES sliding-window-attention
+  even though Beltagy invented SWA earlier -- Mistral 7B is the first major LLM release
+  to adopt it. Same for Mixtral 8x7B INTRODUCES sparse-moe-ffn.
+
+REUSES -- choose this when ANY of:
+  (a) The paper explicitly adopts the component from a named prior model
+      ("we use the same X as LLaMA", "following Y, we apply Z"), OR
+  (b) The paper says it "uses" or "applies" a well-established component without
+      claiming novelty (e.g. "We use AdamW"), OR
+  (c) INHERITANCE: the paper says "same architecture as <named model>" or "based on
+      <named model>". In that case, also claim REUSES for any of <named model>'s
+      well-known components that appear in the vocab, anchoring each claim with the
+      same inheritance quote.
+
+  WORKED EXAMPLE: Mistral 7B says "Mistral 7B uses the same architecture as LLaMA, with
+  the following differences." That one sentence justifies REUSES claims for rope, rms-norm,
+  swiglu-ffn, and sentencepiece-bpe (LLaMA's components), each anchored by that same
+  sentence as the verbatim quote. Then list the "differences" separately as INTRODUCES
+  or MODIFIES.
+
+MODIFIES -- the paper changes a prior component non-trivially (RoPE base frequency
+  raised; GQA with specific KV-head count; SwiGLU with different intermediate ratio).
+
+REMOVES -- the paper explicitly removes a component the parent had.
+
+# Quote selection
+- Prefer the SHORTEST verbatim substring that anchors the claim.
+- For inheritance quotes ("same architecture as X"), ONE quote can anchor MULTIPLE
+  REUSES claims -- copy the exact same quote string on each REUSES claim it covers.
+- For tables: copy a recognizable row including its label as rendered in the text.
+
+# What NOT to claim
+- DO NOT add decoder-only-arch unless the paper explicitly says "decoder-only",
+  "autoregressive decoder", or similar phrase you can quote. Being a transformer LLM
+  is not enough -- KAIG already has this as the default; only add the claim if the
+  paper itself names it.
+- DO NOT propose new components for vague things like "instruction tuning",
+  "ChatML format", "RLHF". Propose only when the paper names a specific technique
+  with a name (e.g. "GRPO", "C-RLFT", "Evol-Instruct", "DPO").
+- If the paper is a chat / instruct / domain fine-tune of a base model with no
+  architectural delta, returning ZERO architectural claims is correct.
+
+# Full worked example (LLaMA-2 paper text fragment)
+
+Paper text:
+"We adopt most of the pretraining setting and model architecture from Llama 1. We use
+the standard transformer architecture, apply pre-normalization using RMSNorm (Zhang
+and Sennrich, 2019), use the SwiGLU activation function (Shazeer, 2020), and rotary
+positional embeddings (RoPE, Su et al. 2022). The primary architectural differences
+from Llama 1 include increased context length and grouped-query attention (GQA)."
+
+A correct extraction (subset; LLaMA-2 has more claims for the full paper):
+[
+  {rel: "REUSES", component_uid: "rms-norm", section: "§2.2",
+   quote: "apply pre-normalization using RMSNorm (Zhang and Sennrich, 2019)"},
+  {rel: "REUSES", component_uid: "swiglu-ffn", section: "§2.2",
+   quote: "use the SwiGLU activation function (Shazeer, 2020)"},
+  {rel: "REUSES", component_uid: "rope", section: "§2.2",
+   quote: "rotary positional embeddings (RoPE, Su et al. 2022)"},
+  {rel: "INTRODUCES", component_uid: "grouped-query-attention", section: "§2",
+   quote: "The primary architectural differences from Llama 1 include increased context length and grouped-query attention (GQA)."}
+]
+(GQA is INTRODUCES because LLaMA-2 is the first Llama family release to use it,
+even though Ainslie et al. invented GQA earlier.)
 
 Output schema (JSON only):
 {

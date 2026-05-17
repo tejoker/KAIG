@@ -1,0 +1,199 @@
+{
+  "model": "LLaMA-3",
+  "arxiv_id": "2407.21783",
+  "generated_at": "2026-05-17T12:08:38Z",
+  "extraction_model": "claude-via-subagent-v2-2026-05-17",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2407.21783",
+  "paper_text_chars": 180085,
+  "candidates": {
+    "model": "LLaMA-3",
+    "arxiv_id": "2407.21783",
+    "parent_models": [
+      "LLaMA-2"
+    ],
+    "training_data": {
+      "tokens_B": 15600,
+      "rlhf": true,
+      "sources": [
+        "web (15T multilingual)",
+        "code",
+        "math/reasoning",
+        "multilingual",
+        "annealing high-quality mix"
+      ]
+    },
+    "context_length": 128000,
+    "params_total_B": 405,
+    "params_active_B": 405,
+    "claims": [
+      {
+        "rel": "REUSES",
+        "component_uid": "rms-norm",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "\u00a73.2",
+        "quote": "It does not deviate significantly from Llama and Llama 2 (touvron2023llama; touvron2023llama2) in terms of model architecture; our performance gains are primarily driven by improvements in data quality and diversity as well as by increased training scale.",
+        "confidence": "high",
+        "reasoning": "Paper states Llama 3 architecture does not deviate significantly from Llama and Llama 2; RMSNorm is a well-known component of Llama 2.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "swiglu-ffn",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "\u00a73.2",
+        "quote": "It does not deviate significantly from Llama and Llama 2 (touvron2023llama; touvron2023llama2) in terms of model architecture; our performance gains are primarily driven by improvements in data quality and diversity as well as by increased training scale.",
+        "confidence": "high",
+        "reasoning": "Inheritance from Llama 2 implies SwiGLU FFN reuse; confirmed in Table 3 'Activation Function SwiGLU'.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "decoder-only-arch",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "\u00a73.2",
+        "quote": "Llama 3 uses a standard, dense Transformer architecture (vaswani2017attention).",
+        "confidence": "medium",
+        "reasoning": "Paper says 'standard, dense Transformer'; combined with inheritance from Llama 1/2 (decoder-only), this is reuse. No explicit 'decoder-only' wording, downgrading confidence.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "causal-lm-objective",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "\u00a72",
+        "quote": "Llama 3 is a Transformer language model trained to predict the next token of a textual sequence.",
+        "confidence": "high",
+        "reasoning": "Paper explicitly says next-token prediction; standard causal LM objective inherited from prior Llamas.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "adamw-optimizer",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "\u00a73.4.1",
+        "quote": "We pre-train Llama 3 405B using AdamW",
+        "confidence": "high",
+        "reasoning": "Explicit use of AdamW; standard well-established optimiser, no novelty claim.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REUSES",
+        "component_uid": "direct-preference-optimization",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "\u00a74.1.4",
+        "quote": "We further train our SFT models with Direct Preference Optimization (DPO; rafailov2024direct) for human preference alignment.",
+        "confidence": "high",
+        "reasoning": "Explicit adoption of DPO with citation; not claimed as new.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "MODIFIES",
+        "component_uid": "grouped-query-attention",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "\u00a73.2",
+        "quote": "We use grouped query attention (GQA; ainslie2023gqa) with 8 key-value heads to improve inference speed and to reduce the size of key-value caches during decoding.",
+        "confidence": "high",
+        "reasoning": "Llama 2 introduced GQA; Llama 3 modifies the configuration by applying it across all sizes with a fixed 8 KV-head count.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "MODIFIES",
+        "component_uid": "rope",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "\u00a73.2",
+        "quote": "We increase the RoPE base frequency hyperparameter to 500,000.",
+        "confidence": "high",
+        "reasoning": "RoPE inherited from Llama 2 but base frequency raised to 500k for long context support; this is the canonical MODIFIES pattern.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "INTRODUCES",
+        "component_uid": "tiktoken-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "\u00a73.2",
+        "quote": "Our token vocabulary combines 100K tokens from the tiktoken",
+        "confidence": "high",
+        "reasoning": "Llama 3 switches to a tiktoken-based 128K vocabulary, replacing the SentencePiece tokenizer used by Llama 1/2; first Llama family member to adopt tiktoken.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      },
+      {
+        "rel": "REMOVES",
+        "component_uid": "sentencepiece-bpe",
+        "proposed_new_component": false,
+        "proposed_component": null,
+        "section": "\u00a73.2",
+        "quote": "Compared to the Llama 2 tokenizer, our new tokenizer improves compression rates on a sample of English data from 3.17 to 3.94 characters per token.",
+        "confidence": "medium",
+        "reasoning": "Llama 2 used SentencePiece BPE; Llama 3 replaces it with the new tiktoken-based 128K tokenizer.",
+        "validation": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    ],
+    "benchmark_rows": [
+      {
+        "benchmark": "MMLU",
+        "shots": 5,
+        "harness": "reported",
+        "source": "Llama 3 Herd Table 2",
+        "score": 87.3,
+        "quote": "General MMLU (5-shot) 69.4 72.3 61.1 83.6 76.9 70.7 87.3 82.6 85.1 89.1 89.9"
+      },
+      {
+        "benchmark": "HumanEval",
+        "shots": 0,
+        "harness": "reported",
+        "source": "Llama 3 Herd Table 2",
+        "score": 89.0,
+        "quote": "Code HumanEval (0-shot) 72.6 54.3 40.2 80.5 75.6 68.0 89.0 73.2 86.6 90.2 92.0"
+      },
+      {
+        "benchmark": "GSM8K",
+        "shots": 8,
+        "harness": "reported",
+        "source": "Llama 3 Herd Table 2",
+        "score": 96.8,
+        "quote": "Math GSM8K (8-shot, CoT) 84.5 76.7 53.2 95.1 88.2 81.6 96.8"
+      }
+    ],
+    "notes": "Claims scoped to the LLaMA-3 architectural family (8B/70B/405B all share the same dense Transformer; this entry covers the family as represented by LLaMA-3 70B). Vision/speech multimodal adapters mentioned but trimmed in fetched ar5iv text -- not claimed here. tiktoken-bpe INTRODUCES is the first Llama-family adoption; sentencepiece-bpe REMOVES reflects the explicit tokenizer change vs Llama 2."
+  }
+}

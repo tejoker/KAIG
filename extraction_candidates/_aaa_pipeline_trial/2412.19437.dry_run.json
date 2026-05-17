@@ -1,0 +1,10 @@
+{
+  "model": "DeepSeek-V3",
+  "arxiv_id": "2412.19437",
+  "generated_at": "2026-05-17T12:03:41Z",
+  "mode": "dry_run",
+  "paper_source": "ar5iv HTML",
+  "paper_url": "https://ar5iv.labs.arxiv.org/html/2412.19437",
+  "paper_text_chars": 140120,
+  "prompt_file": "extraction_candidates/_aaa_pipeline_trial/2412.19437.prompt.txt"
+}
