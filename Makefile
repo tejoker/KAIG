@@ -1,4 +1,4 @@
-.PHONY: test validate atlas-smoke atlas-http-smoke atlas-demo atlas-serve frontend-build frontend-dev dev novelty release-check stats demo demo-data
+.PHONY: test validate atlas-smoke atlas-http-smoke atlas-demo atlas-serve frontend-build frontend-dev dev novelty release-check stats demo demo-data hf-data hf-preview hf-upload
 
 test:
 	python -m unittest discover -s tests
@@ -55,3 +55,13 @@ demo-data:
 demo:
 	@echo "Open http://127.0.0.1:8000/ in your browser (or open demo/index.html directly)."
 	@python -m http.server 8000 --directory demo
+
+hf-data:
+	.venv/bin/python scripts/build_hf_dataset.py
+
+hf-preview: hf-data
+	.venv/bin/python hf/load_kaig.py --local
+
+hf-upload:
+	@if [ -z "$$HF_OWNER" ]; then echo "set HF_OWNER, e.g. HF_OWNER=tejoker make hf-upload" >&2; exit 1; fi
+	bash hf/upload.sh

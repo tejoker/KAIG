@@ -1,0 +1,50 @@
+KAIG Dataset License
+====================
+
+The curated metadata in this dataset (the `models`, `components`, `papers`,
+`claims` schema and contents, and the `benchmark_protocols` schema and
+contents) is released under the Creative Commons Attribution-ShareAlike 4.0
+International license (CC-BY-SA-4.0).
+
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+You are free to share and adapt this metadata for any purpose, including
+commercially, as long as you give appropriate credit, link to the license,
+indicate if changes were made, and distribute your contributions under the
+same license.
+
+
+Verbatim Quotes — Fair Use / Fair Dealing
+-----------------------------------------
+
+The verbatim strings stored in `claims.quote` are excerpts from copyrighted
+academic papers. They are included in this dataset for the specific purpose
+of architectural provenance documentation, research, and commentary.
+
+KAIG asserts that these excerpts qualify as fair use under US 17 USC § 107
+and fair dealing under UK CDPA §§ 29-30 because:
+
+  1. The excerpts are limited in length and substance — each quote is the
+     minimum text required to anchor a single architectural claim to its
+     paper section.
+  2. The purpose is transformative — the quotes are reused as evidence
+     anchors inside a structured provenance graph, not as a substitute for
+     reading the original paper.
+  3. The use is non-commercial research and commentary on the publicly
+     stated technical contributions of the cited papers.
+  4. The excerpts do not affect the market for the original works; if
+     anything, the dataset directs readers back to the original papers via
+     the `arxiv_id`, `section`, and `url` fields.
+
+Rightsholders who believe their work has been included improperly may
+contact the maintainer (see CITATION.cff in the upstream repository at
+https://github.com/tejoker/KAIG) to request amendment or removal of the
+affected `claims.quote` rows.
+
+
+Code License
+------------
+
+The code in the upstream KAIG repository (build scripts, validators,
+extraction pipeline, frontend, this loader script) is separately licensed
+under the MIT License. See `LICENSE` in the upstream repository.
