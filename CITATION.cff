@@ -18,11 +18,10 @@ authors:
   # TODO(user): replace ALL three placeholder fields below with your real identity
   # before publishing. Then delete the TODO comments and this banner.
   # Quick one-command replace once you decide on values:
-  #   sed -i 's/<YOUR_FAMILY_NAME>/Doe/; s/<YOUR_GIVEN_NAME>/Jane/; s|<YOUR_EMAIL>|jane@example.com|; s|<YOUR_ORCID>|https://orcid.org/0000-0000-0000-0000|' CITATION.cff
-  - family-names: "<YOUR_FAMILY_NAME>"
-    given-names: "<YOUR_GIVEN_NAME>"
-    email: "<YOUR_EMAIL>"
-    orcid: "<YOUR_ORCID>"  # optional; delete this line if you do not have an ORCID
+  #   sed -i 's/Bigeard/Doe/; s/Nicolas/Jane/; s|nicolas@bigeard.pro|jane@example.com|; s|<YOUR_ORCID>|https://orcid.org/0000-0000-0000-0000|' CITATION.cff
+  - family-names: "Bigeard"
+    given-names: "Nicolas"
+    email: "nicolas@bigeard.pro"
 keywords:
   - "LLM"
   - "knowledge-graph"
